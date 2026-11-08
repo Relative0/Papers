@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en-US" xml:lang="en-US"> 
+<head><title>From Observable Answers to Executable Queries
+for CM/LM Programs</title> 
+<meta charset="utf-8"> 
+<meta content="TeX4ht (https://tug.org/tex4ht/)" name="generator"> 
+<meta content="width=device-width,initial-scale=1" name="viewport"> 
+<link href="/manuscripts-html/observable-answers/main.css" rel="stylesheet" type="text/css"> 
+<meta content="main.tex" name="src"> 
+<style>body{max-width:960px;margin:auto;padding:24px;font:18px/1.65 Georgia,serif;color:#172d29;background:#fafbf8}h1,h2,h3,.reader-header,nav{font-family:Arial,sans-serif}h1{font-size:clamp(26px,5vw,38px)}a{color:#12634a;overflow-wrap:anywhere}math[display="block"],.math-display{display:block;max-width:100%;overflow-x:auto;padding:.5rem 0}.reader-header{padding:1rem;border:1px solid #b9cec1}table{max-width:100%} .maketitle{margin-top:2rem} .center{margin:auto} @media(max-width:600px){body{padding:16px;font-size:17px}} .math-scroll{max-width:100%;overflow-x:auto} .math-scroll:focus{outline:2px solid #12634a} .math-scroll table{margin-inline:auto}</style></head><body>
+   <header class="reader-header"><nav aria-label="Reading formats"><a href="/learn/observable-answers/">Course</a> · <a href="/papers/#observable-answers">Manuscript index</a> · <a href="/manuscripts/observable-answers-v1.1-2026-11-08.pdf">PDF</a> · <a href="/manuscripts-html/observable-answers/main.tex">LaTeX</a> · <a href="/manuscripts-html/observable-answers/companion-v1.1.zip">Code and evidence</a></nav><p>Brian Theory · Technical report v1.1 · 8 November 2026 · Site reading copy 1. Internal AI review; human peer review pending.</p></header><nav aria-label="Report sections"><ol><li><a href="#section-1">1    Three questions about an observable answer</a></li><li><a href="#section-2">2    Model and costs</a></li><li><a href="#section-3">3    Costed conflict covering</a></li><li><a href="#section-4">4    Exact adaptive acquisition</a></li><li><a href="#section-5">5    A paid-address separation</a></li><li><a href="#section-6">6    A worked CM/LM interface and its Boolean baseline</a></li><li><a href="#section-7">7    Sufficiency can fail to be executable</a></li><li><a href="#section-8">8    Checking a proposed policy</a></li><li><a href="#section-9">9    Reproducibility and scope</a></li></ol></nav><div class="maketitle">
+                                                                                         
+                                                                                         
+                                                                                         
+                                                                                         
+
+<h2 class="titleHead">From Observable Answers to Executable Queries<br>
+for CM/LM Programs</h2>
+<div class="author"><span class="cmr-12">Brian Theory</span></div><br>
+<div class="date"><span class="cmr-12">8 November 2026   —   Technical report, version 1.1</span></div>
+   </div>
+   <section class="abstract" role="doc-abstract"> 
+<h3 class="abstracttitle">
+<span class="cmbx-10">Abstract</span>
+</h3>
+     <!-- l. 17 --><p class="noindent"><span class="cmr-10">An answer can be determined by an abstract observation without being obtainable from an
+     available  sensor  library  or  executable  measurement  policy.  This  note  separates  these  three
+     requirements for finite Boolean programs. It connects static acquisition to weighted conflict
+     covering, gives exact adaptive cost recurrences, and proves that paid addressing requires at least</span>
+     <!-- l. 21 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>b</mi> <mo class="MathClass-bin" stretchy="false">+</mo> <mn>1</mn></mrow></math>
+     <span class="cmr-10">queries on every input, attaining the same optimum under every prior. A CM/LM example shows
+     why cancelled internal frames need not be observed; an outcome gate shows why knowing a
+     prerequisite differs from executing it. A small independent verifier checks policy legality, outputs
+     and costs. The contribution is an expository synthesis with executable examples of established
+     methods.</span>
+</p>
+</section>
+   <h3 class="sectionHead" id="section-1"><span class="titlemark">1   </span> <a id="x1-10001"></a>Three questions about an observable answer</h3>
+<!-- l. 30 --><p class="noindent">For a program’s required output, ask: what information determines it, which available queries supply that
+information, and which query sequences are legal? These questions become distinct when inputs must
+be acquired at a cost. Tensor Logic’s tensor-equation perspective motivates specifying the
+observable interface of a computation <span class="cite">[<a href="#Xdomingos">2</a>]</span>. Correspondence and logical matrices (CM/LM)
+make Boolean frames and pairing explicit <span class="cite">[<a href="#Xcmlm">1</a>]</span>. Neither notation alone supplies a measurement
+policy.
+</p><!-- l. 38 --><p class="indent">   The underlying mathematics is established: functional dependency concerns whether an answer is
+a function of given observations <span class="cite">[<a href="#Xjiang">3</a>]</span>; relative discernibility and test-cost reduction underlie
+static selection <span class="cite">[<a href="#Xhonko">4</a>, <a href="#Xmin">5</a>]</span>; decision-tree certificates bound what a computation must learn <span class="cite">[<a href="#Xgrossman">6</a>]</span>. This
+report connects these ideas through a common finite model, worked counterexamples and
+                                                                                         
+                                                                                         
+reproducible code. Its addressing calculation is an elementary certificate argument, not a claim of
+historical firstness. No CM-exclusive algorithmic advantage or integrated Tensor Logic backend is
+claimed.
+</p><!-- l. 47 --><p class="noindent">
+</p>
+   <h3 class="sectionHead" id="section-2"><span class="titlemark">2   </span> <a id="x1-20002"></a>Model and costs</h3>
+<!-- l. 48 --><p class="noindent">Fix a nonempty finite feasible set <!-- l. 48 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi mathvariant="normal">Ω</mi></math>,
+required output <!-- l. 48 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>F</mi> <mo class="MathClass-punc" stretchy="false">:</mo> <mi mathvariant="normal">Ω</mi> <mo class="MathClass-rel" stretchy="false">→</mo> <mi>Y</mi> </mrow></math>, free initial
+information <!-- l. 49 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>α</mi> <mo class="MathClass-punc" stretchy="false">:</mo> <mi mathvariant="normal">Ω</mi> <mo class="MathClass-rel" stretchy="false">→</mo> <mi>A</mi></mrow></math>, and binary
+coordinate or sensor queries <!-- l. 50 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>s</mi></mrow><mrow><mi>j</mi></mrow></msub> <mo class="MathClass-punc" stretchy="false">:</mo> <mi mathvariant="normal">Ω</mi> <mo class="MathClass-rel" stretchy="false">→</mo><mo class="MathClass-open" stretchy="false">{</mo><mn>0</mn><mo class="MathClass-punc" stretchy="false">,</mo><mn>1</mn><mo class="MathClass-close" stretchy="false">}</mo></mrow></math>.
+Write <!-- l. 50 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>m</mi></math> for the number of queries.
+Execution prices <!-- l. 50 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>c</mi></mrow><mrow><mi>j</mi></mrow></msub></math> and installation
+prices <!-- l. 51 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>a</mi></mrow><mrow><mi>j</mi></mrow></msub></math> are nonnegative rationals;
+nonnegative prior weights <!-- l. 51 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>p</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>x</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>
+sum to one. Exactness is required on every feasible state, including those with zero prior weight. Queries
+are deterministic, do not change the state, and occur at most once per execution path. Policies use only
+<!-- l. 54 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>α</mi></math> and acquired readings.
+A correct leaf outputs <!-- l. 55 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>F</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>x</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>
+for every state reaching it. No extra action is required after the answer is known. Unless specified
+otherwise, all queries are available.
+</p><!-- l. 58 --><p class="indent">   An abstract representation <!-- l. 58 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>β</mi></math>
+suffices when <!-- l. 58 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>F</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mi>h</mi> <mo class="MathClass-bin" stretchy="false">∘</mo> <mi>β</mi></mrow></math>. In static
+acquisition, <!-- l. 59 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>β</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mo class="MathClass-open" stretchy="false">(</mo><mi>α</mi><mo class="MathClass-punc" stretchy="false">,</mo><msub><mrow><mo class="MathClass-open" stretchy="false">(</mo><msub><mrow><mi>s</mi></mrow><mrow><mi>j</mi></mrow></msub><mo class="MathClass-close" stretchy="false">)</mo></mrow><mrow><mi>j</mi><mo class="MathClass-rel" stretchy="false">∈</mo><mi>J</mi></mrow></msub><mo class="MathClass-close" stretchy="false">)</mo></mrow></math> for one
+globally fixed subset <!-- l. 59 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>J</mi></math>
+chosen before <!-- l. 60 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>α</mi></math>
+is revealed; every selected query is paid. Adaptive policies start with
+<!-- l. 61 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>α</mi></math>
+available and choose subsequent queries from their readings. If
+<!-- l. 62 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>C</mi></mrow><mrow><mi>T</mi> </mrow></msub><mo class="MathClass-open" stretchy="false">(</mo><mi>x</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></math> is path
+execution cost, the three objectives are </p><div class="math-scroll" tabindex="0" role="region" aria-label="Mathematical display; scroll horizontally if needed"><table class="equation-star"><tr><td>
+<!-- l. 63 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+                         <munder class="msub"><mrow><mi mathvariant="normal">max</mi><mo lspace="0" rspace="0">⁡<!-- FUNCTION APPLICATION --> </mo></mrow><mrow><mi>x</mi></mrow></munder><msub><mrow><mi>C</mi></mrow><mrow><mi>T</mi> </mrow></msub><mo class="MathClass-open" stretchy="false">(</mo><mi>x</mi><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-punc" stretchy="false">,</mo><mspace class="qquad" width="2em"></mspace><munder class="msub"><mrow><mo>∑</mo>
+   </mrow><mrow><mi>x</mi></mrow></munder><mi>p</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>x</mi><mo class="MathClass-close" stretchy="false">)</mo><msub><mrow><mi>C</mi></mrow><mrow><mi>T</mi> </mrow></msub><mo class="MathClass-open" stretchy="false">(</mo><mi>x</mi><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-punc" stretchy="false">,</mo><mspace class="qquad" width="2em"></mspace><munder class="msub"><mrow><mo>∑</mo>
+   </mrow><mrow><mi>j</mi><mo class="MathClass-rel" stretchy="false">∈</mo><mi>U</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>T</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></munder><msub><mrow><mi>a</mi></mrow><mrow><mi>j</mi></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo>
+</mrow></math></td></tr></table>
+</div><!-- l. 67 --><p class="indent">   where <!-- l. 67 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>U</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>T</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>
+is the union of queries used across all feasible paths and initial observations. Conditional static selection after
+learning <!-- l. 68 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>α</mi></math> is
+                                                                                         
+                                                                                         
+a different comparator. Storage, decoding, calibration and communication are not priced.
+</p><!-- l. 71 --><p class="indent">   The coarsest abstract repair is <!-- l. 71 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">(</mo><mi>α</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>F</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>:
+its classes are the nonempty intersections of the original observation and target classes. Every refinement
+determining <!-- l. 73 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>F</mi></math>
+must refine these intersections. This does not create a cheap sensor for
+<!-- l. 74 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>F</mi></math>. Likewise,
+replacing <!-- l. 74 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>F</mi></math>
+by an equal output leaves acquisition optima unchanged when states, sensors, costs, prior and legal
+actions are fixed.
+</p><!-- l. 77 --><p class="noindent">
+</p>
+   <h3 class="sectionHead" id="section-3"><span class="titlemark">3   </span> <a id="x1-30003"></a>Costed conflict covering</h3>
+<!-- l. 78 --><p class="noindent">Let </p><div class="math-scroll" tabindex="0" role="region" aria-label="Mathematical display; scroll horizontally if needed"><table class="equation-star"><tr><td>
+<!-- l. 79 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+             <mi>E</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mo class="MathClass-open" stretchy="false">{</mo><mo class="MathClass-open" stretchy="false">{</mo><mi>x</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>y</mi><mo class="MathClass-close" stretchy="false">}</mo><mo class="MathClass-rel" stretchy="false">⊆</mo><mi mathvariant="normal">Ω</mi> <mo class="MathClass-punc" stretchy="false">:</mo> <mi>α</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>x</mi><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-rel" stretchy="false">=</mo> <mi>α</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>y</mi><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-punc" stretchy="false">,</mo><mspace class="nbsp" width="0.33em"></mspace><mi>F</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>x</mi><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-rel" stretchy="false">≠</mo><mi>F</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>y</mi><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-close" stretchy="false">}</mo><mo class="MathClass-punc" stretchy="false">,</mo><mspace class="qquad" width="2em"></mspace><msub><mrow><mi>D</mi></mrow><mrow><mi mathvariant="italic">xy</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mo class="MathClass-open" stretchy="false">{</mo><mi>j</mi> <mo class="MathClass-punc" stretchy="false">:</mo> <msub><mrow><mi>s</mi></mrow><mrow><mi>j</mi></mrow></msub><mo class="MathClass-open" stretchy="false">(</mo><mi>x</mi><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-rel" stretchy="false">≠</mo><msub><mrow><mi>s</mi></mrow><mrow><mi>j</mi></mrow></msub><mo class="MathClass-open" stretchy="false">(</mo><mi>y</mi><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-close" stretchy="false">}</mo><mo class="MathClass-punc" stretchy="false">.</mo>
+</mrow></math></td></tr></table>
+   </div><div class="newtheorem">
+<!-- l. 83 --><p class="noindent"><span class="head">
+<a id="x1-3001r1"></a>
+<span class="cmbx-10x-x-109">Proposition 1 </span>(Exact static acquisition)<span class="cmbx-10x-x-109">.</span>  </span> <span class="cmti-10x-x-109">A subset</span>
+<!-- l. 84 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>J</mi></math> <span class="cmti-10x-x-109">determines</span>
+<!-- l. 84 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>F</mi></math> <span class="cmti-10x-x-109">given</span>
+<!-- l. 84 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>α</mi></math> <span class="cmti-10x-x-109">iff</span>
+<!-- l. 84 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>J</mi> <mo class="MathClass-bin" stretchy="false">∩</mo> <msub><mrow><mi>D</mi></mrow><mrow><mi mathvariant="italic">xy</mi></mrow></msub><mo class="MathClass-rel" stretchy="false">≠</mo><mo class="MathClass-ord">∅</mo></mrow></math> <span class="cmti-10x-x-109">for
+every </span><!-- l. 85 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">{</mo><mi>x</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>y</mi><mo class="MathClass-close" stretchy="false">}</mo><mo class="MathClass-rel" stretchy="false">∈</mo> <mi>E</mi></mrow></math><span class="cmti-10x-x-109">.
+Minimum static execution cost is therefore</span> </p><div class="math-scroll" tabindex="0" role="region" aria-label="Mathematical display; scroll horizontally if needed"><table class="equation-star"><tr><td>
+                                                                                         
+                                                                                         
+<!-- l. 86 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+                  <munder class="msub"><mrow><mi mathvariant="normal">min</mi><mo lspace="0" rspace="0">⁡<!-- FUNCTION APPLICATION --> </mo></mrow><mrow><mi>z</mi><mo class="MathClass-rel" stretchy="false">∈</mo><msup><mrow><mo class="MathClass-open" stretchy="false">{</mo><mn>0</mn><mo class="MathClass-punc" stretchy="false">,</mo><mn>1</mn><mo class="MathClass-close" stretchy="false">}</mo></mrow><mrow><mi>m</mi></mrow></msup></mrow></munder><munder class="msub"><mrow><mo> ∑</mo>
+   </mrow><mrow><mi>j</mi></mrow></munder><msub><mrow><mi>c</mi></mrow><mrow><mi>j</mi></mrow></msub><msub><mrow><mi>z</mi></mrow><mrow><mi>j</mi></mrow></msub><mspace class="quad" width="1em"></mspace><mstyle class="text"><mtext>subject to</mtext></mstyle><mspace class="quad" width="1em"></mspace><munder class="msub"><mrow><mo>∑</mo>
+   </mrow><mrow><mi>j</mi><mo class="MathClass-rel" stretchy="false">∈</mo><msub><mrow><mi>D</mi></mrow><mrow><mi mathvariant="italic">xy</mi></mrow></msub></mrow></munder><msub><mrow><mi>z</mi></mrow><mrow><mi>j</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">≥</mo> <mn>1</mn><mspace class="quad" width="1em"></mspace><mo class="MathClass-open" stretchy="false">(</mo><mo class="MathClass-open" stretchy="false">{</mo><mi>x</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>y</mi><mo class="MathClass-close" stretchy="false">}</mo><mo class="MathClass-rel" stretchy="false">∈</mo> <mi>E</mi><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-punc" stretchy="false">.</mo>
+</mrow></math></td></tr></table>
+</div><!-- l. 90 --><p class="indent">   <span class="cmti-10x-x-109">Without extra compatibility restrictions, a solution exists iff every </span><!-- l. 90 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>D</mi></mrow><mrow><mi mathvariant="italic">xy</mi></mrow></msub></math>
+<span class="cmti-10x-x-109">is nonempty. Empty </span><!-- l. 91 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>E</mi></math>
+<span class="cmti-10x-x-109">permits </span><!-- l. 91 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>J</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mo class="MathClass-ord">∅</mo></mrow></math><span class="cmti-10x-x-109">.</span>
+</p>
+   </div>
+<!-- l. 92 --><p class="indent">
+</p>
+   <div class="proof">
+<!-- l. 94 --><p class="indent">   <span class="head">
+<span class="cmti-10x-x-109">Proof.</span> </span>If a conflict pair is missed, the two states yield identical acquired readings and different
+answers, so no decoder works. Conversely, if every conflict is hit, no acquired-observation fiber
+contains unequal targets. Assign each attained reading its fiber’s target value; values on unattained
+readings are arbitrary. This constructs a decoder. Taking the indicator of <!-- l. 98 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>J</mi></math>
+gives the optimization. Selecting the complete library hits every nonempty <!-- l. 99 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>D</mi></mrow><mrow><mi mathvariant="italic">xy</mi></mrow></msub></math>;
+an empty one is hit by no subset.                                                                                   □
+</p>
+   </div>
+<!-- l. 102 --><p class="indent">   This is weighted set cover on conflicting pairs, or hitting set on the
+<!-- l. 102 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>D</mi></mrow><mrow><mi mathvariant="italic">xy</mi></mrow></msub></math>.
+Relative discernibility clauses are direct antecedents <span class="cite">[<a href="#Xhonko">4</a>]</span>; additive test-cost reduction is also established <span class="cite">[<a href="#Xmin">5</a>]</span>.
+Unlike preservation of an inconsistent table’s existing discrimination, total recovery must retain an empty
+conflict clause as infeasibility. An acquisition budget adds a price bound; compatibility restrictions add
+admissibility constraints. Full-library separation alone no longer suffices if the whole library cannot be
+jointly selected.
+</p><!-- l. 110 --><p class="noindent">
+</p>
+   <h3 class="sectionHead" id="section-4"><span class="titlemark">4   </span> <a id="x1-40004"></a>Exact adaptive acquisition</h3>
+<!-- l. 111 --><p class="noindent">A history <!-- l. 111 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>h</mi> <mo class="MathClass-rel" stretchy="false">∈</mo><msup><mrow><mo class="MathClass-open" stretchy="false">{</mo><mo class="MathClass-bin" stretchy="false">∗</mo><mo class="MathClass-punc" stretchy="false">,</mo><mn>0</mn><mo class="MathClass-punc" stretchy="false">,</mo><mn>1</mn><mo class="MathClass-close" stretchy="false">}</mo></mrow><mrow><mi>m</mi></mrow></msup></mrow></math>
+records untested sensors and acquired values. Set </p><div class="math-scroll" tabindex="0" role="region" aria-label="Mathematical display; scroll horizontally if needed"><table class="equation-star"><tr><td>
+                                                                                         
+                                                                                         
+<!-- l. 112 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+               <mi>B</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>h</mi><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-rel" stretchy="false">=</mo> <mo class="MathClass-open" stretchy="false">{</mo><mi>x</mi> <mo class="MathClass-rel" stretchy="false">∈</mo><mi mathvariant="normal">Ω</mi> <mo class="MathClass-punc" stretchy="false">:</mo> <msub><mrow><mi>s</mi></mrow><mrow><mi>j</mi></mrow></msub><mo class="MathClass-open" stretchy="false">(</mo><mi>x</mi><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-rel" stretchy="false">=</mo> <msub><mrow><mi>h</mi></mrow><mrow><mi>j</mi></mrow></msub><mstyle class="text"><mtext> whenever </mtext></mstyle><msub><mrow><mi>h</mi></mrow><mrow><mi>j</mi></mrow></msub><mo class="MathClass-rel" stretchy="false">≠</mo><mo class="MathClass-bin" stretchy="false">∗</mo><mo class="MathClass-close" stretchy="false">}</mo><mo class="MathClass-punc" stretchy="false">,</mo><mspace class="qquad" width="2em"></mspace><mi>q</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>B</mi><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-rel" stretchy="false">=</mo><munder class="msub"><mrow><mo> ∑</mo>
+   </mrow><mrow><mi>x</mi><mo class="MathClass-rel" stretchy="false">∈</mo><mi>B</mi></mrow></munder><mi>p</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>x</mi><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-punc" stretchy="false">.</mo>
+</mrow></math></td></tr></table>
+</div><!-- l. 116 --><p class="indent">   For nonconstant <!-- l. 116 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>α</mi></math>, restrict
+<!-- l. 116 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi mathvariant="normal">Ω</mi></math> to the initial observed
+fiber. Let <!-- l. 117 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>L</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>h</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></math> contain the legal
+untested sensors, and write <!-- l. 117 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>h</mi><mo class="MathClass-open" stretchy="false">[</mo><mi>j</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mi>v</mi><mo class="MathClass-close" stretchy="false">]</mo></mrow></math>
+for extension. This history representation is sufficient for our outcome gate below. An order-sensitive
+protocol requires an ordered trace or sufficient automaton state.
+</p>
+   <div class="newtheorem">
+<!-- l. 121 --><p class="noindent"><span class="head">
+<a id="x1-4001r2"></a>
+<span class="cmbx-10x-x-109">Proposition 2 </span>(Exact recurrences)<span class="cmbx-10x-x-109">.</span>  </span> <span class="cmti-10x-x-109">Let </span><!-- l. 122 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>W</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>h</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>
+<span class="cmti-10x-x-109">be minimum worst future execution cost and </span><!-- l. 122 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>E</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>h</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>
+<span class="cmti-10x-x-109">minimum </span>unnormalized <span class="cmti-10x-x-109">expected future cost using the original prior. Both are zero if</span>
+<!-- l. 124 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>B</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>h</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></math> <span class="cmti-10x-x-109">is empty or</span>
+<!-- l. 124 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>F</mi></math> <span class="cmti-10x-x-109">is
+constant on it. Otherwise define</span> </p><div class="math-scroll" tabindex="0" role="region" aria-label="Mathematical display; scroll horizontally if needed"><table class="equation-star"><tr><td>
+<!-- l. 125 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+            <mi>A</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>h</mi><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-rel" stretchy="false">=</mo> <mo class="MathClass-open" stretchy="false">{</mo><mi>j</mi> <mo class="MathClass-rel" stretchy="false">∈</mo> <mi>L</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>h</mi><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-punc" stretchy="false">:</mo> <mi>W</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>h</mi><mo class="MathClass-open" stretchy="false">[</mo><mi>j</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mi>v</mi><mo class="MathClass-close" stretchy="false">]</mo><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-rel" stretchy="false">&lt;</mo> <mi>∞</mi><mstyle class="text"><mtext>for every </mtext></mstyle><mi>v</mi><mstyle class="text"><mtext> with </mtext></mstyle><mi>B</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>h</mi><mo class="MathClass-open" stretchy="false">[</mo><mi>j</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mi>v</mi><mo class="MathClass-close" stretchy="false">]</mo><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-rel" stretchy="false">≠</mo><mo class="MathClass-ord">∅</mo><mo class="MathClass-close" stretchy="false">}</mo><mo class="MathClass-punc" stretchy="false">.</mo>
+</mrow></math></td></tr></table>
+</div><!-- l. 129 --><p class="indent">   <span class="cmti-10x-x-109">If </span><!-- l. 129 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>A</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>h</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></math> <span class="cmti-10x-x-109">is
+empty, both values are infinity. Otherwise</span>
+                                                                                         
+                                                                                         
+</p><!-- tex4ht:inline --><!-- l. 135 --><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mtable class="align-star" columnalign="left" displaystyle="true">
+                   <mtr><mtd class="align-odd" columnalign="right"><mi>W</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>h</mi><mo class="MathClass-close" stretchy="false">)</mo></mtd>                   <mtd class="align-even"> <mo class="MathClass-rel" stretchy="false">=</mo><munder class="msub"><mrow><mi mathvariant="normal">min</mi><mo lspace="0" rspace="0">⁡<!-- FUNCTION APPLICATION --> </mo></mrow><mrow><mi>j</mi><mo class="MathClass-rel" stretchy="false">∈</mo><mi>A</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>h</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></munder> <mrow><mo fence="true" form="prefix" stretchy="true">(</mo><mrow><msub><mrow><mi>c</mi></mrow><mrow><mi>j</mi></mrow></msub> <mo class="MathClass-bin" stretchy="false">+</mo><munder class="msub"><mrow><mi mathvariant="normal">max</mi><mo lspace="0" rspace="0">⁡<!-- FUNCTION APPLICATION --> </mo></mrow><mrow><mi>v</mi><mo class="MathClass-punc" stretchy="false">:</mo><mi>B</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>h</mi><mo class="MathClass-open" stretchy="false">[</mo><mi>j</mi><mo class="MathClass-rel" stretchy="false">=</mo><mi>v</mi><mo class="MathClass-close" stretchy="false">]</mo><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-rel" stretchy="false">≠</mo><mo class="MathClass-ord">∅</mo></mrow></munder><mi>W</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>h</mi><mo class="MathClass-open" stretchy="false">[</mo><mi>j</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mi>v</mi><mo class="MathClass-close" stretchy="false">]</mo><mo class="MathClass-close" stretchy="false">)</mo></mrow><mo fence="true" form="postfix">)</mo></mrow><mo class="MathClass-punc" stretchy="false">,</mo><mspace width="2em"></mspace></mtd>                         <mtd class="align-label" columnalign="right"></mtd>                   <mtd class="align-label">
+                   <mspace width="2em"></mspace></mtd></mtr><mtr><mtd class="align-odd" columnalign="right"><mi>E</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>h</mi><mo class="MathClass-close" stretchy="false">)</mo></mtd>                    <mtd class="align-even"> <mo class="MathClass-rel" stretchy="false">=</mo><munder class="msub"><mrow><mi mathvariant="normal">min</mi><mo lspace="0" rspace="0">⁡<!-- FUNCTION APPLICATION --> </mo></mrow><mrow><mi>j</mi><mo class="MathClass-rel" stretchy="false">∈</mo><mi>A</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>h</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></munder> <mrow><mo fence="true" form="prefix" stretchy="true">(</mo><mrow><mi>q</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>B</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>h</mi><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-close" stretchy="false">)</mo><msub><mrow><mi>c</mi></mrow><mrow><mi>j</mi></mrow></msub> <mo class="MathClass-bin" stretchy="false">+</mo><munder class="msub"><mrow><mo> ∑</mo>
+   </mrow><mrow><mi>v</mi><mo class="MathClass-punc" stretchy="false">:</mo><mi>B</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>h</mi><mo class="MathClass-open" stretchy="false">[</mo><mi>j</mi><mo class="MathClass-rel" stretchy="false">=</mo><mi>v</mi><mo class="MathClass-close" stretchy="false">]</mo><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-rel" stretchy="false">≠</mo><mo class="MathClass-ord">∅</mo></mrow></munder><mi>E</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>h</mi><mo class="MathClass-open" stretchy="false">[</mo><mi>j</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mi>v</mi><mo class="MathClass-close" stretchy="false">]</mo><mo class="MathClass-close" stretchy="false">)</mo></mrow><mo fence="true" form="postfix">)</mo></mrow><mo class="MathClass-punc" stretchy="false">.</mo><mspace width="2em"></mspace></mtd>                   <mtd class="align-label" columnalign="right"></mtd>                   <mtd class="align-label">
+   <mspace width="2em"></mspace></mtd></mtr></mtable></math>
+   </div>
+<!-- l. 136 --><p class="indent">
+</p>
+   <div class="proof">
+<!-- l. 138 --><p class="indent">   <span class="head">
+<span class="cmti-10x-x-109">Proof.</span> </span>Induct on the number of untested sensors. A correct leaf has constant target; unreachable
+branches impose no obligations. Every nonterminal legal policy first selects an allowed test and
+must attach a feasible policy to every nonempty outcome branch. Thus its first choice belongs to
+<!-- l. 141 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>A</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>h</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>.
+Execution pays <!-- l. 142 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>c</mi></mrow><mrow><mi>j</mi></mrow></msub></math>
+on every remaining feasible path; worst costs maximize child costs, whereas expectation contributes
+<!-- l. 143 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>q</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>B</mi><mo class="MathClass-close" stretchy="false">)</mo><msub><mrow><mi>c</mi></mrow><mrow><mi>j</mi></mrow></msub></mrow></math>
+and sums the children’s unnormalized expectations. Induction bounds every child’s cost by its
+optimum. Conversely, choose a minimizing action and attach separately minimizing child policies
+for the objective in question. Their composition attains the displayed expression. There are finitely
+many tests and actions. If no feasible first action exists, no correct nonterminal tree exists. Each
+extension removes a test, so this induction also covers zero prices without a cyclic optimality
+equation.                                                                                                                   □
+</p>
+   </div>
+<!-- l. 151 --><p class="indent">   The two minima may require different trees. Store separate argmins when extracting policies. At positive
+mass, <!-- l. 152 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>E</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>h</mi><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-bin" stretchy="false">∕</mo><mi>q</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>B</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>h</mi><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>
+is the conditional optimum; at zero mass no division is needed. A nonempty impossible child is disallowed
+even when its mass is zero: exact recovery is required on all feasible states. We never use
+<!-- l. 155 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0</mn> <mo class="MathClass-bin" stretchy="false">⋅</mo><mi>∞</mi></mrow></math>. A
+feasible zero-mass subtree has zero expected contribution. For free initial observations, aggregate fiber
+values by maximum for worst cost and sum for unnormalized expectation. Installed unions couple the
+fiber policies.
+</p>
+   <div class="newtheorem">
+<!-- l. 159 --><p class="noindent"><span class="head">
+<a id="x1-4002r3"></a>
+<span class="cmbx-10x-x-109">Proposition 3 </span>(Installation under unrestricted availability)<span class="cmbx-10x-x-109">.</span>  </span> <span class="cmti-10x-x-109">When tests are always available, minimum
+installed price of an exact policy equals minimum static sufficient-subset price with coefficients</span>
+<!-- l. 161 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>a</mi></mrow><mrow><mi>j</mi></mrow></msub></math><span class="cmti-10x-x-109">.</span>
+                                                                                         
+                                                                                         
+</p>
+   </div>
+<!-- l. 162 --><p class="indent">
+</p>
+   <div class="proof">
+<!-- l. 164 --><p class="indent">   <span class="head">
+<span class="cmti-10x-x-109">Proof.</span> </span>Let
+<!-- l. 164 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>U</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>T</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>
+be   the   sensors   occurring   anywhere   in   an   exact   policy.   Two   states   with   the   same
+<!-- l. 165 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>α</mi></math>
+and                                 identical                                 readings                                 on
+<!-- l. 165 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>U</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>T</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>
+follow                         the                         same                         tree                         path,
+since each next action depends only on readings already matched. Hence their targets agree and
+<!-- l. 167 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>U</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>T</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>
+is a sufficient subset. Its installed cost is exactly the price of that subset. Conversely, test any
+sufficient subset in a fixed order and decode the attained signature; all tests are available and this
+policy uses only that subset. The two inequalities prove equality.                                          □
+</p>
+   </div>
+<!-- l. 173 --><p class="noindent">
+</p>
+   <h3 class="sectionHead" id="section-5"><span class="titlemark">5   </span> <a id="x1-50005"></a>A paid-address separation</h3>
+   <div class="newtheorem">
+<!-- l. 174 --><p class="noindent"><span class="head">
+<a id="x1-5001r4"></a>
+<span class="cmbx-10x-x-109">Proposition 4.</span>  </span> <span class="cmti-10x-x-109">For each </span><!-- l. 175 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>b</mi> <mo class="MathClass-rel" stretchy="false">≥</mo> <mn>0</mn></mrow></math><span class="cmti-10x-x-109">,
+let </span><!-- l. 175 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>k</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <msup><mrow><mn>2</mn></mrow><mrow><mi>b</mi></mrow></msup></mrow></math>
+<span class="cmti-10x-x-109">and let states range over all assignments to </span><!-- l. 175 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>b</mi></math>
+<span class="cmti-10x-x-109">address bits </span><!-- l. 176 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>a</mi></math>
+<span class="cmti-10x-x-109">and </span><!-- l. 176 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>k</mi></math>
+<span class="cmti-10x-x-109">data bits </span><!-- l. 176 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>d</mi></mrow><mrow><mn>0</mn></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo><mo>…</mo><mo class="MathClass-punc" stretchy="false">,</mo><msub><mrow><mi>d</mi></mrow><mrow><mi>k</mi><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn></mrow></msub></mrow></math><span class="cmti-10x-x-109">.
+Sensors read individual bits, all execution and installation prices are one, </span><!-- l. 177 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>α</mi></math>
+<span class="cmti-10x-x-109">is constant, and </span><!-- l. 178 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>F</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>a</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>d</mi><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-rel" stretchy="false">=</mo> <msub><mrow><mi>d</mi></mrow><mrow><mi mathvariant="normal">index</mi><mo lspace="0" rspace="0">⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><mo class="MathClass-open" stretchy="false">(</mo><mi>a</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></msub></mrow></math><span class="cmti-10x-x-109">.
+The static and installed optima are </span><!-- l. 178 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>b</mi> <mo class="MathClass-bin" stretchy="false">+</mo> <mi>k</mi></mrow></math><span class="cmti-10x-x-109">;
+every correct policy uses at least </span><!-- l. 179 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>b</mi> <mo class="MathClass-bin" stretchy="false">+</mo> <mn>1</mn></mrow></math>
+<span class="cmti-10x-x-109">queries on every input. Reading the address and then its selected data bit uses exactly </span><!-- l. 180 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>b</mi> <mo class="MathClass-bin" stretchy="false">+</mo> <mn>1</mn></mrow></math>
+<span class="cmti-10x-x-109">queries on every input. Thus both the adaptive worst optimum and the expected optimum under every
+fixed prior are exactly </span><!-- l. 182 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>b</mi> <mo class="MathClass-bin" stretchy="false">+</mo> <mn>1</mn></mrow></math><span class="cmti-10x-x-109">,
+including priors with zero-mass feasible states.</span>
+                                                                                         
+                                                                                         
+</p>
+   </div>
+<!-- l. 183 --><p class="indent">
+</p>
+   <div class="proof">
+<!-- l. 185 --><p class="indent">   <span class="head">
+<span class="cmti-10x-x-109">Proof.</span> </span>Each data coordinate is essential by setting the address to its index and changing that bit
+alone. Each address coordinate is essential by choosing two addresses differing at that coordinate
+and assigning their selected data bits different values. Omitting any sensor therefore leaves a conflict
+pair. All sensors together suffice, proving the static claim; Proposition <a href="#x1-4002r3">3<!-- tex4ht:ref: prop:install  --></a> proves the installed claim.
+</p><!-- l. 192 --><p class="indent">   Fix any terminating feasible transcript ending at a correct leaf with answer <!-- l. 193 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>v</mi></math>,
+and consider the coordinate values acquired along that particular path. Every full input agreeing
+with those values follows the same transcript: inductively the deterministic policy sees the same
+earlier readings and chooses the same next test. Thus the consistent inputs form the entire subcube
+specified by the distinct coordinates read on that path.
+</p><!-- l. 198 --><p class="indent">   Suppose <!-- l. 198 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>r</mi></math>
+address coordinates remain unread. Exactly <!-- l. 198 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msup><mrow><mn>2</mn></mrow><mrow><mi>r</mi></mrow></msup></math>
+addresses are compatible with the transcript. For each such address <!-- l. 199 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>i</mi></math>,
+coordinate <!-- l. 199 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>d</mi></mrow><mrow><mi>i</mi></mrow></msub></math>
+must have been read and must equal <!-- l. 200 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>v</mi></math>.
+Otherwise, if it is unread, complete the address to <!-- l. 201 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>i</mi></math>
+and set <!-- l. 201 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>d</mi></mrow><mrow><mi>i</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>1</mn> <mo class="MathClass-bin" stretchy="false">−</mo> <mi>v</mi></mrow></math>,
+retaining every acquired value. If it was read with a different value, simply complete the address to
+<!-- l. 202 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>i</mi></math>.
+In either case the full feasible cube supplies an input following this leaf but having target <!-- l. 204 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1</mn> <mo class="MathClass-bin" stretchy="false">−</mo> <mi>v</mi></mrow></math>,
+a contradiction. Conversely, if every compatible addressed coordinate has been read with the same
+value, the target is constant on that subcube.
+</p><!-- l. 208 --><p class="indent">   Consequently the path has read at least
+</p>
+   <div class="math-scroll" tabindex="0" role="region" aria-label="Mathematical display; scroll horizontally if needed"><table class="equation-star"><tr><td>
+<!-- l. 210 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+                                    <mo class="MathClass-open" stretchy="false">(</mo><mi>b</mi> <mo class="MathClass-bin" stretchy="false">−</mo> <mi>r</mi><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-bin" stretchy="false">+</mo> <msup><mrow><mn>2</mn></mrow><mrow><mi>r</mi></mrow></msup> <mo class="MathClass-rel" stretchy="false">≥</mo> <mi>b</mi> <mo class="MathClass-bin" stretchy="false">+</mo> <mn>1</mn>
+</mrow></math></td></tr></table>
+</div><!-- l. 213 --><p class="indent">   distinct                                              coordinates,                                              since
+<!-- l. 213 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mrow><mn>2</mn></mrow><mrow><mi>r</mi></mrow></msup> <mo class="MathClass-rel" stretchy="false">≥</mo> <mi>r</mi> <mo class="MathClass-bin" stretchy="false">+</mo> <mn>1</mn></mrow></math>
+for                                                       every                                                       integer
+                                                                                         
+                                                                                         
+<!-- l. 213 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>r</mi> <mo class="MathClass-rel" stretchy="false">≥</mo> <mn>0</mn></mrow></math>
+(by                                                     induction).                                                     For
+<!-- l. 214 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>b</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>0</mn></mrow></math>
+this requires the sole data coordinate, so the same proof applies. Additional irrelevant tests cannot
+reduce this count. Although our model uses each test at most once, allowing repeated queries at
+unit price cannot weaken the lower bound: total queries are at least distinct queried coordinates.
+</p><!-- l. 219 --><p class="indent">   Reading all address bits and then the selected data bit attains <!-- l. 219 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>b</mi> <mo class="MathClass-bin" stretchy="false">+</mo> <mn>1</mn></mrow></math>
+on every input. Therefore it is simultaneously optimal at every input. For any fixed prior <!-- l. 221 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>p</mi></math>,
+summing the pointwise lower bound gives <!-- l. 222 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi class="MathClass-op">∑</mi><mo lspace="0" rspace="0">⁡<!-- FUNCTION APPLICATION --></mo>
+  <!-- nolimits --></mrow><mrow><mi>x</mi></mrow></msub><mi>p</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>x</mi><mo class="MathClass-close" stretchy="false">)</mo><msub><mrow><mi>C</mi></mrow><mrow><mi>T</mi> </mrow></msub><mo class="MathClass-open" stretchy="false">(</mo><mi>x</mi><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-rel" stretchy="false">≥</mo> <mo class="MathClass-open" stretchy="false">(</mo><mi>b</mi> <mo class="MathClass-bin" stretchy="false">+</mo> <mn>1</mn><mo class="MathClass-close" stretchy="false">)</mo><msub><mrow><mo>∑</mo>
+<!-- nolimits --></mrow><mrow><mi>x</mi></mrow></msub><mi>p</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>x</mi><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-rel" stretchy="false">=</mo> <mi>b</mi> <mo class="MathClass-bin" stretchy="false">+</mo> <mn>1</mn></mrow></math>,
+attained by the same policy. No full-support assumption on <!-- l. 223 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>p</mi></math>
+is needed.                                                                                                                  □
+</p>
+   </div>
+<!-- l. 225 --><p class="noindent">This is the ordinary decision-tree certificate argument: a leaf’s observations certify its answer, and here every input has
+certificate complexity <!-- l. 226 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>b</mi> <mo class="MathClass-bin" stretchy="false">+</mo> <mn>1</mn></mrow></math>.
+The standard pointwise certificate and strict instance-optimality definitions are given in <span class="cite">[<a href="#Xgrossman">6</a>, Definitions 2.2
+and 2.5]</span>. The derivation above specializes those established notions; no historical-firstness claim is
+made.
+</p><!-- l. 232 --><p class="indent">   The full feasible cube is essential. A prior changes weights, not which inputs require exact answers. A promise changes
+feasibility: for <!-- l. 233 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>b</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>1</mn></mrow></math>,
+restricting to <!-- l. 234 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>d</mi></mrow><mrow><mn>0</mn></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <msub><mrow><mi>d</mi></mrow><mrow><mn>1</mn></mrow></msub></mrow></math> permits
+reading only <!-- l. 234 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>d</mi></mrow><mrow><mn>0</mn></mrow></msub></math>, at
+cost <!-- l. 234 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn></math>, even with
+both addresses possible. Concentrating a prior on those same inputs while keeping the entire cube feasible still requires
+cost at least <!-- l. 236 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mn>2</mn></math>
+on every path of an exact policy. Restricting feasibility to a single known input even permits zero
+tests.
+</p><!-- l. 239 --><p class="indent">   The static-to-worst and static-to-optimal-expected ratios are both exactly
+<!-- l. 240 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">(</mo><mi>k</mi> <mo class="MathClass-bin" stretchy="false">+</mo> <mi>b</mi><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-bin" stretchy="false">∕</mo><mo class="MathClass-open" stretchy="false">(</mo><mi>b</mi> <mo class="MathClass-bin" stretchy="false">+</mo> <mn>1</mn><mo class="MathClass-close" stretchy="false">)</mo></mrow></math> for every prior,
+and diverge with <!-- l. 240 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>b</mi></math>.
+The static subset here is globally fixed and all its readings are paid; it must be sufficient on the full cube.
+Supplying the address free changes that comparator: conditional static selection can then choose its single
+relevant data coordinate. Composite sensors, bounded-error answers and nonunit prices are outside this
+proposition.
+</p><!-- l. 246 --><p class="noindent">
+</p>
+   <h3 class="sectionHead" id="section-6"><span class="titlemark">6   </span> <a id="x1-60006"></a>A worked CM/LM interface and its Boolean baseline</h3>
+<!-- l. 247 --><p class="noindent">Formula-valued matrices here multiply over the Boolean ring: addition is XOR, multiplication is AND. This is
+not existential OR–AND relational composition or ordinary real matrix multiplication. Define the true-first state
+vector <!-- l. 250 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-rel" stretchy="false">|</mo><mi>u</mi><mo class="MathClass-close" stretchy="false">⟩</mo> <mo class="MathClass-rel" stretchy="false">=</mo> <msup><mrow><mo class="MathClass-open" stretchy="false">(</mo><mi>u</mi><mo class="MathClass-punc" stretchy="false">,</mo><mo form="prefix" lspace="0" rspace="0">¬</mo><mi>u</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow><mrow><mi>T</mi> </mrow></msup></mrow></math>
+and frame </p><div class="math-scroll" tabindex="0" role="region" aria-label="Mathematical display; scroll horizontally if needed"><table class="equation-star"><tr><td>
+                                                                                         
+                                                                                         
+<!-- l. 251 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow>
+<mi>S</mi></mrow><mrow><mi>g</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo>  <mrow><mo fence="true" form="prefix" stretchy="true">(</mo><mrow><mtable align="axis" class="array" columnlines="none none none none none none none none none" displaystyle="true" equalcolumns="false" equalrows="false" style=""> <mtr><mtd columnalign="center"><mi>g</mi></mtd><mtd columnalign="center"><mo>¬</mo><mi>g</mi></mtd></mtr><mtr><mtd columnalign="center"><mo>¬</mo><mi>g</mi></mtd><mtd columnalign="center"><mi>g</mi></mtd></mtr></mtable>                                                                                                     </mrow><mo fence="true" form="postfix">)</mo></mrow><mo class="MathClass-punc" stretchy="false">,</mo><mspace class="qquad" width="2em"></mspace><msub><mrow><mi>C</mi></mrow><mrow><mo class="MathClass-bin" stretchy="false">∧</mo></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo>  <mrow><mo fence="true" form="prefix" stretchy="true">(</mo><mrow><mtable align="axis" class="array" columnlines="none none none none none none none none none" displaystyle="true" equalcolumns="false" equalrows="false" style=""> <mtr><mtd columnalign="center"><mn>1</mn></mtd><mtd columnalign="center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center"><mn>0</mn></mtd><mtd columnalign="center"><mn>0</mn></mtd></mtr></mtable>                                                                                                                           </mrow><mo fence="true" form="postfix">)</mo></mrow><mo class="MathClass-punc" stretchy="false">.</mo>
+</mrow></math></td></tr></table>
+</div><!-- l. 255 --><p class="indent">   Disjointness <!-- l. 255 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>g</mi> <mo class="MathClass-bin" stretchy="false">∧</mo><mo form="prefix" lspace="0" rspace="0">¬</mo><mi>g</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>0</mn></mrow></math>
+and <!-- l. 255 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>g</mi> <mo class="MathClass-bin" stretchy="false">⊕</mo><mo form="prefix" lspace="0" rspace="0">¬</mo><mi>g</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>1</mn></mrow></math>
+give <!-- l. 255 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msubsup><mrow><mi>S</mi></mrow><mrow><mi>g</mi></mrow><mrow><mn>2</mn></mrow></msubsup> <mo class="MathClass-rel" stretchy="false">=</mo> <mi>I</mi></mrow></math>.
+The logical-matrix normal form for conjunction is </p><div class="math-scroll" tabindex="0" role="region" aria-label="Mathematical display; scroll horizontally if needed"><table class="equation-star"><tr><td>
+<!-- l. 257 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow>
+<mi>M</mi></mrow><mrow><mi>p</mi><mo class="MathClass-bin" stretchy="false">∧</mo><mi>q</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <msub><mrow><mi>S</mi></mrow><mrow><mi>p</mi></mrow></msub><msub><mrow><mi>C</mi></mrow><mrow><mo class="MathClass-bin" stretchy="false">∧</mo></mrow></msub><msub><mrow><mi>S</mi></mrow><mrow><mi>q</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo>  <mrow><mo fence="true" form="prefix" stretchy="true">(</mo><mrow><mtable align="axis" class="array" columnlines="none none none none none none none none none" displaystyle="true" equalcolumns="false" equalrows="false" style=""> <mtr><mtd columnalign="center"><mi>p</mi><mi>q</mi></mtd><mtd columnalign="center"><mi>p</mi><mo>¬</mo><mi>q</mi></mtd></mtr><mtr><mtd columnalign="center"><mo>¬</mo><mi>p</mi><mi>q</mi></mtd><mtd columnalign="center"><mo>¬</mo><mi>p</mi><mo>¬</mo><mi>q</mi></mtd></mtr></mtable>                                                                                                </mrow><mo fence="true" form="postfix">)</mo></mrow><mo class="MathClass-punc" stretchy="false">.</mo>
+</mrow></math></td></tr></table>
+</div><!-- l. 263 --><p class="indent">   Here <!-- l. 263 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="italic">pq</mi></mrow></math>
+abbreviates <!-- l. 263 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>p</mi> <mo class="MathClass-bin" stretchy="false">∧</mo> <mi>q</mi></mrow></math>,
+not a probabilistic independence approximation. By the one-hot disjoint selector calculation,
+</p><div class="math-scroll" tabindex="0" role="region" aria-label="Mathematical display; scroll horizontally if needed"><table class="equation-star"><tr><td>
+<!-- l. 265 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+                              <mo class="MathClass-open" stretchy="false">⟨</mo><mi>u</mi><mo class="MathClass-rel" stretchy="false">|</mo><msub><mrow><mi>M</mi></mrow><mrow><mi>p</mi><mo class="MathClass-bin" stretchy="false">∧</mo><mi>q</mi></mrow></msub><mo class="MathClass-rel" stretchy="false">|</mo><mi>v</mi><mo class="MathClass-close" stretchy="false">⟩</mo> <mo class="MathClass-rel" stretchy="false">=</mo> <mo class="MathClass-open" stretchy="false">(</mo><mi>u</mi> <mo class="MathClass-rel" stretchy="false">↔</mo> <mi>p</mi><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-bin" stretchy="false">∧</mo> <mo class="MathClass-open" stretchy="false">(</mo><mi>v</mi> <mo class="MathClass-rel" stretchy="false">↔</mo> <mi>q</mi><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-punc" stretchy="false">.</mo>
+</mrow></math></td></tr></table>
+</div><!-- l. 269 --><p class="indent">   For example, <!-- l. 269 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>u</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mi>p</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>v</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mi>q</mi></mrow></math> selects
+truth value 1, whereas <!-- l. 269 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>u</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mi>v</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>1</mn></mrow></math>
+selects <!-- l. 269 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>p</mi> <mo class="MathClass-bin" stretchy="false">∧</mo> <mi>q</mi></mrow></math>.
+The upper-left entry and reference-frame pairing are different readouts.
+</p><!-- l. 272 --><p class="indent">   Now take states <!-- l. 272 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">(</mo><mi>p</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>g</mi><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-rel" stretchy="false">∈</mo><msup><mrow><mo class="MathClass-open" stretchy="false">{</mo><mn>0</mn><mo class="MathClass-punc" stretchy="false">,</mo><mn>1</mn><mo class="MathClass-close" stretchy="false">}</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow></math>,
+sensors <!-- l. 272 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>p</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>g</mi></mrow></math>
+with prices 1,100, and export </p><div class="math-scroll" tabindex="0" role="region" aria-label="Mathematical display; scroll horizontally if needed"><table class="equation-star"><tr><td>
+                                                                                         
+                                                                                         
+<!-- l. 273 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+                                 <mi>F</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>p</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>g</mi><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-rel" stretchy="false">=</mo> <mrow><mo fence="true" form="prefix" stretchy="true">(</mo><mrow><mi>p</mi><mo class="MathClass-punc" stretchy="false">,</mo><mspace class="nbsp" width="0.33em"></mspace><mo class="MathClass-open" stretchy="false">⟨</mo><mn>1</mn><mo class="MathClass-rel" stretchy="false">|</mo><msub><mrow><mi>S</mi></mrow><mrow><mi>g</mi></mrow></msub><mi>I</mi><msub><mrow><mi>S</mi></mrow><mrow><mi>g</mi></mrow></msub><mo class="MathClass-rel" stretchy="false">|</mo><mn>1</mn><mo class="MathClass-close" stretchy="false">⟩</mo></mrow><mo fence="true" form="postfix">)</mo></mrow><mo class="MathClass-punc" stretchy="false">.</mo>
+</mrow></math></td></tr></table>
+</div><!-- l. 276 --><p class="indent">   Using associativity in this ring, <!-- l. 276 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>S</mi></mrow><mrow><mi>g</mi></mrow></msub><mi>I</mi><msub><mrow><mi>S</mi></mrow><mrow><mi>g</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mi>I</mi></mrow></math>
+and the pairing equals 1, so <!-- l. 277 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>F</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>p</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>g</mi><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-rel" stretchy="false">=</mo> <mo class="MathClass-open" stretchy="false">(</mo><mi>p</mi><mo class="MathClass-punc" stretchy="false">,</mo><mn>1</mn><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>.
+This is the matched-frame cancellation law <span class="cite">[<a href="#Xcmlm">1</a>]</span> in a fully specified interface. The ordinary Boolean formulation exports
+exactly <!-- l. 279 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">(</mo><mi>p</mi><mo class="MathClass-punc" stretchy="false">,</mo><mn>1</mn><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>; it requires
+sensor <!-- l. 279 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>p</mi></math> at cost 1 and
+never needs <!-- l. 279 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>g</mi></math>. The
+two states with <!-- l. 280 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>p</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>0</mn></mrow></math>
+and <!-- l. 280 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>p</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>1</mn></mrow></math> force
+acquiring <!-- l. 280 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>p</mi></math>;
+hence 1 is optimal for both descriptions. If the intermediate matrix
+<!-- l. 281 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>S</mi></mrow><mrow><mi>g</mi></mrow></msub></math> is also exported, its
+entries determine <!-- l. 281 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>g</mi></math>,
+so both sensors are needed at price 101. That is a stronger contract, not a frame-derived speedup. If a fixed workflow
+mandates reading <!-- l. 283 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>g</mi></math>
+regardless of exports, eliminating it requires permission to change that workflow.
+</p><!-- l. 286 --><p class="indent">   CM/LM adds an explicit account of polarity, pairing and allowed cancellation. It does not add
+information to the sensors, alter the true optimum for unchanged exports, or certify a learned
+numerical embedding. The selector’s disjoint weights permit XOR and OR to agree for this
+pairing; arbitrary multiwitness aggregation does not share that property. Nor may an internal
+frame be canceled through an arbitrary threshold or pointwise nonlinearity without another
+proof.
+</p><!-- l. 294 --><p class="noindent">
+</p>
+   <h3 class="sectionHead" id="section-7"><span class="titlemark">7   </span> <a id="x1-70007"></a>Sufficiency can fail to be executable</h3>
+<!-- l. 295 --><p class="noindent">Consider sensors <!-- l. 295 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>g</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>t</mi></mrow></math> with
+execution prices <!-- l. 295 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0</mn><mo class="MathClass-punc" stretchy="false">,</mo><mn>1</mn></mrow></math>, where
+<!-- l. 295 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>t</mi></math> is available only after
+<!-- l. 296 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>g</mi></math> has actually been tested
+and returned <!-- l. 296 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn></math>. On the full
+four-state cube <!-- l. 297 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">(</mo><mi>g</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>t</mi><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-rel" stretchy="false">∈</mo><msup><mrow><mo class="MathClass-open" stretchy="false">{</mo><mn>0</mn><mo class="MathClass-punc" stretchy="false">,</mo><mn>1</mn><mo class="MathClass-close" stretchy="false">}</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow></math>, target
+<!-- l. 297 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>t</mi></math> is statically determined
+by the single sensor <!-- l. 298 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>t</mi></math>.
+Nevertheless no exact legal policy exists: the only possible first test is
+<!-- l. 299 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>g</mi></math>, and its
+zero branch leaves both target values possible with no legal remaining query. Giving that branch zero
+                                                                                         
+                                                                                         
+prior probability does not remove its correctness obligation.
+</p><!-- l. 303 --><p class="indent">   Now restrict feasibility to <!-- l. 303 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">(</mo><mn>1</mn><mo class="MathClass-punc" stretchy="false">,</mo><mn>0</mn><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-punc" stretchy="false">,</mo><mo class="MathClass-open" stretchy="false">(</mo><mn>1</mn><mo class="MathClass-punc" stretchy="false">,</mo><mn>1</mn><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>.
+Querying <!-- l. 303 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>g</mi></math> then
+<!-- l. 303 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>t</mi></math> is legal and costs
+<!-- l. 304 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn></math>. Every correct policy must
+acquire <!-- l. 304 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>t</mi></math>, so this cost is optimal.
+Although <!-- l. 305 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>g</mi></math> conveys no new
+information, its execution unlocks <!-- l. 305 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>t</mi></math>.
+The belief set before and after <!-- l. 306 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>g</mi></math>
+is the same; legal actions differ. Thus discarding all non-splitting tests or recording only the belief set can
+destroy feasibility.
+</p><!-- l. 309 --><p class="indent">   This outcome gate is stronger than a fixed precedence constraint, which requires earlier tests
+irrespective of their answers <span class="cite">[<a href="#Xszyfelbein">7</a>]</span>. No approximation guarantee for that different model is imported.
+More general chronological protocols require sufficient ordered history or an explicit protocol
+state.
+</p><!-- l. 314 --><p class="noindent">
+</p>
+   <h3 class="sectionHead" id="section-8"><span class="titlemark">8   </span> <a id="x1-80008"></a>Checking a proposed policy</h3>
+<!-- l. 315 --><p class="noindent">The supplied verifier takes trusted explicit sensor/target tables, prices, prior and prerequisite rules. Its
+certificate gives one root per attained initial observation, test nodes with outcome branches, declared leaf
+answers, and exact claims for worst, expected and installed costs. Prerequisites are conjunctions of
+previously executed query outcomes. This restricted format does not implement arbitrary
+history-dependent legal-action predicates.
+</p><!-- l. 322 --><p class="indent">   For each feasible state, including every zero-prior state, the verifier follows the proposed policy and
+checks prerequisites, branches and leaf answers. It rejects repeated tests or cycles along a feasible
+execution path. Shared nodes are checked under each reaching history; global graph acyclicity is not
+required. The canonical serialization contains exactly the nodes and edges used by feasible states.
+Unreachable branches must be omitted. A digest binds canonical model JSON, not the authenticity or
+physical adequacy of those tables.
+</p><!-- l. 330 --><p class="indent">   Acceptance certifies legal finite execution, exact answers and the three claimed costs within this
+format. To see this, enumerate all feasible paths: their individual price sums determine maximum and
+prior-weighted costs, and their union of query labels determines installed cost. Every operational node and
+edge is covered by the canonical check. Conversely, a legal canonical policy with truthful answers and
+costs passes these checks. No comparison with other policies occurs, so optimality is not certified. A
+retained fixture deliberately accepts a correct three-query multiplexer policy although two queries
+suffice.
+</p><!-- l. 339 --><p class="noindent">
+</p>
+   <h3 class="sectionHead" id="section-9"><span class="titlemark">9   </span> <a id="x1-90009"></a>Reproducibility and scope</h3>
+<!-- l. 340 --><p class="noindent">The accompanying Python 3.10+ package uses only the standard library. From the package root,
+run:
+     </p><blockquote class="quote">
+                                                                                         
+                                                                                         
+     <!-- l. 342 --><p class="noindent"><span class="cmtt-10x-x-109">python -B code/run_checks.py</span></p></blockquote>
+<!-- l. 343 --><p class="noindent">This reproduces static selection, adaptive acquisition, matrix identities, policy verification and the addressing
+certificate checks in temporary directories. Machine-readable expected results are included. The
+README explains model formats, commands, provenance and the distinction between validity and
+optimality.
+</p><!-- l. 349 --><p class="indent">   The retained policy suite has five accepted fixtures and nineteen rejected corruptions, including forged
+costs, missing branches and zero-prior failures. The addressing audit exhausts 177,906 partial assignments
+for <!-- l. 351 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>b</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>0</mn><mo class="MathClass-punc" stretchy="false">,</mo><mn>1</mn><mo class="MathClass-punc" stretchy="false">,</mo><mn>2</mn><mo class="MathClass-punc" stretchy="false">,</mo><mn>3</mn></mrow></math> and
+also checks sampled adaptive paths with repeated queries. These finite checks support the proofs; they do not
+prove the all-<!-- l. 353 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>b</mi></math>
+statement. Full counts and source hashes are supplied with the code, outside the report’s
+narrative.
+</p><!-- l. 356 --><p class="indent">   Explicit conflict construction costs <!-- l. 356 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>O</mi><mo class="MathClass-open" stretchy="false">(</mo><mo class="MathClass-rel" stretchy="false">|</mo><mi mathvariant="normal">Ω</mi><msup><mrow><mo class="MathClass-rel" stretchy="false">|</mo></mrow><mrow><mn>2</mn></mrow></msup><mi>m</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>
+comparisons. Exhaustive subset optimization is exponential in
+<!-- l. 357 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>m</mi></math>; observed-outcome dynamic
+programming has at most <!-- l. 358 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msup><mrow><mn>3</mn></mrow><mrow><mi>m</mi></mrow></msup></math>
+records per initial observation fiber, plus legal-action evaluation, protocol-state and exact-arithmetic costs. The verifier
+traverses at most <!-- l. 359 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-rel" stretchy="false">|</mo><mi mathvariant="normal">Ω</mi><mo class="MathClass-rel" stretchy="false">|</mo><mi>m</mi></mrow></math>
+test steps, plus schema, prerequisite and arithmetic work. Succinct encodings can have large
+intermediates; none of these bounds proves a scalable tensor algorithm.
+</p><!-- l. 363 --><p class="indent">   The examples distinguish semantic sufficiency, affordable acquisition and legal execution. The
+CM/LM frame and pairing structure describes the output contract; identical Boolean outputs
+with identical access assumptions have identical acquisition optima. The report’s value is this
+usable synthesis, not a new learning result or exclusive computational advantage. No noisy
+sensing, numerical-embedding guarantee, physical deployment or performance benchmark is
+established.
+</p>
+<!-- l. 371 --><p class="noindent"><span class="paragraphHead"><a id="x1-10000"></a><span class="cmbx-10x-x-109">Preparation and review.</span></span>
+   AI tools assisted with drafting, code and internal mathematical review. The proofs and exact tests are
+available for inspection; internal AI reviews are distinct from human peer review or proof-assistant
+verification. Compilation and page-inspection details accompany this edition.
+</p>
+   <h3 class="likesectionHead"><a id="x1-11000"></a>References</h3>
+<!-- l. 375 --><p class="noindent">
+    </p><div class="thebibliography">
+    <p class="bibitem"><span class="biblabel">
+  [1]<span class="bibsp">   </span></span><a id="Xcmlm"></a>Brian Theory. <span class="cmti-10x-x-109">Correspondence and Logical Matrices: A Typed Boolean Operator Calculus</span>.
+    September 27, 2026 revision, public reading copy 1. Sections 3.2, 4 and 5.1; Theorems 3.1,
+    4.1 and 5.4. <a class="url" href="https://www.b-theory.com/manuscripts-html/correspondence-matrices/"><span class="cmtt-10x-x-109">https://www.b-theory.com/manuscripts-html/correspondence-matrices/</span></a>.
+    Accessed 4 November 2026.
+                                                                                         
+                                                                                         
+    </p>
+    <p class="bibitem"><span class="biblabel">
+  [2]<span class="bibsp">   </span></span><a id="Xdomingos"></a>P.    Domingos.    <span class="cmti-10x-x-109">Tensor    Logic:    The    Language    of    AI</span>.    arXiv:2510.12269v3.
+    <a class="url" href="https://arxiv.org/html/2510.12269v3"><span class="cmtt-10x-x-109">https://arxiv.org/html/2510.12269v3</span></a>.
+    </p>
+    <p class="bibitem"><span class="biblabel">
+  [3]<span class="bibsp">   </span></span><a id="Xjiang"></a>J.-H. R. Jiang, C.-C. Lee, A. Mishchenko and C.-Y. Huang. To SAT or Not to SAT: Scalable
+    Exploration  of  Functional  Dependency.  <span class="cmti-10x-x-109">IEEE Transactions on Computers  </span>59(4),  457–467,
+    2010. <a class="url" href="https://people.eecs.berkeley.edu/~alanmi/publications/2010/tc10_sat.pdf"><span class="cmtt-10x-x-109">https://people.eecs.berkeley.edu/~alanmi/publications/2010/tc10_sat.pdf</span></a>.
+    </p>
+    <p class="bibitem"><span class="biblabel">
+  [4]<span class="bibsp">   </span></span><a id="Xhonko"></a>P. Hońko. Attribute reduction: a horizontal data decomposition approach. <span class="cmti-10x-x-109">Soft Computing</span>
+    20, 951–966, 2016 (online 2014). <a class="url" href="https://doi.org/10.1007/s00500-014-1554-8"><span class="cmtt-10x-x-109">https://doi.org/10.1007/s00500-014-1554-8</span></a>.
+    </p>
+    <p class="bibitem"><span class="biblabel">
+  [5]<span class="bibsp">   </span></span><a id="Xmin"></a>F. Min, Q. Hu and W. Zhu. <span class="cmti-10x-x-109">Feature selection with test cost constraint</span>. arXiv:1209.5601,
+    2012. Section 2.2. <a class="url" href="https://arxiv.org/pdf/1209.5601"><span class="cmtt-10x-x-109">https://arxiv.org/pdf/1209.5601</span></a>.
+    </p>
+    <p class="bibitem"><span class="biblabel">
+  [6]<span class="bibsp">   </span></span><a id="Xgrossman"></a>T.  Grossman,  I.  Komargodski  and  M.  Naor.  Instance  Complexity  and  Unlabeled
+    Certificates  in  the  Decision  Tree  Model.  <span class="cmti-10x-x-109">LIPIcs,  ITCS  2020</span>,  151:56:1–56:38,  2020.
+    <a class="url" href="https://doi.org/10.4230/LIPIcs.ITCS.2020.56"><span class="cmtt-10x-x-109">https://doi.org/10.4230/LIPIcs.ITCS.2020.56</span></a>.
+    </p>
+    <p class="bibitem"><span class="biblabel">
+  [7]<span class="bibsp">   </span></span><a id="Xszyfelbein"></a>M. Szyfelbein and D. Dereniowski. <span class="cmti-10x-x-109">Precedence-Constrained Decision Trees and Coverings</span>.
+    arXiv:2602.21312v4, 12 July 2026. <a class="url" href="https://arxiv.org/html/2602.21312v4"><span class="cmtt-10x-x-109">https://arxiv.org/html/2602.21312v4</span></a>.
+</p>
+    </div>
+    
+</body> 
+</html>

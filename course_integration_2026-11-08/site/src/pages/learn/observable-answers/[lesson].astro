@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { observableAnswersCourse as course } from '../../../data/observable-answers-course';
+import '../../../styles/course.css';
+export function getStaticPaths() { return course.lessons.map((lesson,index)=>({params:{lesson:lesson.id},props:{lesson,index}})); }
+interface Props { lesson: typeof course.lessons[number]; index: number; }
+const {lesson,index}=Astro.props;
+const previous=course.lessons[index-1]; const next=course.lessons[index+1];
+---
+<BaseLayout title={`${lesson.title} – Observable Answers – B-Theory`} description={lesson.objective}>
+<article class="content-panel article-panel course-resource"><a href={course.href}>← Course overview</a><p class="eyebrow">Lesson {index+1} of 6 · written lesson</p><h1>{lesson.title}</h1><p class="course-lead">{lesson.objective}</p><div class="article-copy" set:html={lesson.html}></div>
+<section class="section-block"><h2>Try it before opening the answer</h2><p>{lesson.prompt}</p><details><summary>Show answer and explanation</summary><p>{lesson.answer}</p></details></section>
+<p>Report sections: {lesson.sections}. <a href="/manuscripts-html/observable-answers/">Read the complete mathematical account</a>.</p>
+<nav class="course-pagination" aria-label="Lesson navigation"><span>{previous&&<a href={`${course.href}${previous.id}/`}>← {previous.title}</a>}</span><span>{next?<a href={`${course.href}${next.id}/`}>Next: {next.title} →</a>:<a href={course.href}>Return to course overview →</a>}</span></nav></article>
+</BaseLayout>
+<script>
+const form = document.querySelector<HTMLFormElement>('#address-demo');
+if(form) {
+ let step=0;
+ const button=document.querySelector<HTMLButtonElement>('#address-step')!;
+ const trace=document.querySelector<HTMLElement>('#address-trace')!;
+ const reset=()=>{step=0;button.disabled=false;trace.textContent='No query read. Cost 0.';};
+ form.addEventListener('change',reset);form.addEventListener('reset',reset);
+ button.addEventListener('click',()=>{
+  const a=(form.elements.namedItem('a') as HTMLSelectElement).value;
+  const d=(form.elements.namedItem(a==='0'?'d0':'d1') as HTMLSelectElement).value;
+  step++;
+  trace.textContent=step===1?`Read a = ${a}. Cost 1. The selected data bit is still unread.`:`Read a = ${a}, then d${a} = ${d}. Answer ${d}. Total execution cost 2. Static and installed optima: 3.`;
+  button.disabled=step===2;
+ });
+}
+</script>
+<style>:global(#address-demo fieldset){display:flex;flex-wrap:wrap;gap:1rem;margin:1rem 0}:global(#address-demo button){margin:.3rem;padding:.6rem 1rem}:global(#address-demo select){padding:.4rem}details{border:1px solid var(--line);padding:1rem;border-radius:8px}summary{cursor:pointer;font-weight:700}:global(#address-trace){min-height:5em} </style>

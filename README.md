@@ -1,5 +1,7 @@
 # Papers for Publication
 
+**8 November research checkpoint:** local commits preserve the latest research, [missing thread snapshots](<Research_Thread_Snapshots_2026-11-08/README.md>), and the [scope, integrity checks, and website recovery bundle](<00_Collection_Index/COMMIT_PRESERVATION_2026-11-08.md>). Original workspaces remain unchanged; no push or deployment was performed.
+
 **Revision recovery without ZIPs:** the current Git tree retains manuscript
 sources, PDFs and research evidence as ordinary files. For revision files
 formerly kept only in ZIPs, use the [revision preservation and recovery guide](<Revision_Preservation_2026-10-14/README.md>)
