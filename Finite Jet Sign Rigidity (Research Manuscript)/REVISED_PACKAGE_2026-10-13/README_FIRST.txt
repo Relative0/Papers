@@ -41,3 +41,9 @@ package manifest records delivered bytes; it excludes itself.
 
 Next before submission: author/proof review of the additions, then target-venue
 formatting and author metadata. No publishing or submission was performed.
+
+14 October date-record update: the PDF title page now lists the September 27
+reviewed revision, October 13 additions, and October 14 scope clarifications.
+A fresh hostile review of the clarified full manuscript found no mathematical
+blocker or mandatory repair. See ../HOSTILE_REVIEW_2026-10-14/HOSTILE_REVIEW.txt
+and REVIEW/DATE_RECORD_UPDATE_2026-10-14.txt. The filename and folder stay stable.

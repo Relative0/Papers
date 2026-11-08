@@ -14,3 +14,5 @@ The independent review found no central mathematical error and recommended minor
 The approximation results are derived from established inputs; no historical firstness is claimed. Human author review and venue preparation remain before submission.
 
 [September reviewed package](FINAL_REVIEWED_PACKAGE_2026-09-27/FINAL_SUBMISSION_PACKAGE/README_FIRST.md) · [Collection guide](COLLECTION_README.md) · [Claims and uniqueness](CLAIMS_AND_UNIQUENESS.md)
+
+**Date record updated 14 October 2026:** the current title page lists the September 27 reviewed revision, October 13 additions, and October 14 scope clarifications. A [fresh hostile review](HOSTILE_REVIEW_2026-10-14/HOSTILE_REVIEW.txt) found no mathematical blocker or mandatory proof repair. The [date-only change record](REVISED_PACKAGE_2026-10-13/REVIEW/DATE_RECORD_UPDATE_2026-10-14.txt) links the current files to their archived reviewed predecessors.
