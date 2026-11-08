@@ -1,0 +1,368 @@
+FRAME-AWARE LM PREDICATES AND SEQUENTIAL QUANTUM INSTRUMENTS
+Round 1 research draft, 4 November 2026
+Status: proved internal statements with bounded verification and independent
+agent review. Standard quantum baseline is explicit; historical novelty is
+not asserted. This is a research package, not a submission manuscript.
+
+The main result is an exact compression criterion. A finite tree of recorded
+Lueders measurements on a fixed Hilbert space can be replaced by one prescribed
+Lueders measurement, preserving its classical output and quantum state on all
+inputs, exactly when each nonzero final outcome has one deterministic history.
+Within a common commuting context, merging k history sectors under one output
+has a sharp channel error; the largest such k gives diamond norm 2(1-1/k).
+These statements expose what a Boolean output formula omits: disturbance caused
+by distinctions measured along the way. The mathematics uses standard
+instruments, Kraus representations, and pinching channels.
+
+1. Types, arbitrary arity, and valuation
+
+Fix n>=1 and Omega={0,1}^n with a declared basis order. A CM truth tensor is a
+function f:Omega->{0,1}; a matrix flattening changes storage, not the carrier.
+The corresponding physical carrier is H=C^Omega (dimension 2^n), possibly
+tensored with a spectator space with identity action. An LM tensor m assigns
+to every truth slot x a Boolean formula m_x in a finite algebra B of classical
+control predicates. A valuation v:B->{0,1} is classical specification data,
+not a quantum state or a hidden-value assignment to incompatible measurements.
+
+For a unitary context U define
+
+  D_m(v)=sum_x v(m_x)|x><x|,  P_(U,m)(v)=U D_m(v) U^dagger.
+
+Logical negation and connectives on entries are performed before physical
+interpretation. For aligned m,t in the SAME U and at every valuation,
+
+  P_not(m)=I-P_m,
+  P_(m AND t)=P_m P_t,
+  P_(m OR t)=P_m+P_t-P_m P_t,
+  P_(m XOR t)=P_m+P_t-2P_m P_t.                    (1)
+
+Proof: all matrices are diagonal in U and each scalar identity holds on bits.
+The lift is faithful only modulo logical equivalence across all valuations;
+it need not distinguish different symbolic formulas at a single valuation.
+The scalar rule is complex arithmetic in (1), not an F2-ring homomorphism.
+
+The n-ary polarity LM has entries m_e=f(X_1^(e_1),...,X_n^(e_n)), where
+X_i^(1)=X_i and X_i^(0)=not X_i. If x_i=v(X_i), its valued tensor is
+f(g_v(e)), with g_v(e)_i=e_i XOR (1-x_i). Thus the original polarity/valuation
+architecture becomes a basis permutation after this declared projector lift.
+Correlated/substituted X_i are allowed; no all-true valuation is assumed.
+
+Let g permute variables and flip selected bits, and R_g|x>=|g(x)>.
+Then D_(m o g)=R_g^dagger D_m R_g. Passive simultaneous retyping
+(U,m)->(U R_g,m o g) leaves P_(U,m) unchanged. Active U->V at fixed m changes
+the measurement; it is not a harmless frame relabeling. Conjugating every node
+and the input by the SAME W gives K'_h=W K_h W^dagger and covariance of the
+whole instrument. Changing just one context has no such invariance guarantee.
+These statements follow by entry selection and telescoping products.
+
+2. Operational contract
+
+All main statements are finite dimensional and fiberwise in v. The core tree
+has fixed H at input and quantum output. Each internal history s selects a
+complete finite PVM {P_(s,b)}; nodes can have different contexts U_s and can
+depend on previously recorded outcomes. A branch is the Lueders operation
+rho -> P_(s,b) rho P_(s,b). For an outcome of positive probability its normalized
+state is that matrix divided by its trace. We keep unnormalized branches so
+zero-probability outcomes are well defined and composition remains linear.
+
+There are no interposed recovery gates, resets, fresh ancillary preparations,
+or subsystem traces in this core contract. Classical feed-forward means choosing
+the next PVM or stopping. Every possible outcome is retained; there is no
+postselection deleting inconvenient histories. Leaves h have fixed reported
+labels g(h). Nonuniform finite depth and zero leaf operators are permitted.
+
+The leaf operator K_h is the chronologically ordered product of its projectors.
+Recording h gives K_h rho K_h^dagger. Erasing part of the classical record gives
+
+  Phi_y(rho)=sum_(h:g(h)=y) K_h rho K_h^dagger.       (2)
+
+Erasing all outcomes gives sum_y Phi_y. This is a sum of CP maps, not a coherent
+sum of K_h. Classical erasure cannot undo disturbance. By induction on the
+finite tree, sum_h K_h^dagger K_h=I, so these instruments are complete.
+
+An untouched reference R evolves by Phi_y tensor id_R. Parallel independent
+trees use tensor products. At any operational boundary, subsystem disposal is
+partial trace. When disposal/ancillas or recovery gates are included, expand
+their effective Kraus operators and use Theorem 2 below; the stronger
+projective-tree Theorem 3 is not automatically applicable.
+
+For a prescribed final PVM Q={Q_y}, comparison means equality of the CQ maps
+
+  F(rho)=sum_y |y><y| tensor Phi_y(rho),
+  L_Q(rho)=sum_y |y><y| tensor Q_y rho Q_y.           (3)
+
+Equality on every density matrix is linear-map equality, and hence equality
+with every reference. Equality of only output probabilities is weaker.
+
+3. Boolean boundaries and weakest preconditions
+
+Theorem 1 (two sharp queries). For orthogonal projectors P,Q the following
+conditions are equivalent:
+  (a) PQ=QP;
+  (b) PQP is an orthogonal projector;
+  (c) the yes-yes probabilities for P then Q and Q then P agree on every state;
+  (d) forgetting a P measurement leaves Q statistics unchanged on every state;
+  (e) the recorded two-query instruments agree after corresponding outcome
+      labels are matched under reversal.
+
+Proof. Set E=PQP. Then E-E^2=P Q(I-P)Q P=T^dagger T, T=(I-P)QP. Thus E is
+idempotent iff T=0, which together with its adjoint says PQ=QP. This proves
+(a)<->(b). Condition (c) is PQP=QPQ. Write C for the common positive operator.
+Its range is contained in ran(P) intersect ran(Q), and on that range PQP is
+identity, hence C is a projector. Apply (b). Condition (d) is
+PQP+(I-P)Q(I-P)=Q; multiplying by P on the left and I-P on the right kills
+the off-diagonal block and proves commutation. Conversely commutation gives
+this identity. (a) implies termwise equality in (e); (e) implies (c).
+
+In the commuting case yes-yes is the Lueders branch for PQ. In the
+noncommuting case it has effect PQP, usually unsharp, and Kraus operator QP.
+It is not a projective conjunction. Noncommuting projections still have a
+lattice meet, but it need not coincide with this sequential effect.
+The polynomial AND, OR and XOR formulas in (1) are projections for arbitrary
+sharp P,Q iff they commute: necessity for PQ, P+Q-PQ or P+Q-2PQ already
+follows from self-adjointness; sufficiency is (1) in a joint eigenbasis.
+
+The weakest precondition for an output effect E_y is
+  wp(E)=sum_h K_h^dagger E_(g(h)) K_h.              (4)
+Proof: cyclicity of trace gives tr(E F(rho))=tr(wp(E)rho); equality against
+every state determines the operator uniquely. Its positivity and upper bound
+I follow from 0<=E_y<=I and completeness. This is the standard CP-dual
+semantics of D'Hondt and Panangaden [S2], specialized to LM-specified trees.
+Valuation and passive frame transport commute with (2)-(4) because all are
+finite expressions after specialization. This naturality is not new algebra.
+
+4. Compression at three levels
+
+Theorem 2 (general instrument, exact Kraus criterion). Permit any finite
+effective Kraus list K_(y,j):H->H, including recovery gates and discarded
+ancilla indices. Then Phi_y=L_(Q_y) for all y and all states iff
+  K_(y,j)=c_(y,j) Q_y,
+  sum_j |c_(y,j)|^2=1 for each nonzero Q_y.         (5)
+For Q_y=0 every K_(y,j) must vanish. Equivalently each nonzero Choi operator
+is exactly |Q_y>><<Q_y|, not merely some unspecified rank-one Choi operator.
+
+Proof. Vectorization gives J(Phi_y)=sum_j |K_(y,j)>><<K_(y,j)|. A sum of
+positive rank-one operators equals |Q_y>><<Q_y| iff every vector is in the
+one-dimensional span of |Q_y>> and the squared coefficients sum to one.
+Zero Choi operator forces all summands zero. Choi equality equals map equality.
+This also proves reference stability. For probability equality alone the exact
+criterion is merely sum_j K_(y,j)^dagger K_(y,j)=Q_y. It does not imply (5).
+
+Theorem 3 (projective-only adaptive tree, contexts may differ). Under the
+core contract, the following are equivalent:
+  (i) F=L_Q on all states;
+  (ii) every nonzero Q_y has exactly one nonzero leaf h_y with g(h_y)=y,
+       K_(h_y)=Q_y; all other leaves vanish;
+  (iii) for each nonzero Q_y there is a root-to-leaf path h_y reporting y such
+        that every selected node projector on that path satisfies P_(s,b)Q_y=Q_y.
+Thus each final output sector follows a deterministic recorded history.
+This statement requires no global commutation of projectors at distinct nodes.
+
+Proof. (i) gives K_h=c_h Q_(g(h)) by Theorem 2. For any prefix s let K_s be
+its partial product, with K_empty=I. The algebraic sum of all tail products
+below s is I, by summing each PVM recursively; hence K_s=sum_(h extends s)K_h.
+This identity is a proof device, not the physical erasure rule. Fix y and
+restrict to ran Q_y. Every K_s is a scalar multiple c_(s,y) of identity there.
+At the root this scalar is one. At a reached node, each child action is its
+projector on this subspace, hence its scalar is 0 or 1 by idempotence. Since
+the PVM sums to I, exactly one child has scalar one. Induction gives a unique
+leaf for that entire sector. This proves (iii) and, using the original Kraus
+proportionality on all Q sectors, (ii). Conversely (iii) kills all other paths
+on ran Q_y at their first differing projector. Thus each K_h acts as Q_y on
+its one assigned sector and as zero on all other sectors. Different outputs
+cannot share one leaf because g is fixed. This is (ii), which implies (i).
+
+Theorem 4 (common context, arbitrary arity and adaptive depth). Suppose all
+node PVMs lie in one commuting algebra. The nonzero K_h=R_h are mutually
+orthogonal projections resolving I. For a final classical function of history,
+define Q_y=sum_(g(h)=y)R_h. Then output probabilities ALWAYS agree with Q.
+Full instrument equality holds iff every y contains at most one nonzero R_h.
+
+Proof. Commuting factors multiply to projections. Distinct leaves differ at
+a first node; their orthogonal outcome factors make R_h R_k=0. Completeness
+follows recursively. The effect of (2) is sum R_h=Q_y. Theorem 2, or testing
+coherences between two fine sectors, proves the no-merge iff.
+
+For predicate trees on Omega, let H(x) be the unique evaluated leaf and
+f(x)=g(H(x)). Exact compression is equivalently
+  f(x)=f(x') implies H(x)=H(x') for all x,x',
+or H=t o f for some function t on nonempty outputs. Consequently the failure
+is witnessed by a pair of assignments, which supplies an exact SAT-style
+test. No efficient solver or asymptotic advantage is claimed. Ordinary Boolean
+decision trees give exactly the same condition without CM notation.
+
+5. Sharp operational error
+
+Theorem 5 (exact diamond distance). In Theorem 4 let k_y be the number of
+nonzero fine projectors under nonzero Q_y, and k=max_y k_y. Using the FULL
+diamond norm convention, not half of it,
+  ||F-L_Q||_diamond = 2(1-1/k).                    (6)
+The optimum requires no reference and is independent of fine-sector ranks.
+
+Proof. Assign each fine projector within each y a different exponent
+j=0,...,k_y-1. With omega=exp(2*pi*i/k), set W=sum_h omega^(j(h)) R_h.
+W is unitary. Twirling by W^t for t=0,...,k-1 after L_Q removes exactly the
+within-output cross-sector terms, so
+  F=(1/k)sum_t (id_classical tensor Ad_(W^t)) o L_Q.
+For k>1, F=(1/k)L_Q+(1-1/k)M with M a channel. The diamond norm between
+channels is at most 2, giving the upper bound in (6), including all references.
+For the lower bound choose an output with k sectors, unit vectors e_j in them,
+and psi=k^(-1/2)sum_j e_j. L_Q returns |psi><psi| with that output; F returns
+(1/k)sum_j |e_j><e_j|. Their difference has eigenvalues 1-1/k and -1/k with
+multiplicity k-1, giving trace norm 2(1-1/k). If k=1 both channels coincide.
+
+Corollary. In this deterministic sharp common-context contract, compression
+is either exact or has diamond error at least 1 (half-distance at least 1/2).
+This is not a noise-robust claim for weak measurements or a promise on inputs.
+For two separately queried bits, reporting XOR has k=2 and norm error 1;
+reporting AND has k=3 and norm error 4/3. Both compute the correct classical
+predicate probabilities. The error measures additional quantum disturbance.
+
+6. Input promises and boundaries of the universal quantifier
+
+Theorem 6 (one state). In the setting of Theorem 4, equality of the CQ output
+on one fixed rho holds iff
+  R_h rho R_k=0 for every h!=k with g(h)=g(k).      (7)
+With a reference replace R_h by R_h tensor I. Proof: the difference in each
+output block is the sum of the cross terms. Sandwiching it between R_h,R_k
+isolates each term; conversely if all vanish the difference vanishes.
+Cross terms between distinct FINAL outputs are already erased by both maps.
+
+Theorem 7 (subspace promise). Let S be the orthogonal projector onto a
+nonzero promised input subspace. For arbitrary instruments equality with L_Q
+on ALL states supported in S is equivalent to
+  K_(y,j) S=c_(y,j) Q_y S,
+with squared coefficients summing to one whenever Q_y S!=0, and all K_(y,j)S
+zero when Q_y S=0. Proof: apply the rank-one Choi proof to maps with domain
+ran S. It also proves equality for entangled reference inputs supported there.
+
+For Theorem 4 this reduces to: for each y, the range of Q_y S lies in one
+fine-history subspace (or is zero). To see necessity, R_h S=c_h Q_y S implies
+R_h S=c_h R_h S after left multiplication by R_h. Any nonzero coefficient
+therefore equals one. Normalization permits only one. Sufficiency is immediate.
+It is unnecessary to require S itself to lie in one global history sector:
+different final outputs may use different sectors, and their superpositions
+are permitted in the code. A single mixed-state check is not a subspace test.
+
+7. Explicit counterexamples and negative controls
+
+C1. Noncommuting conjunction: P=|0><0|, Q=|+><+|. Then PQP=P/2, with
+(PQP)^2=P/4, so it is an effect but not a projector. The sequential update
+is QP rho PQ, not the Lueders update of a Boolean predicate. On rho=P the
+yes-yes probabilities are 1/2 for P then Q and 1/4 for Q then P.
+
+C2. Commutation does not license forgetting measured information. Measure Z,
+then report a constant. The compiled constant projector is I. On |+><+| the
+recorded-then-forgotten tree returns I/2; the constant Lueders instrument
+returns |+><+|. Trace distance is 1/2. Both agree on rho=I/2. A nonconstant
+example measures both computational bits then reports parity: the Bell state
+(|00>+|11>)/sqrt(2) is dephased by the fine query and preserved by parity.
+
+C3. Forgotten-channel commutation is too weak. Qubit Z and X nonselective
+dephasing channels commute: either composition is fully depolarizing. Their
+sharp effects do not commute, and their recorded yes-yes branches differ.
+Thus commuting discarded channels is not equivalent to Theorem 1(d) or (e).
+
+C4. Noncommuting mutually exclusive nodes. On C^4 let E_i=|i><i|,
+A=E_0+E_1, B=E_0+E_2, C=E_2+|+_(01)><+_(01)|. Query A, then B on the A
+branch and C on its complement. The leaves are E_0,E_1,E_2,E_3, while B,C
+do not commute. Reporting four distinct leaves is an exact Lueders PVM.
+The off-branch actions of B,C cannot justify rejecting this tree.
+
+C5. Recovery gates invalidate the deterministic-history strengthening.
+Measure Z with result a, then X with result b. Apply a unitary W_(a,b) taking
+|b_X> to |a_Z> and the orthogonal X vector to the orthogonal Z vector.
+The effective leaf is K_(a,b)=<b_X|a_Z> P_a=+/-P_a/sqrt(2). Reporting a
+gives exactly the Z Lueders instrument although two histories per a survive.
+Theorem 2 holds; Theorem 3's projective-only hypothesis does not.
+
+C6. Fresh ancilla/disposal exception. Append |+> to an arbitrary system,
+measure the ancilla in Z, then discard it and report a constant. The effective
+system Kraus operators are I/sqrt(2),I/sqrt(2), so the system channel is
+identity despite two random histories. The fixed-full-carrier restriction in
+Theorem 3 is essential. Keeping the ancilla in the output reveals disturbance.
+
+C7. Context and valuation are separate assumptions. A classical parameter
+v chooses Q=P at v=0 and Q=|+><+| at v=1. Boolean simplification valid in
+the first fiber fails in the second. Specialization naturality does not make
+a commuting hypothesis true in every fiber. Changing contexts adaptively
+must be checked at the reached branches, not inferred from CM slot labels.
+
+C8. Coherent computation is a different implementation. The isometry
+|x>|0> -> |x>|f(x)> followed by measuring ONLY the output implements Q_f
+without revealing the full truth assignment. For a sequential Boolean
+computation, coherent uncomputation of temporary registers before output
+measurement can preserve within-fiber coherence. This is standard reversible
+quantum computation; the recorded-history obstruction does not prohibit it.
+
+8. Matched non-CM baseline and publication disposition
+
+Replace the LM tensor by an ordinary Boolean formula/truth table, retain the
+same context matrices, outcome tree, classical erasure, quantum output and
+input access. Every operator, proof, query count, Kraus rank, and error in this
+package is then unchanged. Full enumeration costs depend on 2^n slots and
+reachable histories; the notation supplies no compression or speedup.
+
+The benefits here are specification discipline and exact diagnostics. The
+comparison becomes unfair if the CM side gets entire coefficient tables for
+free, omits erased records, ignores ancillas, or changes the disturbance target.
+
+Sources S1-S5 already establish the main surrounding ideas. The deterministic
+history characterization and exact error are useful organizing statements,
+but the present proofs use standard rank-one Choi and phase-twirl mechanisms.
+No standalone paper is justified merely by their formulation in CM language.
+This round supports a substantial measurement companion section and a
+research gate, not a claim of new quantum physics or novel projector algebra.
+
+Next focused question: under an operationally motivated restricted gate/query
+library, what is the cost of compiling an adaptive LM-specified predicate into
+its target instrument? Compare recorded queries, coherent queries with
+uncomputation, and allowed recovery on a matched arbitrary-arity family.
+This could supply actual complexity content. The comparison must count all
+oracle calls, ancillas, outcome information and retained-state guarantees.
+Round 2 should first fix this access model; it should not repeat the diagonal
+embedding or infer a speedup from the SAT-style criterion.
+
+9. Primary sources and provenance
+
+[S1] Gerhart Lueders, 1951; K. A. Kirkpatrick translation/discussion, 2006:
+https://arxiv.org/html/quant-ph/0403007v2
+Inspected full text. Distinguishes degenerate and refined measurements and
+their different state changes. This is direct prior art for the central
+coarse-graining issue; constraints on input states also appear there.
+
+[S2] E. D'Hondt and P. Panangaden, Quantum Weakest Preconditions, 2006:
+https://arxiv.org/html/quant-ph/0501157v2
+Inspected full text and Proposition 3.3 via primary conference version:
+https://www.mathstat.dal.ca/~selinger/qpl2004/PDFS/06DHondt-Panangaden.pdf
+CP-dual effects, state/predicate duality and compositional program semantics.
+
+[S3] P. Busch and J. Singh, Lueders Theorem for Unsharp Quantum Measurements,
+Physics Letters A 249, 10-12 (1998), arXiv upload 2013:
+https://arxiv.org/abs/1304.0054
+https://doi.org/10.1016/S0375-9601(98)00704-X
+Inspected abstract/metadata; the sharp nondisturbance iff commutation is
+explicitly credited to Lueders. No general unsharp iff is inferred here.
+
+[S4] Z. Toffano, Eigenlogic in the spirit of George Boole:
+https://arxiv.org/abs/1512.06632
+F. Dubois and Z. Toffano, Eigenlogic: a Quantum View for Multiple-Valued and
+Fuzzy Systems: https://arxiv.org/abs/1607.03509
+Inspected abstracts and earlier assessment. Logical predicates as commuting
+projections are established. No priority for the bare lift is claimed.
+
+[S5] F. Dubois and Z. Toffano, Eigenlogic and Probabilistic Inference; when
+Bayes meets Born (2025): https://arxiv.org/abs/2506.10045
+Abstract inspected; HTML access failed in this round. Adjacent inference
+work is flagged for future full-text comparison, not used as theorem evidence.
+
+Local source inputs (read only):
+../quantum_measurement_research_2026-11-04/RESEARCH_ASSESSMENT.txt (relative to
+the output root); the CM LM Boolean Calculus final September 27 manuscript;
+Signed Integral CM Phase companion sections/04_quantum.tex. Actual absolute
+paths and SHA256 provenance are in provenance.json.
+
+The independent reviewer was explicitly authorized in the round request.
+Its adversarial findings and additional strengthening are retained under review/.
+Verifier scope and exact counts are in verification_results.json. Neither
+bounded enumeration nor agent review replaces independent human refereeing.

@@ -1,0 +1,419 @@
+RECURRING PROTECTIVE SWITCHES IN THE FIXED GRADED NETWORK
+Supplementary iteration 1 / round 06, 4 November 2026
+Readable text companion; mathematical formulas retain conventional TeX notation.
+All proof paragraphs and equations are preserved. Bracketed identifiers match LaTeX labels.
+
+
+ABSTRACT
+
+For the same two-mode graded network and a fixed critical initial state, impose
+that every block of $K\ge2$ updates contains the protective mode. We prove that
+the latest-allowed periodic word minimizes the state at every finite time.
+Its sharp original-coordinate margin satisfies
+$G_K\sim3\zeta(3)K^{-3}$. Recurring protection therefore changes the leading
+coefficient from the one-use deadline, while preserving the cubic order.
+The proof uses a new exchange identity on an invariant region, an explicit
+accumulated-kick energy bound, fixed-block scaling and a summable tail bound.
+The same sharp margin holds when both symbols are required in every $K$-block.
+
+
+
+
+SYSTEM, RETAINED FACTS AND EXACT CONTRACT
+
+Put $\alpha=h=2/5$, $\beta=3/5$. For $q\in\{\alpha,\beta\}$ let
+\[
+F_q(r,s)=(U_q(r,s),V(r,s)),\quad V=r+s-rs,
+\qquad
+U_q=\begin{cases}rs/q,&r,s\le q,\\
+q+(r-q)(s-q)/(1-q),&r,s\ge q,\\
+\min(r,s),&\text{otherwise}.
+\end{cases}
+\]
+The original coordinates are $x=(1+r)/2$, $y=(1+s)/2$.
+These maps arise from the product ordinal sums on
+$[0,1/2],[1/2,b],[b,1]$, $b=7/10,4/5$, and their standard-negation duals.
+Both maps are isotone; every trajectory has $r$ nonincreasing, $s$ nondecreasing,
+and $r_1\le\min(r_0,s_0)$. The margin of a word is
+$\frac12\inf_{t\ge0}\min(r_t,s_t)$, including time zero.
+
+Fix a critical initial state $z_0=(\phi(s_0),s_0)$ of the basin theorem in the
+round-05 manuscript. Its constant-$\beta$ orbit stays in $r+s<\beta$ and tends
+to $(0,\beta)$. Writing $d=\beta-s$, its low recurrence is
+\begin{equation}[eq:low]
+r'=r(1-d/\beta),\qquad d'=d-(h+d)r.
+\end{equation}
+Retained proved facts are: every first $\alpha$ use from this critical orbit
+places the state in the positive uniform-margin basin; all subsequent words
+then have a positive floor and reach $s\ge\beta$ in finite time. Also
+\begin{equation}[eq:critical]
+n d_n\to6/5,\quad n^2r_n\to3,\quad
+|E(r_n,d_n)|\le100d_n^4,\quad r_n\le Ld_n^2
+\end{equation}
+when $d_n\le1/10$, where
+\[
+E=r-Cd^2-a_Erd+b_Ed^3,\quad
+C=J=25/12,\ L=25/6,\ a_E=5/6,\ b_E=125/27.
+\]
+These are inputs from the complete preserved proofs, not empirical assumptions.
+
+For an integer $K\ge2$, admissible words have no $K$ consecutive $\beta$ symbols.
+Equivalently, every consecutive block of $K$ updates, including the initial
+block, contains $\alpha$. The first $\alpha$ index is at most $K-1$ when the
+first update has index zero. Let $G_K$ be the infimum of the full-trajectory
+margin over these words, with $z_0$ fixed. The one-use deadline value
+$D_{K-1}$ is a lower bound by inclusion of schedule classes. No equality is
+assumed. Write $p_K=(\beta^{K-1}\alpha)^\infty$.
+
+
+
+A GLOBAL EXCHANGE REGION FOR THE CRITICAL PROBLEM
+
+
+LEMMA
+[lem:exchange]
+The region $\Omega=\{(r,s)\in(0,1]^2:\min(r,s)\le\alpha\}$ is invariant.
+On it, $F_\beta\le F_\alpha$ and
+\begin{equation}[eq:exchange]
+F_\alpha\circ F_\beta\le F_\beta\circ F_\alpha
+\end{equation}
+coordinatewise. Thus chronological $\beta\alpha$ is no larger than
+$\alpha\beta$, including when either path crosses $s=\beta$.
+
+
+PROOF
+
+Let $m=\min(r,s)$, $M=\max(r,s)$, and $f_q(u)=\min(u/q,1)$.
+On $\Omega$, $U_q=m f_q(M)$, and every successor has first coordinate at most
+$m\le\alpha$, proving invariance. Also $f_\beta\le f_\alpha$.
+Set $v=V(r,s)\ge M$. The ratio
+\[
+\frac{f_\beta(u)}{f_\alpha(u)}=
+\begin{cases}\alpha/\beta,&0<u\le\alpha,\\
+u/\beta,&\alpha\le u\le\beta,\\1,&u\ge\beta
+\end{cases}
+\]
+is nondecreasing. The first coordinates in [eq:exchange] are respectively
+$m f_\beta(M)f_\alpha(v)$ and $m f_\alpha(M)f_\beta(v)$, so they are ordered.
+The second coordinates are $V(m f_\beta(M),v)$ and
+$V(m f_\alpha(M),v)$ and are ordered by isotonicity. This is a proof on
+$\Omega$, not an extrapolation of the earlier late-strip comparison.
+
+END PROOF
+
+
+
+THEOREM: Exact periodic worst schedule
+[thm:periodic]
+For any initial point in $\Omega$, the length-$T$ prefix of $p_K$ minimizes
+both state coordinates after $T$ updates over all admissible length-$T$ words.
+For every fixed critical initial state this holds for all $K\ge2$, and
+\[
+G_K=\tfrac12\lim_{t\to\infty}r_t^{p_K}>0.
+\]
+Here $r_t^{p_K}$ is the first coordinate after the length-$t$ periodic prefix.
+The periodic path reaches a finite freeze of its first coordinate, so its
+full-trajectory margin is attained at a finite state.
+
+
+PROOF
+
+Compare any admissible finite word to the canonical prefix. At their first
+different position the canonical symbol must be $\beta$: if it were $\alpha$,
+the common prefix would end in $K-1$ betas, forcing the same alpha.
+The competing symbol is therefore alpha. If there is a later beta, choose
+the first one and move it left across the intervening alphas. Each swap
+$\alpha\beta\mapsto\beta\alpha$ preserves admissibility: its preceding beta
+run is zero at intermediate swaps and less than $K-1$ at the final swap;
+its following beta run is shortened. Each swap decreases the terminal state
+by Lemma [lem:exchange] and isotonicity of the suffix. If there is no
+later beta, replace that alpha by beta; all remaining symbols are alphas,
+so this is admissible and decreases the terminal state. This fixes one
+additional prefix position. Finite induction constructs the canonical word.
+Every admissible finite word extends to an infinite admissible word, for example
+by all alphas, so this finite-horizon comparison covers the schedule class.
+
+A critical point has $r+s<\beta$, hence $\min(r,s)<\beta/2<\alpha$ and lies
+in $\Omega$ already. No late-entry qualification is needed for critical starts.
+The periodic first alpha occurs at $K-1$ and supplies positive uniform tail
+margin by the retained basin theorem. Since $R>0$ implies $S=1$ through
+$R(1-S)=0$, the path crosses $s=\beta$ in finite time. After its first update
+$r\le\alpha$; at that crossing both modes fix $r$ forever. Finally
+$r_1\le s_0$ and monotonicity ensure the terminal $R$ is the infimum of both
+coordinates over the whole path, including the prefix. Division by two gives
+the original-coordinate margin. The coordinatewise prefix comparison makes
+that value sharp over all admissible schedules.
+
+END PROOF
+
+No exchange claim outside $\Omega$ is needed or made.
+
+
+
+CLOCK-STATE DYNAMIC PROGRAMMING AND TWO-SIDED CONTRACTS
+
+For completeness, a schedule clock $c\in\{0,\ldots,K-1\}$ records the current
+beta-run length. Define $W_0(z,c)=r$ and
+\[
+W_{T+1}(z,c)=\min\bigl\{W_T(F_\alpha z,0),
+\ W_T(F_\beta z,c+1)\text{ if }c<K-1\bigr\}.
+\]
+This is exact finite-horizon dynamic programming on continuous state and a
+finite clock, not a finite discretization of the physical state.
+For $T\ge1$, monotonicity of $r$ and $r_1\le s_0$ imply
+$G_K=\frac12\lim_{T\to\infty}W_T(z_0,0)$. Interchanging the two infima
+(over words and finite times) is valid. Theorem [thm:periodic] gives a
+realizing word and an exact computational simplification on $\Omega$.
+
+If both symbols must occur in every $K$-block, its admissible class is smaller,
+but $p_K$ itself satisfies that condition for $K\ge2$. Consequently its sharp
+worst margin equals $G_K$. The same equality holds if ordinary fairness is
+added to the one-sided contract. This conclusion follows from a common
+minimizer and set inclusion, not from conflating the contracts. Ordinary
+fairness alone still has zero uniform margin on the critical boundary.
+
+
+
+ACCUMULATED PROTECTIVE KICKS WITH CONTROLLED ERROR
+
+Consider $p_K$ from its first pre-alpha state, at time $K-1$.
+Put $\rho=d_{K-1}$, $r_*=r_{K-1}$. For all sufficiently large $K$,
+$0<\rho\le1/10$, $K\rho\ge1$, and $r_*\le L\rho^2<\alpha$.
+Before the first crossing $d\le0$, all states satisfy
+$r\le r_*$, $0<d\le\rho$, $s\ge1/2>\alpha$.
+An alpha step leaves $r$ fixed and both steps have the same $d'$ in
+[eq:low]. Let $t_j=jK-1$, and define
+\[
+\epsilon_{K,j}=r(t_j)d(t_j)/\beta
+\]
+if $t_j$ precedes crossing, and zero otherwise. There are finitely many nonzero
+kicks. Denote their sum by $S_K$ and the frozen first coordinate by $R_K$.
+
+
+LEMMA: Summable kick tail
+[lem:tail]
+If the $J$th kick precedes crossing, then
+\[
+\sum_{j>J}\epsilon_{K,j}\le\frac{r(t_J)}{K-1}.
+\]
+If it does not, that sum is zero. In particular
+$S_K\le r_*\rho/\beta+r_* /(K-1)$.
+
+
+PROOF
+
+Before a nonzero kick $j>J$ there are $K-1$ beta steps since the previous
+alpha. Both $r$ and positive $d$ decrease, so each such beta step loses at
+least $\epsilon_{K,j}$ from $r$. These blocks are disjoint. Their total
+loss is at most $r(t_J)$, because alpha leaves $r$ fixed before crossing.
+Telescoping proves the claim. Blocks after crossing contribute no kick.
+
+END PROOF
+
+
+
+LEMMA: Repeated-kick transfer
+[lem:transfer]
+If $\rho\le1/10$ and $K\rho\ge1$, then
+\begin{equation}[eq:transfer]
+|R_K-S_K|\le250\rho^4.
+\end{equation}
+
+
+PROOF
+
+The retained polynomial identity for a hypothetical beta step at any prestate is
+\[
+\Delta_\beta E=-3b_Erd^3+a_Er^2d+\frac{275}{36}r^2d^2
++3b_Er^2d^3-b_E(h+d)^3r^3.
+\]
+For an actual alpha step its energy change is this same quantity plus
+$\epsilon(1-a_Ed')$: the two successors differ by exactly $\epsilon$ in $r$.
+For $0\le d\le1/10$, $|\Delta_\beta E|\le14rd^3+2r^2d+r^3$.
+At crossing, $-J\rho^2\le d_\tau\le0$, since the preceding decrement is
+$(h+d)r\le(h+1/10)L\rho^2=J\rho^2$.
+Telescoping the common $d$ equation over all actual steps gives
+\[
+\sum_{t<\tau}r_t\le(\rho+J\rho^2)/h<4\rho.
+\]
+Thus the sum of absolute hypothetical beta drifts is below $100\rho^4$, by
+$4(14+2L+L^2/10)=1733/18<100$. Initially $|E(r_*,\rho)|\le100\rho^4$.
+At exit $|E(R_K,d_\tau)-R_K|<17\rho^4$, by the retained explicit
+coefficient $CJ^2+a_ELJ+b_EJ^3/100=3115625/186624<17$.
+Since $|d'|\le\rho$, the error in replacing all
+$\epsilon(1-a_Ed')$ by $\epsilon$ is at most $a_E\rho S_K$.
+Lemma [lem:tail], $1/(K-1)\le2/K\le2\rho$, and $r_*\le L\rho^2$
+bound it by
+\[
+a_EL(1/\beta+2)\rho^4=(1375/108)\rho^4<13\rho^4.
+\]
+The sum of the four errors is below $(100+100+17+13)\rho^4<250\rho^4$.
+This controls accumulated kicks and the long escape tail, rather than treating
+the first kick as the entire eventual margin.
+
+END PROOF
+
+
+
+
+FIXED-BLOCK SCALING AND THE SHARP COEFFICIENT
+
+
+LEMMA
+[lem:scaling]
+For each fixed positive integer $j$, the periodic path has not crossed before
+$t_j=jK-1$ for all sufficiently large $K$, and
+\[
+K^2r(t_j)\to3/j^2,\qquad Kd(t_j)\to6/(5j),\qquad
+K^3\epsilon_{K,j}\to6/j^3.
+\]
+
+
+PROOF
+
+At $t_1=K-1$ these limits follow from [eq:critical]. Set
+$u=K^2r$, $v=Kd$ and $\theta=1+(t-t_1)/K$.
+Before crossing, beta updates satisfy
+\[
+u^+=u-uv/(\beta K),\qquad
+v^+=v-hu/K-uv/K^2.
+\]
+Alpha has the same second equation and $u^+=u$.
+On a fixed interval $1\le\theta\le j$, both variables remain bounded by
+their initial positive bounds as long as $d>0$. The limiting differential
+equations are $\dot u=-uv/\beta$, $\dot v=-hu$, with initial $(3,6/5)$,
+whose explicit solution is $(3/\theta^2,6/(5\theta))$.
+
+Here is a direct error bound justifying this use of differential equations.
+On a fixed compact rectangle containing these paths, that vector field is
+Lipschitz, with constant $L_j$. Its exact solution has bounded second derivative,
+so one mesh step has Taylor remainder at most $C_j/K^2$. The extra $uv/K^2$
+term has the same bound. An alpha step differs from a beta step by at most
+$C_j/K$ in the scaled first coordinate. There are at most $j$ alpha steps
+on this interval. Therefore, up to and including a possible first crossing,
+the error obeys
+\[
+e_{m+1}\le(1+L_j/K)e_m+C_j/K^2
++(C_j/K)\mathbf1_{\{\text{alpha step}\}}.
+\]
+Iteration bounds its maximum by
+$e^{L_jj}(e_0+C'_j/K)=o(1)$.
+The limiting $v$ is at least $6/(5j)>0$, so a first crossing on this interval
+would contradict this bound. This closes the stopped comparison, including
+the possible crossing update. At $t_j$, $\theta=j$ exactly. Multiplication
+and division by $\beta$ give the kick limit. The constants depend on fixed $j$;
+this lemma makes no uniform-in-$j$ assertion.
+
+END PROOF
+
+
+
+THEOREM: Recurring-gap asymptotic
+[thm:asymptotic]
+For every fixed critical initial state,
+\[
+\boxed{\displaystyle G_K\sim\frac{3\zeta(3)}{K^3}},\qquad
+\frac{G_K}{D_{K-1}}\longrightarrow\zeta(3)>1,
+\quad \zeta(3)=\sum_{j=1}^{\infty}j^{-3}.
+\]
+In particular the first-use lower bound is strictly smaller for all sufficiently
+large $K$. This does not assert strict inequality for every small $K$.
+
+
+PROOF
+
+Each fixed finite partial sum has
+$K^3\sum_{j=1}^J\epsilon_{K,j}\to6\sum_{j=1}^J j^{-3}$.
+By Lemmas [lem:tail] and [lem:scaling],
+\[
+\limsup_{K\to\infty}K^3\sum_{j>J}\epsilon_{K,j}\le3/J^2.
+\]
+Taking first $K\to\infty$ and then $J\to\infty$ proves $K^3S_K\to6\zeta(3)$.
+Since $K\rho\to6/5$, [eq:transfer] gives
+$K^3|R_K-S_K|=O(K^{-1})\to0$. The exact full-path normalization is
+$G_K=R_K/2$. Finally the retained theorem gives
+$D_{K-1}\sim3/(K-1)^3\sim3/K^3$, proving the ratio.
+
+END PROOF
+
+The new coefficient is about $3.60617$, roughly $20.2$ percent above the
+one-use coefficient. These decimals illustrate the proved series, not a fit.
+No logarithmic correction or global convergence rate is asserted for $G_K$.
+
+
+
+EVIDENCE, ANTECEDENTS AND SCOPE
+
+The executable checks and exact interval receipts accompanying this source
+test exchange, admissible finite words and periodic margin enclosures for one
+fixed implicit critical initial state. Finite checks support the continuum
+proof; they do not establish the exponent or the zeta coefficient by sampling.
+
+Automaton-constrained switching is established methodology: Philippe, Essick,
+Dullerud and Jungers [PEDJ], Section 2, encode accepted words by graph paths
+and analyze linear systems using multinorms. Our clock recurrence is elementary
+dynamic programming; their linear stability result supplies neither this nonlinear
+exchange ordering nor this margin coefficient. Sadraddini and Belta [SB],
+Theorems 1--2, construct invariant lower sets and attractive behavior under
+repeated chosen safe sequences. That supports related monotone scheduling
+methodology, but does not make our latest-allowed word worst among admissible
+words. Its extremality was proved here by explicit exchange and admissible swaps.
+The local parabolic antecedent of Cuf\'i-Cabr\'e and Fontich [CF], Theorem 2.1,
+remains as checked in the preserved manuscript; this addendum does not claim
+new general parabolic, impulsive-system, or matrix-algebra theory.
+
+The candidate contribution is the exact recurring-gap optimizer and its
+accumulated-kick margin law for this fixed realization. Historical priority
+remains unestablished. The initial state is fixed throughout the asymptotic;
+no uniform onset over the critical curve is asserted. The quantity concerns
+observation error around exact trajectories and is not process-noise robustness.
+The two-sided equality concerns the same block length $K$ as defined above.
+No PDF compilation or visual layout validation has been attempted.
+
+\appendix
+
+
+CERTIFIED PERIODIC EXAMPLES FOR ONE FIXED CRITICAL STATE
+
+Fix $d_0=1/100$, $s_0=59/100$ and the exact implicit $r_0=\phi(59/100)$.
+No rounded coordinate is asserted to lie on the critical curve. The retained
+cubic graph bound and scalar critical enclosures give the pre-first-alpha
+state at time $K-1$. For $K\ge100$, its $d$ interval is partitioned into sixteen
+covering pieces; each piece supplies a correlated critical-graph box. All boxes
+are propagated under the actual periodic word with outward 160-bit dyadic
+rounding, stopping only when the lower second-coordinate bound reaches $\beta$.
+The frozen first-coordinate intervals enclose the exact sharp margin by
+Theorem [thm:periodic]. The following display is rounded outward:
+
+\begin{tabular}{r|c}
+$K$ & Certified interval for $K^3G_K$\\\hline
+2 & $[0.000400314955, 0.000409832398]$\\
+10 & $[0.008836187914, 0.009991318743]$\\
+100 & $[0.403813510109, 0.534530262063]$\\
+1000 & $[2.378879453594, 2.869626267637]$\\
+5000 & $[3.106309880696, 3.625613586476]$\\
+\end{tabular}
+
+These conservative finite enclosures are supplementary evidence; they do not
+fit or prove the coefficient. The limiting value $3\zeta(3)$ follows from the
+fixed-block limit and the uniformly summable kick tail. The final root run
+passed 5112 assertions (most check scalar-enclosure domains); independent
+finite-word and symbolic implementations passed 6728 and 10 respectively.
+The detailed receipts distinguish exact rational endpoints from decimal displays.
+
+\begin{thebibliography}{9}
+
+[PEDJ] M. Philippe, R. Essick, G. E. Dullerud and R. M. Jungers,
+Stability of discrete-time switching systems with constrained switching
+sequences, Automatica 72 (2016), 242--250.
+https://publish.illinois.edu/science-of-security-lablet/files/2014/05/Stability-of-Discrete-time-Switching-Systems-with-Constrained-Switching-Sequences.pdf.
+
+[SB] S. Sadraddini and C. Belta, Safety Control of Monotone Systems
+with Bounded Uncertainties, CDC 2016.
+https://sadraddini.com/wp-content/uploads/2018/04/cdc16monotone.pdf.
+
+[CF] C. Cuf\'i-Cabr\'e and E. Fontich, Differentiable invariant
+manifolds of nilpotent parabolic points, 2020 preprint.
+https://mat.uab.cat/dpt/Publ/prep/p04_20.pdf.
+\end{thebibliography}
+

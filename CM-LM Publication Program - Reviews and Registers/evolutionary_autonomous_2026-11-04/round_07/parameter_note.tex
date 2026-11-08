@@ -1,0 +1,429 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\title{Parameter Robustness and an Obstruction for Protective Switching}
+\author{Research note prepared for Brian}
+\date{4 November 2026 --- supplementary iteration 2 (round 07)}
+\begin{document}\maketitle
+\begin{abstract}
+For fixed $0<\alpha<\beta<1$ we analyze the same two-node product-ordinal-sum
+network, with $h=1-\beta$ independent of $\alpha$. The range
+$\beta/2\le\alpha<\beta$ is sufficient for global zero-basin identification,
+first-use protection at every beta-critical point, and exact periodic
+worst schedules under a recurring gap constraint. The sharp leading margins
+are $(2\beta/h)n^{-3}$ and $(2\beta/h)\zeta(3)K^{-3}$.
+Parameter-dependent energy estimates prove the coefficients.
+A certified critical-input counterexample outside this range has zero margin
+even under alternating switches. The sufficient range is not claimed maximal.
+Late forced first-use asymptotics remain valid for every fixed strict parameter
+pair, despite possible failure of early protection and recurring robustness.
+\end{abstract}
+
+\section{Maps and contracts}
+Fix $0<\alpha<\beta<1$, and set $h=1-\beta>0$.
+Throughout, $h$ is not identified with $\alpha$. On $(0,1]^2$ define
+\[
+F_q(r,s)=(U_q(r,s),V(r,s)),\quad V(r,s)=r+s-rs,\quad q\in\{\alpha,\beta\},
+\]
+\[
+U_q(r,s)=\begin{cases}rs/q,&r,s\le q,\\
+q+(r-q)(s-q)/(1-q),&r,s\ge q,\\\min(r,s),&\text{otherwise}.
+\end{cases}
+\]
+In original coordinates $x=(1+r)/2$, $y=(1+s)/2$, these correspond to product
+ordinal sums with knots $0,1/2,(1+q)/2,1$ and standard-negation duals.
+The full-trajectory observation margin is
+$\frac12\inf_{t\ge0}\min(r_t,s_t)$. All schedule infima fix the initial state.
+Each mode is isotone, $r$ decreases, $s$ increases, and
+$r_1\le\min(r_0,s_0)$. Limits obey $R(1-S)=0$.
+
+At a beta-critical point defined below, let $z_n=F_\beta^n z_0$.
+$M_n$ permits exactly $n$ beta updates, then one alpha, then an arbitrary tail;
+the prefix and time zero are included. $D_L=\min_{0\le n\le L}M_n$ is the
+first-use deadline value. $G_K$, for $K\ge2$, permits no $K$ consecutive betas,
+including in the initial block; thus the first alpha index is at most $K-1$.
+Let $P_K$ denote the full-path margin of the particular word
+$p_K=(\beta^{K-1}\alpha)^\infty$, whether or not it is optimal.
+
+\section{The beta-critical boundary for arbitrary beta}
+\begin{lemma}\label{lem:boundary}
+For every $0<\beta<1$, the constant-beta zero-margin basin is
+$0<s<\beta$, $0<r\le\phi_\beta(s)$, where the boundary function is unique,
+continuous, strictly decreasing and involutive. Its endpoint limits are
+$\phi_\beta(0+)=\beta$ and $\phi_\beta(\beta-)=0$.
+Boundary orbits tend to $(0,\beta)$; strictly lower orbits tend to $(0,S)$,
+$S<\beta$. Write $d=\beta-s$. Then
+\[
+\mathcal A_\beta(s)=\frac{d^2}{2\beta(h+d)}
+<\phi_\beta(s)<\mathcal B_\beta(s)=\frac{d^2}{\beta(h+d)}<d.
+\]
+A beta-critical state means precisely a point on this boundary.
+\end{lemma}
+\begin{proof}
+For the beta law, reaching $s\ge\beta$ preserves a positive floor
+$\min(r,\beta)$. Conversely $R>0$ forces $S=1$, hence a finite crossing.
+Also $U_\beta\ge rs$, strictly in the open square, so $r+s$ strictly
+increases there. Every zero orbit thus stays in $r+s<\beta$ and satisfies
+\begin{equation}\label{eq:low}
+r'=r(1-d/\beta),\qquad d'=d-(h+d)r.
+\end{equation}
+The region $r\le\mathcal A_\beta(s)$ is invariant: on its boundary,
+$d'=d-d^2/(2\beta)>0$ and direct subtraction yields
+\[
+\mathcal A_\beta(s')-r'=
+\frac{d^4(1+\beta-d)}{8\beta^3(h+d)(h+d-d^2/(2\beta))}>0.
+\]
+For smaller $r$, both successor coordinates decrease and $\mathcal A_\beta$
+decreases with $s$, proving invariance. If $S<\beta$, then $r_t\to0$ and
+$\mathcal A_\beta(s_t)\to\mathcal A_\beta(S)>0$, giving eventual strict entry.
+
+The positive basin is open by finite crossing (an equality hit is followed by
+a strict crossing); the zero basin is relatively closed and downward closed.
+Each vertical slice has an attained positive zero endpoint below $\beta-s$.
+Its limit must have $S=\beta$, since otherwise strict certificate entry and
+continuity would give larger zero points on that slice.
+Distinct ordered zero orbits have strictly ordered terminal second coordinates:
+after at most one step their second-coordinate gap is positive and is bounded
+below subsequently by multiplication by $1-\bar r_t$. The product equals
+$(1-\bar S)/(1-\bar s_m)>0$. Hence a smaller point has $S<\beta$, and every
+strict coordinatewise increase of a boundary point has positive margin.
+This proves strict decrease. Points strictly below the graph lie in the open
+zero interior by eventual strict certificate entry; points above lie in the
+open positive basin. These two neighborhoods prove continuity of the graph.
+Input symmetry gives identical successors after swapping coordinates, so the
+graph is symmetric and involutive. Its endpoint limits follow from
+$\phi_\beta(s)<\beta-s$ and involution.
+
+The strict inner bound follows from strict certificate entry. For any zero
+orbit, set $g(s)=(\beta-s)/[\beta(1-s)]$, which strictly decreases. Then
+$r_t-r_{t+1}=g(s_t)(s_{t+1}-s_t)$. Summing and using positive later increments
+gives $r_0<g(s_0)(\beta-s_0)=\mathcal B_\beta(s_0)<\beta-s_0$.
+\end{proof}
+
+\section{A sufficient parameter range and exact schedule ordering}
+Let $H=(\min(U_\alpha,U_\beta),V)$.
+Isotonicity and the shared second coordinate imply that one mode realizes
+$H$ at each step and $H^t(z)$ lies below every switched trajectory. Induction
+uses $H(z_t^H)\le F_q(z_t^H)\le F_q(z_t^q)$. Thus the sharp arbitrary-word
+margin is the greedy terminal first coordinate divided by two.
+Every finite greedy prefix has a fair extension, so arbitrary/fair uniform
+infima agree; this does not assert fair attainment.
+
+\begin{theorem}[Global sufficient range]\label{thm:global}
+If $\beta/2\le\alpha<\beta$, the switched zero basin equals the constant-beta
+zero basin. Every first alpha use on a beta-critical orbit yields positive
+margin for all later switching, including the full prefix. These statements
+include $\alpha=\beta/2$. The range is sufficient; maximality is not claimed.
+\end{theorem}
+\begin{proof}
+For either mode, $s\ge\beta$ preserves $r\ge\min(r_{\rm current},\alpha)>0$.
+Therefore a zero greedy orbit has terminal $S\le\beta$. Since $U_q>rs$ in
+the open square, all its finite states satisfy $r+s<\beta$. In this triangle
+$\min(r,s)<\beta/2\le\alpha$ and $\max(r,s)<\beta$. Writing $m=\min(r,s)$,
+$M=\max(r,s)$, one has
+$U_\alpha=m\min(M/\alpha,1)>mM/\beta=U_\beta$.
+Thus every zero greedy orbit is a beta orbit. Conversely a zero beta orbit
+bounds the greedy orbit above, forcing zero greedy margin.
+At any critical point, the alpha successor has the same second coordinate
+and a strictly larger first coordinate than the critical beta successor.
+The boundary separation proved above places it in the positive switched basin.
+All prefix coordinates are positive, so the complete trajectory has positive
+margin. The strict inequality $r+s<\beta$ removes any endpoint ambiguity when
+$2\alpha=\beta$.
+\end{proof}
+
+\begin{lemma}[Exchange for every strict pair]\label{lem:exchange}
+For any $0<\alpha<\beta<1$, the region
+$\Omega_\alpha=\{\min(r,s)\le\alpha\}$ is invariant and
+\[
+F_\beta\le F_\alpha,\qquad F_\alpha\circ F_\beta\le F_\beta\circ F_\alpha
+\quad\hbox{on }\Omega_\alpha.
+\]
+The word $p_K$ minimizes both coordinates at every finite horizon over words
+with no $K$ consecutive betas, for any start in this region.
+\end{lemma}
+\begin{proof}
+Set $f_q(u)=\min(u/q,1)$. On this region $U_q=m f_q(M)$; after one update
+$r\le m\le\alpha$, proving invariance. The ratio $f_\beta/f_\alpha$ equals
+$\alpha/\beta$ up to $\alpha$, then $u/\beta$ up to $\beta$, then $1$;
+it is nondecreasing. With $v=V(r,s)\ge M$, this orders
+$m f_\beta(M)f_\alpha(v)\le m f_\alpha(M)f_\beta(v)$, the two first
+coordinates of the compositions. Their second coordinates are ordered by
+$f_\beta\le f_\alpha$ and isotonicity of $V$.
+
+For a finite word, match the periodic prefix left to right. At the first
+mismatch the target symbol must be beta: a target alpha is forced by the
+preceding $K-1$ matched betas. Move the first later beta left across the
+intervening alphas, or replace the current alpha if no beta remains. Each
+swap alpha-beta to beta-alpha lowers the terminal state by the exchange and
+isotonic suffix maps. It is legal: preceding beta-run length is zero except
+at the final swap, where the matched prefix has length less than $K-1$;
+the following beta-run shortens. Replacement with an all-alpha suffix is also
+legal and lowers the state. Induction gives the periodic prefix. Every legal
+finite word has an infinite legal extension, completing the comparison.
+\end{proof}
+
+For a critical state already in $\Omega_\alpha$, the beta law is the greedy
+law for all future time, even when $\alpha<\beta/2$. A first alpha strictly
+raises the state above the critical beta successor, so the constant-beta basin
+theorem and the same envelope comparison give positive tail margin. Hence
+\begin{equation}\label{eq:optimizer}
+G_K=P_K>0\quad\text{for every }K\ge2
+\end{equation}
+for these state-specific starts. In the sufficient parameter range every
+critical point belongs to $\Omega_\alpha$, since its minimum is below $\beta/2$.
+Positive margin forces a finite $s\ge\beta$ crossing; after the first update
+$r\le\alpha$ and both modes freeze $r$ at crossing. The terminal $R$ controls
+the whole path because $R\le r_1\le s_0$, so its original margin is $R/2$.
+Requiring both symbols in every same-length $K$ block, or adding ordinary
+fairness, leaves this sharp value unchanged because $p_K$ lies in each class.
+
+\section{Parameter-dependent almost-invariant bounds}
+Use the following constants; none assumes $\alpha=h$:
+\[
+C=\frac1{2\beta h},\quad A=\frac1{2\beta},\quad
+B=\frac{2\beta+h}{6\beta^2h^2},\quad L=\frac1{\beta h},\quad
+D=\frac{3\beta+h}{2\beta^2h}.
+\]
+Choose
+\[
+\delta=\min\left\{\frac\beta4,\frac h2,\frac{\beta-\alpha}{2},
+\sqrt{\frac{\alpha\beta h}{2}}\right\}>0,
+\quad J=(h+\delta)L,\quad S=2/h.
+\]
+Then $L\delta^2\le\alpha/2$, $J\delta\le3/8$, $A\delta\le1/8$.
+Define $E(r,d)=r-Cd^2-Ard+Bd^3$. Direct expansion of \eqref{eq:low} gives
+\begin{equation}\label{eq:drift}
+\Delta_\beta E=-3Brd^3+Ar^2d+Dr^2d^2+3Br^2d^3-B(h+d)^3r^3.
+\end{equation}
+Set
+\[
+c_1=3B,\quad c_2=A+D\delta+3B\delta^2,\quad
+c_3=B(h+\delta)^3,\quad Q=S(c_1+c_2L+c_3L^2\delta),
+\]
+\[
+X=CJ^2+ALJ+BJ^3\delta^2,\quad
+H_1=2Q+X+AL/\beta,\quad H_*=2Q+X+3AL/\beta.
+\]
+These are finite positive fixed-parameter constants, not uniform constants over
+all parameter pairs.
+
+\begin{lemma}\label{lem:energy}
+On any segment whose prestates satisfy $0\le d_t\le\rho\le\delta$,
+$r_t\le L\rho^2$ and $\sum r_t\le S\rho$, the sum of absolute hypothetical
+beta energy drifts is at most $Q\rho^4$.
+At a critical point with $d\le\delta$,
+\[
+|E(r,d)|\le Qd^4,\qquad
+r=Cd^2+(AC-B)d^3+O(d^4),\quad
+AC-B=\frac{h-4\beta}{12\beta^2h^2}.
+\]
+Consequently $nd_n\to2\beta$ and $n^2r_n\to2\beta/h$ on every fixed critical
+orbit. The sign of the cubic coefficient is not assumed negative.
+\end{lemma}
+\begin{proof}
+Equation~\eqref{eq:drift} bounds the absolute drift by
+$c_1rd^3+c_2r^2d+c_3r^3$. Summing and using
+$r\le L\rho^2$, $d\le\rho\le\delta$ gives the stated $Q\rho^4$.
+On a critical tail, telescoping \eqref{eq:low} gives
+\[
+r=\sum_{t\ge0}\frac{d_t}{\beta(h+d_t)}(d_t-d_{t+1})
+\le\frac{d^2}{\beta(h+d)}\le Ld^2,\qquad
+\sum r_t\le d/h\le Sd.
+\]
+Since $E$ tends to zero, the drift estimate proves the critical energy bound.
+Solving $r(1-Ad)=Cd^2-Bd^3+E$ gives the expansion, with remainder bounded by
+$[Q+A|AC-B|]d^4/(1-A\delta)$. In particular $r_n\sim Cd_n^2$ and
+\[
+\frac1{d_{n+1}}-\frac1{d_n}
+=\frac{(h+d_n)r_n}{d_nd_{n+1}}\to hC=1/(2\beta).
+\]
+Cesaro summation gives the two orbit limits.
+\end{proof}
+
+\section{One-use and recurring transfer}
+Take a critical pre-alpha state with $d=\rho\le\delta$. Its coordinates obey
+$r\le L\rho^2<\alpha$ and $s\ge\beta-\delta>\alpha$. Before escape alpha
+leaves $r$ fixed; beta decreases it by $\epsilon=rd/\beta$. Both modes have
+$d'=d-(h+d)r$. Alpha energy change is exactly
+\begin{equation}\label{eq:kick}
+\Delta_\alpha E=\Delta_\beta E+\epsilon(1-Ad').
+\end{equation}
+The critical first beta successor has $d'>0$ since
+$d'\ge\rho-\rho^2/\beta>0$. The alpha successor strictly exceeds it in $r$
+and belongs to $\Omega_\alpha$, so its arbitrary tail has positive uniform
+margin by Lemma~\ref{lem:boundary} and the envelope argument. Thus a crossing
+occurs in finite time under the beta-greedy or periodic tail.
+
+At crossing, $-J\rho^2\le d_\tau\le0$, $R\le L\rho^2$, and
+$\sum_{t<\tau}r_t\le(\rho+J\rho^2)/h<S\rho$. Both laws freeze $r$ thereafter.
+The exit error is $|E(R,d_\tau)-R|\le X\rho^4$. Initially $|E|\le Q\rho^4$;
+all hypothetical beta drifts together cost at most $Q\rho^4$, including the
+last update whose new $d'$ can be negative. Also $|d'|\le\rho$.
+For one alpha followed by beta-greedy switching, \eqref{eq:kick} therefore gives
+\begin{equation}\label{eq:single}
+|2M_n-r_nd_n/\beta|\le H_1d_n^4\qquad(d_n\le\delta).
+\end{equation}
+Here the entire initial beta prefix is included: terminal $R\le r_n\le s_0$
+for $n\ge1$; for $n=0$, the alpha conjunction itself is at most $s_0$.
+All earlier first coordinates are at least $R$ and second coordinates at least
+$s_0$. Hence the sharp full-path margin equals $R/2$.
+
+For the periodic word set $t_j=jK-1$ and take $\rho=d_{K-1}$ before its first
+alpha. Write $\epsilon_{K,j}=r(t_j)d(t_j)/\beta$ before crossing and zero after.
+Let $S_K=\sum_j\epsilon_{K,j}$. Each nonzero kick after the $J_0$th is preceded
+by $K-1$ beta losses at least as large as that kick, since positive $r,d$
+decrease. The blocks are disjoint, so
+\begin{equation}\label{eq:tail}
+\sum_{j>J_0}\epsilon_{K,j}\le\frac{r(t_{J_0})}{K-1}
+\end{equation}
+when $t_{J_0}$ precedes crossing, and the tail is zero otherwise.
+In particular $S_K\le r_*\rho/\beta+r_* /(K-1)$.
+For $K\rho\ge\beta$, $1/(K-1)\le2\rho/\beta$, giving
+$S_K\le3L\rho^3/\beta$. The total error in dropping the factors $1-Ad'$
+is at most $A\rho S_K$. Thus the periodic terminal coordinate satisfies
+\begin{equation}\label{eq:recurring}
+|2P_K-S_K|\le H_*\rho^4
+\quad(\rho\le\delta,\ K\rho\ge\beta).
+\end{equation}
+Both conditions hold eventually for every fixed parameter pair and critical
+start since $K d_{K-1}\to2\beta$.
+
+\begin{theorem}[Leading laws and their scope]\label{thm:laws}
+For every fixed $0<\alpha<\beta<1$ and fixed beta-critical initial point,
+\[
+M_n\sim\frac{2\beta}{h}n^{-3},\qquad
+P_K\sim\frac{2\beta}{h}\zeta(3)K^{-3}.
+\]
+If the critical start lies in $\Omega_\alpha$, then $G_K=P_K$ for all $K\ge2$,
+so the latter law holds for $G_K$. In particular it holds for every critical
+start throughout the sufficient range $\beta/2\le\alpha<\beta$.
+In that range $D_{K-1}\sim(2\beta/h)K^{-3}$ and
+$G_K/D_{K-1}\to\zeta(3)$. Early $M_n$ or $D_L$ outside that range need not
+be positive; no recurring-law assertion is made there without a state condition.
+\end{theorem}
+\begin{proof}
+From \eqref{eq:single} and the critical limits,
+$n^3M_n\to\frac1{2\beta}(2\beta/h)(2\beta)=2\beta/h$.
+This is local along the late beta orbit and does not require the sufficient
+global range. For each fixed integer $j$, scaled periodic pre-kick coordinates
+obey $K^2r(t_j)\to(2\beta/h)j^{-2}$ and $Kd(t_j)\to2\beta/j$.
+To justify this, start at $t_1=K-1$, set $u=K^2r$, $v=Kd$,
+$\theta=1+(t-t_1)/K$. Beta updates are
+$u^+=u-uv/(\beta K)$, $v^+=v-hu/K-uv/K^2$; alpha changes only the first
+formula to $u^+=u$. On $1\le\theta\le j$ before and including a possible
+first crossing, scaled prestates are bounded. The limiting equations
+$\dot u=-uv/\beta$, $\dot v=-hu$ have solution
+$(u,v)=((2\beta/h)\theta^{-2},2\beta/\theta)$.
+On a compact rectangle the vector field is Lipschitz. Taylor comparison and
+the at most $j$ alpha omissions yield
+$e_{m+1}\le(1+L_j/K)e_m+C_j/K^2+(C_j/K)\mathbf1_\alpha$.
+Iteration gives $\max e_m\le e^{L_jj}(e_0+C'_j/K)=o(1)$.
+A possible first crossing would contradict the strictly positive limiting
+$v\ge2\beta/j$, closing the stopped estimate. Constants here fix $j$.
+
+Thus $K^3\epsilon_{K,j}\to(4\beta/h)j^{-3}$ for each fixed $j$.
+By \eqref{eq:tail}, the scaled tail beyond $J_0$ has limsup at most
+$(2\beta/h)J_0^{-2}$. Truncate, take $K\to\infty$, then $J_0\to\infty$ to
+obtain $K^3S_K\to(4\beta/h)\zeta(3)$. The error in \eqref{eq:recurring}
+vanishes after multiplication by $K^3$, proving the law for $P_K$.
+Equation~\eqref{eq:optimizer} gives the $G_K$ claim.
+In the sufficient range all finitely many early $M_n$ are positive. The
+asymptotic bounds on later $M_n$ and that positive finite minimum imply
+$D_L\sim(2\beta/h)L^{-3}$, without assuming monotonicity.
+\end{proof}
+At $\beta=3/5$ the coefficients reduce to $3$ and $3\zeta(3)$.
+
+\section{A certified failure outside the sufficient range}
+Take $\beta=3/5$, $\alpha=1/100$, $s_0=1/5$, and the exact implicit critical
+coordinate $r_0=\phi_\beta(1/5)$. The supplied directed rational checks prove
+\begin{equation}\label{eq:bracket}
+11/50<r_0<6/25.
+\end{equation}
+The lower endpoint enters the strict beta zero certificate after three exact
+updates, with slack $666485001263/272735592187500>0$.
+The upper endpoint crosses $s=\beta$ by update 23, certified by downward
+rounding its orbit, so is beta-positive. Lemma~\ref{lem:boundary} yields the
+strict bracket, rather than assigning exact criticality to a rounded point.
+
+Throughout this initial interval both inputs exceed alpha, and
+\[
+U_\beta(r,1/5)-U_\alpha(r,1/5)=\frac{2(35r-2)}{495}>0.
+\]
+Thus the first alpha successor lies strictly BELOW the critical beta successor
+with the same second coordinate. Lemma~\ref{lem:boundary} implies its constant-beta
+tail has zero margin; hence $M_0=0$. This is a long-time basin conclusion,
+not merely the one-step comparison.
+
+More strongly, $(\alpha\beta)^\infty$ has zero margin from every initial point
+in the box in \eqref{eq:bracket} at $s_0=1/5$. After 15 pairs, upward rounding
+of the upper corner supplies
+\[
+\bar r=\frac{364294600485702452729}{302231454903657293676544},\qquad
+\bar s=\frac{629770882596016946421965}{1208925819614629174706176}.
+\]
+With $c=11/20$, the exact strict cap slack is
+\[
+(c-\bar s)-\frac{2\bar r}{1-c/\beta}
+=\frac{830182727008321022239}{6044629098073145873530880}>0.
+\]
+To see why this certifies the infinite tail, start each alpha-beta pair below
+the cap with $r\le\bar r<c<\beta$. Alpha cannot increase $r$; the subsequent
+beta multiplies it by at most $c/\beta<1$ as long as the intermediate second
+coordinate stays below $c$. Each pair increases $s$ by at most twice its
+starting $r$. The geometric total is bounded by $2\bar r/(1-c/\beta)<c-\bar s$.
+A first-exit argument bounds a putative half-pair exit as well and closes the
+cap induction. Therefore $s<c$ forever and $r\to0$.
+
+This alternating word satisfies both-symbols-in-every-two-updates, hence both
+one-sided and two-sided block contracts for every $K\ge2$. Consequently
+$G_K=0$ for all $K\ge2$ at this critical state. The rational upper start
+$(6/25,1/5)$ is beta-positive but has the same alternating zero tail; therefore
+global switched/constant-beta zero-basin identification also genuinely fails.
+The bracket, finite iterations and cap are reproducible in the companion code.
+This isolated certified obstruction does not characterize the maximal good
+parameter range or the complete behavior below $\alpha=\beta/2$.
+
+\section{Singular limits, positioning and scope}
+Every limit above fixes both parameters and the critical initial point.
+If $\alpha=\beta$, the modes coincide and critical margins are zero under
+all words; the positive coefficients for strict pairs do not extend by taking
+that parameter limit first. As $\alpha\uparrow\beta$, entry into the mixed
+strip requires $d<\beta-\alpha$ and can be arbitrarily late. As $\beta\to0$
+or $\beta\to1$, the local radius, constants and admissible initial-state
+domains change; the coefficient $2\beta/(1-\beta)$ is not a uniform theorem
+in those limits. No interchange of limits, universal constant 250, or
+parameter-uniform remainder is claimed.
+
+The same primary antecedents apply. In the coordinates $u=d$,
+$v=-(h+d)r/h$, the beta map is
+$u'=u+hv$, $v'=v(1-u/\beta)(1+hv/(h+u))$.
+It satisfies analytic case 3 of Cuf\'i-Cabr\'e--Fontich Theorem 2.1
+\cite{CF}: $c=h>0$, $p=0$, $k=4$, $l=2$, $b_l=-1/\beta<0$.
+Their local leading coefficients match this independent special-case derivation.
+That antecedent does not supply the global schedule ordering or obstruction.
+Automaton-constrained switching \cite{PEDJ}, Definition 1 and Theorem 2.3,
+concerns linear multinorm stability; monotone repeated-control safety
+\cite{SB}, Theorems 1--2, concerns selected safe policies. Neither result
+establishes this nonlinear worst-word ordering or these margin coefficients.
+Historical priority remains unresolved. This is a parameter extension of a
+focused technical note, not a new general fuzzy or matrix-algebra theory.
+Observation margin concerns exact trajectories; no process disturbance or
+stochastic robustness guarantee is inferred. Source/text only: no PDF/layout
+validation or compiler retry was performed.
+\begin{thebibliography}{9}
+\bibitem{CF} C. Cuf\'i-Cabr\'e and E. Fontich, \emph{Differentiable invariant
+manifolds of nilpotent parabolic points}, 2020.
+\url{https://mat.uab.cat/dpt/Publ/prep/p04_20.pdf}.
+\bibitem{PEDJ} M. Philippe, R. Essick, G. E. Dullerud and R. M. Jungers,
+\emph{Stability of discrete-time switching systems with constrained switching
+sequences}, Automatica 72 (2016), 242--250.
+\url{https://arxiv.org/abs/1503.06984}.
+\bibitem{SB} S. Sadraddini and C. Belta, \emph{Safety Control of Monotone Systems
+with Bounded Uncertainties}, CDC 2016.
+\url{https://sadraddini.com/wp-content/uploads/2018/04/cdc16monotone.pdf}.
+\end{thebibliography}
+\end{document}

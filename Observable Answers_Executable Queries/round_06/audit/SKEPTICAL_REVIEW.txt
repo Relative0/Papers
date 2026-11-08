@@ -1,0 +1,129 @@
+SUPPLEMENTARY ROUND 6 — INDEPENDENT SKEPTICAL LEAF REVIEW
+4 November 2026 | AI review, not human peer review
+
+MATHEMATICAL VERDICT
+
+The stronger pointwise lower bound is valid in the stated deterministic,
+exact, individual-coordinate, full-cube model with constant free alpha and
+unit execution prices. Every correct terminating path reads at least b+1
+distinct coordinates. Address-first attains b+1 at every input. Therefore
+both optimal worst cost and optimal expected cost equal b+1 for every prior
+allowed by the finite model, including priors assigning zero mass to feasible
+inputs. This is an optimum statement; arbitrary correct policies may cost more.
+
+I read the actual round_05/draft/main.tex paid-address section, its model
+assumptions, and round_05/FINAL_INDEPENDENT_AUDIT.txt. Round 5 asserted only an
+all-b expectation upper bound. The stronger conclusion follows from the new
+leaf argument, not from its old degree proof or finite optimization evidence.
+I imported no optimizer or previous audit code and used no network, compiler,
+Git operation, or external service. No historical-priority or novelty claim is
+established by this review.
+
+WHY THE ATTEMPTED OBJECTIONS FAIL
+
+1. Adaptivity: fix one terminating transcript. Every full input agreeing with
+the acquired values takes the same first query and answer, then by induction
+the same next query and answer, until the same termination. Conversely, every
+input taking that transcript agrees with those values. Constant alpha and
+deterministic coordinate queries are essential to this argument. A shared
+stored leaf may collect multiple transcript subcubes; apply the argument to
+each individual path, not to the union at that graph node.
+
+2. Unread address coordinates: if r remain unread, the acquired address
+constraints admit exactly 2^r address values. Data-coordinate readings cannot
+exclude any of them on the full cube. Fix any such address i. If d_i is unread,
+its value can be set opposite the leaf answer while retaining every acquired
+reading. If it was read oppositely, just complete the address to i. Either
+produces a feasible incorrect input on the same transcript. Thus all 2^r
+selected coordinates were read and equal the leaf answer. Conversely, these
+equal readings make the entire transcript subcube monochromatic.
+
+3. Count: the path has b-r acquired address coordinates and at least 2^r
+distinct acquired data coordinates. Their sum is at least b+1 because
+2^r >= r+1 for integers r>=0. Equality in this numerical inequality occurs
+at r=0 or r=1. Unneeded readings only add cost. Repeated tests are disallowed
+by the manuscript; allowing them would not invalidate the bound because
+unit-cost executions are at least the number of distinct acquired coordinates.
+
+4. The b=0 boundary has one data coordinate and no address coordinate. The
+full cube has both possible data values, so a correct leaf must read that bit.
+The bound and address-first attainment are both 1.
+
+5. Prior versus promise: exactness remains required at zero-mass feasible
+inputs. Multiply the pointwise lower bound by nonnegative p(x) and sum; sum p=1
+gives expected cost >= b+1 without a positive-support assumption. Reading the
+address then selected data achieves equality under the same prior. Replacing
+feasibility by positive support would change this theorem's model.
+
+COUNTEREXAMPLES TO OVEREXTENSIONS
+
+The full-cube premise cannot be dropped: at b=1 impose the promise d0=d1.
+All four inputs (a,d0,d1)=(0,0,0),(0,1,1),(1,0,0),(1,1,1) remain feasible.
+Both addresses and both target values occur. A single d0 query gives the
+answer on every feasible input, at cost 1 < b+1=2. Here the transcript leaves
+one address bit unread but does not need to read both data coordinates,
+because the promise already equates them. The target is nonconstant, so this
+counterexample is not merely the trivial singleton-promise case.
+
+Under a point-mass prior at (0,0,0), a constant-zero zero-query policy is
+correct only on the support, and is wrong on four of the eight full-cube
+inputs. It is inadmissible under full-cube exactness. Supplying the address as
+free alpha, adding a composite target sensor, allowing error, or changing
+unit prices likewise changes assumptions; this review makes no lower-bound
+claim in those altered models. No randomized-policy extension is asserted.
+
+INDEPENDENT RETAINED EVIDENCE
+
+Run from the workspace root:
+python -B output/tensor_logic_autonomous_2026-11-04/round_06/audit/leaf_audit.py
+
+The standard-library harness constructs the complete truth table directly,
+filters compatible rows by bitsets for every partial assignment, and checks
+whether the output is constant. Independently, it checks the proposed
+compatible-address/data-reading characterization. It asserts their equivalence
+and the lower bound for every constant partial assignment, as well as directly
+executing address-first on every input. This covers all partial assignments,
+including ones with unneeded data readings and no address readings.
+
+Execution PASS. Exact counts and script SHA-256 are retained in
+leaf_audit_results.json. The b=0,1,2,3 exhaustive scopes and results were:
+
+ b   truth rows   partial assignments   constant partials   minimum read
+ 0            2                     3                   2              1
+ 1            8                    27                  14              2
+ 2           64                   729                 290              3
+ 3         2048                177147               53462              4
+
+Total: 177906 partial assignments, 53768 constant partial assignments.
+Address-first was correct and used b+1 queries on every truth-table row.
+This is a new supplementary execution, not a recovered historical optimizer count.
+Seeded adaptive trees separately test transcript/subcube equivalence by
+comparing actual path traversal against constraints for every full input.
+The 48 sampled adaptive trees verified 67999 transcript prefixes and 25464
+leaves. They included 96330 repeated-query executions across input traversals.
+These are sampled policies, not an enumeration of all policies. Finite checks
+support the proof but cannot establish the all-b theorem by themselves.
+
+SOURCE REVIEW AND REMAINING LIMITS
+
+The first successor source inspected had correct mathematical prose but lost
+several TeX backslashes in its new proof, including display delimiters, ge,
+sum, end{proof}, and cite. This was reported promptly to the author. I then
+re-read the complete revised paid-address section and verified those commands
+were restored. The author also changed the opening to a particular terminating
+transcript, eliminating the possible shared-leaf wording ambiguity. No fatal,
+major, or minor mathematical finding remains in the reviewed strengthening.
+
+Reviewed round_06/draft/main.tex endpoint SHA-256:
+739c50d6762b2e5d173e1a849317819a5d1687f892b8ce071891fe8ad74b8cc9
+Executed independent audit harness SHA-256:
+fb1775d204d4a69f58aa05661395dac0c26999f60bf6a8c17618e75dbeceaaf7
+No public citation text or bibliographic metadata was independently retrieved
+by this audit. The author's source comparison is separate evidence. No PDF was
+compiled or visually inspected. Companion/synthesis scope remains appropriate.
+
+No further theorem search or broader optimization run is required for this
+leaf argument. Complete the authorized source/package checks in this chat,
+which retains the active revisions and review evidence. Routine packaging
+needs only the current model at low effort; no additional review thread is
+needed. Defer rendering until the requested authorized workflow permits it.

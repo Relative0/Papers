@@ -1,0 +1,217 @@
+ROUND 06 INDEPENDENT HOSTILE MATHEMATICAL REVIEW
+4 November 2026
+
+VERDICT: ACCEPT the fixed-mixture recovery characterization and exact
+three-bit randomized/deterministic separation under the stated model.
+No substantive mathematical objection identified. This is not a historical
+novelty certificate, hardware claim, human peer review or formal verification.
+The parent draft will receive a targeted disposition separately if requested.
+
+1. ACCESS MODEL THAT THE RESULT REQUIRES
+
+The random choice t is finite, classical and independent of the input, with
+probabilities w_t. Each constituent is an exact deterministic coordinate tree
+within the SAME worst-case depth budget d. The complete coin and measured
+history are accessible to terminal recovery. Their environmental recording
+is inaccessible; no interleaved data encoding or coherent erasure is allowed.
+Correct classical computation precedes recovery. Recovery may act arbitrarily
+on retained data, fresh input-independent ancillas and accessible records, and
+may change its final label. No reference system or original input copy is
+available to it. The comparison is the full CQ Lueders target with retained
+data, and full diamond norm, not half-distance. These restrictions must remain
+explicit. None of the bounds assumes that recovery first discards the coin.
+
+2. FIXED-MIXTURE CHARACTERIZATION: INDEPENDENT PROOF AUDIT
+
+For each output fiber y, index its basis inputs by i. Define C_y(i,j) as the
+total probability of constituent trees placing i and j in the same leaf.
+Each constituent collision matrix is a direct sum of all-ones blocks, so C_y
+is positive semidefinite, has diagonal1 and real entries between0 and1.
+Let J denote the all-ones matrix of that fiber.
+
+Claim accepted:
+  inf_R ||R o E_w - L_f||_diamond
+    = 2 max_y [1-min_(q>=0, sum q=1) q^T C_y q].
+Identity on data with relabeling and discarding only at the end attains it.
+
+Upper bound with every reference. Use that recovery and consider one output
+fiber. The difference from its identity channel is the Schur multiplier by
+J-C. On a pure reference-assisted input sum_i |i>|v_i>, set p_i=||v_i||^2.
+The vectors |i>|v_i>/sqrt(p_i) are orthonormal for nonzero p_i, regardless of
+overlap between reference vectors. Thus the output difference has the same
+nonzero spectrum as B=D_sqrt(p)(J-C)D_sqrt(p). This is a rank-one positive
+matrix minus a PSD matrix, with trace zero, so it has at most one positive
+eigenvalue and trace norm2 lambda_max(B). Zero B is harmless.
+
+B has nonnegative entries. Its top Rayleigh vector may be chosen real and
+nonnegative: replacing a vector by entrywise absolute values cannot decrease
+the Rayleigh quotient. For such a unit vector v put z_i=sqrt(p_i)v_i. Then
+sum z_i<=1 by Cauchy-Schwarz. The Rayleigh quotient is z^T(J-C)z, bounded by
+the maximum of q^T(J-C)q over the simplex, by nonnegativity and homogeneity.
+Conversely choosing p=q and v=sqrt(q) realizes that quadratic Rayleigh value.
+Consequently maximization over p gives exactly1-min_q q^T Cq. Mixed inputs
+cannot enlarge a convex trace norm. For multiple outputs, cross-output
+coherences are killed by both channels, and the trace norm adds over the
+orthogonal output blocks. Their normalized-input weights sum to1, giving the
+maximum over fibers, attained by an input in one fiber. This covers arbitrary
+references and does not rely on a no-reference heuristic.
+
+Lower bound against arbitrary recovery, including record access. For ANY q
+in a single fiber, use the entangled input
+  |psi_q>=sum_i sqrt(q_i)|i>_D|i>_R.
+Its ideal output is the pure state |y>|psi_q>. On classical flag(t,h), a
+terminal recovery restricts to a CPTP map R_(t,h) from the retained carrier
+to final label+carrier. Choose Kraus operators A_(t,h,a). The coefficient
+  <y,i|R_(t,h)(|i><j|)|y,j>
+is sum_a <y,i|A_a|i> conjugate(<y,j|A_a|j>). Its absolute value is at most1:
+Kraus Cauchy-Schwarz bounds it by square roots of two correct-basis transition
+probabilities, each at most1 by trace preservation. Taking the overlap with
+the ideal entangled projector, all scalar weights q_i q_j are nonnegative.
+Only pairs in the same measured leaf survive. Therefore the recovered output's
+acceptance probability is at most sum_ij q_i q_j C_y(i,j). The ideal acceptance
+is1, so the binary test gives full trace error at least2(1-q^T C_y q).
+Optimize q and y. This matches the upper bound and proves optimality without
+postulating identity recovery, discarding accessible information, restricting
+Kraus structure, or interchanging an unjustified infimum and supremum.
+
+The argument uses positivity of collision entries essentially. It does not
+establish the same reduction for arbitrary complex Schur coefficients or
+general quantum channels. The requested unreviewed complex-Schur repository
+cannot substitute for this proof and was not used by this referee.
+
+3. AN EXACT FINITE SDP CHARACTERIZATION
+
+For all normalized correct trees T under the chosen budget, let C_(T,y) be
+their collision kernels and C_y(w)=sum_T w_T C_(T,y). The optimal randomized
+full defect is2(1-gamma_*), where gamma_* is the following finite SDP value:
+
+  maximize gamma
+  subject to w_T>=0, sum_T w_T=1;
+             for each y, b_y>=gamma, a_y>=b_y 1 entrywise,
+             [[C_y(w), a_y], [a_y^T, b_y]] >=0.
+
+Proof of sufficiency: test the PSD block on(q,-1) for simplex q. It gives
+q^T C_y q >=2 q^T a_y-b_y >=b_y >=gamma. For necessity at any fixed w, take
+q_y minimizing q^T C_y q, b_y=q_y^T C_y q_y and a_y=C_y q_y. First-order
+optimality in directions e_i-q_y gives (a_y)_i>=b_y. The block is exactly
+[I;q_y^T] C_y [I,q_y], hence PSD. Set gamma=min_y b_y. This proves equality,
+not a relaxation or floating solver assertion. There are finitely many trees
+but exponentially many may be required; no efficient succinct algorithm is
+claimed. Removing repeated queries or gratuitous monochromatic splits is safe
+because it increases collision entries, and the proved formula then cannot
+increase error. Different trees inducing the same partition may be deduplicated.
+
+4. STRICT SEPARATION AND GLOBAL OPTIMUM: INDEPENDENT CERTIFICATE
+
+Use n=3, x=sum_i2^i x_i, and f(x)=1 iff x in{3,4}. The truth table is
+  [0,0,0,1,1,0,0,0].
+Equivalently f says that u=(1-x0,1-x1,x2) has all coordinates equal.
+The maximum query budget is3 for EVERY constituent and deterministic baseline.
+
+Deterministic lower. Both1-inputs are singleton monochromatic subcubes, so
+the worst-case depth is at least3. Any first coordinate splits the cube into
+two squares, each with one1-corner and three0-corners. Each half needs at least
+two zero leaves: its three zero vertices are not one subcube. Thus k0>=4 and
+k1=2. There are correct depth3 trees with profile(4,2), so deterministic
+optimal full error is2(1-1/4)=3/2, even with arbitrary terminal recovery.
+
+Three-tree construction. Choose last coordinate k uniformly from{0,1,2}.
+Query the other two coordinates in increasing order. If their u-values differ,
+stop with output0. Otherwise query k and report whether all three u-values
+agree. These are exact coordinate trees, each depth at most3, each profile
+(4,2). Their concrete ordered paths and all-input evaluations are recorded
+in exact_separation_results.json. Bit inversion is classical interpretation
+of measured outcomes; it introduces no active data gate or free quantum oracle.
+
+The zero fiber, ordered[0,1,2,5,6,7], is an induced six-cycle. Each cycle edge
+is a joint leaf in exactly one of the three trees. Thus
+  C0=I+(1/3)Adj(C6), C1=I2.
+Writing B for the unsigned vertex-edge incidence matrix of that cycle gives
+  C0=(I+B B^T)/3 >= I/3.
+Every row sums to5/3. For uniform u=(1/6)1 and any simplex q,
+  q^T C0 q =5/18+(q-u)^T C0(q-u) >=5/18.
+Equality holds at u. The one-fiber minimum is1/2. The proved fixed-mixture
+theorem therefore gives full error13/9, strictly below3/2 by1/18. This is an
+exact rational certificate, not a rounded SDP estimate.
+
+Global randomized lower. Every monochromatic zero leaf has size at most2,
+since each two-dimensional face contains a1-input. After the first query,
+each root half contains only three zero vertices; disjoint zero edges in
+that half number at most one. Thus ANY correct tree has at most two zero
+edges. For uniform q on the six zero inputs,
+  q^T C_(T,0) q =sum_zero_leaves |leaf|^2/36 <=10/36=5/18.
+The same holds after any input-independent mixture, including trees with
+gratuitous refinements. Since the minimum over q is no larger than this test
+value, arbitrary recovery has error at least13/9. Our three-tree mixture
+attains it. Thus13/9 is the EXACT optimal randomized value at budget3, not
+merely a witness upper bound. Deterministic3/2 is the matched optimum.
+
+5. MEANINGFUL NO-IMPROVEMENT CLASS
+
+If one output contains k basis inputs that every admissible correct tree
+places in distinct leaves, every collision kernel restricts to I_k there.
+Uniform q supplies error lower2(1-1/k) for EVERY mixture and recovery. If a
+deterministic tree has maximal leaf count k, it matches this lower bound and
+randomization cannot improve. AND_n's n single-zero inputs, OR_n's n single-one
+inputs, parity fibers, and linear-syndrome fibers with inactive bits fixed all
+give such witnesses when the relevant exact depth budget is feasible. For the
+linear case use the active-coordinate skipped-bit argument; do not extend its
+query bound to coherent-address access. The new separation has no universal
+same-fiber witness of size4; its obstruction is tree-realizability instead.
+
+6. INDEPENDENT EXECUTABLE EVIDENCE AND LIMITS
+
+search_review.py used installed NumPy2.2.6/SciPy1.15.3, no installation. Its
+predeclared cap was exhaustive n3 followed by at most2000 seeded n4 functions,
+120 seconds. It stopped after23 nontrivial functions among truth codes0..24,
+at code24, in under one second. It tested uniform mixtures of distinct pruned
+partitions only. Floating QP energy5/18 was discovery evidence and is not
+used as proof. search_review_results.json preserves that discovery record.
+
+exact_separation_check.py then independently generated all244 function-blind
+coordinate tree shapes on three bits, INCLUDING gratuitous constant-node
+splits. It found48 correct tree realizations, all satisfying the lower bound,
+verified the minimum deterministic depth/K, constructed and evaluated its own
+three trees, and checked the rational collision/factor/row-sum identities.
+It uses Python standard-library Fraction arithmetic. Its PASS results include
+the concrete trees, kernel, global bound and exact gap in
+exact_separation_results.json. General recovery, global SDP and arbitrary-arity
+claims rest on the proofs above, not finite testing or a channel SDP.
+
+No source from earlier rounds was modified, and this reviewer used no Git,
+compiler, paid API/GPU, credentials, security changes or external writes.
+No full independent literature-priority audit was performed by this referee.
+The positive mathematical result is a real next-step boundary resolution,
+but it does not itself establish historical priority or a CM-specific benefit.
+
+7. SUBSEQUENT SCOPED INSPECTION OF THE USER-SUPPLIED EXTERNAL CLAIM
+
+After writing sections1-6 independently, I inspected the locally retained
+UNVERIFIED_EXTERNAL_CLAIM.tex, especially its sections headed Exact worst-case
+recovery as a convex quadratic problem and Orthogonal errors and exact erasure
+recovery at any rank (approximately lines202-310). This supersedes the earlier
+statement that this referee had not used that repository at all: it was not
+used to derive the proof or discover the counterexample, but was subsequently
+read to assess overlap.
+
+The inspected source explicitly states the same nonnegative Schur minimax
+formula and identity-recovery optimality, with the same reference-assisted
+congruence/positive-eigenvector upper argument and purified-diagonal recovery
+lower argument. Its flagged orthogonal-error theorem with commuting effects
+also directly covers our fine flag operators
+  E_(t,h)=sqrt(w_t)|t,h> tensor R_(t,h),
+after restricting to each output fiber. The square-root effects are diagonal,
+and their Gram coefficient is exactly the collision kernel. Thus it would be
+incorrect to present the general recovery formula or inclusion of accessible
+flags as a novel theorem originating in this round.
+
+I checked the relevant proofs, including the Kraus-vector bound in the flagged
+case, and found them sound under their stated finite-dimensional assumptions.
+The source remains an unreviewed repository claim, not established authority
+by venue or authorship. I did not independently verify repository provenance,
+commit dates or the full paper's other claims. The parent retains retrieval
+provenance. The round's note should cite this precise overlap, supply its own
+self-contained proof, and distinguish verified local mathematical reasoning
+from external historical priority. The finite coordinate-tree SDP and exact
+randomized separation are separately derived here; their historical novelty
+also remains unestablished, rather than following from absence in this source.

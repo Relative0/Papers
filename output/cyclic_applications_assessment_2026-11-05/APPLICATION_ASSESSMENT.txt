@@ -1,0 +1,299 @@
+CYCLIC STRUCTURE: OPERATIONAL APPLICATIONS FOR CM/LM RESEARCH
+5 November 2026 | Focused literature assessment and exact local diagnostics
+
+Decision
+
+The strongest continuation of the QUANTUM program is a small, explicitly
+typed CM/LM-to-coherent-syndrome specification and verification study, with
+quasi-cyclic quantum error correction as its application. The strongest
+already-established example of the CHAIN RING itself is AES MixColumns,
+after extending the coefficient field from F2 to GF(256).
+
+Neither observation establishes a CM-exclusive advantage or a new algorithm.
+Cyclic codes, ring descriptions, reversible parity computation, and symmetry-
+aware syndrome compilation already exist. A useful CM/LM contribution must
+be demonstrated by a new correctness guarantee, a useful compositional
+interface, or a measured resource improvement over those existing methods.
+There is not yet evidence for launching a new standalone applications paper.
+
+This assessment completes the requested exploration. The bounded checks below
+are complete; larger compiler development and fault simulations are proposed
+follow-ups, not work silently included in this report.
+
+1. What makes a cyclic restriction operational rather than cosmetic?
+
+Specify a physical or architectural action R, such as rotation of four
+equivalent wires, and specify which input and output registers it acts on.
+A linear kernel H is shift-equivariant when H R_in = R_out H. Then storing
+one representative per orbit describes the repeated wiring exactly. Reusing
+the same hardware cell, routing template, calibration, or instruction makes
+that description potentially useful. The saved cost must still be measured.
+
+For four binary coordinates, the existing CM phase result identifies these
+kernels with the regular representation of
+
+  A = F2[C4] = F2[t]/(t^4-1) = F2[u]/u^4, u=1+t.
+
+For several registers the native maps are matrices over A. Addition is XOR
+of coefficients. Multiplication is cyclic convolution: AND products summed
+by XOR, with exponent indices reduced modulo four. It is neither entrywise
+AND on the original predicate tables nor complex-amplitude multiplication.
+
+Truth-table slots require a declared interface before they can mean physical
+wire offsets or coupling taps. This reinterpretation is extra structure;
+the fact that a predicate has four slots does not establish it automatically.
+LM syntax can describe composition only with the operation types distinguished.
+
+An equivariant KERNEL does not require every physical gate, decoder, or
+control operation to be equivariant. Requiring that stronger restriction
+without a hardware/control reason would manufacture a resource separation.
+Likewise, preserving a known algorithm's circulant layer is not proof that
+arbitrary symmetry-breaking gates are physically unavailable or expensive.
+
+2. Ranked applications and limitations
+
+First: cyclic/quasi-cyclic quantum syndrome extraction.
+
+Operational reason: repeated stabilizer supports define repeatable coupling
+patterns, and simultaneous shifts transport checks and data. Measuring a
+parity with an ancilla must preserve superpositions having the same syndrome;
+measuring the data bits and subsequently calculating parity does not.
+This is a direct fit to the recent CM/LM measurement-instrument work.
+
+Established context: generalized-bicycle/group-algebra codes are studied in
+Lin and Pryadko [S1]. Wang et al. report a superconducting demonstration with
+bivariate-bicycle checks [S2]. This supports physical relevance, not the
+performance of the four-slot example here. Decoding using cyclic symmetry
+is already studied [S3]. The important recent overlap is ASC [S4] and
+LocalASC [S5]: generic and automorphism-aware syndrome compilation are already
+explicit research programs. A new 'cyclic scheduler' is not an adequate
+novelty claim. Shift automorphisms also have circuit-level prior work [S6].
+
+Best CM/LM role: a checked interface connecting a declared cyclic kernel,
+its faithful binary realization, and the full quantum measurement channel.
+Potential value is compositional correctness and resource accounting, subject
+to comparison with ordinary polynomial/circulant and existing circuit tools.
+No performance advantage has yet been measured.
+
+Second: classical QC-LDPC parity checks and cyclic hardware datapaths.
+
+Operational reason: circulant blocks permit repeated check-node wiring and
+shift-based addressing. This is a concrete architecture issue rather than a
+visual arrangement of truth-table entries. Zhong, Zhong and Haratsch [S7]
+give an implementation-oriented magnetic-recording example.
+
+CM/LM fit: a practical test environment for block-circulant compilation,
+parity verification, addressing and cost accounting, with easier simulation
+than fault-tolerant quantum hardware. Limit: cyclic polynomial descriptions
+are mature prior art; nonlinear iterative decoding is not simply A-linear.
+Do not present the cited 2007 implementation as evidence about current
+commercial devices or current best performance.
+
+Third overall, but first for exact deployed chain-ring algebra: AES diffusion.
+
+The fixed MixColumns transformation in FIPS 197 [S8] is a four-byte circulant
+matrix over GF(256). Its polynomial realization is the chain ring
+
+  GF(256)[z]/(z^4+1) = GF(256)[v]/v^4, v=z+1.
+
+This is a field extension of the four-slot algebra: four bytes, not four bits.
+Reusing shifted coefficient patterns is faithful to the actual diffusion
+layer. It offers a clear benchmark for native representation, inverses and
+diffusion verification. It is not a quantum application; no new cryptographic
+security claim follows. AES as a whole is not one A-linear cyclic map.
+The checks in section 5 verify known properties of this fixed layer.
+
+Fourth: synchronous binary ring processors and periodic finite differences.
+
+For a four-cell binary ring, D=I+R is a nearest-neighbor XOR difference and
+D^4=0. Repeated translation-invariant updates naturally preserve the cycle.
+This gives a minimal demonstration of the nilpotent filtration and its rank
+loss, but no new practical advantage has been identified. It is a derived
+toy application, not a literature-backed deployment claim. Prefer the first
+three examples over a separate cellular-automata project.
+
+Do not substitute optical four-phase interference as a direct realization:
+complex-amplitude addition has characteristic zero, whereas this ring has
+characteristic two. A four-cycle of labels alone does not identify their
+physical algebras. The existing signed-integral CM program is a different
+possible bridge, not a justification for transferring this one unchanged.
+
+3. A concrete coherent bridge, with the state space kept explicit
+
+Let rho(t) rotate a four-bit column upward in exponent: R e_j=e_(j+1 mod 4).
+For a,b in A, put B_a=rho(a), B_b=rho(b) and
+
+  H_X = [B_a B_b],       H_Z = [B_b^T B_a^T].
+
+Since the circulants commute and the characteristic is two,
+H_X H_Z^T = B_a B_b + B_b B_a = 0. These are valid binary CSS check
+matrices on eight physical qubits. Their entries describe Pauli supports;
+quantum state vectors and density matrices remain over the complex numbers.
+This is the familiar generalized-bicycle construction, not a new code family.
+
+For general binary H, the reversible lift
+
+  U_H |x>|c> = |x>|c XOR Hx>
+
+is an ordinary complex unitary: it permutes computational basis states and
+is its own inverse. Initializing c=0 and measuring ONLY c gives Kraus
+operators P_s = sum_(x:Hx=s) |x><x|. Therefore the full recorded instrument is
+
+  rho -> sum_s |s><s|_record tensor P_s rho P_s.
+
+This identity preserves arbitrary input/reference entanglement and coherence
+within each syndrome fiber. It follows on every matrix unit |x><y|, not
+merely from matching classical outcome probabilities. It applies to the Z
+checks here; X checks require the corresponding basis convention, and a
+combined fault-tolerant schedule needs additional analysis.
+
+If H is A-linear, the reversible lift is itself an invertible matrix over A:
+S=[[I,0],[H,I]], S^2=I. In the two-block example, writing bar(t)=t^-1,
+
+  (p,q,c) -> (p,q,c + bar(b)*p + bar(a)*q),  p,q,c in A.
+
+This is the operational bridge: chain-ring coefficients specify a reversible
+binary action, which in turn specifies a complex basis-permutation unitary.
+There is NO claim that ring coefficients are physical quantum amplitudes.
+Nonunit scalars are usable inside the reversible lift without claiming that
+their singular regular matrices are themselves unitaries.
+
+For a=b=u=1+t the code is [[8,2,2]]. The four Z checks each have weight four
+and rank three. With four Z ancillas and their Tanner-graph couplings, use
+four matching layers, indexed by data block h in {0,1} and offset e in {0,1}:
+
+  CNOT from data 4h+(i+e mod 4) to ancilla i, for all i=0,1,2,3.
+
+There are 16 CNOTs. All four gates in each layer are disjoint, and every
+layer commutes with simultaneous rotation of the three four-bit registers.
+Four layers meet the ancilla-degree lower bound for THIS one-interaction-
+per-edge, one-ancilla-per-check implementation. This is not a global lower
+bound over redesigned measurements, extra ancillas, or changed gate sets.
+One check is redundant; retaining it is an explicit symmetry-preserving
+design choice. This report does not claim it saves resources over measuring
+three independent checks and reconstructing the fourth syndrome bit.
+
+All 4096 data/ancilla basis inputs satisfy the reversible map; all 65536
+data matrix units satisfy the desired measurement channel. The schedule
+uses ideal CNOTs and does not establish fault tolerance, hook-error behavior,
+logical error suppression, or a depth-four combined X/Z measurement circuit.
+
+Connection to the previous recorded-coordinate theorem: H_Z has eight active
+columns, rank three and fibers of size 32. Within the earlier model that
+irreversibly records individual computational-basis input coordinates in an
+inaccessible environment, the optimal full unhalved diamond error is
+
+  2(1-1/32) = 31/16.
+
+This is an application of the existing local theorem, not a fresh numerical
+diamond-norm calculation. The ideal coherent ancilla circuit has zero error
+for the stated syndrome instrument. The difference is operational access to
+coherent gates, not a CM-exclusive ability or a bound against all Boolean
+implementations. Ordinary binary/CNOT descriptions implement exactly the
+same circuit when given the same access.
+
+4. Exact small-family obstruction to an overoptimistic code claim
+
+For nonzero a let nu(a) be its u-adic valuation, and put nu(0)=4. The image
+of the A-linear map (x,y)->ax+by is the ideal (u^v), where
+v=min(nu(a),nu(b)); its binary dimension is 4-v. The transpose convention
+does not change valuation, so both check ranks are 4-v and k=2v.
+
+All 16^2=256 ordered pairs were enumerated. For every pair the verifier
+checked CSS commutation and this rank formula. For every positive-k code,
+it enumerated all 255 nonzero vectors for X and Z logical supports, excluding
+the respective stabilizer row spaces, to calculate the exact distance.
+
+  encoded qubits k   distance 1 pairs   distance 2 pairs   total pairs
+  0                 not applicable     not applicable    192
+  2                 8                  40                48
+  4                 4                  8                 12
+  6                 2                  1                 3
+  8                 1                  0                 1
+
+Thus every code with k>0 in this particular scalar two-block C4 family has
+distance at most two. It cannot correct arbitrary single-qubit errors.
+It can still serve as a detection/erasure or specification demonstration.
+This is NOT an obstruction for larger block matrices over A, larger cycles,
+or all quasi-cyclic codes. The exhaustive observation is not claimed new.
+
+5. Exact AES chain-ring benchmark
+
+GF(256) is F2[beta]/(beta^8+beta^4+beta^3+beta+1), the AES field.
+Using hexadecimal byte coefficients in increasing powers of z, the fixed
+diffusion multiplier is a(z)=02+01z+01z^2+03z^3. Its first matrix row is
+[02,03,01,01], matching FIPS 197 sections 4.3 and 5.1.3 [S8].
+
+The script verifies a^3=0e+09z+0dz^2+0bz^3, a^4=1, all 255 nonzero
+field inverses, and inverse/covariance identities on all 32 binary basis
+inputs. It also verifies that all 69 square minors of the diffusion matrix
+are nonzero: 16 of size one, 36 of size two, 16 of size three and one of
+size four. These imply byte branch number five. Indeed, if an input has
+weight w and its output had weight <=4-w, at least w zero output rows would
+give a nonsingular w-by-w submatrix annihilating the w nonzero input entries,
+which is impossible. A singleton input attains weight sum five.
+
+These are known AES properties checked here, not original discoveries or
+a proof of the security of AES. The cyclic-polynomial interpretation of the
+published matrix is an algebraic derivation; the updated standard describes
+the fixed-matrix operation directly.
+
+6. Where the chain-ring scope ends
+
+F2[t]/(t^L-1) is a chain ring when L is a power of two. For odd L>1,
+the polynomial is squarefree and the ring is a product of finite fields,
+not a single local chain ring. For L=2^s*m with m odd, it decomposes into
+local repeated-irreducible factors, generally several of them. A bivariate
+bicycle ring is generally multivariable and not the four-slot chain ring.
+Consequently, the practical promise of quasi-cyclic/bivariate codes does
+not transfer the CM chain-ring Smith or modal-support theorems automatically.
+
+Smith exponents classify module maps under A-linear equivalence; such
+equivalence need not preserve Hamming weight, locality, circuit cost, or
+quantum code distance. Valuation alone is not an error-correction quality
+metric. Any suggested stronger invariant must be tested against those actual
+operational objectives and against a binary description retaining R.
+
+None of the applications above validates the chain-ring modal contextuality,
+balanced-tensor, or raw-teleportation classifications as statements about
+ordinary physical qubits. They remain results in their declared models.
+
+7. Recommended next decision
+
+Recommend one bounded feasibility/novelty check, in this same chat because
+the algebraic conventions, measured examples and access distinctions carry
+over. Use a strong mathematical/code-review model at high reasoning effort;
+the session exposes GPT-6.1-sol and GPT-6-astra, but supplies no measured
+pricing comparison. GPT-6.1-sol at high effort is a reasonable starting
+choice, with escalation only if the proof issues warrant it. No model or
+thread change was made by this assessment.
+
+Before a new compiler or paper, inspect the full methods and artifacts of
+ASC/LocalASC and compare the proposed verification contract against them.
+Then, only if a concrete gap survives, implement one larger fixed-C4 block
+example with a standard polynomial/circulant baseline, identical coupling
+graph, gate set, ancillas and readout semantics. Permit asymmetry when the
+declared hardware permits it; do not make the baseline artificially weak.
+
+Track full instrument correctness, CNOT depth/count, ancillas, routing and
+fault propagation/circuit distance where applicable. Treat lower storage or
+description size separately from execution savings. Count redundant cyclic
+checks and orbit restrictions as costs as well as possible benefits.
+
+Continue only if this yields a nontrivial verified property, a useful reusable
+interface, or a reproducible improvement beyond existing tools. Otherwise
+retain this as an application/interpretation section in the current program,
+with AES as a known-algebra illustration, and stop new standalone development.
+No hardware purchases, external submissions, installs, commits or manuscript
+changes are required to use the completed assessment.
+
+Verification and provenance
+
+verify_applications.py uses Python 3.10 standard library only. Its current
+run passes 74,945 assertions, including 256 code pairs, the full small
+instrument matrix-unit basis, and 69 AES minors. These counts represent
+coverage, not independent proofs. The script and deductions were self-checked
+by the authoring agent; no independent reviewer or proof assistant was used.
+See verification_results.json for every pair's parameters and the actual
+schedule. Sources and access limitations are in SOURCES.txt. Existing papers
+and prior output packages were not edited.

@@ -1,0 +1,410 @@
+Tensor Logic and Brian Theory's mathematical work
+Bidirectional comparison of representations, learning, sign realization and evolving observations
+3 November 2026 | Asia/Bangkok
+
+MAIN FINDING
+
+The strongest relationship is a shared use of arrays and contractions to make
+logical structure explicit. The projects organize different mathematical levels.
+CM/LM develops an exact, frame-aware Boolean representation calculus, including
+a formula-valued symbolic layer. Tensor Logic v3 proposes a programming language
+connecting relational inference, numerical tensor programs and learning. Finite
+Jet classifies a particular kind of continuous sign realization. The observation
+and unfolding work studies what happens when the distinctions available to an
+observer change. None of these descriptions subsumes all the others.
+
+Tensor Logic supplies substantial capabilities that the reviewed CM/LM work does
+not supply: a general rule/query programming model, forward/backward inference,
+a differentiable-program learning scheme, examples spanning neural and
+probabilistic models, and a proposed route from symbolic objects to learned
+embeddings. Conversely, expressing CM/LM identities as tensor equations does
+not make their particular symbolic semantics and coherence theorems part of the
+Tensor Logic specification. A language's ability to encode a construction must
+be separated from its providing that construction and proving its properties.
+
+1. SOURCES AND HOW TO READ THIS COMPARISON
+
+The supplied archive's main.tex is the primary Tensor Logic source, designated
+TL below. The web counterpart is https://arxiv.org/html/2510.12269v3 . Its sections
+3.1, 3.2, 3.3, 4, 5 and 6 respectively locate representation, inference, learning,
+model examples, embedding reasoning and scaling. The archive was read as data;
+its TeX and other document contents were not treated as task instructions.
+
+Local source keys, paths, SHA-256 hashes and line-numbered section/theorem anchors
+are in source_register.json. They select these reading versions:
+
+CL: CM/LM final adversarial revision, 27 September 2026.
+FJ: Finite Jet current October 13 package with October 14 clarifications.
+CO: CM compiler current source, including the October 13 semantic-boundary addition.
+GU: Guarded Boolean Dispatch reviewed September 28 source.
+OR: Observation Refinement Descent current v0.5.
+HU: Hierarchical Concepts original fresh-referee v0.3 source.
+SF: Structured Boolean Factorization Phase 5 note; SF-status: later Phase 5B report.
+SC: Structural Decomposition Draft 3.
+GR: general observation-refinement research brief.
+BT, PL, BR: collection guides screening order thinning, observation topologies and
+the LM/modal bridge; no new full proof review of these three is represented here.
+
+This is a source-grounded relationship assessment with independent small finite
+checks and elementary mathematical deductions. It does not re-certify every local
+proof, implement the Tensor Logic language, benchmark either system against the
+other, or settle worldwide priority. Recorded project review judgments remain
+project evidence, not external peer review. Proposed bridges are marked below.
+
+2. THE CENTRAL CM/LM CROSSWALK
+
+2.1 Arrays have related shapes but different roles
+
+CL's binary CM stores the four values of a Boolean connective. Its axes range
+over the two truth states of specified operands, in true-first order. A higher
+arity CM has one binary axis per input variable. TL's relational tensors instead
+typically have axes ranging over objects: R[x,y] says whether two objects stand
+in a relation. Its neural tensors have axes such as layer, feature or token.
+
+Both encode finite functions as arrays. A CM can be viewed as a relation on
+Boolean values, and TL can represent its entries. But a relation on a million
+objects is not a million-input Boolean connective. Its shape alone does not
+identify it with a truth table on a million independent Boolean variables.
+
+CL adds operand polarity, declared truth order and signed-frame transport.
+TL adds named indices, object domains and an executable join/projection notation.
+Named indices already address important alignment problems, so CM frame metadata
+should not be portrayed as repairing a complete absence of typing in TL. The
+additional CL contract concerns the meaning of truth-state slots and polarity.
+
+Sources: CL, Boolean scalar algebra and correspondence operators; higher-arity
+sections; signed variable frames. TL sections 2.2 and 3.1.
+
+2.2 Exact selection agrees; existential aggregation generally does not
+
+For a binary table C and one-hot states |x>, |y>, ordinary real/integer summation,
+OR reduction and XOR reduction all select C[x,y]. Exactly one summand can survive.
+This is a genuine shared exact fragment, not merely similar notation.
+
+For a two-stage relational rule, let n[x,z] = sum_y A[x,y] B[y,z] count witnesses.
+TL's Boolean rule returns 1 when n[x,z] > 0. Native XOR-AND matrix composition
+returns n[x,z] modulo 2. With two witnesses the first is 1 and the second is 0.
+
+The precise agreement condition for a particular output is n=0 or n positive odd.
+At most one witness is a simple sufficient condition. Thus a unique-witness
+fragment gives an immediate semantics-preserving correspondence. Unrestricted
+Datalog composition is not native F2 matrix multiplication. Fixed-point closure
+also requires care: existential consequence accumulates facts, while parity can
+cancel contributions. A local table comparison is not a recursive-program proof.
+
+An encoding into TL remains possible: use integer counts and an explicit parity
+nonlinearity on those counts. This changes the interpretation from the paper's
+default Boolean relational step. It establishes expressibility, not identity of
+the native semantics or differentiability of the resulting discrete computation.
+
+Sources: CL, Three distinct compositions and Why XOR-AND rather than OR-AND;
+TL section 3.1. Independent checks: all 256 pairs of 2x2 binary matrices, 1,024
+output cells; 64 cells differ. This is an illustrative finite result, not a
+general empirical frequency estimate.
+
+2.3 The formula-valued LM layer is a substantive distinction
+
+CL's LM entries are formulas modulo Boolean equivalence, not simply numbers or
+weights. Its frame S_X = [[X,not X],[not X,X]] gives
+
+  M_(X Theta Y) = S_X [Theta] S_Y,    S_X squared = I,
+
+in the Boolean formula ring. Its pairing satisfies
+
+  <A|M_(X Theta Y)|B> = (A iff X) Theta (Y iff B).
+
+Valuation converts formulas into bits and commutes with pairing. Aligned outer
+Boolean operations commute with the LM lift, valuation, signed-frame changes
+and pairing. These are precise compatibility statements; a numeric einsum does
+not, by itself, state them.
+
+TL v3 does not specify this formula-ring scalar backend, polarity-orbit LM type,
+agreement pairing or their combined commuting laws. It could host evaluated
+instances, carry a valuation axis, or be extended with symbolic support. A full
+valuation-axis representation can be exponentially large. A symbolic backend
+needs explicit equality and simplification contracts. These are alternative
+implementations of a bridge, not properties automatically obtained from syntax.
+
+There is also a limit in CL: its entries remain Boolean formulas. Its discussion
+explicitly leaves operands/entries that are themselves matrix-valued operators
+as a separate extension. Neither framework should receive unsupported claims of
+an unrestricted higher-order operator theory.
+
+Sources: CL, Binary LM frame normal form; LM-to-CM valuation architecture;
+Logical-pairing identity; Aligned LM operator superposition; coherence sections.
+Checks: 256 binary pairing instances and 65,536 aligned superposition/pairing
+instances. These evaluate all valuations of the displayed four formula operands;
+the manuscript's symbolic proofs supply the general identities.
+
+2.4 Boolean selectors and soft mixtures have different laws
+
+CL's partition-of-unity selector theorem explains why exact logical pairing
+preserves every Boolean operation. At each valuation precisely one selector is
+active. A soft weighted average need not preserve conjunction: for v=(1,0),
+q(v AND v)=1/2 but q(v)q(v)=1/4 when q is the uniform average.
+
+Substituting probabilities into S_X does not retain all Boolean identities.
+For S_p=[[p,1-p],[1-p,p]], determinant is 2p-1, and at p=1/2 it is singular.
+Thus CL's involution and Boolean-homomorphism theorems cannot simply be reused
+for neural attention, probabilistic mixtures or arbitrary learned embeddings.
+
+CO section Semantic boundary under real-valued relaxation already makes a closely
+related distinction between Boolean equivalence, recursive soft semantics,
+probability under a specified joint model, gradients and thresholded decisions.
+That existing work is more directly relevant than treating every TL program as
+a soft version of the same Boolean function.
+
+3. WHAT TENSOR LOGIC PROVIDES THAT THE REVIEWED LOCAL WORK DOES NOT
+
+These are capabilities or constructions in the paper, not claims that each is
+historically new or supported by a production implementation.
+
+* Relational programming: object-valued indices, sparse facts, joins, projection,
+  queries and rule composition. CM/LM is primarily a calculus for finite Boolean
+  operators, not a complete relational database or Datalog query language.
+* Execution: forward and backward chaining and a recurrent computation scheme.
+  CO's restricted pair-token compiler and fallback contract are narrower than a
+  general tensor-program execution model.
+* Learning: tensor-program differentiation, specified losses, parameter fitting
+  and backpropagation through derivation structure. CL has no integrated training
+  algorithm. FJ is a realization/classification theory, not a learning procedure.
+* Model breadth: worked encodings of neural networks, attention/transformers,
+  kernels and probabilistic graphical models. The local Boolean calculus does
+  not supply those models, their objectives or their training pipelines.
+* Embeddings and predicate invention: random/learned object representations and
+  tensor decompositions used to introduce latent structure. Exact Boolean
+  decomposition and concept refinement do not themselves learn such embeddings.
+* An execution architecture proposal: sparse relational operations alongside
+  dense GPU operations, or decomposition-based dense computation. This is a
+  concrete engineering direction absent from the CM/LM foundations manuscript.
+
+TL therefore adds an operational and learning context in which some local
+mathematics could be useful. CM/LM can encode finite functions involved in those
+tasks, but representation in principle is not an implemented inference or
+learning capability. Conversely, TL's broad language design does not establish
+automatic correctness or efficiency for every model expressible in it.
+
+Sources: TL sections 3.1-3.3, 4 and 6. CO abstract and implementation boundaries.
+
+4. FINITE JET: A PRECISE, CONDITIONAL CONNECTION
+
+FJ's main hypothesis is a scalar function defined near a common orthant corner,
+nonzero throughout each open orthant in that neighborhood. If it has a nonzero
+finite Taylor jet at the corner, its Boolean sign law must be affine parity.
+A non-affine sign law such as AND must instead have zero full Taylor jet if the
+realization is smooth. In a Taylor-quasianalytic class, whole-neighborhood
+non-affine realization is impossible. Non-quasianalytic smooth classes admit
+flat selector constructions for arbitrary Boolean laws.
+
+This supplies a possible boundary theorem for a TL numerical module only when
+that module is required to realize the same sign decision throughout such a
+neighborhood. For a readout threshold tau, apply the theorem to output minus
+tau, not automatically to the raw positive sigmoid output. Under analytic
+component assumptions, a finite analytic numerical composition remains analytic
+on its domain; the whole-orthant condition then forces affine parity.
+
+It does not follow that TL cannot implement AND, that neural learning can only
+learn parity, or that all gradients of a non-affine learner vanish. Discrete
+truth inputs, fixed margins, restricted reachable inputs, explicit step functions
+and nonsmooth activations change the hypotheses. Flatness here concerns the
+input-coordinate jet at the common corner, not arbitrary parameter gradients or
+training samples away from the corner.
+
+A checked counterexample makes the distinction explicit:
+
+  q(s,t) = (1+s)(1+t)/2 - 1.
+
+At s,t in {-1,+1}, its sign realizes AND exactly. Yet q(0.1,0.1)=-79/200,
+so it fails the positive-positive orthant sign law near the corner. Ordinary
+Boolean-corner interpolation and FJ whole-orthant realization are different tasks.
+A nonsmooth alternative min(s,t) realizes AND throughout all open quadrants.
+
+What TL adds relative to FJ is a programming and optimization framework in which
+such modules might be constructed and learned. What FJ adds relative to TL is a
+classification under explicit regularity and domain assumptions. FJ alone does
+not yield a training algorithm, a generic sample-complexity result, or a universal
+obstruction to the language.
+
+Sources: FJ thm:T2, thm:finiteC, cor:quasiorth, thm:T5 and section Analytic models
+and restricted domains. TL sections 3.1, 3.3 and 5.
+
+5. EVOLVING STRUCTURES, OBSERVATIONS AND CONCEPTS
+
+OR defines refinement by q_old = r composed with q_new. The new observation
+preserves every old distinction, though it may split an old equivalence class.
+It then studies induced poset changes, carrier splitting, order thinning and
+homological defects. HU treats finite observational resolution and calibrated
+ultrametric quotient towers; its observable concepts form a Boolean algebra of
+unions of cells, not a general learned similarity geometry.
+
+TL changes learned parameters and can introduce latent predicates. Such updates
+can separate previously similar objects or merge previously separated objects;
+they need not be refinements in OR's sense. A Gram matrix is not automatically
+an ultrametric, a partially ordered observational quotient or a homotopy invariant.
+Likewise, rule closure, representation learning and observational refinement
+are three different processes. OR explicitly warns that merely adding a truth
+region can alter a presentation's nerve without changing its observation topology.
+
+There is a concrete proposed bridge. Given a finite domain X and a selected
+family of Boolean query readouts, map each object to its vector of answers. This
+induces an observation quotient. A new predicate refines that quotient if old
+answer coordinates are retained. The local refinement machinery can then analyze
+the resulting change, provided its order and carrier assumptions are met.
+
+For relations, exact quotient execution requires relation truth to be constant
+on products of quotient fibers for the predicates being preserved. For recursive
+rules one must additionally check the chosen aggregation and closure semantics;
+preserving a few answers alone is not a proof of full inference preservation.
+Soft outputs need a declared threshold and tie policy before they yield Boolean
+observations. This connects the programs without equating learned geometry with
+the observation poset.
+
+TL contributes a possible source of learned predicates and an inference engine.
+OR/HU contribute precise notions of preserved distinctions and structural change.
+An implementation combining them, or a new general preservation theorem, has
+not been established by this comparison. Cognitive or evolutionary terminology
+alone does not establish an empirical model or a learning algorithm.
+
+Sources: OR sections 355ff, Carrier splitting and Persistence and zigzags;
+HU Finite ball quotient and A calibrated tower; GR correction boundaries.
+BT/PL collection guides support the secondary screen only.
+
+6. FACTORIZATION AND SCALING
+
+The same word 'factorization' hides several different objectives:
+
+CL: minimum XOR-of-conjunctive-block terms equals F2 flattening rank.
+SF: exact conjunction into disjoint semantic variable blocks and exposure by
+    a vtree, with laminar compatibility and higher-support defect obstructions.
+SC: persistent exact artifacts for conditioning and counting, with explicit
+    scalar, scope, representation and update contracts.
+TL: real tensor decomposition and latent/embedding representations, potentially
+    approximate, for learning and dense execution.
+
+Even matrix rank is domain dependent. The 0/1 matrix
+
+  [[1,1,0], [1,0,1], [0,1,1]]
+
+has rank 2 over F2 and rank 3 over the reals (determinant -2). Neither number is
+automatically a Boolean OR-factorization rank or a Tucker-rank guarantee.
+Tensor order, which TL also calls rank in its introductory terminology, is yet
+another quantity. Every comparison should declare the field, aggregation,
+chosen flattening, error norm and logical readout.
+
+SF's laminar obstruction can inform a proposed execution-layout study when
+carrier groups and exact semantic factors are both required to be subtrees of
+one tree. It is not a theorem that all tensor contraction plans must use such
+a tree, nor a general obstruction to arbitrary Tucker decompositions.
+
+An approximation may preserve useful task accuracy without preserving exact
+truth or logical consequences. Conversely, exact decomposition does not imply
+competitive execution. CO and SC report bounded negative performance evidence;
+SF-status explicitly retains the mathematical note while rejecting the primary
+algorithmic improvement claim in its pilot. These records give no measured
+CM-specific GPU advantage over TL, packed evaluation or standard tensor libraries.
+TL's proposed scaling benefits also need a cost model and preservation/error
+conditions before being compared with those exact local results.
+
+Sources: CL rank/separability theorem; SF Exposure optimum and Carrier/semantic
+compatibility; SC abstract and conditioning contracts; SF-status; TL sections 5-6.
+
+7. EMBEDDING RELIABILITY: EXACT RESULTS AND WHAT STILL NEEDS CONDITIONS
+
+TL section 5 uses approximately orthogonal embeddings and extraction by dot
+products. For an embedding matrix E, the decoded relational array has the form
+
+  (E E^T) R (E E^T)
+
+when the same E is used on the two object axes. Exact orthonormal rows give
+E E^T=I and exact linear reconstruction. With N objects this demands embedding
+dimension at least N. This rank observation concerns exact linear identity
+reconstruction, not a claim that every finite thresholded task requires N
+dimensions. Approximate or task-specific decoding may succeed with fewer.
+
+Learned similarities are not automatically orthogonal. Two unit embeddings
+(1,0) and (4/5,3/5) have Gram off-diagonal 4/5. Decoding a set containing just
+the first object and thresholding at 1/2 falsely includes the second. Reducing
+the temperature of the ordinary zero-centered sigmoid sharpens positive scores;
+it does not turn this positive off-diagonal inner product into zero. Hence the
+section's inference from low temperature to identity-like reasoning needs
+additional assumptions about centering, margins, representations and decoding.
+
+This does not refute the paper's conditional random-embedding concentration
+intuition: the example is a permissible correlated learned embedding, not a
+sample-complexity lower bound for random vectors. It does show why a universal
+guarantee cannot follow from temperature alone. End-to-end guarantees need
+conditions covering all queried facts and rule applications, error accumulation,
+threshold placement, recursion/stopping and any re-embedding steps.
+
+GU supplies a useful contract pattern: explicit allowed parameter domain,
+zero-aware guards, score signs and permitted observations. It does not already
+provide a general certificate for arbitrary TL embedding programs. A candidate
+certificate could combine a decoded-score margin with a valid program-wide error
+bound; deriving and checking that bound is additional work.
+
+Sources: TL section 5, especially Gram-matrix and temperature discussion;
+GU Zero-aware certification and partial abstraction. Gram/temperature comments
+above are elementary deductions and a checked counterexample from this study.
+
+8. PRIOR ART AND PUBLICATION CONSEQUENCES
+
+The overlap does not support an exclusive priority claim for either side.
+The CL manuscript itself identifies older Boolean/vector/matrix logic and
+truth-vector operator composition. A bounded external primary-source check also
+confirms these relevant contexts:
+
+* Gudder and Latremoliere, Boolean Inner product Spaces and Boolean Matrices
+  (2009): Boolean-valued inner products and Boolean matrix structure.
+  https://arxiv.org/abs/0902.1290
+* Cohen, Yang and Mazaitis, TensorLog (2017): differentiable compilation of
+  logical queries into neural-network infrastructure. This is a distinct project
+  and prevents treating the general learning/reasoning connection as new merely
+  because of the Tensor Logic name.
+  https://arxiv.org/abs/1707.05390
+* Xu et al., Semantic Loss (2018): linking logical constraints to neural outputs
+  and training objectives. It is background for a probability/loss bridge,
+  rather than a result established by truth-table interpolation alone.
+  https://proceedings.mlr.press/v80/xu18h.html
+
+These checks establish relevant antecedents, not a complete novelty search.
+The Tensor Logic project website was inspected; no claims about third-party
+repositories, maturity or benchmark performance are adopted from search snippets.
+https://tensor-logic.org/
+
+For CL, the useful related-work discussion would acknowledge TL's broader
+relational/learning language, identify exact one-hot overlap, and separate the
+formula-valued coherence architecture from general tensor programmability.
+For FJ, an application paragraph should state the common-corner/domain hypotheses
+and explain why discrete or guarded TL modules evade the obstruction.
+For OR/HU, a connection should define the observation/readout map before making
+claims about learned concepts or refinement. None warrants a new standalone
+paper merely on the basis of this comparison.
+
+9. VERIFICATION, DELIVERABLES AND RECOMMENDED NEXT STEP
+
+check_relationships.py uses only the Python standard library and passed. Results
+are preserved in check_results.json. It checks 256 pairing cases, 65,536 aligned
+superposition/pairing cases and 1,024 matrix-product cells, plus rank-domain,
+Boolean-corner/orthant, soft-selector, embedding and refinement examples. These
+are independent reference calculations, not execution against a TL implementation
+or a rerun of all manuscript test suites. No manuscript was edited.
+
+source_register.json pins the source bytes and locators; tensor_logic_v3_main.tex
+preserves the attached archive member; register_sources.py reproduces that
+register. This report is the relationship synthesis, not a finished publication
+or an asserted new theorem paper.
+
+Recommended priority: author review of this bidirectional map, then a narrowly
+scoped related-work/application addition to CL and FJ if desired. The comparison
+is useful without an implementation campaign. Defer a bridge prototype until a
+specific target is chosen: parity-aware execution, symbolic LM backend, or
+certified embedding readout each has different success conditions. A complete
+priority review or model-training study is outside this bounded assessment.
+
+Closely related edits should stay in the current chat to reuse the source/version
+choices. A prototype should have its own scoped task once its backend, inference
+fragment, exactness/approximation contract and evaluation baseline are specified.
+Strong mathematical reasoning is appropriate for new preservation/error proofs;
+routine source-linked editorial additions need only a standard coding/writing
+model at medium effort. No change of model or external publication is authorized
+or performed by this recommendation.

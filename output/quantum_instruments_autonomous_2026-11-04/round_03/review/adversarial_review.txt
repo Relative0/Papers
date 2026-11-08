@@ -1,0 +1,192 @@
+ROUND 3 INDEPENDENT HOSTILE MATHEMATICAL REVIEW
+4 November 2026
+
+Provisional verdict pending reading the final parent draft: ACCEPT the stated
+recovery theorem and vector-profile dynamic program under the explicit model.
+Independent exact computation found and certified a strict depth/disturbance
+tradeoff and a strict failure of recursive local scalar optimization. No
+historical novelty or CM-specific advantage is established by this review.
+
+1. Recovery theorem survives attack
+
+The theorem holds more generally than subcubes. Let a finite orthogonal
+projector refinement R_h of the target PVM Q_y have k_y nonzero sectors in
+output y, and K=max k_y. The recorded instrument exposes h classically and
+retains data, but does not retain coherent access to the measuring environment.
+Then its optimal terminal CPTP recovery error against the prescribed full CQ
+Lueders channel is 2(1-1/K), in FULL diamond norm. Recovery may condition on the
+entire transcript and act on data/ancillas; it cannot access the reference or
+reverse the environment's recording. Correct computation must precede recovery.
+
+For the lower bound, choose one unit vector e_j in each of K sectors of an
+output attaining K, irrespective of those sectors' dimensions. The K Fourier
+superpositions psi_l=K^(-1/2) sum_j exp(2*pi*i*j*l/K)e_j are orthonormal. Each
+gives the identical joint accessible postmeasurement state: the mixture of
+e_j projectors with weight 1/K and the corresponding classical transcript.
+Data-independent ancillas or history-conditioned work do not distinguish l.
+Every terminal recovery therefore returns the same sigma for all K inputs.
+The K ideal CQ output projectors are orthogonal, so at least one accepts sigma
+with probability at most 1/K. A binary test gives full trace error at least
+2(1-1/K). This lower bound needs no reference but applies to diamond error.
+
+For the upper bound, forget h except for y and retain data. Assign distinct
+exponents 0,...,k_y-1 within each output to Kth roots of unity. The global
+diagonal phase W has W^K=I. Averaging Ad(W^t) after the target channel over
+t=0,...,K-1 removes exactly the unwanted within-output cross-sector terms.
+The t=0 term is the target with weight 1/K; all other terms are channels.
+Thus the full diamond error is at most 2(1-1/K), including arbitrary reference
+inputs. Equal k_y or equal sector rank is unnecessary. Identity data recovery
+attains the lower bound; no transcript-dependent recovery improves it uniformly.
+
+Scope failures that must remain excluded:
+- A coherent premeasurement register is not a recorded classical history.
+- Interleaved encoding/recovery on data can alter the projector refinement.
+- A promise of one known state or a code subspace changes the quantifier.
+- Randomly choosing among different trees is not analyzed by taking their
+  best, worst or average K. The minimization in this round is deterministic.
+- Free terminal recovery cannot replace the completed correct query stage.
+- A zero sector is not counted; absent output labels have coordinate zero.
+
+2. The dynamic program is exact, with vector state essential
+
+For a partial assignment alpha and AT-MOST remaining depth d, store all
+coordinatewise nondominated output-count vectors. Use one globally fixed
+output-label order throughout. If f is constant y on that subcube, e_y alone
+is sufficient; further splits increase its count and consume depth. For a
+nonconstant subcube and d=0 the set is empty. Otherwise combine every free
+coordinate i with every pair of child vectors at budget d-1 by vector addition,
+then Pareto prune across all choices. The leaf counts add, while depth obeys
+1+max(child depths). Minimize max_y k_y only at the desired root boundary.
+
+Induction proves the recurrence. A dominated child p can always be replaced
+by q<=p without increasing any output count after any nonnegative sibling
+addition. Conversely every finite nonrepeated tree either stops at a constant
+subcube or has a first queried free coordinate and two child trees. Redundant
+repeat queries have one nonzero branch and can be removed. Dominance pruning
+preserves a solution no worse than every candidate; it need not preserve every
+dominated attainable vector or every tree realizing a surviving vector.
+
+Do not relabel local outputs independently: coordinates must align globally.
+Do not claim polynomial complexity. Profiles and subcube states can be large.
+This budget is worst-case number of coordinate queries, not expected queries,
+total nodes, total leaves, or coherent reversible implementation cost.
+
+A scalar K loses how counts are distributed over labels, because in general
+max_y(a_y+b_y) is not determined by max a and max b. Even keeping every vector
+tied for the smallest LOCAL max is unsound: a vector with larger local max
+can fit its sibling's label imbalance better. The explicit counterexample
+below verifies this failure for an unrestricted root problem, not only a
+forced-root toy composition.
+
+3. Independently found strict depth/disturbance tradeoff
+
+Let x=sum_i 2^i x_i, with i=0,...,4. Define Boolean f(x)=1 precisely for
+{4,6,8,10,14,17,18,19,20,22,24,25,30,31}. Equivalently the integer truth-table
+code sum_x f(x)2^x is 3277735248. This definition fixes every input exactly;
+no claimed simple closed formula is needed for a finite counterexample.
+
+No depth<=3 tree computes f. At budget 4 the optimal profile is (8,7), K=8,
+and full diamond defect is 7/4. At budget 5 a tree attains (7,7), K=7, and
+optimal defect is 12/7. The improvement is 1/28 in full diamond norm.
+There are exactly 18 correct depth<=4 nonrepeated coordinate trees in the
+unpruned census, and every one has profile (8,7). At budget 5, the only
+profile attaining K=7 is (7,7). Witness trees are saved in independent_checks.json
+and evaluated against all 32 inputs by targeted_checks.py.
+
+This does not mean extending a fixed tree by more measurements lowers its
+disturbance: such refinement increases some leaf counts. The two optima use
+different tree architectures/partitions. Allowing more depth permits a
+different, better balanced or smaller partition.
+
+4. Strict local-scalar Bellman failure
+
+For n=5 let f(x)=1 precisely for
+{0,4,5,6,7,8,10,12,14,15,20,22,23,24,26,27,28,31}; code 2647709169.
+At budget 5 the true nondominated frontier is {(7,9),(8,8)}, so optimal K=8.
+A recursive algorithm that at every subproblem retains ALL profiles tied
+for its minimum local max produces only {(7,9),(8,9)} at the root: K=9.
+It fails even with every local tie retained. The measurement errors are
+7/4 (correct) versus 16/9 (greedy), a strict 1/36 gap.
+The exact unpruned census confirms the true root optimum; it counts
+3,192,201,216 nonrepeated tree realizations compressed into 87 distinct
+(depth,k0,k1) triples. No depth<=4 tree exists for this function.
+
+Total leaves sum_y k_y is a different objective. The two true Pareto profiles
+in this example both have 16 leaves but different K (9 versus 8); therefore
+total leaf count alone does not determine disturbance or select the better
+tree. The bounded search did not find a function whose BEST minimum-total-
+leaf tree is strictly worse in K than the global minimum-K tree. Do not
+upgrade the tie ambiguity into that stronger unverified counterexample.
+
+5. Arbitrary-arity sanity checks
+
+For AND_n, D=n is necessary on the all-ones input. The n assignments with
+exactly one zero must occupy distinct zero leaves: a subcube containing two
+such assignments also contains all-ones, so cannot be monochromatic zero.
+Hence k_0>=n, k_1>=1. Sequential short-circuit evaluation attains (n,1),
+giving optimal K=n and error 2(1-1/n). OR_n exchanges labels. Extra allowed
+depth cannot improve these lower bounds. For parity_n every monochromatic
+subcube is a singleton; k_0=k_1=2^(n-1), D=n, error 2(1-2^(1-n)).
+All statements include n=1, where K=1 and defect is zero. Constants have
+depth 0, one nonzero leaf/output and zero error.
+
+6. Verification scope and independence
+
+independent_checks.py separately compares the profile DP with actual tree
+enumeration over original input subsets, with no Pareto pruning in the tree
+enumerator and with gratuitous splits at constant nodes allowed. It passed
+371 functions (all Boolean n<=3 and ternary-output n<=2), 16,818 explicitly
+enumerated trees and 1,346 depth-budget frontier comparisons.
+
+The bounded witness search scanned 75,792 Boolean functions: every n=3 and
+n=4 truth table plus 10,000 seeded random n=5 functions. It found the two
+counterexamples above. Negative search findings are not impossibility proofs.
+
+targeted_checks.py uses a third representation: original-input subsets and
+exact multiplicity tables for every (depth,k0,k1), without any Pareto or local
+scalar pruning. It counts 1,682,360,694 tree realizations for the depth tradeoff,
+compressed into 98 triples, and 3,192,201,216 for scalar failure into 87 triples.
+These counts are exact census weights, not billions of materialized trees or
+billions of independent executions. Both targeted optimum checks PASS.
+The recovery theorem is analytic; this is not a diamond-norm SDP certificate.
+
+7. Research and paper recommendation
+
+The operational interpretation is useful: an output-labelled leaf profile
+determines the best possible uniform recovery error of this recorded tree,
+and exact multiobjective tree compilation optimizes that error under depth.
+The recurrence is familiar decision-tree dynamic programming with an additive
+vector objective, and the recovery proof uses standard dephasing/refinement
+ideas. Ordinary Boolean trees give the same model, proofs and optimization.
+CM/LM notation adds no demonstrated algorithmic or physical advantage.
+
+Retain as a strong companion or potential technical core subject to targeted
+novelty checking against decision-tree/subcube-partition work and quantum
+measurement refinement/recovery literature. The strict depth tradeoff and
+scalar-pruning failure make this more concrete than a notation-only proposal,
+but do not establish historical priority or justify standalone publication
+without a sharper novel contribution or motivated application.
+
+No Git operations, external writes/messages, paid services, credential access
+or changes outside round_03/review were performed by this reviewer.
+
+8. Targeted disposition on the saved final theorem package
+
+Read round_03/THEOREM_PACKAGE.txt in full. ACCEPT its recovery theorem,
+depth-budget profile recurrence, scalar failure examples and depth tradeoff
+under the stated deterministic recorded-coordinate contract. No substantive
+mathematical correction is requested.
+
+Specifically checked the global-K twirl for unequal k_y (no divisibility
+condition is necessary), both five-bit 1-sets against independently discovered
+truth tables, the exact frontier {(8,7)} at depth4 and {(7,7)} at depth5 for
+f_*, and the full/half diamond convention and error-gap arithmetic. The
+fixed-label alignment, random-tree exclusion, terminal-recovery boundary,
+tree-versus-general-partition distinction, different-partition explanation of
+the depth tradeoff and non-novelty qualifications address the main failure
+modes raised in this review. The ordinary Boolean baseline is fairly matched.
+
+The primary-source map in the parent's draft was not independently audited
+by this reviewer; this acceptance is mathematical and computational, not a
+second literature-priority certification. The source-scope wording correctly
+avoids claiming established historical novelty.

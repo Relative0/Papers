@@ -1,0 +1,302 @@
+Exact deterministic and randomized disturbance for the all-equal predicate
+Supplementary round 07 -- 4 November 2026
+Source/text addendum. PDF/layout unverified. Not submitted.
+
+Main result
+
+For every n>=2, let f_n(x)=1 if and only if all n bits of x agree. Under the
+recorded coordinate-measurement model defined below, with maximum depth n for
+EVERY tree and arbitrary terminal recovery seeing the classical random choice
+and full transcript, the optimal full diamond errors are
+
+  epsilon_det(n)  = 2 - 1/(n-1),
+  epsilon_rand(n) = 2 - (n+2)/n^2.                         (1)
+
+Their difference is
+
+  Delta_n = (n-2)/(n^2(n-1)).                              (2)
+
+It is zero at n=2 and strictly positive for every n>2. A uniform mixture of
+only n cyclic query orders attains the randomized optimum. The proof treats
+every zero-fiber input, including those outside the adversarial support, and
+allows competing trees to use branch-dependent orders and extra refinements.
+
+This extends the exact three-bit separation from round 06 to a parameterized
+family. It does not establish historical priority, a CM/LM-specific advantage,
+or a general quantum measurement lower bound. The gap decays as 1/n^2 and both
+errors tend to the largest possible full channel distance, 2.
+
+1. Precisely the same operational contract
+
+The data space D has computational basis {|x>:x in {0,1}^n}. Set
+
+  F_1={0^n,1^n}, F_0={0,1}^n minus F_1,
+  Q_y=sum_{x in F_y}|x><x|,
+  L_n(rho)=sum_{y=0,1}|y><y|_C tensor Q_y rho Q_y.           (3)
+
+The output contract includes the label C and retained quantum data D. Inputs
+may be entangled with an untouched reference R. We use the full, unhalved
+diamond distance, so channel distances lie in [0,2].
+
+An admissible deterministic tree measures individually named computational-
+basis coordinates and uses recorded classical outcomes to choose the next
+coordinate. Outcomes leak into an inaccessible environment. The tree computes
+f_n exactly on the FULL cube before terminal recovery and has maximum depth
+at most n. No interleaved data rotations or encoding, coherent address access,
+coherent coin, input copies, postselection or erasure of the leaked record is
+available. Redundant queries can be removed. Each normalized leaf is a
+monochromatic subcube, with projector R_th and output g_t(h).
+
+For a finite classical coin independent of the input, with weights w_t,
+
+  E_w(rho)=sum_{t,h}w_t|t,h><t,h| tensor R_th rho R_th.      (4)
+
+Recovery is any CPTP map from the accessible (t,h) register and data to C
+tensor D. It may use fresh input-independent ancillas, change the label, and
+depend arbitrarily on the coin and transcript. It cannot access the leaked
+environment, the reference, or an original input copy. The target (3) does not
+require the final output to retain the coin. The same recovery class and the
+same maximum-depth budget apply to every deterministic and randomized competitor.
+
+The errors in (1) minimize ||R o E_w-L_n||_diamond over this recovery class,
+and respectively over one admissible tree or over all finite mixtures. Thus
+we optimize state disturbance after exact computation, not classical error or
+expected query count. Any correct tree already needs depth n on 0^n and 1^n.
+
+CM truth tensors or classically valued LMs in a declared commuting frame can
+specify f_n. An ordinary truth table or Boolean expression specifies exactly
+the same target and implementation problem. Nothing in the proof uses a
+representation-specific quantum resource.
+
+2. Imported recovery theorem and certificate
+
+The ONLY imported operational result is round_06/THEOREM_NOTE.txt, Theorem 1,
+under precisely the contract above. For a fixed mixture define, on each fiber,
+
+  C_y(i,j)=sum_t w_t 1{i and j lie in the same leaf of t},
+  nu(C_y)=min_{q>=0, 1^Tq=1} q^T C_y q.
+
+That theorem proves, including reference-assisted inputs and full flag access,
+
+  inf_R ||R o E_w-L_n||_diamond = 2(1-min_y nu(C_y)).        (5)
+
+Leaving the data unchanged, reporting the correct label and forgetting the
+extra flag at the end attains the optimum. Its proof bounds every competing
+recovery, so the availability of (t,h) is not silently discarded in (5).
+Round 06 acknowledges direct overlap with the unreviewed LUNEI source's
+nonnegative-Schur and flagged-error theorems; no new recovery theorem is claimed.
+
+Each C_y is PSD: the collision matrix of one tree is a sum of outer products
+of its leaf indicators, and mixtures preserve positivity. For one tree, q^TC_yq
+is the sum of squared masses on its k_y nonempty y-leaves, hence nu=1/k_y.
+Its recovery-optimal error is therefore 2(1-1/K), K=max_y k_y.
+
+We will also use the following elementary convex certificate. If C is PSD,
+q is a probability vector, q^TCq=lambda and Cq>=lambda 1 coordinatewise, then
+q minimizes the simplex quadratic. For any other probability vector r,
+
+  r^TCr-lambda=(r-q)^TC(r-q)+2(r-q)^TCq >=0.                (6)
+
+The second term is nonnegative because r^TCq>=lambda and q^TCq=lambda.
+This is the simplex KKT condition, with its sufficiency proved here.
+
+3. Structure of every exact tree and the deterministic optimum
+
+Prune a tree as soon as its observed outcomes contain both 0 and 1. The label
+is then necessarily 0 and further queries are unnecessary for correctness.
+If all observed outcomes equal b and fewer than n coordinates are known, the
+compatible inputs include b^n (label 1) and an input with an unqueried coordinate
+equal to 1-b (label 0). Therefore no correct tree can stop there.
+
+After deleting repeated queries, the pruned tree consequently has precisely
+two continuation chains: the all-zero path and the all-one path, sharing their
+first query. The subsequent query orders may differ arbitrarily between these
+two branches. Write their orders as a^b_1,...,a^b_n for b=0,1, with
+a^0_1=a^1_1. Both are permutations of all coordinates.
+
+For each b and j=2,...,n, there is one zero leaf
+
+  x_{a^b_1}=...=x_{a^b_{j-1}}=b,
+  x_{a^b_j}=1-b,                                          (7)
+
+and the remaining coordinates are free. There are exactly 2(n-1) such leaves,
+plus the two singleton 1-leaves b^n. Every leaf in (7) is nonempty. Thus every
+pruned correct tree has (k_0,k_1)=(2(n-1),2), including n=2.
+
+Refining a leaf never reduces the number of leaves of that output. More
+generally, pruning increases each collision entry: inputs previously sharing
+a leaf still share one after pruning, and some newly coarsened pairs may
+also do so. For nonnegative q,
+
+  q^T C_y(original)q <= q^T C_y(pruned)q.                  (8)
+
+Thus the pruned shape supplies a deterministic attaining construction and a
+lower bound for all other trees. The specialization of (5) yields
+
+  epsilon_det(n)=2(1-1/[2(n-1)])=2-1/(n-1).               (9)
+
+This also explains why branch-dependent query orders cannot improve the
+deterministic value. No assumption of one global fixed order was made.
+
+4. A universal adversary for every randomized competitor, n>=3
+
+Let e_i denote the string with a single 1 at coordinate i and let bar(e_i)
+be its bitwise complement. For n>=3 the set
+
+  S={e_i,bar(e_i): i=0,...,n-1}                            (10)
+
+has exactly 2n distinct members, all in F_0. Let q assign 1/(2n) to each of
+them and zero to every other input. This SAME q is used against every tree
+and every mixture; it is not chosen after the coin is observed.
+
+Consider (7) for any pruned tree. Its j=2, b=0 leaf contains exactly e_{a^0_2}
+and bar(e_{a^0_1}) from S; its j=2, b=1 leaf contains exactly e_{a^1_1} and
+bar(e_{a^1_2}). They each have q-mass 1/n. Every leaf with j>=3 has exactly
+one member of S: e_{a^0_j} on the zero chain or bar(e_{a^1_j}) on the one
+chain. It therefore has q-mass 1/(2n). These counts do not depend on the
+branch-dependent orders.
+
+There are two early leaves and 2(n-2) later leaves. Hence for every pruned t,
+
+  q^T C_t0 q = 2(1/n)^2 + 2(n-2)(1/(2n))^2
+             = (n+2)/(2n^2) =: lambda_n.                 (11)
+
+For an unpruned tree, (8) gives energy at most lambda_n. Equivalently, splitting
+a nonnegative leaf mass replaces its square by a sum of squares no larger
+than the original. Averaging over ANY admissible mixture gives
+
+  nu(C_0(w)) <= q^T C_0(w)q <= lambda_n.                   (12)
+
+By (5), every mixture and every allowed terminal recovery has full error at
+least 2(1-lambda_n). This is a universal recovery lower bound, not a comparison
+with a chosen deterministic baseline.
+
+5. Attainment using only n cyclic orders
+
+Fix the coordinate cycle 0,1,...,n-1,0. For each r in {0,...,n-1}, define T_r:
+
+  Query r, r+1, ..., r+n-1, with coordinates read modulo n.
+  Stop and output 0 on the first outcome differing from the first outcome.
+  If all n outcomes agree, output 1.
+
+Choose r with probability 1/n independently of the quantum input. Every tree
+is exact on the full cube and has maximum depth n. There are n specified
+policies, not a distribution whose implementation requires listing all n!
+orders. One tree has 2n leaves; the mixture can be written as 2n^2 leaf records.
+The rule above is a shorter complete description of those explicit trees.
+
+For a nonconstant x define its number of changes around the cycle by
+
+  d_cyc(x)=sum_{r=0}^{n-1} 1{x_r != x_{r+1 mod n}}.         (13)
+
+Since the cycle returns to its starting bit, d_cyc is even. Since x is
+nonconstant, d_cyc>=2. Every e_i and bar(e_i) has d_cyc=2.
+
+Now compute the entire vector C_0 q, not merely its coordinates on S. For
+tree T_r and a fixed nonconstant x, the collision sum against q equals the
+q-mass of the leaf reached by x. If x_r!=x_{r+1}, the first mismatch is at
+query 2 and this mass is 1/n. Otherwise its eventual mismatch is at query
+3 or later and its mass is 1/(2n), by the counts established in Section 4.
+Therefore, for EVERY x in F_0,
+
+  (C_0 q)(x) = [2 d_cyc(x) + n-d_cyc(x)]/(2n^2)
+             = [n+d_cyc(x)]/(2n^2)
+             >= [n+2]/(2n^2)=lambda_n.                   (14)
+
+Equality holds on S, so q^TC_0q=lambda_n. PSD and (6) prove
+nu(C_0)=lambda_n. This certifies all off-support inputs as well; symmetry alone
+would not prove it. Equality in (14) also occurs for off-support strings with
+one cyclic interval of 1s. No uniqueness of the minimizing q is claimed.
+
+The two 1-inputs are singleton leaves of every exact tree, so C_1=I_2 and
+nu(C_1)=1/2. Since lambda_n<=1/2 for n>=2, the zero fiber is the limiting one
+for n>2. Thus the cyclic mixture has error 2(1-lambda_n), matching (12):
+
+  epsilon_rand(n)=2-(n+2)/n^2,  n>=3.                     (15)
+
+This establishes global optimality among all admissible mixtures, including
+ones using more trees, nonuniform weights, or branch-dependent orders.
+
+Explicit finite-SDP certificate. In round 06's mixture SDP, use w_r=1/n,
+gamma=lambda_n, b_0=lambda_n and a_0(x) given by (14). Set b_1=1/2 and
+a_1=(1/2,1/2)^T. With q_0=q and q_1=(1/2,1/2)^T, for each fiber
+
+  [ C_y  a_y ] = [ I     ] C_y [ I  q_y ],
+  [ a_y^T b_y ]   [ q_y^T ]                               (16)
+
+so the block is PSD. The vector inequalities follow from (14). The universal
+witness (12) proves no feasible mixture can have gamma>lambda_n. This gives
+matching exact certificates without a numerical SDP or an exponential matrix
+printout. PSD of C_y follows directly from the leaf-indicator Gram factors.
+
+6. The endpoint n=2, without duplicate support counting
+
+Here {e_i,bar(e_i)} contains only TWO distinct strings, 01 and 10; the two
+Hamming-weight layers coincide. We do not assign four distinct atoms of mass
+1/4. Assign q(01)=q(10)=1/2.
+
+Every correct coordinate tree must query both bits on every input. Each of
+the four assignments is a singleton leaf. Consequently C_0=C_1=I_2 for every
+tree and every mixture, nu(C_0)=nu(C_1)=1/2 and both optimal errors equal 1.
+The two cyclic query orders with weights 1/2 attain this value; one of them
+already suffices. Formulas (1)-(2) give precisely these values.
+
+The implementation's directed cycle-change count is 2 on either zero input
+at n=2. It happens to satisfy the expression in (14), but the general
+2n-distinct-support argument in Section 4 is not used at this endpoint.
+
+7. Consequences, certificates and limits
+
+Representative exact values are:
+
+  n    deterministic       randomized         gap
+  2          1                  1              0
+  3         3/2                13/9            1/18
+  4         5/3                 13/8           1/24
+  5         7/4                43/25           3/100
+  6         9/5                16/9            1/45
+
+The gap can be written as
+
+  Delta_n=(1/n^2)(1-1/(n-1)) ~ 1/n^2.                     (17)
+
+It persists at every n>2 but vanishes asymptotically. Both optimal full errors
+approach 2. Therefore this is an exact family separation for the declared
+architecture, not evidence that the architecture approximately preserves the
+desired state well on large inputs. Randomization changes which coherences
+are lost on different runs; it does not undo the environmental record in a
+realized run. Arbitrary terminal recovery is already accounted for in (5).
+
+Reproducible checks are separate from the all-n proof. verify_family.py uses
+only standard-library integer/Fraction arithmetic. It evaluates every input
+for the n cyclic trees at n=2,...,12, and checks Cq on the entire zero fiber.
+It also enumerates all normalized exact trees by a compressed subcube dynamic
+program at n=2,3,4, including refinements after a mismatch; it does not store
+a factorial list of policies. family_results.json contains exact values,
+weights, orders, support, cut counts, KKT rows grouped by cut count and the
+enumeration profiles. CYCLIC_TREES_N4.json expands the four trees explicitly.
+
+The independent reviewer used a separate function-blind enumeration of small
+tree shapes and separate rational cyclic checks. Its derivation, executable
+evidence and final reviewed-note hash are under review/. Finite checks and
+independent AI review do not constitute formal verification or human peer review.
+
+8. Source positioning and next step
+
+See SOURCE_COMPARISON.txt for actual sections consulted and scope differences.
+The recovery reduction is inherited from round 06 with explicit unreviewed-
+source overlap. Convex optimality certificates and group averaging are standard
+ingredients. Counting changes on a binary cycle is elementary and proved here.
+The particular two-layer adversary, n-tree construction and matching all-n
+evaluation are derived and checked in this investigation; historical novelty
+remains unresolved. We do not claim that the generic use of random measurement
+schedules, decision structures, symmetry, or semidefinite programming is new.
+
+The correct next phase is to integrate the family theorem and source comparison
+into a revised technical companion and audit that integrated source. This
+should replace the old open randomization boundary and subsume the standalone
+three-bit example, while preserving the full access contract and source overlap.
+It should not launch another family expansion. Continue in this chat because
+the theorem, certificates and review decisions are active shared context.
+No third supplementary iteration is started here; wait for its tailored scope.
+No compiler retry, fallback or PDF/layout claim is made.

@@ -1,0 +1,324 @@
+NONLINEAR RECORDED MEASUREMENTS: RECOVERY AND DEPTH-CONSTRAINED COMPILATION
+Autonomous round 3 of 5 -- 4 November 2026
+Internal theorem/proof/counterexample package; no historical priority claim.
+
+Main outcome
+
+For a fixed correct deterministic coordinate decision tree T computing any
+finite-output function f, let k_y(T) count its nonempty leaves with output y.
+Write K(T)=max_y k_y(T). Even with full access to the retained transcript and
+data, arbitrary terminal CPTP recovery has optimal FULL diamond defect
+  inf_R ||R o E_T - L_f||_diamond = 2(1-1/K(T)).               (1)
+Leaf dimensions and unequal numbers of leaves across outputs do not change
+this result. Optimizing (1) under a worst-case query budget is therefore an
+exact output-wise leaf-count optimization. A Pareto-vector recurrence solves
+it. Retaining only scalar subtree disturbance is generally incorrect.
+
+A five-bit example has minimum depth 4 and optimal K=8 at that budget, but
+K=7 when depth 5 is allowed. Thus an additional allowed query can REDUCE the
+optimal irreversible disturbance by enabling a different tree, even though
+refining any one fixed tree cannot reduce disturbance. An independent exact
+tree census certifies this example. No CM/LM advantage over ordinary trees
+is established; the result gives a quantum operational meaning to a familiar
+combinatorial optimization problem.
+
+1. Fixed physical contract and notation
+
+Let f:{0,1}^n -> Y, with finite fixed alphabet Y. Labels not attained by f
+are permitted and have zero counts. H has basis |x>, optionally with an
+untouched spectator factor. An unknown input can be entangled with any
+untouched reference. Define
+  Q_y=sum_(f(x)=y)|x><x|,
+  L_f(rho)=sum_y |y><y|_C tensor Q_y rho Q_y.
+Both the classical output and the retained quantum data are prescribed.
+
+The ONLY queries during the recorded stage are individually named coordinate
+Z measurements. The result is actually recorded, with a copy in an inaccessible
+environment. Each costs one query. The next coordinate or stopping decision
+is a deterministic function of the classical history. No interleaved data
+rotations, encodings, parity queries, coherent address register, extra copy
+of the unknown input or direct f-measurement oracle is supplied. There is no
+postselection. The finite tree must compute f correctly before recovery.
+The truth table or CM/LM description of f is compile-time specification;
+reading that table is not querying the unknown input.
+
+Workspace processing depending only on the transcript supplies no additional
+input information; the most informative accessible recorded output is
+  E_T(rho)=sum_h |h><h|_Hrec tensor R_h rho R_h,              (2)
+where R_h projects onto the nonempty history subcube S_h. Any work-only
+processing of (2) can be absorbed into recovery. Deterministic repeated
+coordinate queries can be deleted without changing sectors or increasing
+depth. We therefore use read-once ALONG EACH PATH, not globally read-once
+trees: separate branches may query the same coordinate.
+
+Correctness says S_h is monochromatic, with leaf label g(h)=f(S_h).
+The nonzero R_h are mutually orthogonal and sum to I, and
+Q_y=sum_(g(h)=y)R_h. Subcube ranks 2^(number of unqueried coordinates)
+can differ. Recovery is any CPTP map Hrec tensor H -> C tensor H, with fresh
+input-independent ancillas and arbitrary data operations AFTER (2). It can
+even change the label. It has no access to the environmental copy, reference
+or an original input copy. This strong recovery grant is used only to prove
+a lower bound; the attaining recovery merely relabels h as y and discards h.
+
+This round optimizes deterministic trees. Random mixtures of trees are not
+included: different trees can have different worst-case witnesses, so no
+max-over-trees formula or deterministic optimality for randomized protocols
+is inferred. Coherent premeasurement with reversible erasure is also outside
+the recorded model. These exclusions are essential, not cosmetic.
+
+2. Recovery theorem with unequal sectors
+
+Theorem 1. Equation (1) holds. In fact it holds for ANY orthogonal fine PVM
+{R_h} and coarse output labeling, not only subcube projectors, when (2) is
+the recorded stage on the same retained quantum carrier.
+
+Lower bound. Pick y with k_y=K. Choose one unit vector e_l from each of its
+K nonzero sectors, l=0,...,K-1. Orthogonality of sectors makes these vectors
+orthonormal, regardless of sector dimensions. Let omega=exp(2*pi*i/K) and
+  psi_j=K^(-1/2) sum_l omega^(j*l)e_l,  j=0,...,K-1.
+These K vectors are orthonormal. Every input |psi_j><psi_j| has exactly the
+same full accessible output in (2):
+  tau=(1/K) sum_l |h_l><h_l| tensor |e_l><e_l|.
+Consequently every fixed recovery gives one common state sigma=R(tau).
+The ideal outputs are P_j=|y><y| tensor |psi_j><psi_j|, orthogonal rank-one
+projectors with sum P_j<=I. Hence some j has tr(P_j sigma)<=1/K, while
+tr(P_j P_j)=1. The two-outcome measurement {P_j,I-P_j} shows
+  (1/2)||sigma-P_j||_1 >= 1-1/K.
+This lower bound holds for every recovery. It already uses inputs without a
+reference, and so also lower-bounds the diamond norm. Work registers and
+knowledge of h cannot restore the missing phase information.
+
+Upper bound. Choose recovery R_0 that outputs g(h), retaining data:
+  F_T(rho)=sum_y |y><y| tensor sum_(g(h)=y)R_h rho R_h.
+Index the k_y fine sectors within each y by j(h)=0,...,k_y-1. Use the SAME
+Kth root omega for every output, and set W=sum_h omega^(j(h)) R_h. W is
+unitary, even when ranks and k_y differ. For t=0,...,K-1,
+  F_T=(1/K) sum_t (id_C tensor Ad(W^t)) o L_f.             (3)
+To verify (3), L_f has already killed cross-output terms. A within-output
+matrix block R_h rho R_l gets multiplier K^(-1)sum_t omega^(t(j(h)-j(l))),
+which is one for h=l and zero otherwise: distinct indices within one output
+differ by an integer of magnitude less than K. No divisibility of k_y into
+K is required. The t=0 term is L_f; each other channel differs from L_f by
+diamond norm at most 2. The triangle inequality gives 2(K-1)/K, with every
+reference included. Together with the lower bound this proves (1).
+
+Consequences. Identity on data plus relabeling is minimax optimal: recovery
+cannot improve its worst-case error. Exact implementation is possible iff
+each nonempty output has one leaf. Otherwise full diamond defect is at least
+1 (half-diamond distance at least 1/2). These are all-input guarantees, not
+claims about particular known states, diagonal inputs or promised codes.
+Refining a fixed history partition can only increase the relevant k_y and K.
+For Boolean f, zero defect is possible exactly for constants and literals
+x_i or not x_i: a normalized full binary tree with at most two leaves either
+stops or queries one coordinate. Arbitrary multioutput maps can have more
+distinct-label leaves while maintaining K=1.
+
+3. Exact optimization under a depth budget
+
+Let alpha in {0,1,*}^n specify a nonempty input subcube; its free coordinates
+are the available queries. The remaining query budget d bounds worst-case
+additional path length. Profile vectors p are indexed by the ORIGINAL fixed
+alphabet Y; never renumber outputs independently in the two children.
+Let P(alpha,d) be the coordinatewise nondominated profiles of all correct
+trees on this subcube with depth at most d. Nondominated means no DIFFERENT
+feasible vector is <=p in every coordinate. All coordinates are nonnegative
+integers; p_y is a count of nonempty leaves, not rank or probability mass.
+
+Theorem 2. The following recurrence gives exactly P(alpha,d):
+  if f|alpha is constant y: P(alpha,d)={e_y};
+  if f|alpha is nonconstant and d=0: P(alpha,0)=empty;
+  otherwise:
+    P(alpha,d)=ND union_(i free in alpha)
+       {a+b: a in P(alpha[i=0],d-1), b in P(alpha[i=1],d-1)}.    (4)
+An empty child set contributes no candidates. Record a root coordinate and
+two child backpointers for each retained vector to reconstruct a tree.
+
+Proof. At a constant subcube, stopping produces e_y; every gratuitous query
+creates further y-leaves and is dominated. Every nonconstant correct tree
+must query a free coordinate i, after removing repeated queries. Its children
+each obey budget d-1, and its leaf profile is exactly their vector sum.
+Conversely every such pair of children yields a feasible parent. If a child
+profile a is dominated by a', replacement by its feasible witness preserves
+the depth bound, and a'+b<=a+b. Thus dominated child profiles cannot be needed
+for any nondominated parent. Induction proves both attainability and coverage
+of the nondominated feasible profiles. This proves (4) without assuming that
+the scalar max objective itself satisfies a Bellman optimality principle.
+
+At the unrestricted root, define
+  K_d(f)=min_(p in P(*^n,d)) max_y p_y.
+If the set is empty the budget is infeasible; do NOT assign it a channel
+error of 2. For feasible d the exact optimal recovery defect is
+  Delta_d(f)=2(1-1/K_d(f)).                                 (5)
+This follows from Theorem 1 and minimization over the finite normalized tree
+family. K_d is nonincreasing as d increases. D(f), the minimum correct query
+depth, is the first d with a nonempty profile set, not the d minimizing K.
+
+One may instead store nondominated pairs (d,p), combining children as
+(1+max(d0,d1),p0+p1), with stopping pair (0,e_y). Dominance includes depth
+AND all profile coordinates. This gives a joint depth/profile Pareto set.
+For a separate total-leaf cap B, retain only sum_y p_y<=B; each internal
+node of a normalized binary tree costs one, so node count is sum_y p_y-1.
+These are compile-time program-size constraints, distinct from worst-case
+executed queries. A different additive cost model needs its own state/cost
+coordinates; no such cost is silently equated to depth here.
+
+Complexity. There are 3^n subcubes and at most n+1 relevant depth budgets.
+Each merge forms Cartesian products of child frontiers. Profile coordinates
+are bounded by 2^n, but frontiers can be large. This is an exact exponential
+method, not a polynomial algorithm for succinct formulas or a quantum speedup.
+The supplied implementation takes the truth table as input and uses ordinary
+classical memoization. It does not price access to a CM table as a free oracle.
+
+4. Why a scalar Bellman state fails
+
+At a node, K_parent=max_y(a_y+b_y). Neither max(a)+max(b) nor
+max(max(a),max(b)) computes this generally. More seriously, the profile with
+smallest local max can be the wrong one to keep for a parent context.
+
+Explicit compositional example. With bit-coordinate i the ith least
+significant bit of x, take the four-bit Boolean function g whose 1-set is
+{0,1,2,3,7,8}. Its depth-4 Pareto set is {(4,4),(5,3)}. A local scalar rule
+keeps only (4,4), with K=4 rather than 5. If the sibling is OR_4, with profile
+(1,4), the parent profiles are respectively (5,8) and (6,7): the locally
+worse child gives strictly better parent K, 7 instead of 8. These are actual
+trees of a selector function with fixed selector root, not invented vectors.
+Both child alternatives have eight leaves, so total leaves alone also loses
+information. This compositional example does not assert unrestricted optimality
+of the selector root.
+
+Whole-root failure, verified independently. Let h on five bits have 1-set
+{0,4,5,6,7,8,10,12,14,15,20,22,23,24,26,27,28,31}.
+Its minimum depth is 5 and its correct depth-5 frontier is
+  {(7,9),(8,8)}.
+A recursive algorithm that retains ALL locally minimum-max profiles at every
+subproblem, considers ALL root coordinates, and combines only those retained
+profiles instead returns {(7,9),(8,9)}. Its best K is 9, missing K=8.
+Keeping all scalar ties does not fix this failure. Witness trees and the exact
+recursion appear in verification_results.json and verify_profiles.py.
+
+Minimum total leaves is 16 for h. Both (7,9) and (8,8) attain it, but their
+diamond defects are respectively 16/9 and 7/4. Thus even a globally
+leaf-minimal depth-minimal tree can be suboptimal for disturbance. We do not
+claim a strict incompatibility of the two minimum objectives: here one tree
+attains both. No such strict incompatibility was found in the bounded search.
+
+5. A genuine depth-versus-disturbance tradeoff
+
+Define f_* on five bits, with x=sum_i 2^i x_i, by 1-set
+  {4,6,8,10,14,17,18,19,20,22,24,25,30,31}.
+The remaining inputs report zero. Exact recurrence and an independently
+implemented unpruned census certify:
+
+  query budget       feasible Pareto profile     K      full diamond defect
+  0,1,2,3            none                       --     infeasible
+  4                  (8,7)                      8      7/4
+  5                  (7,7)                      7      12/7
+
+Allowing a fifth query decreases the optimal full norm defect by 1/28.
+Both attaining trees have been evaluated on every one of the 32 assignments.
+Their exact descriptions and root-by-root frontiers are saved in the machine
+results. The independent census counts 1,682,360,694 correct normalized tree
+realizations, including gratuitous constant-subcube refinements, by aggregate
+(depth,k0,k1). Only 18 have depth at most 4; none has depth at most 3. Counts
+are obtained by exact integer multiplicity convolution, not by materializing
+billions of tree objects. The recurrence proof makes this a finite exhaustive
+certificate; it is not merely a random search observation.
+
+The depth-5 tree is a REORGANIZATION, not an extra query appended to the
+depth-4 tree. This resolves the apparent conflict with refinement monotonicity.
+Depth4 here uses 15 leaves, while depth5 uses 14; those facts do not equate
+leaves to query depth or to reversible coherent implementation cost.
+All 65,536 four-bit Boolean functions were checked without finding this
+strict minimum-depth versus minimum-K tradeoff. That bounded negative result
+does not imply a theorem for arbitrary arity.
+
+6. Arbitrary-arity nonlinear and linear test families
+
+For AND_n, n>=1, every correct coordinate tree has depth at least n: the
+all-one input cannot stop while a coordinate remains unknown. There must be
+at least n zero-leaves. To prove this, use the n assignments with exactly
+one zero. If one subcube contains two of them, its fixed coordinates are
+all compatible with the all-one input, so that subcube is not monochromatic
+zero. Therefore those assignments require distinct zero-leaves. There is
+at least one one-leaf. Short-circuit evaluation attains profile (n,1),
+depth n and n+1 total leaves, giving optimal K=n and defect 2(1-1/n).
+The zero-leaf ranks in this construction vary, which directly tests the
+rank-independence of Theorem 1. AND_1 is the exact literal boundary.
+
+For OR_n, bit/output complementation gives profile (1,n), depth n,
+K=n and the same optimal defect. These predicates are nonlinear for n>=2.
+
+For PARITY_n, every monochromatic subcube is a singleton: a free coordinate
+could flip parity. Hence every leaf has depth n; every correct normalized
+tree has profile (2^(n-1),2^(n-1)), and optimal defect
+2(1-2^(1-n)). This agrees with the linear-syndrome special case in round 2.
+AND, OR and parity therefore have the SAME minimum query depth but can have
+very different best disturbance. For AND_n with n>=3, full coordinate
+measurement has profile (2^n-1,1), worse than short-circuit (n,1), despite
+the same worst-case depth n. For n=2, short-circuit K=2 already improves on
+full-measurement K=3; the same comparison is valid there as well.
+
+No coherent query complexity is inferred from these leaf profiles. A coherent
+compute/measure/uncompute construction can implement L_f exactly but must
+price its query couplings, synthesis gates, ancillas and garbage cleanup.
+Changing the oracle or coherently selecting an address changes that problem.
+
+7. Relation to subcube partitions, CMs/LMs, and prior art
+
+A tree induces a partition into monochromatic subcubes, but not every such
+partition can be realized by a coordinate tree without refinement. Optimizing
+over arbitrary subcube partitions of codimension at most d is a relaxation
+of (4), not an alternative implementation at the same query price. One may
+define its minimum maximum output-wise part count; this is a lower bound
+on K_d, whenever the tree budget is feasible. A direct projective measurement
+of the chosen partition is not available as a free query in this model.
+Standard subcube partition complexity minimizes largest codimension, not
+our largest count of parts under one output. Standard tree size minimizes
+total leaves; neither is the same objective.
+
+CM/LM interpretation: at a fixed classical valuation and declared commuting
+frame, a truth tensor or LM specifies f and therefore Q_y. Theorem 1 diagnoses
+extra disturbance of an implementation tree; (4) compiles a table into an
+optimal recorded tree under its query budget. Passive simultaneous frame
+transport preserves all formulas. An active basis change must be physically
+implemented and priced. Replacing CM/LM notation by an ordinary truth table
+or Boolean circuit leaves every theorem, baseline and algorithm unchanged.
+
+Primary-source comparison (full source/inspection log in SOURCES.txt):
+Lueders' original refined-versus-degenerate distinction and Yao et al.'s
+pinching representations predate the quantum mechanism used here. The
+recovery proof adds a minimax argument to that framework, not a new collapse
+law. Kothari, Racicot-Desloges and Santha distinguish coordinate trees from
+general subcube partitions. Van der Linden, de Weerdt and Demirovic explicitly
+develop Pareto merging and order-preserving objectives for optimal trees;
+our recurrence is a specialization of familiar machinery, not a new general
+dynamic-programming principle. The connection of output-wise leaf counts to
+recovery-optimal instrument error is the specific operational contribution
+developed here. A targeted search did not establish historical priority for
+the combined formulation; absence of a retrieved match is not evidence of
+novelty. No standalone publication claim is warranted from that search.
+
+8. Verification, review, and recommendation
+
+General theorems are proved above. Main exact integer verifier compares (4)
+against function-independent explicitly generated coordinate-tree shapes for
+every Boolean function through n=3 and every ternary-output function through
+n=2: 371 functions, 1,346 budget/frontier comparisons, 63,368 shape/function
+pairs including invalid and gratuitously refined candidates. It also searches
+all 65,536 four-bit Boolean functions, confirms the two five-bit examples,
+evaluates witnesses, tests AND/OR/parity through n=8, and checks unequal-sector
+phase-twirl identities. It uses the Python standard library only.
+
+The independently authored reviewer checker enumerates actual correct small
+trees using original-input subsets; its targeted census keeps ALL profile
+counts, with no Pareto pruning. See review/ for its counts, proof critique,
+and final acceptance. Finite checks corroborate the constructions and exact
+counterexamples; they do not replace the all-input/reference channel proof.
+
+Recommendation: retain this as the technical core of a measurement/compilation
+companion draft. It now has a general recovery theorem, an exact operational
+optimization problem, proofs, arbitrary-arity examples and certified failures
+of plausible simpler objectives. Further paper positioning requires human
+assessment of novelty and physical motivation, not more repetitions of the
+same bounded enumeration. No manuscripts or preceding rounds were modified.
+Round 3 ends here; await the tailored round-4 instruction.

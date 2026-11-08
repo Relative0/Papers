@@ -1,0 +1,173 @@
+Independent skeptical review: adaptive fixed-library acquisition
+Autonomous round 2 | 4 November 2026
+Reviewer: separate AI subagent, not a human referee or formal proof assistant.
+
+VERDICT
+
+The finite decision-tree recurrences, paid-address separation and installation
+cost equivalence pass review under their explicit assumptions. These are known
+decision-tree mechanisms or elementary derivations, not a new CM/LM-specific
+result. The useful product is a precise acquisition contract distinguishing
+objectives and handling zero-probability feasible states correctly.
+
+1. RECURRENCES AND EXACTNESS
+
+For feasible belief B and remaining sensors U, stop at zero cost exactly when
+F is constant on B (empty B represents an unreachable history). Otherwise a
+test j produces the nonempty outcome beliefs B_v. Worst-case residual cost is
+min_j [c_j+max_v W(B_v,U\{j})]. Tests must be eligible under the declared
+availability model. No available successful test means infinity.
+
+For a rational prior p, use UNNORMALIZED expected residual cost
+  E(B,U)=min_j [p(B)c_j + sum_v E(B_v,U\{j})].
+Here only tests whose every feasible outcome admits an exact continuation are
+eligible. Equivalently, infeasible nonempty branches have infinite E even when
+p(B_v)=0. Every feasible zero-mass branch has cost contribution zero but still
+requires a correct policy. This avoids division by zero and the unsound
+convention 0*infinity=0. At the root p(Omega)=1, E is the ordinary expectation.
+
+Proof is induction on |U|: every exact nonterminal tree starts with an eligible
+test; its subtrees solve the indicated residual problems, and their policies
+can be chosen independently across outcomes. Taking the optimum over first
+tests proves the recurrence. |U| strictly decreases, so zero-cost tests cannot
+cause cycles. Sensor repetition is excluded; in the unrestricted deterministic
+model it supplies no information. A protocol demanding repeated actions would
+need a different finite control model.
+
+Worst and expected optima can belong to different policies. Returning their
+two values does not assert that one policy attains both.
+
+2. FAIR SEPARATION FAMILY
+
+Prefer the PAID-address multiplexer. Let k=2^b, states consist of b address
+bits a and k independent data bits d_i. Required output is d_address(a).
+Every address bit and data bit is an available unit-cost sensor; no output
+query sensor is provided. Alpha is constant.
+
+Nonadaptive optimum is exactly k+b. Omitting any data bit fails at its address.
+Omitting any address bit fails on two addresses differing only in that bit,
+with unequal data in those positions and the same values for all other bits.
+Thus every sensor is essential to a globally fixed subset.
+
+Adaptive worst-case optimum is b+1. Read the address then only its selected
+data bit for the upper bound. For the lower bound, the unique real multilinear
+polynomial for this Boolean function is
+  sum_i d_i product_j [a_j if bit_j(i)=1 else (1-a_j)].
+For each i the degree-(b+1) monomial d_i product_j a_j has coefficient +1 or
+-1 and cannot cancel against terms using a different data variable. A depth-D
+decision tree has real polynomial degree at most D, by its leaf path-indicator
+expansion. Hence D>=b+1. This is the standard degree argument, not new.
+
+Under the uniform rational prior, expected adaptive optimum is at most b+1,
+sufficient for an unbounded ratio against the fixed-subset cost k+b. Independent
+calculation gives exact expected costs1,2,3 for b=0,1,2. These finite results do
+NOT establish an all-b theorem that the expected optimum equals b+1. Keeping
+only the upper bound in the general claim is correct.
+
+The initially proposed FREE-alpha address variant needs care: it separates k
+from1 only if the fixed nonadaptive subset must be committed before seeing
+alpha. A baseline allowed to condition its sensor choice on an already observed
+address also costs1. The paid-address family avoids this fairness ambiguity.
+
+3. INSTALLATION IS NOT PATH ACQUISITION
+
+With always-available tests, the minimum cost of the UNION of sensors used by
+an exact decision tree equals the static sufficient-subset optimum (using the
+same per-sensor installation weights). If two states agree on every sensor in
+the union, they follow the same branches and reach the same output, so that
+union must be sufficient. Conversely any sufficient installed subset can be
+tested in a fixed order to yield an exact policy. This proof does not identify
+installed cost with expected or worst path cost.
+
+For the paid-address family all k+b sensors must be installed to serve every
+feasible state, even though at most b+1 are acquired on any run. The equality
+above assumes no extra availability/protocol constraints; it is not automatically
+valid after introducing such constraints.
+
+4. AVAILABILITY BOUNDARY AND RECENT PRIOR ART
+
+The proposed outcome gate is a correct counterexample to static-cover
+sufficiency. Let target be t in states (g,t), and permit test t only after an
+actual observation g=1. The full static library {g,t} distinguishes all states.
+Nevertheless after g=0 both target values remain possible and t is unavailable,
+so no policy is exact on the whole feasible domain. Assigning zero prior mass
+to those g=0 states does not repair total exactness.
+
+Constant-result tests cannot simply be pruned. If every feasible state has g=1
+but t requires that g has actually been tested, the g test changes eligibility
+without shrinking B. Therefore belief B alone is an insufficient DP state.
+
+Main code stores which tests have been performed and their observed values.
+That suffices for the chosen gate. It does NOT retain chronological order;
+arbitrary order-sensitive history constraints require the ordered history or
+a sufficient finite protocol-automaton state. This distinction was sent to the
+parent so the note does not overclaim a generic history implementation.
+
+Verified the user-supplied source: Szyfelbein and Dereniowski, Precedence-
+Constrained Decision Trees and Coverings, arXiv:2602.21312v4,12July2026.
+Its introduction defines a FIXED PARTIAL ORDER of tests: all predecessors
+must previously have been performed. The outcome-dependent g=1 gate is not
+merely that partial-order constraint. The paper's approximation/hardness results
+must not be attributed to the stronger outcome-gated model without a reduction.
+https://arxiv.org/pdf/2602.21312
+Inspected abstract and introduction, including the model at PDF pages1-2.
+
+Additional primary author sources located:
+Buhrman and de Wolf, Complexity Measures and Decision Tree Complexity: A Survey
+(degree lower bounds and decision-tree models):
+https://homepages.cwi.nl/~rdewolf/publ/qc/dectree.pdf
+Beals et al., Quantum Lower Bounds by Polynomials (classical polynomial method
+as background; the explicit classical leaf-polynomial proof above is enough):
+https://homepages.cwi.nl/~rdewolf/publ/qc/polynomials.pdf
+No quantum result is needed or claimed for this task.
+
+5. CM/LM CONTRACT
+
+An exact frame rewrite preserving the required output on all feasible states,
+with unchanged sensors/costs/prior/availability, preserves the set of correct
+decision trees and therefore all three optima. It can reduce symbolic computation
+needed to recognize the output but cannot lower the information problem's true
+optimum. Changing observable intermediate requirements is a different problem.
+No CM runtime acceleration was benchmarked in this round.
+
+6. SEPARATE CALCULATION AND IMPLEMENTATION REVIEW
+
+Independently implemented residual-state recursion for the paid-address family
+without importing the parent's solver. Checked b=0,1,2 (2,8,64 explicit states):
+worst/expected=(1,1),(2,2),(3,3), fixed costs1,3,6. This supports the general
+worst-case proof and the stated expected bound.
+
+Independently enumerated all attainable decision-tree path-cost vectors and
+compared their directly evaluated worst/weighted expected objectives against
+scalar DP on4,096 three-state/two-sensor instances. Included binary sensor
+tables/targets, costs0 or1, uniform weights and weights(1,0,0), and infeasible
+instances. All comparisons passed. Feasible zero-probability branches were
+not silently discarded.
+
+Inspected the parent's adaptive.py. No material correctness issue found for
+its binary, once-per-path, observed-outcome-history model. In particular:
+  * nonempty zero-mass infeasible children are rejected through child W=infinity;
+  * constant unlock tests are allowed;
+  * unreachable histories return zero;
+  * path-vector enumeration does not prematurely optimize one objective;
+  * static installed cost is computed separately;
+  * address indexing agrees with an explicit plain Boolean multiplexer.
+Ran100 further independently seeded small instances through the implementation's
+check function, importing with runpy and Python -B without invoking its file-
+writing main. All passed.
+
+Minor wording issue reported to parent: the differing-objectives example proves
+there is no policy attaining both minima, not specifically that the optimum
+ROOT tests differ. The latter needs a root-labelled witness. Use 'different
+policies' unless that extra property is actually checked.
+
+All calculations were read-only executions except this review file. No Git,
+external writes/messages, paid resources, credentials, or old-file changes.
+
+RECOMMENDATION
+
+Retain the negative standalone-paper verdict. The useful addition is an exact
+operational contract and regression examples, not a new decision-tree theorem.
+If a tailored next round arrives, make it test one explicitly specified protocol
+state abstraction under the SAME observations and costs; do not extend generic
+history claims by intuition. This independent review is complete.

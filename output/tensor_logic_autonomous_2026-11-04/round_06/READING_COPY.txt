@@ -1,0 +1,600 @@
+Round 6 v1.1 source transcription; equations retain TeX notation.
+
+A Boolean program may have an exact observation quotient without an affordable
+way to acquire its observations, and an affordable sensor subset need not admit
+a legal acquisition protocol. We distinguish these three contracts for finite
+programs, including correspondence matrices and logical matrices (CM/LM).
+We give self-contained proofs of target-relative conflict covering, an obstruction
+to a coarsest attainable repair, exact adaptive recurrences with zero costs and
+zero-prior feasible states, and an addressing example separating adaptive path
+cost from fixed acquisition and installed cost. An outcome-gated sensor illustrates
+why knowing a predicate differs from executing its prerequisite test. A worked
+CM/LM calculation and its ordinary Boolean equivalent locate the role of frame
+cancellation without attributing an acquisition advantage to notation. This is a
+synthesis and contract clarification grounded in established functional-dependency,
+attribute-reduction and decision-tree methods. The proofs are derived here for
+the stated model; no claim of historical firstness, new optimization algorithm
+or engineering speedup is made.
+
+
+
+Purpose and provenance
+
+Tensor Logic uses tensor equations to describe logical and numerical computations
+[domingos]. The CM/LM calculus [cmlm] supplies explicit Boolean operators,
+formula-valued polarity frames and pairings. Relating these descriptions requires
+specifying what must be preserved at their observable interface. It does not by
+itself supply a way to obtain the interface's inputs.
+
+This companion addresses three questions: which state distinctions suffice for
+the answer; which available sensors supply them at a stated cost; and which
+policies can execute those sensors legally. Functional dependency already asks
+whether an answer is a function of selected observations [jiang]. Relative
+discernibility and cost-sensitive attribute reduction are close antecedents for
+sensor selection [honko,min]. Decision trees supply the adaptive setting
+[hyafil,szyfelbein]. Our contribution is the explicit alignment of these
+contracts, proofs and executable counterexamples in the CM/LM setting. The claim
+register accompanying this draft distinguishes imported structure from derivations
+and bounds the publication claim to a technical companion.
+
+
+A finite model and its contracts
+
+Fix a nonempty finite feasible-state set $\Omega$, a target $F:\Omega\to Y$ and
+already available observations $\alpha:\Omega\to A$. The target can be a tuple
+of answers or the entries of an exported matrix. Its reference definition is
+available to the analyst; it is not automatically a physical sensor. The finite
+library consists of deterministic binary sensors $s_j:\Omega\to\Bool$,
+$j\in[m]$. Execution prices $c_j$ and installation prices $a_j$ are nonnegative
+rationals. A prior $p:\Omega\to\mathbb Q_{\ge0}$ has sum one. Feasible states
+with $p(x)=0$ still require exact answers. The tables describe the entire model,
+not merely a training sample.
+
+Sensors do not perturb the state. Readings remain constant, tests are used at
+most once per path, and a policy may use only acquired readings and $\alpha$.
+Except where stated otherwise, all sensors are jointly usable and always
+available. Decoding computation, storage, calibration and communication costs
+are outside this model. No mandatory actions remain after the answer is known.
+These are assumptions about a proposed implementation, not conclusions about
+any physical instrument.
+
+An abstract observation contract is $F=h\circ\beta$ for an observation
+$\beta$; its fibers must have constant target value. A static acquisition
+contract requires $\beta=(\alpha,(s_j)_{j\in J})$ for a permitted fixed subset
+$J$. An executable contract additionally requires a finite legal test tree
+with correct leaves on every feasible state. Each nonterminal node selects an
+allowed untested sensor, and its branches are its possible readings. A leaf is correct when its declared answer equals $F(x)$ for every
+consistent feasible state. A correct answer can be assigned to a nonempty leaf
+precisely when $F$ is constant on that leaf.
+
+For a tree $T$, let $C_T(x)$ sum execution prices on the path followed by $x$.
+Its worst cost is $\max_x C_T(x)$, and its expected cost is $\sum_xp(x)C_T(x)$.
+Its installed cost is $\sum_{j\in U(T)}a_j$, where $U(T)$ is the union of sensor
+labels anywhere in the tree. Installation is paid once across branches. Existing
+$\alpha$ is sunk information: its acquisition cost is excluded. Throughout the static theorems a single sensor subset is selected globally,
+before the value of $\alpha$ is revealed. Its decoder may use $\alpha$. Adaptive
+policies start after $\alpha$ is available; their installed union is taken across
+all feasible initial observations. Conditional static selection after observing
+$\alpha$ is a different optimization problem, not the static comparator here.
+The separation in Section~[sec:address] uses constant $\alpha$.
+
+
+Preservation and abstract repair
+
+[Preserved-output invariance]
+For fixed $\Omega,\alpha$, sensors, prices, prior $p$ and legal-action rules, replacing $F$
+by $F'$ with $F'(x)=F(x)$ for all states preserves sufficient sensor subsets,
+correct policies and all three optimum costs. A fixed injective recoding of the
+target preserves these properties up to recoding leaf answers.
+
+
+Every observation fiber is $F$-constant exactly when it is $F'$-constant.
+Likewise, a policy leaf is correct for one exactly when it is correct for the
+other. The legal actions, paths, their prices and prior weights are unchanged. Thus feasible
+subsets and policy trees correspond with identical costs. For an injective
+recoding $r$, equality $r(F(x))=r(F(y))$ is equivalent to $F(x)=F(y)$, and leaf
+answers are transported by $r$. Minimizing each objective over the corresponding
+feasible family gives the same optimum, including impossibility.
+
+
+[Abstract coarsest repair]
+The fibers of $(\alpha,F)$ form the unique coarsest refinement of the
+$\alpha$-partition on which $F$ is constant.
+
+
+Its blocks are the nonempty intersections $\alpha^{-1}(a)\cap F^{-1}(y)$.
+Any partition refining $\alpha$ and determining $F$ must place each of its blocks
+inside such an intersection. The intersection partition itself has both
+properties, proving coarseness and uniqueness.
+
+This is an abstract statement. Computing $F$ first and then declaring it a new
+observation may merely store the desired answer. Proposition~[prop:abstract]
+does not assert a purchasable sensor, cheap predicate, small decision diagram
+or legal acquisition policy. The functional-dependency test uses two states
+with equal observations and unequal target values [jiang]; we now impose
+the actual library constraint.
+
+
+Costed conflict covering
+
+Let
+\[
+ E=\{\{x,y\}\subseteq\Omega:\alpha(x)=\alpha(y),\ F(x)\ne F(y)\},
+ \qquad D_{xy}=\{j:s_j(x)\ne s_j(y)\}.
+\]
+[Exact static acquisition]
+A subset $J$ determines $F$ given $\alpha$ iff $J\cap D_{xy}\ne\varnothing$
+for every $\{x,y\}\in E$. Minimum static execution cost is therefore
+\[
+ \min_{z\in\Bool^m}\sum_jc_jz_j\quad\text{subject to}\quad
+ \sum_{j\in D_{xy}}z_j\ge1\quad(\{x,y\}\in E).
+\]
+Without extra compatibility restrictions, a solution exists iff every $D_{xy}$
+is nonempty. Empty $E$ permits $J=\varnothing$.
+
+
+If a conflict pair is missed, the two states yield identical acquired readings
+and different answers, so no decoder works. Conversely, if every conflict is
+hit, no acquired-observation fiber contains unequal targets. Assign each
+attained reading its fiber's target value; values on unattained readings are
+arbitrary. This constructs a decoder. Taking the indicator of $J$ gives the
+optimization. Selecting the complete library hits every nonempty $D_{xy}$;
+an empty one is hit by no subset.
+
+This is weighted set cover on conflicting pairs, or hitting set on the $D_{xy}$.
+Relative discernibility clauses are direct antecedents [honko]; additive
+test-cost reduction is also established [min]. Unlike preservation of an
+inconsistent table's existing discrimination, total recovery must retain an
+empty conflict clause as infeasibility. An acquisition budget adds a price bound;
+compatibility restrictions add admissibility constraints. Full-library separation
+alone no longer suffices if the whole library cannot be jointly selected.
+
+For explicit tables, budgeted sufficiency is NP-complete. Given Set Cover with
+universe $V$ and sets $A_j$, form states $\{b\}\cup V$, constant $\alpha$,
+$F(b)=0$, $F(v)=1$, $s_j(b)=0$ and $s_j(v)=1$ iff $v\in A_j$. The only conflict
+pairs are $\{b,v\}$; selections correspond cost-for-cost to covers. This is a
+polynomial reduction. A proposed subset is verified by scanning the explicit
+pairs and summing rational prices, proving NP membership. This rederives a
+classical covering obstruction; it is not a new CM/LM hardness theorem.
+
+An exact lazy master can accumulate conflict clauses. At each step solve the
+current covering problem optimally and check its candidate globally. A violated
+pair gives a new clause, since the candidate satisfied all old ones. A valid
+candidate is globally optimal: the partial master lower-bounds the full optimum,
+and this candidate attains that bound. An empty clause proves impossibility.
+At most $|E|$ pair clauses are added. This standard constraint-generation
+argument is compatible with CEGAR architectures [zhang], but claims neither
+polynomial master optimization nor cheap symbolic counterexample generation.
+Zero-cost redundant tests may occur in a price optimum; a cardinality tie-break
+selects an irredundant one. Minimality by inclusion is distinct from minimum cost.
+
+
+No coarsest attainable repair
+
+
+Let $\alpha$ be constant and let every sensor in Table~[tab:four] cost one.
+Both $\{a,b\}$ and $\{c,d\}$ determine $F$ at the minimum price two, but there
+is no coarsest sufficient partition induced by a sensor subset.
+
+[ht]
+\centering
+{c|c|cccc}
+State&$F$&$a$&$b$&$c$&$d$\\\hline
+0&0&0&0&0&1\\1&0&1&1&0&1\\2&1&0&1&0&0\\3&1&0&1&1&1
+
+\caption{A sufficient library without a coarsest attainable sufficient partition.}
+
+
+
+The first selection induces $P=\{\{0\},\{1\},\{2,3\}\}$; the second induces
+$Q=\{\{0,1\},\{2\},\{3\}\}$. No singleton sensor determines $F$, proving
+optimality. The partitions are incomparable. A sufficient common coarsening of
+both must be $P_F=\{\{0,1\},\{2,3\}\}$: coarsening $P$ joins states 2,3 and
+coarsening $Q$ joins states 0,1, while sufficiency prohibits joining the two
+target classes. Every available sensor splits a block of $P_F$, so no nonempty
+selection induces it; the empty selection merges both classes. A coarsest
+attainable sufficient partition would have to be such a common coarsening,
+a contradiction.
+
+This elementary constrained-family example leaves Proposition~[prop:abstract]
+intact. It rules out inferring canonical acquisition from canonical abstract repair.
+
+
+Exact adaptive acquisition
+
+A history $h\in\{*,0,1\}^m$ records untested sensors and acquired values. Set
+\[
+ B(h)=\{x\in\Omega: s_j(x)=h_j\text{ whenever }h_j\ne *\},
+ \qquad q(B)=\sum_{x\in B}p(x).
+\]
+For nonconstant $\alpha$, restrict $\Omega$ to the initial observed fiber.
+Let $L(h)$ contain the legal untested sensors, and write $h[j=v]$ for extension.
+This history representation is sufficient for our outcome gate below. An
+order-sensitive protocol requires an ordered trace or sufficient automaton state.
+
+[Exact recurrences]
+Let $W(h)$ be minimum worst future execution cost and $E(h)$ minimum
+unnormalized expected future cost using the original prior. Both are zero
+if $B(h)$ is empty or $F$ is constant on it. Otherwise define
+\[
+ A(h)=\{j\in L(h): W(h[j=v])<\infty
+       \text{ for every }v\text{ with }B(h[j=v])\ne\varnothing\}.
+\]
+If $A(h)$ is empty, both values are infinity. Otherwise
+
+ W(h)&=\min_{j\in A(h)}\left(c_j+
+       \max_{v:B(h[j=v])\ne\varnothing}W(h[j=v])\right),\\
+ E(h)&=\min_{j\in A(h)}\left(q(B(h))c_j+
+       \sum_{v:B(h[j=v])\ne\varnothing}E(h[j=v])\right).
+
+
+
+Induct on the number of untested sensors. A correct leaf has constant target;
+unreachable branches impose no obligations. Every nonterminal legal policy
+first selects an allowed test and must attach a feasible policy to every
+nonempty outcome branch. Thus its first choice belongs to $A(h)$. Execution
+pays $c_j$ on every remaining feasible path; worst costs maximize child costs,
+whereas expectation contributes $q(B)c_j$ and sums the children's unnormalized
+expectations. Induction bounds every child's cost by its optimum. Conversely,
+choose a minimizing action and attach separately minimizing child policies for
+the objective in question. Their composition attains the displayed expression.
+There are finitely many tests and actions. If no feasible first action exists,
+no correct nonterminal tree exists. Each extension removes a test, so this
+induction also covers zero prices without a cyclic optimality equation.
+
+The two minima may require different trees. Store separate argmins when extracting
+policies. At positive mass, $E(h)/q(B(h))$ is the conditional optimum; at zero
+mass no division is needed. A nonempty impossible child is disallowed even when
+its mass is zero: exact recovery is required on all feasible states. We never
+use $0\cdot\infty$. A feasible zero-mass subtree has zero expected contribution.
+For free initial observations, aggregate fiber values by maximum for worst cost
+and sum for unnormalized expectation. Installed unions couple the fiber policies.
+
+[Installation under unrestricted availability]
+When tests are always available, minimum installed price of an exact policy
+equals minimum static sufficient-subset price with coefficients $a_j$.
+
+
+Let $U(T)$ be the sensors occurring anywhere in an exact policy. Two states with
+the same $\alpha$ and identical readings on $U(T)$ follow the same tree path,
+since each next action depends only on readings already matched. Hence their
+targets agree and $U(T)$ is a sufficient subset. Its installed cost is exactly
+the price of that subset. Conversely, test any sufficient subset in a fixed
+order and decode the attained signature; all tests are available and this policy
+uses only that subset. The two inequalities prove equality.
+
+
+
+A paid-address separation
+
+
+For each $b\ge0$, let $k=2^b$ and let states range over all assignments to $b$
+address bits $a$ and $k$ data bits $d_0,\ldots,d_{k-1}$. Sensors read individual
+bits, all execution and installation prices are one, $\alpha$ is constant, and
+$F(a,d)=d_{\operatorname{index}(a)}$. The static and installed optima are $b+k$;
+every correct policy uses at least $b+1$ queries on every input. Reading the
+address and then its selected data bit uses exactly $b+1$ queries on every input.
+Thus both the adaptive worst optimum and the expected optimum under every
+fixed prior are exactly $b+1$, including priors with zero-mass feasible states.
+
+
+Each data coordinate is essential by setting the address to its index and
+changing that bit alone. Each address coordinate is essential by choosing two
+addresses differing at that coordinate and assigning their selected data bits
+different values. Omitting any sensor therefore leaves a conflict pair. All
+sensors together suffice, proving the static claim; Proposition~[prop:install]
+proves the installed claim.
+
+Fix any terminating feasible transcript ending at a correct leaf with answer
+$v$, and consider the coordinate values acquired along that particular path. Every full input agreeing with those values follows the
+same transcript: inductively the deterministic policy sees the same earlier
+readings and chooses the same next test. Thus the consistent inputs form the
+entire subcube specified by the distinct coordinates read on that path.
+
+Suppose $r$ address coordinates remain unread. Exactly $2^r$ addresses are
+compatible with the transcript. For each such address $i$, coordinate $d_i$
+must have been read and must equal $v$. Otherwise, if it is unread, complete
+the address to $i$ and set $d_i=1-v$, retaining every acquired value. If it was
+read with a different value, simply complete the address to $i$. In either
+case the full feasible cube supplies an input following this leaf but having
+target $1-v$, a contradiction. Conversely, if every compatible addressed
+coordinate has been read with the same value, the target is constant on that
+subcube.
+
+Consequently the path has read at least
+
+\[
+ (b-r)+2^r \ge b+1
+\]
+distinct coordinates, since $2^r\ge r+1$ for every integer $r\ge0$ (by induction).
+For $b=0$ this requires the sole data coordinate, so the same proof applies.
+Additional irrelevant tests cannot reduce this count. Although our model uses
+each test at most once, allowing repeated queries at unit price cannot weaken
+the lower bound: total queries are at least distinct queried coordinates.
+
+Reading all address bits and then the selected data bit attains $b+1$ on every
+input. Therefore it is simultaneously optimal at every input. For any fixed
+prior $p$, summing the pointwise lower bound gives
+$\sum_xp(x)C_T(x)\ge(b+1)\sum_xp(x)=b+1$, attained by the same policy.
+No full-support assumption on $p$ is needed.
+
+This is the ordinary decision-tree certificate argument: a leaf's observations
+certify its answer, and here every input has certificate complexity $b+1$.
+The standard pointwise certificate and strict instance-optimality definitions
+are given in [grossman]. The derivation above
+specializes those established notions; no historical-firstness claim is made.
+It replaces the weaker polynomial-degree proof in the preceding source edition.
+
+The full feasible cube is essential. A prior changes weights, not which inputs
+require exact answers. A promise changes feasibility: for $b=1$, restricting
+to $d_0=d_1$ permits reading only $d_0$, at cost $1$, even with both addresses
+possible. Concentrating a prior on those same inputs while keeping the entire
+cube feasible still requires cost at least $2$ on every path of an exact policy.
+Restricting feasibility to a single known input even permits zero tests.
+
+The static-to-worst and static-to-optimal-expected ratios are both exactly
+$(k+b)/(b+1)$ for every prior, and diverge with $b$. The static subset here is
+globally fixed and all its readings are paid; it must be sufficient on the full
+cube. Supplying the address free changes that comparator: conditional static
+selection can then choose its single relevant data coordinate. Composite
+sensors, bounded-error answers and nonunit prices are outside this proposition.
+
+
+A worked CM/LM interface and its Boolean baseline
+
+Formula-valued matrices here multiply over the Boolean ring: addition is XOR,
+multiplication is AND. This is not existential OR--AND relational composition
+or ordinary real matrix multiplication. Define the true-first state vector
+$|u\rangle=(u,\neg u)^T$ and frame
+\[
+ S_g=g&\neg g\\\neg g&g,\qquad
+ C_{\land}=1&0\\0&0.
+\]
+Disjointness $g\land\neg g=0$ and $g\mathbin\oplus\neg g=1$ give $S_g^2=I$.
+The logical-matrix normal form for conjunction is
+\[
+ M_{p\land q}=S_p C_{\land}S_q
+ =
+ pq&p\neg q\\\neg p\,q&\neg p\,\neg q
+ .
+\]
+Here $pq$ abbreviates $p\land q$, not a probabilistic independence approximation.
+By the one-hot disjoint selector calculation,
+\[
+ \langle u|M_{p\land q}|v\rangle
+   =(u\leftrightarrow p)\land(v\leftrightarrow q).
+\]
+For example, $u=p,v=q$ selects truth value 1, whereas $u=v=1$ selects $p\land q$.
+The upper-left entry and reference-frame pairing are different readouts.
+
+Now take states $(p,g)\in\Bool^2$, sensors $p,g$ with prices 1,100, and export
+\[
+ F(p,g)=\left(p,\ \langle1|S_g I S_g|1\rangle\right).
+\]
+Using associativity in this ring, $S_g I S_g=I$ and the pairing equals 1, so
+$F(p,g)=(p,1)$. This is the matched-frame cancellation law [cmlm] in a
+fully specified interface. The ordinary Boolean formulation exports exactly
+$(p,1)$; it requires sensor $p$ at cost 1 and never needs $g$. The two states
+with $p=0$ and $p=1$ force acquiring $p$; hence 1 is optimal for both descriptions.
+If the intermediate matrix $S_g$ is also exported, its entries determine $g$,
+so both sensors are needed at price 101. That is a stronger contract, not a
+frame-derived speedup. If a fixed workflow mandates reading $g$ regardless of
+exports, eliminating it requires permission to change that workflow.
+
+CM/LM adds an explicit account of polarity, pairing and allowed cancellation.
+It does not add information to the sensors, alter the true optimum for unchanged
+exports, or certify a learned numerical embedding. The selector's disjoint
+weights permit XOR and OR to agree for this pairing; arbitrary multiwitness
+aggregation does not share that property. Nor may an internal frame be canceled
+through an arbitrary threshold or pointwise nonlinearity without another proof.
+
+
+One outcome-gated availability rule
+
+Use sensors $g,t$, execution prices $0,1$, and the single rule: $t$ becomes
+available only after $g$ was actually tested and returned 1. This represents a
+readiness gate, not merely a logical implication or a fixed precedence order.
+
+[Static sufficiency without executability]
+For all four states $(g,t)\in\Bool^2$ and target $t$, the static cover chooses
+$t$ at price 1, but no exact legal policy exists. After $g=0$, both $t$ values
+remain feasible and $t$ remains unavailable. This remains impossible if those
+two states have prior zero: they are feasible and require answers.
+
+
+The empty initial history cannot answer the nonconstant target. The only allowed
+first test is $g$. Its zero branch contains unequal targets and has no remaining
+allowed test. Hence no correct tree exists, though measuring $t$ without the
+gate separates all target conflicts.
+
+[Uninformative test with an operational role]
+Restrict feasible states to $(1,0),(1,1)$ with the same gate and target. The test
+$g$ has constant result but must be executed to unlock $t$; the exact worst and
+expected cost is 1. The impossible $g=0$ branch is ignored.
+
+
+Testing $g$ followed by $t$ is legal and sufficient. Before $t$, the two target
+values remain possible, so any correct policy must execute $t$ and pay 1. The
+belief set before and after $g$ is identical, but the legal actions differ.
+Thus pruning all non-splitting tests, or memoizing only the belief set, would
+incorrectly remove the feasible policy.
+
+The fixed partial-order model in [szyfelbein] requires all predecessor
+tests to have occurred, independently of their outcome. Our gate also requires
+a particular observed result. Its cited approximation bounds are not transferred
+to this different model. For arbitrary chronological requirements, the action
+state must retain sufficient ordered history. Early stopping also presumes
+there is no separate mandatory completion protocol.
+
+
+
+Independent checking of a proposed policy
+
+The optimizer and verifier have different obligations. The verifier takes trusted
+explicit sensor/target tables, prices, a rational prior and prerequisite semantics,
+then checks an untrusted proposed finite policy. It neither searches for a policy
+nor imports the optimizing code. A model digest binds the certificate to the
+canonical JSON encoding of the chosen model; it does not authenticate physical truth or the source of
+those tables.
+
+Our bounded format supports binary sensors, integer target labels, string-valued
+initial observation labels, and prerequisite conjunctions of previously observed
+test outcomes. Each required pair $(j,v)$ means test $j$ must actually have been
+performed and returned $v$. This restriction is narrower than an arbitrary
+history-dependent legal-action predicate. The certificate contains a root per
+attained initial observation, a finite node map, declared leaf answers, and exact
+rational claims for worst, expected and installed costs. Shared nodes allow a decision graph (in particular a DAG); a shared node is
+checked under every feasible history reaching it. Global graph acyclicity is
+not required: termination is checked separately on every feasible-state path.
+
+For each feasible state the verifier follows the corresponding root, evaluates
+each proposed test against the trusted table, checks prerequisites against the
+actual acquired history, and requires its resulting branch to exist. Repeated tests or cycles on a feasible-state path are rejected. At termination it checks the declared answer,
+including in every zero-prior state. It accumulates execution cost on each path
+and installation prices over the union of tested sensors. It then recomputes
+the maximum, prior-weighted sum and installed-union sum and checks the claims.
+
+We use a canonical format: stored nodes and edges must occur on at least one
+feasible-state path. Unreachable branches may be omitted and must be pruned if
+stored. This is a serialization restriction, not a mathematical requirement to
+answer an impossible history. A zero-prior feasible path is still reachable
+for these checks. Rejection of a certificate does not prove that no other policy
+exists.
+
+[Validity of the explicit policy check]
+For the stated trusted model and canonical format, acceptance certifies legal
+finite execution, exact leaf outputs on all feasible states, and equality of
+the three claimed costs with that policy's actual costs. It does not certify
+optimality. Every legal canonical finite policy in this supported format with
+truthful exact claims is accepted.
+
+
+Deterministic readings and a fixed root for each initial observation determine
+one path for each state. The verifier enumerates all such states. Each visited
+test satisfies its declared trusted prerequisites and has a corresponding edge;
+no test repeats and no cycle occurs. Each leaf answer equals the trusted target,
+so every enumerated execution is legal and correct. All feasible states are
+enumerated regardless of prior mass. Their summed path prices determine the
+worst and expected costs, and their union of test labels determines installed
+cost. Canonical coverage ensures that no stored operational branch or node is
+left outside these checks. Exact arithmetic makes the claim comparisons exact.
+Conversely, a legal canonical policy with truthful outputs and prices satisfies
+each of these checks by definition. None of the checks compares its price to
+another feasible policy, so optimality does not follow.
+
+
+The implementation deliberately accepts a policy reading all three bits of the
+two-address multiplexer at execution cost 3, although the adaptive optimum is 2.
+This is a regression test against conflating validity with optimality. It also
+accepts zero-cost prerequisite execution, sunk initial information, unequal
+worst/expected prices and shared leaf nodes. The retained suite has exactly
+five accepted fixtures (some exercise several properties). Nineteen deliberate corruptions
+are rejected: wrong zero-prior answers, omitted feasible branches, incorrect
+branch targets, forged prices, prerequisite bypass or injection, repeated tests,
+cycles, missing initial roots, unknown sensors, model mismatch, unsupported
+optimality claims, and unreachable stored data. Fixtures are retained as JSON,
+not generated by the optimizer.
+
+With $N$ explicit states and $m$ sensors, each accepted path uses at most $m$
+tests. Beyond schema inspection, the checker takes $O(Nm)$ traversed steps,
+plus prerequisite-list evaluations and exact arithmetic. The model size, stored
+node/edge size and rational bit lengths remain charged. This is an explicit-table
+verifier, not a parser hardened for arbitrary hostile byte streams, a proof of
+model adequacy, or a new proof-carrying acquisition theorem.
+
+
+Representation cost, evidence and limitations
+
+For $N=|\Omega|$, explicit static pair construction takes $O(N^2m)$ reading
+comparisons; our exhaustive subset optimizer is exponential in $m$. The adaptive
+table has at most $3^m$ observed-outcome records for binary sensors, with polynomial explicit-table work per record, plus the cost of evaluating
+the legal-action predicate at that record. A supplied availability oracle is
+not free; its cost and representation are part of the input contract. Exact
+rational arithmetic bit costs must also be charged. A larger protocol state increases this bound. Independent
+decision-tree enumeration can be much larger; it is a small-instance oracle.
+No polynomial bound in the number of state bits follows when $N$ is exponential.
+
+For succinct circuits or decision diagrams, construction of the target, conflict
+relation, quantified images and decoder is part of the cost. Final small formulas
+do not bound intermediate representations. A symbolic counterexample oracle is
+not free, and an exact master cannot be replaced by a heuristic while retaining
+an optimality certificate. Pair covering alone does not cost decoder computation
+or guarantee executability. Similarly, a compact observation code does not
+guarantee a small fixed linear encoding/decoder for its whole function algebra.
+
+The evidence is finite exact calculation, not a proof-assistant formalization or
+performance benchmark. Round 1 checked 9,216 exhaustive small instances, 400 sampled
+instances and 4,096 subset reduction equivalences. Round 2 compared 300 instances
+with independent attainable-path-vector enumeration; a separate reviewer reported 4,096 recurrence cases and 100 further
+implementation cases. Those additional reviewer-only harnesses were not retained;
+their counts are audit testimony rather than independently rerunnable artifacts.
+The retained 300-case enumerator is the reproducible evidence for this draft. Address examples
+$b=1,2$ give worst/expected/static costs $(2,2,3)$ and $(3,3,6)$. Round 3 added checks for the worked matrix interface and distinct pairings.
+Round 4 added the separately implemented certificate checks described above;
+Round 5 reconciles the review and verifies the final artifacts independently.
+Prior-round results remain preserved; new checks are identified separately.
+
+The installed equivalence assumes unrestricted availability. The adaptive
+expected recurrence assumes the declared prior but requires all feasible leaves.
+Neither establishes noisy recovery, deployment adequacy, general history-state
+minimization or a new learning result. Adaptive greedy bounds require additional
+structure, such as hypotheses in adaptive submodularity [golovin]; none
+is assumed here. This draft's role is a reviewable technical companion. A separate hostile review of version 0.1 found no fatal or major mathematical
+defect and requested six minor revisions. Their resolution and the remaining public-source
+and rendering limitations are recorded in the accompanying review response. This is AI-assisted
+review, not human peer review or proof-assistant certification.
+
+\appendix
+
+Reproducibility and claim locations
+
+The preserved rounds 1--5 contain the static/adaptive implementations,
+matrix checks and independent policy verifier. Their historical counts are
+unchanged. Round 6 adds an independent partial-assignment certificate check and
+skeptical review; these new checks are recorded separately in its audit folder.
+Exact commands, source delta, prior hashes and public-source comparison are in
+REPRODUCIBILITY.txt, SOURCE\_DELTA.diff, and
+PROVENANCE.txt. The complete source is draft/main.tex.
+Bibliography entries are inline. The text edition retains mathematical TeX.
+No compiler was retried and no rendered PDF or layout verification is claimed.
+
+{10}
+\bibitem{cmlm} Brian Theory. Correspondence and Logical Matrices:
+A Typed Boolean Operator Calculus. September 27, 2026 revision, public
+reading copy 1. Sections 3.2, 4 and 5.1; Theorems 3.1, 4.1 and 5.4.
+https://www.b-theory.com/manuscripts-html/correspondence-matrices/.
+Accessed 4 November 2026. The linked public source package's
+manuscript.tex has the same SHA-256 as the local source cited in the
+preceding edition; exact provenance is recorded in the accompanying note.
+This public working manuscript is not presented as externally peer reviewed.
+\bibitem{domingos} P. Domingos. Tensor Logic: The Language of AI.
+arXiv:2510.12269v3. https://arxiv.org/html/2510.12269v3.
+\bibitem{jiang} J.-H. R. Jiang, C.-C. Lee, A. Mishchenko and C.-Y. Huang.
+To SAT or Not to SAT: Scalable Exploration of Functional Dependency.
+IEEE Transactions on Computers 59(4), 457--467, 2010.
+https://people.eecs.berkeley.edu/~alanmi/publications/2010/tc10_sat.pdf.
+\bibitem{honko} P. Ho\'nko. Attribute reduction: a horizontal data decomposition
+approach. Soft Computing 20, 951--966, 2016 (online 2014).
+https://doi.org/10.1007/s00500-014-1554-8.
+\bibitem{min} F. Min, Q. Hu and W. Zhu. Feature selection with test cost
+constraint. arXiv:1209.5601, 2012. Section 2.2.
+https://arxiv.org/pdf/1209.5601.
+\bibitem{zhang} X. Zhang, R. Mangal, R. Grigore, M. Naik and H. Yang.
+On Abstraction Refinement for Program Analyses in Datalog. PLDI, 2014.
+https://xinpl.github.io/papers/pldi14a.pdf.
+\bibitem{hyafil} L. Hyafil and R. L. Rivest. Constructing optimal binary decision
+trees is NP-complete. Information Processing Letters 5(1), 15--17, 1976.
+https://doi.org/10.1016/0020-0190(76)90095-8.
+\bibitem{grossman} T. Grossman, I. Komargodski and M. Naor.
+Instance Complexity and Unlabeled Certificates in the Decision Tree Model.
+LIPIcs, ITCS 2020, 151:56:1--56:38, 2020.
+https://doi.org/10.4230/LIPIcs.ITCS.2020.56.
+\bibitem{szyfelbein} M. Szyfelbein and D. Dereniowski.
+Precedence-Constrained Decision Trees and Coverings.
+arXiv:2602.21312v4, 12 July 2026.
+https://arxiv.org/html/2602.21312v4.
+\bibitem{golovin} D. Golovin and A. Krause.
+Adaptive Submodularity: Theory and Applications in Active Learning and
+Stochastic Optimization. arXiv:1003.3967v5, 2017 revision.
+https://arxiv.org/abs/1003.3967.
+

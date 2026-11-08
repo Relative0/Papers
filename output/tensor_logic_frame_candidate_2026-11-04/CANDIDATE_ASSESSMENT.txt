@@ -1,0 +1,272 @@
+Frames, pairing and logical operations in tensor representations
+Investigation and strongest surviving research candidate | 4 November 2026
+
+CONCLUSION
+
+There is a more substantive connection than the previous lineage example:
+CM/LM distinguishes preservation of contraction/pairing from preservation of
+pointwise logical operations. These are different requirements on an embedding
+or change of coordinates. Exact inner products do not guarantee exact logical
+joins. This suggests certifying representation changes against the operations
+actually used by a Tensor Logic program.
+
+The exact algebraic boundary and even a promising quantitative stability bound
+have strong prior art. No historically new theorem is established here. The
+strongest remaining candidate is a constructive, representation-sensitive
+certificate for exact compressed execution and incremental observation refinement.
+Its potential novelty must be an algorithm/complexity or stronger usable
+certificate result beyond ordinary abstract interpretation and tensor transport.
+
+1. WHAT CM/LM CONTRIBUTES TO THE QUESTION
+
+The local manuscript proves three relevant facts:
+* A formula-valued polarity frame S_X is involutory, and LM kernels have the
+  form S_X C S_Y.
+* Matched intermediate frames cancel in XOR-AND kernel composition.
+* Pairing preserves arbitrary pointwise Boolean operations because its selector
+  weights are disjoint and sum to the Boolean unit.
+
+Sources: current CL manuscript, frame normal form (lines 320-347), partition
+selector characterization (475-501), matched-frame kernel theorem (604-632),
+and arbitrary-arity lift/superposition (719-751). Full source paths/hashes are
+recorded in ../tensor_logic_comparison_2026-11-03/source_register.json.
+
+Under a Boolean valuation, S_X becomes a permutation matrix. Its compatibility
+with both contraction and pointwise logic is therefore stronger than merely
+being an invertible matrix. The actual family of input-variable signed
+permutations is a subgroup of permutations of assignment slots; arbitrary slot
+permutations need not respect the original variable factorization.
+
+Tensor Logic's embedding construction motivates asking which of these properties
+survive numerical representations. Its v3 section 5 discusses approximate Gram
+identities, learned similarities, extraction and reasoning in embedding space.
+The source is the user-supplied main.tex preserved in the earlier comparison;
+web counterpart: https://arxiv.org/html/2510.12269v3 .
+
+The analysis below is about real tensor coordinates and explicitly stated
+operations. It does not replace the manuscript's F2 arithmetic with real
+arithmetic without a contract, and it does not assert that every implementation
+of Tensor Logic incorrectly uses native Hadamard operations in latent coordinates.
+
+2. A STRONGER COUNTEREXAMPLE: PERFECT PAIRING, FAILED CONJUNCTION
+
+Let
+
+         1 [ 2 -1  2 ]
+  T =    - [-1  2  2 ].
+         3 [ 2  2 -1 ]
+
+Then T^T T=I, T=T^T, and T1=1. Thus it preserves Euclidean pairing, is its own
+inverse, and even preserves the unit and complement operation 1-x.
+
+For f=(1,0,0) and g=(0,1,0), their pointwise conjunction f*g is zero. However,
+
+  (Tf)*(Tg)=(-2/9,-2/9,4/9),  whereas T(f*g)=0.
+
+The example has no Gram approximation error. The failure comes from keeping
+the old pointwise multiplication after changing the coordinate basis. T contains
+negative coordinates; such coordinates are allowed in general numerical
+embeddings. This example is not a nonnegative stochastic embedding.
+
+Transporting multiplication repairs it:
+
+  mu_T(u,v) = T[(T^-1 u)*(T^-1 v)].
+
+Its structure tensor is
+  (mu_T)_(a b c) = sum_i T_(a i)(T^-1)_(i b)(T^-1)_(i c).
+
+This may be dense even when original pointwise multiplication was sparse. A
+general scalar nonlinearity likewise requires N_T(u)=T N(T^-1 u). Native
+coordinatewise thresholding is not automatically interchangeable with N_T.
+For nonorthogonal frames, pairings also need dual transforms or the appropriate
+metric; independently changing both sides of a dot product is insufficient.
+
+This is the substantive distinction CM/LM helps expose: simultaneous coherence
+of pairing, frame changes and logical operations. Orthogonality alone certifies
+only part of that contract.
+
+3. AN EXACT CLASSIFICATION, WITH A SHORT PROOF
+
+Proposition. Let T:R^n -> R^m be linear. Suppose T1=1 and
+  T(x*y)=(Tx)*(Ty)
+for every pair of Boolean vectors x,y. Then every row of T contains exactly one
+1 and otherwise zeros. Conversely, all such coordinate-selection maps satisfy
+these identities. If m=n and T is invertible, it is a permutation matrix.
+
+Proof. Apply the identity to e_i*e_i=e_i. Each matrix entry satisfies t^2=t,
+so it is 0 or 1. Apply it to e_i*e_j=0 for i!=j: each row has at most one 1.
+The unit condition makes that exactly one. The converse is immediate. For a
+square matrix, invertibility forces all selected coordinates to be different.
+
+Consequences: a globally exact linear learned representation cannot freely mix
+truth coordinates while retaining native coordinatewise conjunction and the
+same unit. It must instead restrict the observable functions, change the logical
+operations, or accept approximation. This is not a no-go theorem for arbitrary
+nonlinear codes, task-specific thresholded readouts, or all neural reasoning.
+
+The proposition is elementary finite function-algebra theory, closely related
+to the manuscript's selector result. It should not be marketed as a new theorem.
+
+4. WHY THE OBVIOUS NOVELTY CANDIDATES DO NOT SURVIVE
+
+Contraction-preserving frame transport is tensor-network gauge freedom. Inserting
+an invertible map and its inverse on a contracted bond is established practice.
+The CM matched-frame law gives a Boolean instance with particularly simple
+self-inverse frames. Reference: Evenbly, A Practical Guide to the Numerical
+Implementation of Tensor Networks I (2022), gauge discussion.
+https://arxiv.org/abs/2202.02138
+
+Copying/multiplication structures depend on the basis. Coecke, Pavlovic and
+Vicary characterize orthogonal bases using commutative dagger-Frobenius monoids.
+That is substantial antecedent for treating the basis and its copy/product
+structure together; a categorical restatement alone is not a new contribution.
+https://arxiv.org/abs/0810.0812
+
+A quantitative route also encounters direct prior art. For a probability row w,
+write q_w(f)=sum_i w_i f_i, and define the worst Boolean conjunction defect
+  delta=max_(f,g Boolean) |q_w(fg)-q_w(f)q_w(g)|.
+An elementary covariance argument gives
+  delta=max_S w(S)(1-w(S)).
+If delta<2/9, one weight exceeds 2/3 and its mass is at least
+  (1+sqrt(1-4 delta))/2.
+The distance on [0,1]-valued functions to selecting that coordinate is at most
+  (1-sqrt(1-4 delta))/2.
+Indeed, Cauchy-Schwarz bounds covariance by the largest indicator variance;
+equality occurs with f=g. If no weight exceeds 1/2, a subset has mass between
+1/3 and 2/3, forcing defect at least 2/9. Otherwise the largest atom and its
+complement attain the maximal variance, giving the formula.
+
+This attractive quantitative boundary is NOT a surviving novelty candidate:
+Araujo and Font (2008), Lemma 6.3, explicitly give the same large-atom bound
+and 2/9 threshold for norm-one approximately disjointness-preserving functionals.
+For a positive probability row the disjointness defect equals the subset-product
+quantity above. The finite positive specialization is therefore directly covered.
+https://arxiv.org/html/0801.2477#S6
+
+Finally, making a representation exact for selected program operations is the
+subject of completeness in abstract interpretation. Giacobazzi, Ranzato and
+Scozzari construct complete extensions/restrictions under stated assumptions.
+A claim merely to refine an observation domain until operations are preserved
+would substantially overlap this established work.
+https://www.sci.unich.it/~scozzari/paper/JACM00.pdf
+
+5. THE CONSTRUCTIVE WAY AROUND THE UNIVERSAL OBSTRUCTION
+
+Often a program needs only a small algebra of observables, not every function
+on its underlying state space. Let that Boolean algebra have r nonempty atoms
+(observational classes). Let B be the n-by-r matrix of class indicators, so
+observable real-valued functions are Bz. For a proposed linear encoder E of
+dimension d, put T=EB.
+
+Proposition (linear reconstruction on the observable algebra).
+There exists a linear decoder recovering every Bz from EBz iff rank(T)=r.
+When this holds, choose a left inverse R of T. On the latent image, set
+
+  decoder(u)=BRu,
+  mu(u,v)=T[(Ru)*(Rv)],
+  unit=T1,  negation(u)=unit-u.
+
+These operations exactly reproduce the observable Boolean algebra. They are
+well-defined on the image independently of the chosen left inverse. The
+dimension bound is d>=r. Proof: a decoder forces injectivity of T; conversely
+RT=I gives all identities immediately. This is elementary linear algebra,
+not an original compression theorem.
+
+If native latent Hadamard multiplication and the all-ones unit are additionally
+required, T must have coordinate-selector rows by the preceding proposition.
+Otherwise one must carry the transported product. Arbitrary nonlinear encodings
+are outside this linear decoder bound; a scalar can distinguish a finite set
+without providing linear recovery or the declared operation semantics.
+
+There is a concrete refinement example. Initially the observable classes are
+{0,1} and {2}. The encoder
+  E=[[1/2,1/2,0],[0,0,1]]
+exactly encodes every function constant on each class, and EB=I_2.
+Take the predicate p=(0,0,1) and a relation containing only the edge 0 -> 2.
+Its existential preimage is (1,0,0), which distinguishes states 0 and 1.
+The old decoder returns (1/2,1/2,0), an incorrect reconstruction. Closing the
+observations under this operation splits the old class and creates three atoms.
+No two-dimensional linear encoding/decoder can then recover their entire span.
+
+This is a direct connection to the user's observation-refinement work: the
+necessary change in resolution can be described precisely, and its effect on
+linear representation capacity can be measured. It is not automatically a
+new refinement algorithm. For graph modalities, stable-partition/bisimulation
+algorithms are close precedents; see Paige and Tarjan, Three Partition Refinement
+Algorithms (1987), and the abstract-interpretation generalizations.
+https://scholarsmine.mst.edu/math_stat_facwork/349/
+https://arxiv.org/abs/cs/0612120
+
+6. STRONGEST CANDIDATE FOR A NEW RESULT
+
+Working objective: certificates for preserving logical operations in compressed
+tensor programs as their observable domain changes.
+
+Concrete proposed result, not yet proved or implemented:
+For a specified finite, initially acyclic tensor-rule fragment and a specified
+succinct input representation, construct a checker that uses the supplied tensor
+factors and local CM/LM contracts to certify all of the following:
+  (a) the active observable domain is closed under the program's operations;
+  (b) the encoder has a valid decoder on that domain;
+  (c) every used product, pairing, frame transport and readout is preserved;
+  (d) adding a predicate or rule either preserves the certificate or yields a
+      concrete failed operation and a sufficient refinement/representation repair.
+
+The significant target is a provable advantage in certificate size or checking
+cost for a well-defined structured class, without first expanding every truth
+assignment or every fine-domain relation. For example, use a bounded-width
+decision-diagram or a specified low-rank factor format and charge conversion,
+closure, verification and repair costs explicitly. Choosing and proving such a
+restriction is part of the remaining research, not an assumed polynomial bound.
+
+The basic certificate condition D E=identity on the required function space and
+the local commuting diagrams are not novel. A publication-worthy result must
+identify exactly which succinct structure makes verification/repair substantially
+better than ordinary typed tensor transport, lineage or complete-domain analysis.
+Simply assembling those known ingredients in CM notation would fail the gate.
+
+There are two useful outcomes: accept a genuinely exact compressed execution,
+or produce a small witness explaining why the chosen compression changes a
+logical answer. Such a witness would be more informative than a Gram-matrix
+diagnostic alone, as the orthogonal counterexample demonstrates. But ordinary
+symbolic tools might provide the same facility; the comparison is mandatory.
+
+CM/LM would supply the explicit polarity, operator and pairing contracts.
+Tensor Logic would supply the program operations and learned/numeric tensors.
+Observation refinement would describe the extra distinctions forced by new rules.
+The strongest potential result is therefore a verified representation-change
+method with a useful complexity or certificate theorem, rather than a universal
+claim that LM frames intrinsically make learned embeddings logically sound.
+
+7. RANKING AND PUBLICATION DECISION
+
+1. Program-specific certification under compressed observation refinement:
+   strongest candidate; concrete application and possible algorithmic contribution;
+   novelty unestablished, with substantial abstract-interpretation antecedents.
+2. Quantitative near-selector rigidity: useful explanatory lemma, but the sharp
+   concentration bound encountered here is already covered by Araujo--Font.
+3. Exact frame/copy compatibility classification: useful foundational boundary,
+   elementary and closely connected to established function-algebra theory.
+4. General frame cancellation or dual-frame correction: established gauge/basis
+   transport; weakest standalone publication case.
+
+No separate paper should be drafted yet. The investigation establishes a stronger
+connection and rules out several tempting novelty claims. It does not establish
+a new theorem meeting the publication gate. The sensible next research gate is
+to specify one succinct representation and one bounded program fragment, then
+test whether the certificate construction yields a nontrivial result there.
+
+8. VERIFICATION AND LIMITS
+
+check_candidate.py uses exact rational arithmetic. Passed: the unit-preserving
+orthogonal counterexample, all 64 Boolean input pairs for transported product,
+a grid of 256 small 2x2 matrices (four unital product homomorphisms, of which two
+invertible), the two-class to three-class refinement example, and 91 probability
+rows validating the selector-defect identities. These finite checks support the
+displayed proofs and examples; they do not prove priority or the proposed checker.
+
+Prior-art sources above were inspected for the relevant claims. In particular,
+the explicit match to Araujo--Font Lemma 6.3 is stronger evidence than failure to
+find a keyword match elsewhere. No exhaustive literature review of tensor program
+verification or compressed model checking is claimed. No original manuscript,
+existing report or external service was modified.

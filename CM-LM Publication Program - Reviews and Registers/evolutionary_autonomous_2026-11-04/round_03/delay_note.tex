@@ -1,0 +1,387 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{The Quantitative Cost of a Delayed Protective Switch\\Evolutionary CM/LM Research: Round 3}
+\author{Working mathematical note prepared for Brian}
+\date{4 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Fix a critical initial state of the two-node graded network analyzed in round 2.
+After $n$ uses of its damaging law, require one protective switch and then
+permit arbitrary future switching. The sharp full-trajectory readout margin
+is positive and asymptotic to $3/n^3$. A polynomial almost-invariant proves
+the transfer from the small protective increment to the terminal margin,
+without assuming differentiability of the implicit critical curve. An explicit
+local error bound is supplied. Reciprocal summation also yields the correction
+$-21\log n/n^4$. A deadline on the first protective switch has the same sharp
+asymptotics, with no periodic-optimality or exchange assumption. All asymptotics
+fix the initial critical state; uniform entrance time over the entire curve is
+not claimed. The result is architecture-specific and historical novelty remains
+uncleared.
+\end{abstract}
+
+\section{System, critical states and the switching contract}
+Put $\alpha=h=2/5$ and $\beta=3/5$. Original coordinates are
+$x=(1+r)/2$, $y=(1+s)/2$. The original conjunctions are the product ordinal
+sums at $b=7/10,4/5$, with standard-negation dual disjunctions. Their normalized
+maps on $(0,1]^2$ are
+\[
+F_q(r,s)=(U_q(r,s),r+s-rs),\quad q\in\{\alpha,\beta\},
+\]
+\[
+U_q(r,s)=\begin{cases}
+rs/q,&r,s\le q,\\
+q+(r-q)(s-q)/(1-q),&r,s\ge q,\\
+\min(r,s),&\text{otherwise}.
+\end{cases}
+\]
+Let $H=(\min(U_\alpha,U_\beta),r+s-rs)$.
+We also write $V(r,s)=r+s-rs$ for the shared second-coordinate map.
+A critical state means a point on the round-2 boundary: its constant-$\beta$
+orbit remains in the low triangle and tends to $(0,\beta)$. Equivalently,
+write $d=\beta-s$ and require positive iterates tending to $(0,0)$ under
+\begin{equation}\label{eq:low}
+r'=r(1-d/\beta),\qquad d'=d-(h+d)r.
+\end{equation}
+Round 2 proves that these states form the graph of a continuous decreasing
+involution in $(r,s)$ coordinates. The proofs below use the orbit definition,
+not smoothness of that graph. Fix one such state $z_0$ once and for all, and
+write $z_n=F_\beta^n z_0=(r_n,\beta-d_n)$.
+
+For an integer $n\ge0$, the schedule contract is exactly $n$ initial $\beta$
+updates, then one $\alpha$ update, followed by arbitrary switching. Define
+\[
+M_n=\inf_{\text{allowed tails}}\ \inf_{t\ge0}
+\min(x_t-1/2,y_t-1/2).
+\]
+Thus the finite forced prefix is included. A deadline $K$ permits the first
+$\alpha$ update at any index $0\le n\le K$, with no condition on later switches;
+its corresponding sharp margin is denoted by $D_K$.
+
+\section{Main result}
+\begin{theorem}[Sharp delay law]\label{thm:main}
+For every fixed critical initial state, all $M_n$ are positive and
+\[
+M_n=\frac12\lim_{j\to\infty}\pi_1 H^j(F_\alpha z_n).
+\]
+As $n\to\infty$,
+\begin{align*}
+n d_n&\longrightarrow6/5,&n^2r_n&\longrightarrow3,\\
+M_n&\sim3n^{-3},&D_K&\sim3K^{-3}.
+\end{align*}
+More precisely, for each fixed initial state,
+\[
+M_n=\frac3{n^3}-\frac{21\log n}{n^4}+O(n^{-4}),\qquad
+D_K=\frac3{K^3}-\frac{21\log K}{K^4}+O(K^{-4}).
+\]
+The logarithm is natural. The remainder constants and the index after which
+the estimates apply may depend on $z_0$. A uniform local bound, whenever
+$0<d_n\le1/10$, is
+\begin{equation}\label{eq:explicit}
+\left|2M_n-\frac{r_nd_n}{\beta}\right|\le250d_n^4.
+\end{equation}
+For those late switches the worst greedy tail reaches a finite-time freeze,
+so the sharp value is attained, including by a continuation that is fair.
+The sequence $M_n$ is nonincreasing once $d_n\le1/10$, and $D_K=M_K$ for
+all sufficiently large $K$ (with the onset depending on the fixed initial state).
+\end{theorem}
+
+\section{Exact reduction, positivity and prefix accounting}
+Every $F_q$ is isotone and both modes share the second coordinate. Hence $H$
+is isotone and a single mode attains it at each state. The induction
+$H(z_t^H)\le F_{i(t)}(z_t^H)\le F_{i(t)}(z_t^i)$ proves that its entire
+trajectory is below every switched trajectory. No one-step optimization is
+silently substituted for this trajectory comparison.
+
+All trajectories have decreasing $r$, increasing $s$, and $r_1\le s_0$.
+Their limits satisfy $R(1-S)=0$. Once $s\ge\beta$, both modes preserve
+$r\ge\min(r_{\rm current},\alpha)>0$. Thus the greedy limit $R$ is positive
+exactly when it reaches $s\ge\beta$ in finite time.
+
+For completeness, a zero greedy orbit has $S\le\beta$. Since $U_q\ge rs$
+strictly in the open square, its sum $r+s$ strictly increases toward $S$ and
+is always less than $\beta$. On that triangle $U_\beta<U_\alpha$, so every
+zero greedy orbit is a low-$\beta$ orbit. Two distinct ordered zero low orbits
+have strictly ordered terminal second coordinates: a positive second-coordinate
+gap persists by
+\[
+\bar s_{t+1}-s_{t+1}\ge(1-\bar r_t)(\bar s_t-s_t),\qquad
+\prod_{t=m}^{\infty}(1-\bar r_t)=\frac{1-\bar S}{1-\bar s_m}>0.
+\]
+A strict first-coordinate gap creates a second-coordinate gap after one step.
+These statements also establish the particular boundary separation needed here.
+
+At a critical state, the $\alpha$ successor has the same second coordinate and
+a strictly larger first coordinate than the critical $\beta$ successor. If its
+greedy tail had zero margin, the preceding strict separation would force its
+terminal second coordinate to exceed $\beta$, a contradiction. It therefore
+has positive margin. Its terminal $R$ is at most the first coordinate just
+after $\alpha$, hence at most every first coordinate of the prefix. For $n\ge1$
+it is also at most $r_n\le s_0$; for $n=0$ the $\alpha$ conjunction itself is
+at most $s_0$. All prefix second coordinates are at least $s_0$. Consequently
+the full-trajectory margin is exactly $R/2$. This proves the exact formula and
+positivity in Theorem~\ref{thm:main} for all $n$, including zero.
+
+\section{A polynomial almost-invariant with explicit bounds}
+Use the constants
+\[
+A=5/6,\quad C=25/12,\quad B=125/27,\quad J=25/12,\quad L=25/6,
+\]
+and define
+\[
+E(r,d)=r-Cd^2-Ard+Bd^3.
+\]
+Direct polynomial expansion of \eqref{eq:low} gives the identity
+\begin{equation}\label{eq:drift}
+E(r',d')-E(r,d)
+=-3Brd^3+Ar^2d+\frac{275}{36}r^2d^2+3Br^2d^3-B(h+d)^3r^3.
+\end{equation}
+All terms of weighted degree four cancel when $d$ has weight one and $r$
+has weight two. Identity~\eqref{eq:drift} is an algebraic equality, including
+the final step whose new $d'$ may be negative.
+
+\begin{lemma}[Accumulated energy error]\label{lem:energy}
+Suppose a finite or infinite low-law segment has pre-update values
+$0\le d_t\le\rho\le1/10$, $0\le r_t\le L\rho^2$, and
+$\sum_t r_t\le4\rho$. Then the sum of the absolute energy changes is at most
+$100\rho^4$.
+\end{lemma}
+\begin{proof}
+For $0\le d\le1/10$, the three coefficient bounds in \eqref{eq:drift} give
+\[
+|\Delta E|\le14rd^3+2r^2d+r^3.
+\]
+Indeed $3B=125/9<14$, $A+(275/36)/10+3B/100=125/72<2$, and
+$B(h+1/10)^3=125/216<1$. Summing yields the bound
+\[
+4(14+2L+L^2/10)\rho^4=(1733/18)\rho^4<100\rho^4.
+\]
+\end{proof}
+
+\begin{lemma}[Critical energy and boundary expansion]\label{lem:critical}
+For every critical state with $0<d\le1/10$,
+\[
+|E(r,d)|\le100d^4,\qquad
+\left|r-\frac{25}{12}d^2+\frac{625}{216}d^3\right|\le120d^4.
+\]
+\end{lemma}
+\begin{proof}
+On a critical tail, telescoping \eqref{eq:low} gives
+\[
+r=\sum_{t\ge0}\frac{d_t}{\beta(h+d_t)}(d_t-d_{t+1})
+\le\frac{d^2}{\beta(h+d)}\le Ld^2,
+\qquad \sum_{t\ge0}r_t\le d/h<4d.
+\]
+Apply Lemma~\ref{lem:energy} with $\rho=d$ to this infinite tail and use
+$E(r_t,d_t)\to0$. Solving
+$r(1-Ad)=Cd^2-Bd^3+E$ gives the cubic coefficient
+$AC-B=-625/216$. The remainder is bounded by
+\[
+\frac{100+A(625/216)}{1-A/10}d^4
+=\frac{132725}{1188}d^4<120d^4.
+\]
+This is an asymptotic expansion of the graph obtained from orbit estimates;
+no derivative of the graph was assumed.
+\end{proof}
+
+\section{Transfer of the protective increment to the terminal margin}
+Fix a critical state $(r,\beta-\rho)$ with $0<\rho\le1/10$. The preceding
+bound gives $r\le L\rho^2<\alpha$ and $s\ge1/2>\alpha$. Thus $\alpha$
+leaves $r$ unchanged. Put
+\[
+d_+=\rho-(h+\rho)r,\qquad
+\epsilon=r\rho/\beta.
+\]
+The critical $\beta$ successor is $(r-\epsilon,d_+)$; the protective successor
+is $(r,d_+)$. Also
+$0<\rho-\rho^2/\beta\le d_+\le\rho$.
+Their energies differ exactly by $\epsilon(1-Ad_+)$, so
+\begin{equation}\label{eq:initial-error}
+|E(r,d_+)-\epsilon|
+\le\left(100+\frac{L}{2\beta^2}\right)\rho^4
+=\frac{11425}{108}\rho^4<106\rho^4.
+\end{equation}
+
+Until the protective orbit first reaches $d\le0$, its first coordinate stays
+below $\alpha$ and its second stays between $\alpha$ and $\beta$.
+In this strip $H=F_\beta$, so \eqref{eq:low} is exact. Positivity already proved
+ensures this first crossing time $\tau$ is finite. At crossing,
+\[
+-J\rho^2\le d_\tau\le0,\qquad 0<r_\tau\le L\rho^2,
+\]
+because $J=(h+1/10)L$. Telescoping the second recurrence before crossing yields
+\[
+\sum_{t<\tau}r_t\le\frac{d_+-d_\tau}{h}
+\le\frac{1+J/10}{h}\rho=\frac{145}{48}\rho<4\rho.
+\]
+Thus Lemma~\ref{lem:energy} bounds the total energy drift by $100\rho^4$.
+At crossing both laws fix $r_\tau$ forever, so the terminal first coordinate
+is $R=r_\tau$ exactly. The overshoot estimate gives
+\[
+|E(R,d_\tau)-R|
+\le(CJ^2+ALJ+BJ^3/100)\rho^4
+=\frac{3115625}{186624}\rho^4<17\rho^4.
+\]
+Combining the initial error, accumulated drift and exit error gives
+\[
+|R-\epsilon|<(106+100+17)\rho^4<250\rho^4.
+\]
+Since the full original-coordinate margin is $R/2$, this proves
+\eqref{eq:explicit}. It also proves finite freeze and late-switch attainment.
+
+\section{Critical-orbit asymptotics and the universal coefficient}
+Lemma~\ref{lem:critical} gives $r_n\sim Cd_n^2$. Therefore
+\[
+\frac1{d_{n+1}}-\frac1{d_n}
+=\frac{(h+d_n)r_n}{d_nd_{n+1}}\longrightarrow hC=5/6.
+\]
+Cesaro averaging implies $nd_n\to6/5$, hence $n^2r_n\to3$.
+The transfer estimate then gives
+\[
+M_n=\frac{r_nd_n}{2\beta}+O(d_n^4)
+=\frac{125}{72}d_n^3+O(d_n^4)\sim\frac3{n^3}.
+\]
+This proves the leading law without numerical extrapolation.
+
+For the refinement, the cubic boundary expansion gives
+\[
+d_{n+1}=d_n-\frac56d_n^2-\frac{25}{27}d_n^3+O(d_n^4).
+\]
+Let $w_n=1/d_n$. Expanding the reciprocal, with the denominator bounded away
+from zero for late $n$, yields
+\[
+w_{n+1}-w_n=a+\frac b{w_n}+O(w_n^{-2}),
+\qquad a=5/6,\quad b=175/108.
+\]
+We already know $w_n\sim an$. Summation first gives $w_n=an+O(\log n)$.
+It follows that $1/w_n-1/(an)=O(\log n/n^2)$, whose absolute sum converges.
+The $O(w_n^{-2})$ remainders are also summable. Summing again proves
+\[
+w_n=\frac56n+\frac{35}{18}\log n+O(1),\qquad
+d_n=\frac6{5n}-\frac{14}{5}\frac{\log n}{n^2}+O(n^{-2}).
+\]
+Substitute into $M_n=(125/72)d_n^3+O(d_n^4)$ to obtain
+$M_n=3/n^3-21\log n/n^4+O(n^{-4})$.
+The constants in these last remainders are for the fixed initial state; the
+local energy bounds do not supply a uniform entrance index over the entire
+critical curve.
+
+\section{What a first-switch deadline certifies}
+Partitioning schedules by their first $\alpha$ index gives the exact identity
+\[
+D_K=\min_{0\le n\le K}M_n>0.
+\]
+This does not require $M_n$ to be monotone. For the leading asymptotic, use
+$(3-\varepsilon)n^{-3}\le M_n\le(3+\varepsilon)n^{-3}$ for all sufficiently
+large $n$, and the positive minimum of the finitely many earlier values.
+The lower bound at any late $n\le K$ is at least $(3-\varepsilon)K^{-3}$;
+the upper bound follows from $D_K\le M_K$.
+
+There is also an explicit late exchange argument. When $d_n\le1/10$, write
+$(r,s)=z_n$ and $v=r+s-rs$. Then $r<\alpha<s<v<\beta$ and
+\[
+H(F_\alpha z_n)=(rv/\beta,V(r,v)),\qquad
+F_\alpha(F_\beta z_n)=(rs/\beta,V(rs/\beta,v)).
+\]
+The second vector is coordinatewise smaller than the first. Isotonicity of
+all subsequent $H$ iterates and the exact terminal-margin reduction imply
+$M_{n+1}\le M_n$. Eventually this decreasing tail falls below the positive
+minimum of all earlier values, so $D_K=M_K$ for sufficiently large $K$.
+The refined deadline expansion follows immediately. This proves the exchange
+used here; no periodic schedule is assumed optimal, and no claim about early
+monotonicity is required.
+
+A deadline on the first protective use imposes no later fairness requirement.
+An every-window requirement involving $\alpha$, or bounded gaps for both modes,
+restricts schedules further; when it implies the same first deadline, $D_K$
+is a valid lower bound, but its sharpness for that stricter class is not proved
+here. Ordinary fairness without a gap bound gives no first deadline and has
+zero uniform margin on the critical curve, as round 2 established. Continuous-
+time minimum/average dwell-time assumptions are different contracts again.
+
+\section{Status and limits}
+This is a quantitative result for the fixed graded realization and its declared
+switching contract. Exact Boolean labels remain AND/OR and the observed state
+remains $(1,1)$; those labels alone do not supply the delay-dependent certificate.
+No new matrix multiplication, general fuzzy logic, process-noise stability, or
+uniformity over all critical initial states is claimed. Polynomial asymptotics
+and almost-invariant constructions have classical antecedents. The explicit
+delay law is a candidate architecture-specific contribution whose historical
+priority remains to be cleared.
+
+Independent review, primary-source comparisons and exact/directed-interval
+receipts accompany this source. Finite checks test the algebra and certificates,
+not the continuum proof. No compiler or previously denied action is retried.
+\appendix
+\section{Certified computations and their logical role}
+The root verifier expands the drift identity as a sparse polynomial over exact
+rationals, checks the coefficient/constant inequalities and the late exchange,
+and propagates directed scalar enclosures for one fixed critical initial state:
+$d_0=1/100$, $s_0=59/100$, $r_0=\phi(59/100)$. The implicit $r_0$ is never
+replaced by a rounded point asserted to be critical.
+
+Put $P(d)=(25/12)d^2-(625/216)d^3$. The proved cubic enclosure bounds the
+critical next $d$ between
+\[
+L_*(d)=d-(h+d)(P(d)+120d^4),\qquad
+U_*(d)=d-(h+d)(P(d)-120d^4).
+\]
+Both scalar functions are increasing on $[0,1/100]$ and map positive points
+there into that interval. For example,
+\[
+L_*'(d)=1-\frac53d-\frac{25}{9}d^2-\frac{9743}{54}d^3-600d^4>0.98;
+\]
+the lower bound for $U_*'$ obtained by omitting its positive cubic/quartic
+terms is also greater than $0.98$. Their range bounds and monotonicity of
+$P(d)\pm120d^4$ are checked by rational coefficient inequalities on the entire
+interval. Exact rational seeding and outward rounding after each subsequent
+step preserve the enclosure. Combining it with \eqref{eq:explicit} gives:
+\begin{center}
+\begin{tabular}{r|c}
+$n$ & Certified interval containing $n^3M_n$\\\hline
+100 & $[0.164172987,\ 0.384487588]$\\
+1000 & $[1.937170395,\ 2.268571050]$\\
+10000 & $[2.860035618,\ 2.910451742]$\\
+100000 & $[2.985134741,\ 2.990415219]$
+\end{tabular}
+\end{center}
+These are proof-based enclosures, not estimates used to infer the exponent or
+logarithmic coefficient. Their initial-state transient illustrates why no
+uniform onset over the full critical curve was asserted.
+
+A separate implementation by the independent reviewer encloses critical inputs
+using a sharper energy constant, applies one $\alpha$ step and propagates the
+actual greedy map to certified escape/freeze. For $d=1/100,1/200,1/500,1/1000$
+the resulting intervals for $M/d^3$ surround $125/72$. Those tests vary the
+initial point along the curve and are explicitly distinct from the fixed-orbit
+$n$ asymptotic. Exact receipts and scripts accompany both sets of computations.
+The root passed 226 assertions and the independent verifier passed 910.
+
+\section{Primary-source comparison}
+\begin{enumerate}
+\item Cuf\'i-Cabr\'e and Fontich, \emph{Differentiable invariant manifolds of
+nilpotent parabolic points}, 2020 preprint,
+\url{https://mat.uab.cat/dpt/Publ/prep/p04_20.pdf}.
+The reduced-form case-3 leading coefficients match our critical geometry after
+an explicit coordinate transformation recorded in the priority review. This
+is a close antecedent, not a new parabolic mechanism.
+\item L\'opez-Hernanz and Sanz S\'anchez, \emph{Parabolic curves of
+diffeomorphisms asymptotic to formal invariant curves}, 2014 preprint,
+\url{https://arxiv.org/html/1411.2945}.
+Formal parabolic expansions have substantial prior theory. Its tangent-to-identity
+hypothesis is not directly our unreduced Jordan linearization.
+\item Della Rossa and Tanwani, \emph{Converse Lyapunov Results for Stability
+of Switched Systems with Average Dwell-Time},
+\url{https://arxiv.org/html/2405.03560}.
+Its signal-class definitions reinforce the need to distinguish switching
+contracts. The first-use deadline studied here is not a dwell-time condition.
+\end{enumerate}
+The candidate contribution is the explicit switched terminal-margin transfer
+and sharp delay/deadline formulation for this realization. No exact historical
+priority claim is made. The reviewed mathematical body is preserved verbatim
+in \texttt{reviewed\_math\_source.tex}; this appendix records computations and positioning.
+\end{document}

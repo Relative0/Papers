@@ -1,0 +1,137 @@
+INDEPENDENT DERIVATION BEFORE READING THE AUTHOR'S ROUND-02 PROOF
+Date: 2026-11-04
+Reviewer: independent adversarial AI agent
+
+This record was derived from the problem definition before inspecting a
+candidate round-02 theorem/proof. It is not an external peer review or formal
+verification. The later actual-source audit will be recorded separately.
+
+NORMALIZATION AND WORST-SCHEDULE REDUCTION
+Set r=2x-1, s=2y-1, alpha=2/5, beta=3/5. On the true quadrant,
+G_q(r,s)=(U_q(r,s),V(r,s)), where V=r+s-rs and
+U_q=rs/q if r,s<=q;
+U_q=q+(r-q)(s-q)/(1-q) if r,s>=q;
+U_q=min(r,s) otherwise.
+Both coordinate maps are nondecreasing. Their second coordinate is shared.
+Thus H=(min(U_alpha,U_beta),V) is both isotone and an admissible selection at
+every state. By induction H^t(z)<=G_sigma(t-1)...G_sigma(0)(z) componentwise.
+The lower trajectory is itself achieved by a state-dependent greedy schedule.
+This proves a global worst-trajectory reduction; an unsupported one-step
+greediness argument would not suffice.
+
+Every finite schedule prefix extends to a fair schedule. Therefore the infimum
+over ALL schedules and finite times equals that over FAIR schedules and finite
+times, even if the greedy schedule is unfair. This is equality of infima, not
+an assertion of fair attainment.
+
+TEMPORAL ORDER AND ESCAPE
+r_t decreases, s_t increases, and r_t<=s_t after one step. Both stay positive.
+Writing limits R,S, the shared conorm forces R(1-S)=0. The initial s coordinate
+cannot determine a smaller all-time minimum than R, because r_1<=s_0. Thus the
+sharp original-coordinate margin is R/2.
+
+If the greedy s reaches beta at a finite time, then r remains at least
+min(r_at_crossing,alpha)>0 under either law. If s never reaches beta, its limit
+is at most beta, and the conorm limit equation forces R=0. This is an exact
+finite-escape characterization of the positive UNIFORM margin basin.
+
+On the entire normalized square, q=beta is a minimizer when r+s<=1 and q=alpha
+is a minimizer when r+s>=1 (ties allowed). This follows by the ordinal-block
+case split; the only nontrivial middle-block difference is
+U_alpha-U_beta=(2/3)(1-r-s).
+
+Every nonescaping orbit has r,s<beta. Also r+s strictly increases in the
+interior, and its nonescaping limit is S<=beta, so initially r+s<beta. In that
+region the lower orbit follows the simple beta recurrence
+r'=rs/beta, s'=s+r(1-s).
+
+RATIONAL CERTIFICATES AND CRITICAL CURVE
+For 0<s<beta put d=beta-s and
+L_rat(s)=d^2/[2 beta(1-s)], U(s)=d^2/[beta(1-s)].
+The region 0<r<=L_rat(s) is invariant under the beta recurrence and stays below
+s=beta. At its boundary, s'=s+d^2/(2 beta); direct substitution proves
+r'<=L_rat(s') strictly. Smaller r follows by monotonicity. This is a rational
+certificate of zero uniform margin, not a grid inference.
+
+A stronger logarithmic certificate is
+L_log(s)=[d-(1-beta)log(1+d/(1-beta))]/beta.
+Let h(s)=(beta-s)/[beta(1-s)]. Then L_log(s)=integral_s^beta h(u) du.
+Since h decreases, r'-L_log(s')<=r-L_log(s), strictly at a positive step that
+stays below beta. Thus r<=L_log(s) gives a strictly subcritical limit S<beta.
+L_rat<=L_log, so the rational region is also strictly subcritical.
+
+Conversely, on a nonescaping orbit r_t-r_(t+1)=h(s_t)(s_(t+1)-s_t).
+Summing and using strict decrease of h gives r0<U(s0). Hence r>=U(s) is a
+positive-margin certificate, including equality.
+
+The zero set is a lower set under coordinatewise order. Its vertical boundary
+defines phi(s). It lies strictly between L_log(s) and U(s), hence inside
+(0,beta), for 0<s<beta. Interior zero points have S<beta and eventually enter
+the rational certificate; positive points hit beta in finite time. At a
+boundary point S must equal beta, because an S<beta trajectory eventually
+enters the interior of a rational zero certificate, giving an open zero
+neighborhood and contradicting boundary status.
+
+Critical points cannot be strictly coordinatewise ordered. Indeed, for ordered
+trajectories with s'_0>s_0,
+(1-s'_t)/(1-s_t)
+ =[(1-s'_0)/(1-s_0)] product_{k<t}[(1-r'_k)/(1-r_k)]
+ <=(1-s'_0)/(1-s_0)<1.
+If the lower trajectory tends to S=beta, the upper limit must exceed beta.
+A strict increase of r only creates a strict s increase after one step, so the
+same argument applies. Thus the vertical critical point is unique, below it
+S<beta, and above it finite escape occurs. Open positive and open subcritical
+sets show continuity of phi; the unordered-critical-point argument makes it
+strictly decreasing. Symmetry of every G_q gives phi(phi(s))=s. Endpoint limits
+are phi(0+)=beta and phi(beta-)=0. The first limit also follows by letting s
+approach zero at any fixed r<beta: after one step the state approaches (0,r),
+which lies in a rational zero neighborhood.
+
+FAIRNESS AT THE BOUNDARY
+At a critical state, both coordinates are below beta and r+s<beta<1, so
+U_alpha>U_beta strictly. The first alpha step therefore raises r above the
+critical successor while leaving s unchanged. The order argument then puts
+the trajectory in the positive uniform-margin basin. Consequently every fair
+schedule starting exactly on the critical curve has an individually positive
+margin, but the uniform infimum over fair schedules is zero: delay the first
+alpha step arbitrarily long. The all-beta schedule witnesses zero there.
+
+Every strictly subcritical point DOES admit a fair zero-margin schedule.
+Run beta until r<=alpha and choose a cap c with s<c<beta satisfying
+2r/(1-c/beta)<c-s. Then alternate beta,alpha forever. Under the bootstrap
+condition s<=c, each pair contracts r by at least lambda=c/beta<1 and increases
+s by at most twice the pair's initial r. The geometric sum keeps s<c and sends
+r to zero. Such a prefix exists because r tends to zero and s tends to S<beta.
+
+POST-ESCAPE MARGIN APPROXIMATION
+If s>=beta and r<=alpha, r is fixed under both laws, so R=r exactly.
+If s>=beta and r>alpha, greedy uses alpha forever. Put u=r-alpha, v=1-s,
+w=1-alpha. Then u'=u(1-v/w), v'=v(w-u). Since v_k<=v w^k, the total loss of u
+is at most u v/(w alpha). Therefore
+max(alpha,r-(r-alpha)(1-s)/[(1-alpha)alpha]) <= R <= r.
+Repeated exact rational iterations give geometrically shrinking brackets. If
+r>alpha and s<1, the infinite product for u has positive limit, so R>alpha;
+the limiting margin need not be attained at finite time or by a fair schedule.
+
+EXACT INDEPENDENT CHECKS
+independent_round02_checks.py and .json record 1426 passing exact assertions.
+They compare original and normalized operations, enumerate every six-step
+schedule for three initial states, and test certificate identities on rational
+instances. They do not replace the proofs above.
+
+Original (3/5,3/5): after one greedy step r=1/15,s=9/25, and
+L_rat(s)=3/40, so the uniform margin is zero.
+Original (5/8,5/8): beta escape occurs at step six with r<alpha, then r freezes
+under both laws. The exact sharp margin is
+61092616455638341346440042635544341488992859375 /
+2372982497830573269370006032025176143104900595712,
+approximately 0.025745076717375876 (decimal display only).
+Original (9/10,9/10): after eight steps the rational tail bracket gives a
+margin between approximately 0.3202010317905782 and 0.32021495185875654.
+
+SCIENTIFIC POSITIONING
+The greedy reduction uses standard order comparison, and the basin certificate
+uses elementary invariant-region reasoning. The architecture-specific critical
+curve and the fair-boundary distinction are more informative than the prior
+library-only common floor, but this independent mathematical derivation does
+not establish historical novelty or a specifically matrix-theoretic result.

@@ -1,0 +1,64 @@
+FINAL PACKAGE REPRODUCIBILITY -- no compiler required
+
+Start with manuscript.txt (UTF-8). Editable source: manuscript.tex,
+witness_tables.tex, references.bib. Section/theorem/equation labels are shared
+with the generated text and label_map.json. The text retains mathematical
+braces/subscripts where useful; it is not a PDF extraction. PDF compilation
+and layout are UNVERIFIED. Do not retry the known failing shared MiKTeX action
+or alter toolchain settings as part of reproducing this package.
+
+Supported interpreter for these checks: installed Python3.10, standard library.
+No package install, network, credential access, paid API or GPU is needed.
+Use the commands below from round_05. Verification scripts write adjacent
+JSON files, so use a disposable copy to preserve retained evidence:
+
+  New-Item -ItemType Directory -Path 'reproduction_copy' -Force
+  Copy-Item -LiteralPath 'verification/targeted_checks.py' -Destination 'reproduction_copy/'
+  Copy-Item -LiteralPath 'verification/independent_checks.json' -Destination 'reproduction_copy/'
+  python 'reproduction_copy/targeted_checks.py'
+
+targeted_checks.py reads adjacent independent_checks.json for the two cases
+and witness trees. It does NOT import the search checker. It computes all
+(depth,k0,k1) multiplicities without Pareto pruning and evaluates witnesses.
+This reruns certification of supplied cases, not discovery of the cases.
+
+Expected census:
+  f*: total1,682,360,694;98 triples;18 trees at depth<=4;
+      no tree at depth<=3; K4=8 profile(8,7);K5=7 profile(7,7).
+  h: total3,192,201,216;87 triples; no tree at depth<=4;
+     K5=8 profile(8,8); full Pareto also includes(7,9).
+The independent_checks.py source is retained for broader historical checks,
+but repeating the entire search is not necessary to validate the final edit.
+
+retained_referee_check.py is preserved byte-for-byte from the prior fresh
+referee. It contains historical input path/appendix parser assumptions.
+The final auditor runs a documented disposable adaptation under audit/ against
+the actual final text; do not edit the retained source to point elsewhere.
+That check recomputes its declared hardcoded one-set cases, counts all triples,
+checks scalar failure and verifies actual ordered paths and complete table.
+The final auditor separately checks that those constants match the final
+manuscript's one-sets; the checker does not automatically extract those sets.
+
+General recovery/theorem claims are analytic, not established by these finite
+censuses. There is no channel SDP or formal theorem-prover certificate.
+The randomized errorp example is checked analytically; no random sampling
+is offered as a proof. Independent AI review is not human peer review.
+
+Static validation:
+  python 'validate_final.py'
+Checks labels/references/citations, numerical artifact agreement, theorem
+statement markers, table/tree data and all earlier file hashes. It is NOT a
+LaTeX parser/compiler or layout validator. The final auditor separately reads
+the amended claims and reproduces the census.
+
+Authoring aid prepare_package.py reads prior certificate data to generate
+witness_tables.tex and matching text from manuscript.tex, and copies retained
+checks. It never invokes the old round4 builder. Final-manuscript prose is
+edited in manuscript.tex. If changing the manuscript, regenerate text and
+recheck labels/evidence; do not regenerate after final hashing without updating
+the manifest. Earlier frozen artifacts are never used as write targets.
+
+PRIOR_HASHES.json is the pre-audit inventory of every file in rounds1-4.
+preservation_results.json records comparison after final work. Final manifest
+hashes all round5 artifacts except itself. Hashes establish file preservation,
+not mathematical correctness or absence of unrelated concurrent changes.

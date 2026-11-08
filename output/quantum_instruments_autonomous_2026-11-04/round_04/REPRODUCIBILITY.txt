@@ -1,0 +1,42 @@
+ROUND 4 WORKING DRAFT -- REPRODUCIBILITY
+
+Read draft.txt without a toolchain. draft.tex and references.bib are the
+LaTeX source and bibliography. Formula blocks use explicit ASCII notation in
+this working typesetting source; they require editorial mathematical typesetting
+before publication. PDF compilation and layout are UNVERIFIED. The shared
+compiler previously failed before compilation (MiKTeX internal error/fallback
+access denied); it was not retried and no toolchain was changed.
+
+Python 3 standard library suffices for copied verification:
+  python verification/verify_profiles.py
+  python verification/review/independent_checks.py
+  python verification/review/targeted_checks.py
+Run from round_04 or use absolute paths. Each writes its adjacent result JSON.
+Existing results were copied from their completed passing round-3 runs; copying
+is not a new execution. The targeted checker reads adjacent independent_checks.json to obtain its
+cases; rerunning that census does not independently rediscover those cases. No packages or paid compute needed.
+
+Bit convention: index x=sum_i 2^i x_i; first coordinate is least significant.
+The appendices list all32 truth-table values and ordered query paths to every
+leaf of both attaining trees. verification_results.json includes recursive trees
+and root-conditioned frontiers. targeted_checks.json contains exact aggregate
+counts and optimal profiles, including dominated census states internally.
+
+Main verifier uses Pareto DP plus function-independent tree shapes. Independent
+review checker uses original-input subsets and actual-tree enumeration. Its
+targeted census retains all (depth,k0,k1) multiplicity triples without Pareto
+pruning. These distinctions are important to independence of the finite checks.
+
+build_round04.py records draft assembly from read-only round-1/2/3 sources.
+It is an authoring aid, not needed to read or compile the delivered draft.
+Running it regenerates mutable draft files and copied checks; do not run it
+against the frozen review copy. Frozen review input lives in frozen_v1/ and
+has its own SHA-256 manifest. The hostile review is preserved unedited in
+review/. Author responses and unresolved issues are separate files.
+
+No published paper or hardware result is claimed. Claim register and source
+map distinguish analytic proof, finite certificate, prior art and open scope.
+
+POST-FREEZE CORRECTION: draft v1.1 inserts the omitted equation(1) and recovery-infimum definition. Frozen v1 stays unchanged. build_round04.py reconstructs the original v1, not this erratum; do not overwrite v1.1 by running it.
+
+V1.2: narrow referee errata also define leaf counts, qualify canonical active-only syndrome measurement, correct internal-node wording, restrict the coherent proof to finite-outcome finite protocols, and repair source/dependency references. The builder still reconstructs v1.

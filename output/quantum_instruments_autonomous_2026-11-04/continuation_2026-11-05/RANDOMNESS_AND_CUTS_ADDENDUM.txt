@@ -1,0 +1,251 @@
+RANDOMNESS COST AND DIRECTED CUTS FOR RECORDED ALL-EQUAL MEASUREMENTS
+Research addendum, 5 November 2026
+
+Status: analytic derivation and exact finite self-checks. Not an independently
+reviewed theorem package, formal proof, or claim of historical novelty. This
+addendum depends on the explicitly stated recovery and all-equal results proved
+in round_08/manuscript.tex. The accepted round_08 files remain unchanged.
+
+MAIN RESULT
+
+For even n >= 4, exactly n/2 deterministic recorded trees suffice to achieve
+the already proved optimal full diamond error 2 - (n+2)/n^2. Fewer cannot
+suffice. The least Shannon entropy of the input-independent tree-selection
+coin is log_2(n/2), attained by the uniform construction below.
+
+If the second queried coordinate is required to be independent of the first
+observed bit, exactly n trees and entropy log_2(n) are necessary and sufficient
+for every n >= 3. Later choices can still depend on the observed history.
+Thus outcome-dependent second queries save one bit of selection entropy for
+even n, without improving the previously optimal disturbance itself.
+
+Entropy here means Shannon entropy of the finite input-independent choice of
+deterministic policy. It is not the number of random bits consumed by a sampling
+algorithm, nor transcript entropy, nor quantum randomness certification. Query
+count, worst-case depth, number of leaves per policy, and physical error remain
+as in the original contract. No quantum gates, encodings, or oracle changes are
+introduced. The saving is classical controller flexibility inside that contract.
+
+1. MODEL AND PREVIOUS RESULTS USED
+
+Use f_n(x)=1 exactly for x=0^n and x=1^n, named computational coordinates,
+irreversibly recorded outcomes, input-independent tree choice, worst-case depth
+n per tree, and arbitrary terminal CPTP recovery with full flag access. The
+target is the retained-data CQ Lueders instrument, not merely the output label.
+
+A correct tree can be pruned to stop at its first mismatch. Before a mismatch,
+its two continuation orders may depend on the first observed bit b. Write
+r_t for its root coordinate and s_t^b != r_t for its second coordinate on
+branch b. After that, complete each branch with any permutation of the remaining
+coordinates, stopping at the first mismatch; if no mismatch occurs, output 1.
+All these trees are exact and have 2(n-1) zero leaves and two one leaves.
+
+For n >= 3, let q be uniform on the 2n distinct extreme-layer inputs e_i and
+their complements. For every pruned tree t,
+
+  q^T C_t q = lambda_n := (n+2)/(2n^2),
+
+where C_t is its zero-fiber leaf-collision matrix. This follows because its two
+depth-two leaves each contain two of those inputs, while each later zero leaf
+contains one. Therefore q^T C(w)q=lambda_n for every pruned mixture w.
+
+The earlier recovery theorem gives error 2(1-min_y nu(C_y)), with
+nu(C)=min{p^T C p: p>=0, sum p=1}. The one-fiber matrix is always I_2.
+Because C is PSD, q minimizes its quadratic form exactly when
+Cq >= lambda_n * 1: necessity is directional optimality toward every vertex;
+sufficiency follows by expanding (p-q)^T C (p-q). Hence a pruned mixture is
+globally optimal exactly when that inequality holds on EVERY nonconstant input.
+
+2. EXACT FIRST-TWO-QUERY CRITERION
+
+Define the n by n directed nonnegative matrix
+
+  B_ij = sum_t w_t [ 1{r_t=i, s_t^0=j}
+                         + 1{s_t^1=i, r_t=j} ].                 (A1)
+
+It has no diagonal entries and total entry sum 2. Each policy contributes
+weight w_t to the directed two-edge walk s_t^1 -> r_t -> s_t^0. The two
+endpoints may coincide, in which case this is a directed two-cycle.
+
+For a nonconstant input x let Z(x)={i:x_i=0}. Its probability of a mismatch
+at the second query is
+
+  p_2(x) = sum_{i in Z(x), j not in Z(x)} B_ij.                  (A2)
+
+Proof: when x_r=0, a mismatch requires x_{s^0}=1 and is counted by r->s^0.
+When x_r=1, a mismatch requires x_{s^1}=0 and is counted by s^1->r.
+Only one of these events can occur for a fixed policy and input.
+
+The q-mass of x's leaf is 1/n for a depth-two mismatch and 1/(2n) for a
+later mismatch. Therefore the full collision matrix obeys, on every zero input,
+
+  (Cq)(x) = [1+p_2(x)]/(2n).                                  (A3)
+
+It follows that the following are equivalent:
+  (i) the mixture attains the optimal error 2-(n+2)/n^2;
+  (ii) every nonempty proper subset Z of coordinates has outgoing B-cut
+       at least 2/n;
+  (iii) B has row and column sums 2/n, and all its nontrivial outgoing
+        cuts have weight at least 2/n.
+
+The equivalence of (i) and (ii) is exactly the quadratic optimality condition
+above. To obtain the degree equalities in (iii), apply (ii) to every singleton
+and to its complement: all row and column sums are at least 2/n. Since the
+total sum of B is 2, each must equal 2/n. The converse is immediate from (ii).
+
+This criterion determines whether an all-equal mixture attains the known
+global optimum. It does NOT determine the full error of every nonoptimal
+mixture from B, nor imply equality of their full collision matrices. Later
+queries can change collision entries while preserving the optimality test.
+
+3. IDENTIFICATION WITH THE DIRECTED SUBTOUR POLYTOPE
+
+Set z=(n/2)B. Condition (iii) says precisely that z is nonnegative and
+loopless, has all row and column sums 1, and has outgoing cut at least 1
+for each nonempty proper subset. This is the standard fractional directed
+subtour elimination polytope (the asymmetric traveling-salesman LP feasible
+region). The polytope and its cut constraints are established prior machinery.
+
+The identification is onto, not only an inclusion. Given any such z, for
+every triple (r,a,b) with a != r, b != r, choose a tree with
+root r, second0=a and second1=b, using weight
+
+  w_{r,a,b} = z_{r,a} z_{b,r}/n.                               (A4)
+
+Complete the two branch orders arbitrarily as above; discard zero weights.
+For fixed r the total weight is 1/n, so all weights sum to 1. The root-to-
+second0 marginal is z_{r,a}/n, and the second1-to-root marginal is z_{b,r}/n.
+Consequently the resulting B is exactly 2z/n and its mixture is optimal by
+(ii). At most n(n-1)^2 policies are used. This is a finite representation
+bound, not a minimal-support bound for each z or a general compiler theorem.
+
+The standard polytope is not claimed new. The contribution under examination
+is the map from recorded quantum measurement controllers to its points, the
+equivalence with disturbance optimality, and the resulting randomness costs.
+The familiar tour constraints do not solve the traveling-salesman problem,
+and this work claims no new TSP optimization or integrality result.
+
+4. GENERAL LOWER BOUND ON POLICY WEIGHTS
+
+Let r_i be the total probability of policies rooted at coordinate i. From
+(A1), each row sum of B is r_i plus a nonnegative second1 marginal. Optimality
+therefore implies r_i <= 2/n. Every policy's weight is at most its root mass:
+
+  w_t <= 2/n.                                                  (A5)
+
+Thus the number m of positive-weight policies obeys m >= ceil(n/2), and
+
+  H(w)=sum_t w_t log_2(1/w_t) >= log_2(n/2).                    (A6)
+
+These bounds also hold for an optimal mixture of unpruned correct trees.
+Prune each tree without changing its weight. Pruning increases collision
+entries, so cannot worsen optimal recovery error. It cannot beat the already
+proved global optimum either. The pruned mixture is therefore optimal and
+the same weight bound applies. No independence of the two branch orders was
+used. Repeated coordinate queries may be removed first as in the base model.
+
+5. SHARP EVEN-n CONSTRUCTION
+
+Let n >= 4 be even and label the coordinates 0,...,n-1 cyclically. For every
+even r in {0,2,...,n-2}, use one tree with probability 2/n:
+
+  first query: r;
+  if the first bit is 0, second query: r+1 modulo n;
+  if the first bit is 1, second query: r-1 modulo n;
+  thereafter query the unused coordinates in increasing order;
+  stop at the first differing bit with output 0; otherwise output 1 after n.
+
+The resulting directed B consists of the full cycle
+0 -> 1 -> 2 -> ... -> n-1 -> 0, each arc of weight 2/n. Indeed every
+even root contributes its incoming and outgoing arc. Every nonempty proper
+subset has at least one outgoing edge on a directed Hamiltonian cycle, so
+every B-cut is at least 2/n. The criterion proves optimal disturbance.
+
+There are n/2 equally weighted policies, so (A5)-(A6) are sharp. The minimal
+support and minimal selection entropy over ALL optimal admissible mixtures
+are consequently n/2 and log_2(n/2), respectively, for even n >= 4.
+
+Explicit n=4 implementation (indices are little-endian bit positions):
+
+  Coin A, weight 1/2, root 0:
+    first bit 0: order 0,1,2,3;
+    first bit 1: order 0,3,1,2.
+  Coin B, weight 1/2, root 2:
+    first bit 0: order 2,3,0,1;
+    first bit 1: order 2,1,0,3.
+
+Every order uses the first-mismatch stopping rule. The zero-fiber value is
+3/16, the one-fiber value is 1/2, and the full error is 13/8. This equals
+the four-cyclic-policy value, using one selection bit instead of two.
+
+At n=2 every correct tree fully distinguishes both bits, and a single
+deterministic tree already achieves the optimum error 1 with zero coin
+entropy. The distinct-2n-support proof above is not used at that endpoint.
+
+6. FIXED SECOND QUERY: SHARP n-POLICY BOUND
+
+Suppose each policy has s_t^0=s_t^1, although later choices may be adaptive.
+Combine the policy weights sharing the unordered first pair {u,v} into
+W_{uv}. Then B is symmetric with B_uv=B_vu=W_uv. Its weighted undirected
+degrees are d=2/n, and every nontrivial undirected cut is at least d.
+For n>=3, the cut of {u,v} is nontrivial and has weight
+
+  2d-2W_{uv} >= d,
+
+so W_{uv} <= d/2=1/n. Each policy has weight at most its aggregated edge
+weight, hence w_t<=1/n. At least n policies and entropy log_2(n) are required.
+The original n equally weighted cyclic orders attain both bounds. The same
+argument extends to unpruned trees by pruning as in Section 4.
+
+If exactly n positive policies are used optimally, all weights must be 1/n.
+No two can share a first pair. Each vertex then has exactly two distinct
+incident pairs. The cut condition forces the graph to be connected, hence
+it is a Hamiltonian cycle. This characterizes the first pairs at equality;
+it does not fix the remaining query orders.
+
+7. VERIFICATION AND WHAT IS STILL OPEN
+
+verify_extension.py is a fresh standard-library checker that imports no prior
+research checkers. All arithmetic uses exact integers and fractions. It
+simulates actual branch-dependent full trees on the complete input cubes,
+derives leaf masses independently of the graph shortcut, checks (A3) and
+the full off-support inequalities, and compares full small collision rows.
+It also checks deliberately nonoptimal mixtures, shuffled later query orders,
+and explicit realizations (A4) of fractional subtour points.
+
+The current run passes 27,805 assertions across 77 mixtures, including all
+inputs for even n=4,6,8,10,12. This includes 9,200 mixture-input correctness
+checks, 9,046 leaf-versus-cut identities, 7,020 collision-entry checks, and
+330 full collision-row checks. These counts describe redundant supplemental
+evidence, not 27,805 independent theorems. Detailed results and the exact
+four-bit controller are in extension_results.json. This is authoring-agent
+self-verification, not a fresh independent review. No new SDP solver was used.
+
+For odd n>=3, the general lower bound ceil(n/2) and the n-policy upper bound
+remain available. This addendum does not establish the exact minimal policy
+count or entropy there. Do not extrapolate the alternating even-cycle
+construction to odd n. The base disturbance optimum remains known for all n.
+
+The same disturbance remains large: the construction is a saving in controller
+randomization, not a way of protecting large coherent states with small error.
+CM/LM syntax supplies a predicate description here; an ordinary Boolean
+description implements the same construction. No CM/LM-specific resource
+advantage, hardware speedup, or unrestricted measurement optimum is established.
+
+8. PRIMARY-SOURCE RELATION AND REVIEW TARGET
+
+The source check consulted the published asymmetric subtour formulation in
+Sosso, Bernardelli and Gualandi, "The cloven traveling salesman: cycle covers
+and the integrality gap of small ATSP instances," Optimization Letters (2026),
+Section 2.1, equations (1b)-(1e), and its LP definition:
+https://link.springer.com/article/10.1007/s11590-026-02312-x
+
+For the undirected formulation, Schalekamp, Williamson and van Zuylen,
+"A Proof of the Boyd-Carr Conjecture," Introduction, (1.1)-(1.3), supplies
+the degree-two and cut constraints used after scaling nW:
+https://www.fransschalekamp.com/research/pubs/SchalekampWvZ12.pdf
+
+These sources establish the existing polytope terminology and formulations,
+not this quantum-controller theorem. The new identification above is derived
+explicitly, and priority remains unresolved. See LITERATURE_AND_REVIEW_BRIEF.txt
+for the exact search scope and human-review questions.

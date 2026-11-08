@@ -1,0 +1,131 @@
+INDEPENDENT SUBAGENT REVIEW -- 5 November 2026
+Reviewer: /root/independent_theorem_review
+Scope: new Path 1 theorem; no historical-priority or publication assessment.
+
+VERDICT
+No substantive mathematical blocker remains when PROOF_AND_ASSESSMENT.txt
+is read with revision_02/CLARIFICATIONS.txt and the harmless extra radius
+condition g_plus*L0*delta^2<=1. The latter makes the stated interpolation
+bound |d'|<=2rho explicit and is always attainable by shrinking delta.
+The theorem remains a draft checked by an independent AI subagent, not
+human peer review or machine verification of the continuum argument.
+
+MATERIALS
+I read the full original proof note, check.py, general_check.py and their
+JSON outputs. I subsequently read the full revision_02/CLARIFICATIONS.txt
+after reporting the initial findings. I wrote an independent symbolic
+check without executing either author script. No original was modified.
+No applicable project AGENTS.md was found by the task-relevant file search;
+the inherited Brian global instructions were followed. All report/code
+writes are confined to this new independent_review_2026-11-05 directory.
+
+1. CRITICAL BRANCH
+The original note compressed several existence details into 'sufficiently
+small'. These are legitimate proof obligations but do not contradict the
+theorem. Revision 02 gives consistent nested choices: first positive
+g bounds and a bound f(d)<=q_plus d^2, then L0=q_plus/g_minus, M>L0,
+rmax small enough for isotonicity, and finally delta small enough that
+M delta^3<rmax, the inner barrier cannot cross, and the cap cannot act
+through the first crossing from a critical tail.
+
+The barrier calculation k(a-3bk)d^5+O(d^6)>0 is correct for 0<k<a/(3b).
+The successor d is positive, a fact essential to barrier invariance.
+For smaller r at fixed d, isotonicity lowers both successor (r,s)
+coordinates, so the cubic bound in theta-s increases; invariance follows.
+
+The upper witness is not assumed: for any noncrossing baseline orbit,
+sum r<=d0/g_minus implies r_t->0 and telescoping gives
+ r0=sum (f/g)(d_t)(d_t-d_(t+1))<=L0 d0^3.
+Thus r0=M d0^3 crosses inside the prescribed rectangle.
+
+Noncrossing is downward closed and relatively closed: equality hits at
+s=theta lead to strict crossing at the next step because g(0)>0 and r>0.
+The positive attained slice endpoint therefore exists. If its limit had
+d_inf>0, eventual entry into the STRICT interior of the invariant barrier
+would persist under a small initial perturbation by continuity. This
+contradicts maximality. No graph derivatives are used in this step.
+
+For two ordered putative critical points, their s gap becomes positive
+and is bounded below by its initial positive gap times product(1-Lg*r_t)
+of the upper orbit. The product is strictly positive since Lg*rmax<1
+and sum r_t<infinity. They cannot both tend to s=theta. This proves
+uniqueness and identifies each critical successor with its new slice
+endpoint. A strict first-coordinate increase of that successor crosses.
+
+2. INDEPENDENT DRIFT CHECK
+Write the proposed polynomial as E(r,d)=r H(d)+P(d), where
+ H=1+k2 d^2+k3 d^3, P=v3 d^3+...+v6 d^6.
+Expansion in r, independent of the author's weighted solver, gives
+ Delta_B E = r[-f H-g P']
+             +r^2[-(1-f)g H'+(g^2/2)P'']+O(r^3).
+Using the reported general-jet coefficients, my exact SymPy checks show
+the first bracket has no powers d^0,...,d^5, and the second has no
+powers d^0,...,d^2. The 9 zero-coefficient assertions passed.
+Every r^3 term has weight at least 9. On r<=L0 rho^3 and |d|<=rho,
+these bounds give O(r rho^6). The C6/C4 Taylor remainders produce the
+same bound; interpolation may include negative successor d, but E is
+a polynomial there, so it needs no extension of f or graph smoothness.
+
+3. UNIFORMITY AND TERMINAL TRANSFER
+The estimate sum_(t<tau)r_t<=
+(rho+g_plus L0 rho^3)/g_minus uses the actual first-crossing overshoot.
+Its constant is independent of schedule and duration. This is the
+appropriate fact for summing hypothetical B drifts at A prestates.
+Multiplying O(r rho^6) by this sum gives O(rho^7), without a bound on
+the number of iterates. On a critical B tail E tends to zero, so the
+critical energy bound follows without high endpoint regularity.
+
+The A-minus-B energy identity is exact because E is affine in r and d'
+is shared. The crossing overshoot is O(rho^3), yielding exit error
+O(rho^9). Therefore the uniform estimate
+ |R-S|<=C rho^7+C rho^2 S
+is correct. It is important that S=O(rho^5) is asserted only for one-A
+and prescribed periodic schedules, not for arbitrary tails. Revision 02
+makes this distinction explicit. An all-A tail is not a counterexample.
+
+Finite crossing after the first A is proved separately by the critical
+slice classification and the isotone B<=A comparison, so the transfer
+estimate does not assume crossing in a circular way. Terminal freezing
+and r0<s0 justify the full-prefix margin R/2.
+
+4. PERIODIC OPTIMIZER AND INFINITE TAIL
+The exchange order has the correct direction: A after B has smaller r
+than B after A, because the shared second update increases s, hence
+decreases the argument d of the increasing f. The shared second update
+is isotone. The finite swaps/replacements preserve the bounded-run
+constraint as described and yield finite-horizon domination.
+
+The recurring tail proof uses disjoint preceding blocks of K-1 baseline
+losses. Each such loss is at least the following kick since both r and
+d decrease and f increases with d. Hence the full infinite tail is
+bounded by r(t_J)/(K-1), including the case where crossing cuts it off.
+Scaled tails consequently vanish as J^(-3/2), which is enough to justify
+the limit/sum exchange. No assumption uniform in increasing J is needed.
+
+Revision 02 fixes the scaled time to 1+(t-(K-1))/K, and the stopped
+Gronwall estimate O(e0+K^(-1/2)) is correct for fixed J. Positivity of the
+limiting d on that fixed interval closes the stopping argument.
+
+5. SCOPE AND LIMITS
+The coefficient C=a^2[3/(2a)]^(5/2)/(6b) and exponent 5/2 are consistent
+with the critical rates and half-margin normalization. The local class
+is genuinely larger than the constant-b exact model but still preserves
+quadratic flatness, a shared second update, omitted contraction, and
+terminal freezing. The supplied 1/(1+cr) leakage counterexample correctly
+shows why leading local jets and monotonicity alone are insufficient.
+No conclusion changes the original ordinal-sum theorem or its small-alpha
+counterexample. No independent proof of historical novelty is offered.
+
+RESOLUTION STATUS
+Initial concerns: explicit slice witness inside rmax; positive d at inner
+barrier; openness via strict barrier entry; cap inactivity; uniform actual
+Taylor remainders; separation of arbitrary S and sparse S; time origin.
+Resolved by revision_02/CLARIFICATIONS.txt. Extra g_plus L0 delta^2<=1
+is the only additional radius clarification requested here. It requires
+no theorem weakening or new substantive hypothesis.
+
+RECOMMENDATION
+Keep Path 1 and use the original note plus the explicit supplement and
+resolution as the reviewed package. No further autonomous generalization
+or switch to Path 2 is required to resolve this review. A human specialist
+review would be appropriate before a publication claim.

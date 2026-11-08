@@ -1,0 +1,100 @@
+REVISION 02: LOCAL QUANTIFIERS AND UNIFORM TRANSFER DETAILS
+This supplement does not replace or modify any reviewed file. It is to be
+read with PROOF_AND_ASSESSMENT.txt. Independent review is pending.
+
+1. Simultaneous local choices.
+Begin with f,g defined on [0,delta0] with the stated one-sided C6/C4
+regularity, and a continuous positive Lipschitz extension of g to
+[theta-1,0], matching g(0)=b. On a reduced interval choose uniform bounds
+g_minus>0, g_plus, q_plus with g_minus<=g<=g_plus and f(d)<=q_plus d^2.
+Set L0=q_plus/g_minus. Choose M>L0 and 0<k<a/(3b).
+Choose rmax so Lg*rmax<1 and rmax<theta/2, where Lg bounds the Lipschitz
+constant of the combined g. Then shrink delta>0 so that
+theta-delta>rmax, M delta^3<rmax, f<1, f'>0 for positive d,
+g_plus k delta^2<1, and theta+g_plus L0 delta^3<1.
+Also shrink delta until the barrier expansion below is positive uniformly.
+All subsequent asymptotics use this one fixed rectangle and fixed data.
+
+2. The inner barrier includes a no-crossing check.
+On r=k d^3, d_B'=d-g(d)k d^3>0 and
+k(d_B')^3-r_B'=k(a-3bk)d^5+O(d^6)>0.
+For 0<r<k d^3, isotonicity in (r,s) gives r_B' below the boundary
+successor and s_B' below it. Since k(theta-s)^3 decreases with s,
+the smaller point also satisfies the barrier inequality and d_B'>0.
+Thus every such orbit is noncrossing; the argument is not based only
+on a formal boundary expansion.
+
+3. A genuine upper crossing witness within the rectangle.
+For every noncrossing B orbit from (r0,d0), g>=g_minus implies
+sum r_t<=d0/g_minus and hence r_t->0. Telescoping r gives
+r0=sum r_t f(d_t)
+   =sum [f(d_t)/g(d_t)](d_t-d_(t+1))
+   <=L0 d0^2 sum(d_t-d_(t+1))<=L0 d0^3.
+Therefore r0=M d0^3 crosses, and lies within the rectangle for d0<=delta.
+The critical endpoint belongs to [k d0^3,M d0^3), not an unspecified
+slice that might end at rmax. Noncrossing is a closed, downward-closed
+condition since finite crossing is open. An equality hit d=0 is followed
+by strict crossing because g(0)>0 and r>0. These facts justify the
+attained slice endpoint used in the original proof.
+
+If its terminal d were positive, eventual strict barrier entry and
+continuity of finitely many updates would give a larger noncrossing
+initial point, contradicting maximality. For two ordered noncrossing
+orbits, once their s gap is positive, isotonicity in r and the Lipschitz
+bound in s give gap_(t+1)>=(1-Lg*r_upper,t)gap_t. Since sum r_upper,t
+is finite and Lg*rmax<1, the infinite product is positive. Thus two
+ordered points cannot both tend to (0,theta). Every critical successor
+is consequently the critical slice endpoint at its new d, and every
+strictly larger first coordinate at that same s crosses under B.
+
+4. Uniform drift lemma, including actual Taylor remainders.
+For a segment beginning at a critical prestate with d=rho, monotonicity
+gives r_t<=L0 rho^3 and 0<=d_t<=rho for all prestates. The first crossing
+has -g_plus L0 rho^3<=d_tau<=0. The cap is inactive by choice of delta.
+Thus sum_(t<tau)r_t <=(rho+g_plus L0 rho^3)/g_minus = O(rho), uniformly
+in the schedule and crossing time. The same estimate holds for any
+noncrossing finite segment, and for an infinite noncrossing tail.
+
+Let f5 and g3 be the Taylor polynomials used in general_check.py.
+Replacing actual f,g by f5,g3 changes r_B' by O(r rho^6) and d' by
+O(r rho^4). Along the interpolation between these successors,
+|d'|<=2rho, r'=O(rho^3), E_r=O(1), and E_d=O(rho^2).
+The mean-value estimate therefore changes Delta_B E by O(r rho^6).
+Every remaining polynomial drift monomial contains r and has weighted
+degree >=9, so it too is bounded by C*r*rho^6 (rho<=delta<=1).
+Hence sum |Delta_B E|<=C*rho^7. This constant is independent of both
+the schedule and the number of prestates. On a critical B tail E tends
+to zero, yielding |E(rho)|<=C*rho^7 without graph differentiation.
+
+5. Terminal transfer with explicit uniform error statement.
+Let S be the sum of rf(d) at A prestates before first crossing, counting
+the crossing update itself if it uses A. Critical initial energy is
+O(rho^7); at exit |E-R|=O(rho^9). Since d' is shared, the exact A-minus-B
+energy increment is rf(d)[1+k2(d')^2+k3(d')^3]. Thus there is a constant
+C, depending only on the fixed local data, such that
+ |R-S| <= C rho^7+C rho^2 S.
+This applies to every post-intervention schedule; finite crossing follows
+separately by comparison with the crossing baseline tail. It does not
+claim that arbitrary S is O(rho^5). For all-A tails S can be larger.
+The O(rho^5) bound is used only for the single-A and periodic schedules.
+For those schedules it yields |R-S|<=C rho^7.
+
+6. Fixed-block scaling and time origin.
+Let t1=K-1 and use theta_time=1+(t-t1)/K, so theta_time=1 exactly at the
+first A prestate and theta_time=j at t_j=jK-1. Use u=K^(3/2)r and
+z=K^(1/2)d. The baseline recurrence is
+ u^+=u-a*u*z^2/K+O(K^(-3/2)),
+ z^+=z-b*u/K+O(K^(-3/2)),
+uniformly on each fixed stopped interval [1,J]. At each A update the
+first equation omits its O(1/K) loss. There are at most J such updates.
+Comparison with one Euler step of the Lipschitz limiting vector field
+gives e_(m+1)<=(1+L_J/K)e_m+C_J K^(-3/2)
+                         +(C_J/K)1_{A update}.
+Summing over at most JK steps gives max e_m=O(e_0+K^(-1/2))=o(1).
+The positive minimum D/sqrt(J) of the limiting z excludes an actual
+crossing on that fixed interval for all sufficiently large K.
+For each fixed J this proves the limits used in the infinite-tail bound;
+it makes no assertion uniform in growing J.
+
+The independent review report and any subsequent resolution are separate
+files. This supplement alone is not an independent review verdict.

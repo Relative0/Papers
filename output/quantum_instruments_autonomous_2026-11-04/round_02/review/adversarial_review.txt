@@ -1,0 +1,127 @@
+Round 02 independent adversarial review — 2026-11-04
+
+VERDICT
+The N named-coordinate-query coherent construction and matching exact lower
+bound survive review in the stated restricted access model. The terminal
+recovery obstruction also survives, with a sharp minimax channel error
+2(1-2^(m-N)) in full diamond-norm convention. These are mathematically useful
+model-relative results, not evidence of a new quantum-computational speedup or
+standalone research novelty. The recovery-stage restriction is essential.
+
+MODEL CONDITIONS THAT MUST APPEAR IN THE THEOREMS
+1. Queries name one classical coordinate i; there is no coherent address
+   register and no free oracle that reads multiple coordinates simultaneously.
+2. Initially the workspace is input-independent; nonquery operations act only
+   on workspace/classical controls. The unknown data and any reference are not
+   available to unpriced gates.
+3. Correctness is exact on all inputs, with a finite terminating algorithm or
+   an explicit almost-sure termination contract. No postselected success-only
+   instrument is substituted for the deterministic target.
+4. A recorded stage must itself determine Ax exactly from its coordinate
+   measurement transcript. Only after that completed stage may arbitrary
+   transcript-conditioned CPTP recovery act on retained data/workspace.
+   Recovery has no coherent access to the measured-away environment. Allowing
+   arbitrary recovery before syndrome computation trivializes the comparison:
+   zero queries plus an unpriced direct target measurement would qualify.
+5. A recorded algorithm may additionally measure inactive coordinates. Such an
+   algorithm need not preserve inactive coherence. Only the attaining natural
+   comparator is chosen to query active coordinates alone.
+
+COHERENT UPPER AND LOWER
+For each nonzero column a_i choose a pivot p. Conjugating a query into syndrome
+bit p by the fanout from p to the other support positions XORs a_i x_i into
+the syndrome register, including for arbitrary initial syndrome-register basis
+states. The cost is N queries and 2 sum_i(wt(a_i)-1) workspace CNOTs; m measured
+syndrome qubits can be cleared with at most m outcome-conditioned X gates.
+No residual information about x remains beyond Ax, so the full target
+instrument, including reference correlations, is implemented.
+
+For the lower bound refine all measured/random histories. If a nonzero terminal
+history on basis x skips an active i, its workspace evolution and probability
+are identical on x and x XOR e_i: along that history every invoked oracle sees
+the same bit. Its final label is the same, although the two correct syndromes
+differ. Exact correctness forbids this. Thus every nonzero terminal history
+queries all N active coordinates. This proves query optimality only, not
+optimality of the stated workspace count or CNOT count.
+
+The literal copy/compute/measure/reverse/uncopy circuit also works: 2N queries,
+2 wt(A) workspace CNOTs, N+m scratch qubits. The inverse output computation
+clears |s> because every surviving input satisfies Ax=s. It is a valid but
+query-suboptimal baseline. Classical syndrome-decoding gates in comparators
+must be priced or explicitly excluded from the reported cost, not hidden.
+
+RECORDED ACCESS AND OPTIMAL TERMINAL RECOVERY
+Set k=2^(N-m). Every correct recorded transcript distinguishes the entire
+active input string by the same skipped-coordinate argument. Fix an inactive
+string and one syndrome. The k orthonormal Fourier-phase states supported on
+that active fiber all give the identical full accessible recorded-stage state:
+their diagonal distributions coincide and every off-diagonal pair differs on
+an active coordinate eventually measured on each successful history.
+Any terminal CPTP recovery therefore produces one common output sigma.
+The k ideal outputs are mutually orthogonal with the same classical syndrome
+label. Their projectors sum to at most identity, so one ideal-state acceptance
+probability against sigma is at most 1/k. A binary test gives full trace error
+at least 2(1-1/k), hence that diamond-error lower bound for every recovery.
+
+To attain it, measure only the N active coordinates, output Ax, and retain the
+data with no corrective action. Relative to the target syndrome pinching,
+active dephasing is the average of k diagonal character-phase unitaries on
+kernel/fiber coordinates, one of which is identity. Thus the channel
+difference is a convex combination of nonidentity-unitary channel differences
+with total weight 1-1/k, giving diamond upper bound 2(1-1/k). Together these
+prove the exact minimax value, including arbitrary terminal recovery.
+When N=m, k=1 and error is zero: syndrome already determines all active bits.
+When N>m, exact recovery is impossible. Reference assistance does not weaken
+either argument; the upper is a channel norm bound and the lower already
+uses unentangled witnesses.
+
+PRIOR-ART / CLAIM BOUNDARIES
+Bennett's reversible compute-copy-reverse method is established prior art;
+the coherent circuit is a linear reversible computation and syndrome
+extraction. Do not claim that uncomputation itself is novel.
+https://www.cs.princeton.edu/courses/archive/fall06/cos576/papers/bennett73.html
+
+Yao et al., Interpreting quantum coherence through quantum measurement
+process, arXiv:1707.05131v2, already presents Lüders versus fine-grained
+dephasing, Gram/Schur channel forms (38)-(40), and random-unitary pinching
+(78)-(79). These directly overlap the conceptual framework and upper-bound
+method. Its state-dependent fine-basis discussion around (24) must not be
+read as a fixed fine-grained channel equaling a degenerate Lüders channel for
+every input.
+https://arxiv.org/html/1707.05131v2
+
+Haapasalo, Heinosaari, Miyadera, The unavoidable information flow to environment
+in quantum measurements, is arXiv:1710.08681, not 1707.05131. It studies
+postmeasurement universality and information unavailable from the input
+system alone. It supports the measurement-disturbance context; its abstract
+does not establish this coordinate-query complexity theorem.
+https://arxiv.org/abs/1710.08681
+
+The separation here concerns implementation of the same quantum instrument:
+recorded classical access destroys information that the target retains.
+Computing Ax classically also needs N named bit queries. Therefore the result
+is not an N-versus-larger classical function-query speedup. A publishable
+novelty claim needs a separate targeted search for the exact minimax recovery
+formula and the useful additional constraint/result supplied by CMs/LMs.
+
+INDEPENDENT VALIDATION
+independent_checks.py passed exact integer checks for all 2,972 full-row-rank
+matrices with 1<=n<=4 and 1<=m<=min(n,3): 348,812 arbitrary-workspace-basis
+conjugation-circuit cases and 73,396 fiber character-average cases. It also
+checked every active fiber size and the N=m singleton-fiber equivalence.
+These finite checks support constructions and identities; the adaptive lower
+bound and recovery minimax statement rely on the arguments above, not testing.
+No Git operations, external writes, or files outside the round_02/review
+directory were used by this reviewer.
+
+TARGETED ACCEPTANCE OF THE SAVED DRAFT
+Read round_02/THEOREM_NOTE.txt in full after the preceding independent audit.
+Its explicit pricing, completed-correct-stage restriction, lower-bound
+histories, and terminal-recovery Fourier-witness proof address the model
+loopholes above. ACCEPT as a mathematically sound internal theorem note,
+subject to its stated restrictions and non-novelty qualification. No
+substantive mathematical correction is requested. For self-containment, add
+the k-character twirl upper proof above instead of only invoking round 1.
+For prior-art precision, add Yao equations (38)-(40) and (78)-(79). This
+reviewer inspected the Haapasalo abstract, not its full text; do not attribute
+a full-text audit of that article to this review.

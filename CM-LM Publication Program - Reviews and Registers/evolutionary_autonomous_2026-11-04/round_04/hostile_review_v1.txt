@@ -1,0 +1,227 @@
+ROUND 04: INDEPENDENT HOSTILE REVIEW OF THE COMPLETE ASSEMBLED DRAFT
+
+Reviewed file: review_snapshot_v1.tex, 756 source lines.
+Exact SHA-256: a351ed9365554521ada54770e84b0506e1d56e88113900ce753418db8cb5bac0
+Scope: the actual complete snapshot, including both appendices and bibliography.
+The snapshot was read before prior receipts/source registers. Earlier hostile
+reviews were not consulted. No earlier approval is adopted as evidence.
+No manuscript or earlier-round file was edited. No compiler, Git command,
+network request, external message, or paid service was used.
+
+VERDICT
+
+PASS FOR MATHEMATICAL CONTINUATION, WITH MINOR SOURCE CORRECTIONS.
+I found no fatal or major mathematical defect in this snapshot. In particular,
+I cannot justify rejecting the stated global basin theorem, boundary fairness
+distinction, explicit terminal-transfer estimate, logarithmic delay expansion,
+or eventual equality D_K=M_K on mathematical grounds after this audit.
+This is a source-level referee opinion, not a proof-assistant certificate or
+a journal acceptance decision. Publication priority remains unresolved; no
+compiler/layout verification or new primary-source retrieval was performed.
+
+FATAL FINDINGS: NONE IDENTIFIED.
+MAJOR FINDINGS: NONE IDENTIFIED.
+
+MINOR FINDINGS
+
+M1. Stray certificate name in a displayed inequality.
+Location: thm:graph proof, source line 265.
+The right side is written B(s_0), but the rational outer certificate was defined
+as mathcal B(s). The unadorned scalar B is introduced much later as 125/27.
+The intended inequality is mathematically correct. Replace B(s_0) by
+mathcal B(s_0); otherwise the notation is undefined at this location and later
+collides with the almost-invariant constant. This does not change a proof.
+
+M2. Uniqueness should explicitly refer to the basin characterization.
+Location: thm:graph, lines 215-225.
+The opening sentence reads as a unique continuous strictly decreasing function
+having the involution and endpoint properties displayed in lines 219-221.
+Those properties alone do not determine a unique function. For example, both
+phi(s)=beta-s and phi(s)=beta*sqrt(1-(s/beta)^2) are continuous strictly decreasing
+involutions of (0,beta) with the stated endpoint limits. The full theorem then
+specifies the zero basin, which DOES determine the intended phi uniquely, and
+the proof constructs that unique basin boundary. Make this explicit in the
+first sentence: e.g. "The zero basin has a unique boundary function phi ...".
+This is a local statement-precision issue, not a failure of the established
+boundary construction or a proposed alternate boundary for this system.
+
+M3. Internal provenance in a public bibliography entry.
+Location: bibliography SM-2017, line 737.
+"relevant inspection retained from round 2" is an internal workflow note,
+not bibliographic metadata. Keep it in the source register and remove it from
+the manuscript bibliography. The source comparison itself does not overclaim
+novelty: lines 610-615 explicitly leave historical priority open.
+
+M4. Reproducibility references need a final package-level resolution check.
+Location: reproducibility section, lines 628-634.
+The manuscript refers to ARTIFACT_INDEX.txt and REPRODUCIBILITY.txt, but these
+files are not present in the reviewed round_04 directory at review time.
+They may be intended as package-level deliverables. Before release, supply
+them at the stated package location and make every code/receipt path resolve
+from that package. This is a packaging dependency, not a mathematical flaw.
+
+MATHEMATICAL REJECTION ATTEMPTS AND THEIR OUTCOMES
+
+1. Normalization and realizability (lines 48-130; lem:envelope, thm:escape).
+The normalized conorm is common to both modes because complemented original
+coordinates remain in the first ordinal-sum block. The lower envelope is
+isotone and a minimizing mode realizes its complete vector since only the
+first component varies with mode. Thus the infimum cannot be invalidated by
+the usual nonrealizable vector-envelope objection. The finite-prefix argument
+for M_fair=M_arb is a uniform-infimum argument and does not claim fair
+attainment. The infimum includes time zero correctly: r_1<=min(r_0,s_0), so
+the terminal R is no larger than either initial coordinate. The escape floor
+also handles s=beta exactly; the next step strictly crosses when needed.
+
+2. Global zero basin and boundary (lines 132-270).
+Strict increase of r+s in the open square forces every finite zero orbit into
+r+s<beta. The strict comparison of conjunctions then makes beta the unique
+greedy mode throughout that triangle. The certificate invariance and strict
+interior mapping are algebraically correct. Strict terminal separation has a
+positive infinite-product lower bound because S<=beta<1, rather than merely
+a finite-time strict order that could disappear at the limit. This supports
+the critical endpoint limit, strict decrease, and exclusion of a second
+critical point on any vertical slice. Continuity uses open neighborhoods on
+both sides, and symmetry after one update gives involution of the basin
+boundary. No smoothness hypothesis is needed for these arguments. The outer
+certificate sum is strict since the second increment is positive and g is
+strictly decreasing. Only its final notation needs M1.
+
+3. Fair schedules (lines 272-301; thm:fairness).
+The first alpha step is a strict upward perturbation of a critical beta
+successor with unchanged second coordinate. Strict terminal separation forces
+that new state into the positive basin. A finite positive prefix cannot remove
+the resulting positive full-trajectory margin. The subcritical fair-zero
+construction has a valid first-exit budget: before each beta step both
+coordinates are below beta once the chosen small-r tail is reached; a pair
+contracts r by at most lambda and increases s by at most twice its starting r.
+The strict cap inequality closes the induction even if a hypothetical exit
+would occur halfway through a pair. Ordinary fairness therefore supplies
+individual boundary robustness without any positive uniform boundary margin.
+
+4. Sharp positive margin and boundary approximation (lines 303-347).
+The post-escape alpha comparison and (u,v) recurrences are correct. The
+geometric tail sum contains the required factor 1/(w*alpha). The product
+showing R>alpha has summable factors bounded away from one because s>=beta.
+The rational classifier is deliberately a semidecision at the boundary.
+Dovetailing two trisection points avoids assuming either point is off the
+boundary; at most one can be the boundary. The interval direction rules for
+the zero certificate are correct because mathcal A decreases with s.
+
+5. Full forced prefix (lines 349-406).
+The infimum after the forced prefix is exactly the greedy terminal limit, and
+the reduction back to the entire original trajectory checks both the first
+and second coordinates of the prefix, including n=0. This removes a possible
+factor/time-zero gap. All schedules whose first alpha index is n are covered
+by the definition of M_n; subsequent fairness is not silently imposed.
+
+6. Polynomial energy and transfer (lines 408-512; eq:drift, eq:explicit).
+Independent symbolic substitution reproduces eq:drift exactly, with no terms
+of weighted degree <=4. Every displayed coefficient bound and rational sum
+was checked independently. The energy lemma bounds PRE-update states, so the
+last update with negative d' causes no domain error. On a critical tail,
+telescoping yields sum r_t<=d/h and r<=d^2/[beta(h+d)], so the energy lemma's
+hypotheses hold without circularly assuming a differentiable boundary.
+The protective successor's energy offset is epsilon(1-A*d_+). The initial
+error constant is 11425/108<106; accumulated drift is 1733/18<100; exit error
+is 3115625/186624<17; hence the chosen bound 250*d^4 is conservative.
+Positivity proved globally guarantees a finite crossing, and r<alpha makes
+the crossing a true finite freeze. At freeze either symbol fixes r forever,
+so one may append a fair continuation attaining the same sharp margin.
+
+7. Leading and logarithmic laws (lines 514-549).
+The independently derived boundary cubic coefficient is -625/216. It gives
+d'=d-(5/6)d^2-(25/27)d^3+O(d^4). The reciprocal increment coefficients are
+a=5/6 and b=175/108; b/a=35/18. The summability argument upgrades
+w_n~a*n to w_n=a*n+(35/18)log(n)+O(1) without needing a higher smoothness
+claim. Finally M=(125/72)d^3+O(d^4) gives the original-coordinate constants
+3 and -21. The error permits an initial-state-dependent constant at n^-4,
+but no additional logarithm at that order. All asymptotics consistently fix
+the critical initial state; the local explicit estimates do not assert a
+uniform entrance index across the full graph.
+
+8. Deadline exchange (lines 551-582).
+D_K=min_{0<=n<=K}M_n follows by an actual partition by the first alpha use.
+The two displayed two-step vectors in lines 565-566 are correct in the late
+mixed/low strip and the delayed protective vector is coordinatewise smaller.
+Applying isotonicity to every subsequent greedy iterate and using the proved
+full-prefix formula yields M_{n+1}<=M_n. Since the tail tends to zero, it
+eventually lies below the positive minimum of the finitely many earlier
+M_n. Therefore eventual D_K=M_K, including the refined logarithmic law,
+does follow; no unjustified monotonicity of an asymptotic expansion is used.
+
+9. Novelty and evidence (lines 584-724).
+The algebraic coordinate transformation used in the local prior-work
+comparison was independently checked. I did not newly inspect CF-2020's
+actual Theorem 2.1 or perform a new literature search; retained registers
+record prior inspection. Therefore this review cannot certify the attributed
+theorem's exact hypotheses or historical priority. The manuscript does not
+depend on that external theorem for any of its proofs, expressly presents
+the contribution as model-specific, and disclaims firstness. The two kinds
+of numerical critical experiments are now clearly separated: fixed-state
+orbit enclosures versus points that vary along the critical graph. Neither
+is used as proof of the continuum theorem or of the exponent/log coefficient.
+
+INDEPENDENT CHECK RECEIPT
+
+Code: reviewer_checks.py (written for this review; no prior verifier imported).
+Results: reviewer_checks.json, status PASS, 1,639 assertions.
+Tools: Python 3.10.11, fractions.Fraction, SymPy 1.14.0; 180-bit outward dyadic rounding
+for finite interval dynamics. Exact fractions are retained in JSON; floating
+decimal values there are explicitly approximations, never certificates.
+Actual interpreter: C:/Users/brian/AppData/Local/Programs/Python/Python310/python.exe.
+SymPy was already installed; no dependency installation was performed. The
+exact runtime metadata is also saved under runtime in reviewer_checks.json.
+
+Checks include:
+- Exact drift, zero-certificate gap, and nilpotent-coordinate identities.
+- All conservative energy/transfer constants and the 3, -21 coefficients.
+- All ten displayed boundary bracket endpoints independently classified by
+  their exact decimal rational values. Lower endpoints certify ZERO after
+  167,115,90,91,112 steps; upper endpoints certify POSITIVE after
+  1734,1586,1362,1318,1042 steps respectively.
+- The exact six-step freezing example reproduces the published rational
+  original-coordinate margin, including division by two.
+- Every word of length six for four representative initial states, with one
+  adaptive minimizing word realizing all envelope iterates simultaneously.
+- An independently chosen cap 27/50 certifies the stated 12-beta fair-zero
+  witness for the original point (3/5,3/5).
+- Independent fixed-critical scalar enclosures at n=100,1000 reproduce the
+  displayed outward bounds and are within the retained 144-bit receipts.
+- Actual greedy propagation from full rigorous critical-input boxes after
+  alpha certifies freeze for d=1/100,1/200,1/500,1/1000. The resulting M/d^3
+  boxes are approximately [1.06779,2.27776], [1.40290,2.00541],
+  [1.60305,1.84346], [1.66962,1.78973]; all contain 125/72 and satisfy the
+  explicit transfer error bound for the entire enclosing box.
+- Independent late-exchange evaluations at nine rational points in the declared
+  late strip, supplementing the symbolic/order argument reviewed above.
+
+Limitations: fixed-critical n=10000 and n=100000 rows were not regenerated by
+this verifier. The retained code/receipt was inspected for the scalar update
+and display logic; those farther rows are not relabeled as fresh independent
+checks. These 1,639 assertions are finite corroboration, not formal proof.
+
+CONCRETE NEXT-ROUND TASKS
+
+Required for a clean public source/package:
+1. Apply M1 and M2 in a successor, leaving this reviewed snapshot immutable.
+2. Remove internal bibliography provenance (M3) and resolve package-level
+   reproducibility paths (M4). Verify that the final artifact index includes
+   both root and independent scripts/results and exact reviewed hashes.
+3. Compile and inspect the final PDF/layout when that action is authorized;
+   the current task explicitly excluded compilation. Recheck the successor
+   source diff to confirm no mathematical change slipped into assembly.
+
+No further theorem-development round is required by this review. If a later
+round seeks a journal novelty claim, do a separate focused primary-source
+comparison of the terminal-margin transfer and discrete first-use deadline
+law; do not promote "not found" to priority. That is a distinct scholarly
+positioning task, not a condition needed to validate the mathematics above.
+
+Thread/model recommendation: retain the present thread for the small source
+corrections and packaging because the exact snapshot, proofs, and receipts are
+active shared context. These edits need only a coding-capable model at low
+reasoning effort; a concrete available economy option is gpt-6-luna at low
+effort, with a final diff review. A future independent literature-positioning
+task is self-contained enough for a new thread and merits a stronger research
+model with high reasoning; no new run is necessary merely to repeat this audit.

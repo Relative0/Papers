@@ -1,0 +1,264 @@
+INDEPENDENT HOSTILE REFEREE REPORT
+Frozen scholarly working draft v1, 4 November 2026
+Title: Disturbance-Aware Compilation of Predicate Measurements
+
+Verdict: NOT ACCEPTABLE FOR PUBLICATION IN ITS PRESENT FORM; MAJOR REVISION.
+No fatal mathematical defect was found in the stated deterministic recorded-tree
+model. This is not an acceptance recommendation and does not certify novelty.
+The principal theorem is formally missing its asserted equation, and the work
+has not yet established a sufficient standalone publication contribution.
+
+This report concerns only frozen_v1. I read the complete plain-text draft, the
+LaTeX source, claim register, source map, bibliography and reproducibility note,
+and inspected the supplied verification code. I did not consult previous rounds
+or mutable authoring drafts. Section references below use draft.txt titles;
+plain-text section numbers differ from LaTeX section numbers because the text
+counts its abstract. The randomization discussion is text section 11 / LaTeX
+section 10. Line numbers below refer to frozen_v1/draft.txt unless stated.
+
+FATAL FINDINGS: NONE IDENTIFIED WITHIN THE EXPLICIT CONTRACT.
+
+There is no identified counterexample to the fixed-tree recovery value,
+projective-history criterion, depth/profile recurrence, five-bit optima,
+arbitrary-arity examples, or named-coordinate coherent query lower bound as
+properly restricted. In particular, I do not reject the paper for failing to
+solve randomized optimization: it explicitly excludes that class and does not
+claim deterministic optimality over it. Extending any of these statements
+beyond their declared domains would require a new argument.
+
+MAJOR FINDING M1: THE CENTRAL THEOREM HAS NO FORMAL STATEMENT OF ITS VALUE.
+
+Location: Fixed-tree recovery-optimal disturbance, line 77, and corresponding
+LaTeX section. Theorem 1 begins 'Equation (1) holds', but neither draft contains
+Equation (1). The proof ends by claiming to prove the same absent equation.
+The abstract describes the answer informally, but it does not supply the
+missing optimization definition. The body also starts using k_y and K without
+a displayed fixed-tree definition. A reader must reconstruct the most important
+theorem from the abstract and proof. This is a major presentation defect in the
+principal result, even though the reconstructed result appears correct.
+
+Concrete fix: define k_y(T)=|{h:R_h != 0, g(h)=y}| and K(T)=max_y k_y(T), then
+state explicitly, with compatible domains and codomains,
+
+  delta(T) := inf_{R CPTP} || R o E_T - L_f ||_diamond
+            = 2(1-1/K(T)).
+
+Say that R may access the classical transcript and retained carrier, but not
+the inaccessible environment or the reference. Define the full diamond norm
+or cite a precise convention, and state that the identity-data/relabeling
+recovery attains the infimum. Use actual equation labels and references in
+LaTeX. The missing formula must be restored before describing Theorem 1 as a
+complete scholarly theorem statement.
+
+MAJOR FINDING M2: PUBLICATION SIGNIFICANCE AND PRIORITY REMAIN UNESTABLISHED.
+
+Locations: Introduction, Related work and matched baselines, Reproducibility
+and limitations. The paper is candid about this deficiency, but candid
+disclaimers do not establish the contribution needed for journal acceptance.
+The proved recurrence is elementary Pareto merging, the projective-history
+proof is rank-one Kraus/Choi structure, and the coherent construction is a
+workspace implementation of XOR couplings. The strongest candidate contribution
+is the recovery-optimal interpretation of the output-labelled leaf count and
+its combination with exact deterministic synthesis. Its historical status and
+practical motivation have not been established by the supplied material.
+
+My limited primary-source spot checks confirm that Yao et al., Appendix B,
+Eqs. (78)-(79), already give the uniform-unitary representation of pinching,
+and van der Linden et al., sections 3-4, explicitly give Pareto fronts,
+cross-products of child solutions and order-preserving merging. These support
+the draft's conservative attributions; they do not settle priority of the
+terminal-recovery theorem or the combined optimization problem.
+
+Sources actually inspected in this review:
+[Yao et al., pinching representation](https://arxiv.org/html/1707.05131v2)
+[van der Linden et al., Pareto decision-tree framework](https://arxiv.org/html/2305.19706v3)
+
+Concrete fix before submission: compare the precise minimax theorem to the
+closest measurement-recovery/channel-comparison literature and compare the
+specific labelled-leaf objective to prior optimal-tree objectives, identifying
+what is inherited and what is distinct. Supply a credible application of this
+particular recorded-only contract, or present the result as a modest technical
+note/companion lemma with a correspondingly limited contribution claim. A new
+theorem is not automatically required, but the publication case cannot be
+replaced by successful finite tests or the absence of a search hit. I performed
+no exhaustive priority search and make no assertion that the exact theorem is
+either new or already known.
+
+MINOR FINDING m1: THE RECORDED LINEAR-SYNDROME EQUALITY NEEDS ITS QUALIFIER.
+
+Location: line 284. 'The recorded version, which actually measures every needed
+coordinate, has K=2^(N-m)' is correct for the canonical implementation querying
+only the N active coordinates, and this is the deterministic optimum. It is
+not an equality for every correct recorded implementation that measures those
+coordinates. Querying an inactive coordinate can increase the number of leaves.
+For A=[1 0], N=m=1: measuring x0 alone has K=1, while measuring x0 and x1 has
+K=2. Thus the phrase 'even with additional records' must preserve a lower-bound
+interpretation, not an equality for all such trees.
+
+Concrete fix: state that querying exactly the active coordinates achieves
+K=2^(N-m), and that every correct deterministic recorded tree has K at least
+this value. Extra measurements may refine the partition and worsen the defect.
+This also reconciles this paragraph explicitly with the random-mixture example.
+
+MINOR FINDING m2: 'NODE COUNT' SHOULD SAY 'INTERNAL QUERY-NODE COUNT'.
+
+Location: line 166. With L=sum_y p_y leaves, a full binary tree has L-1 internal
+nodes and 2L-1 total nodes. The displayed L-1 count is correct for query nodes,
+not for an unqualified node count. Replace that phrase. No change to the DP
+or the depth claims is needed.
+
+MINOR FINDING m3: THE SUPPLEMENT CONTAINS STALE NAVIGATION/DEPENDENCY TEXT.
+
+Location: line 319 cites SOURCES.txt, which is absent from the frozen package;
+source_map.txt is present. Line 260 refers to 'round 2', which is not a scholarly
+cross-reference available to a standalone reader. REPRODUCIBILITY.txt lines
+16-17 say the targeted checker imports the independent checker and may repeat
+its search on import. The supplied targeted_checks.py does not do that: it
+reads the adjacent independent_checks.json to obtain the cases.
+
+Concrete fix: cite source_map.txt, replace authoring-round references by actual
+sections or remove them, and document the true JSON input dependency. Clearly
+distinguish rerunning a census on supplied cases from independently rediscovering
+the cases. These are small corrections, but reproducibility documentation must
+describe the shipped code rather than a previous version.
+
+MINOR FINDING m4: SPECIFY THE OUTCOME DOMAIN OF THE COHERENT LOWER-BOUND PROOF.
+
+Location: line 280. The positive-probability complete-history proof is valid
+for finite or discrete branching protocols. A finite-dimensional workspace
+alone does not imply that every allowed instrument has finitely many classical
+outcomes; a continuous-outcome POVM can have no individual history of positive
+probability. This is a statement-of-domain issue, not a counterexample to N.
+
+Concrete fix: explicitly restrict the theorem to finite-outcome finite protocols,
+which suffices for the supplied construction and intended circuit model; or
+give the equivalent measurable-history argument if continuous outcomes are
+intended. Also say that the query bound is worst-case. The coordinate-skip
+argument then establishes N on every nonzero branch, which is stronger than
+the stated worst-case lower bound.
+
+DETAILED MATHEMATICAL AUDIT.
+
+1. Operational contract and metric. The target retains both the output label
+and quantum data. Recorded histories destroy coherences even when their labels
+are later coarsened. The inaccessible environmental copy is a substantive
+restriction. Full trace norm rather than half-distance accounts consistently
+for the factors of two. Correctness before recovery is also essential: without
+it, an unrestricted terminal recovery could perform L_f itself after a
+zero-query stage, trivializing optimization. The draft does impose correctness
+before recovery. The arbitrary-recovery grant therefore strengthens the lower
+bound without covertly supplying an alternative valid zero-query tree.
+
+2. Projective histories. The rank-one Choi criterion is sound. Summing products
+over all descendants of a prefix gives that prefix product even for adaptive,
+noncommuting node PVMs, by recursive completeness. On a reached Q_y sector,
+the prefix acts as identity; the child projector must then act as a scalar
+idempotent, hence zero or one. Completeness gives exactly one surviving child.
+This justifies the deterministic-history necessity. Sufficiency requires the
+surviving history to carry the correct output label, as imposed by the
+equivalent leaf-operator formulation. The no-ancilla/no-reset/no-interposed-gate
+conditions are necessary to the scope. The appended |+> ancilla example correctly
+demonstrates why Kraus proportionality survives but deterministic histories do
+not in the broader setting. I found no noncommutativity gap in the argument.
+
+3. Arbitrary terminal recovery. Choosing one vector per fine sector removes
+dependence on sector rank. The K Fourier phase states are orthogonal and have
+the same accessible recorded output. Every recovery, including one changing
+labels or acting on the retained data, must therefore produce a common sigma.
+At least one of the K orthogonal ideal projectors has overlap at most 1/K with
+sigma. Its binary test gives the full trace-distance lower bound 2(1-1/K).
+For the upper bound, the common Kth root works across all coarse outputs,
+including unequal k_y that do not divide K. Cross-output coherences have already
+been removed by L_f, so only distinct indices inside a common output need
+different phases. The identity term and channel-distance bound 2 give the
+matching diamond upper bound with arbitrary reference. I found no exchange of
+infimum and supremum, no hidden recovery restriction, and no missing factor.
+
+4. Pareto DP. Profiles are indexed by the original output labels. Coordinatewise
+dominance is preserved by addition, so replacing a dominated child at the same
+available-coordinate state and remaining budget cannot remove a nondominated
+parent. Constant-subcube stopping dominates gratuitous refinements. The budget
+is at most d, rather than exact depth, so replacement by shallower children is
+safe. These facts establish both feasibility and coverage. Joint depth/profile
+dominance and an upper bound on total leaves are compatible with this reasoning.
+Retaining only minimum scalar max values is not justified, and the draft supplies
+a genuine whole-root failure rather than just an artificial pair of vectors.
+
+5. Finite certificates. I wrote a separate bitmask-subcube census retaining all
+(depth,k0,k1) multiplicities and allowing constant-node refinements. It did not
+import the supplied verification code or use supplied result JSON to choose the
+truth tables: f_star, h and g were entered from the draft's stated one-sets.
+The counts and nondominated profiles agree exactly:
+
+  f_star: 1,682,360,694 trees, 98 triples; no depth <=3 tree;
+          exactly 18 trees at depth <=4; frontier (8,7) at budget 4;
+          frontier (7,7) at budget 5.
+  h:      3,192,201,216 trees, 87 triples; no depth <=4 tree;
+          frontier {(7,9),(8,8)} at budget 5;
+          local-minimum-max recursion returns {(7,9),(8,9)}.
+  g:      frontier {(4,4),(5,3)} at budget 4.
+
+I also parsed both ordered-path appendix trees, verified deterministic
+prefix-consistent query order, verified unique coverage and correctness on all
+32 inputs, and confirmed their depths/profiles. The complete appendix truth
+table matches the one-set. The error improvement is indeed 7/4-12/7=1/28.
+The total-leaf observation for h is a tie ambiguity, not a strict separation
+between the two global minima; the text correctly says so.
+
+6. Arbitrary-arity examples. The single-zero inputs of AND_n cannot share a
+monochromatic zero subcube, yielding n distinct zero leaves. Short circuiting
+attains that lower bound. The OR dual and parity singleton-subcube argument are
+valid. Constants/literals as the Boolean zero-defect boundary follow from a
+full binary tree with at most two nonempty leaves. These arguments do not
+establish randomized optimality, and the draft does not say they do.
+
+7. Coherent named-coordinate result. W_i is its own inverse and W_i e_p=a_i;
+thus W_i O_i W_i translates the syndrome workspace by a_i x_i. Summing these
+couplings computes Ax without retaining a refinement of the syndrome. Measuring
+and clearing only that workspace implements the desired instrument. The bound
+2(wt(A)-N) is a valid gate upper bound, not a gate-optimality claim. On a basis
+input, an unqueried active bit cannot affect any invoked named coupling or
+workspace history. Flipping that bit preserves the branch probability while
+changing the required syndrome, contradicting exact output correctness. This
+is a valid lower bound under the no-coherent-address/workspace-only interface,
+subject to m4's proof-domain clarification. It is not a standard quantum-oracle
+lower bound, and the paper correctly declines a classical query speedup claim.
+
+8. Randomized example. For the stated mixture, the trivial recovery channel
+difference is p times an additional one-qubit dephasing difference, whose full
+diamond norm is 1. On the two x1 phase states with x0 fixed, the stage's trace
+distance is exactly 2(1-p), including coin/transcript access. Contractivity and
+the triangle inequality imply worst-case recovery error at least p. The upper
+bound attains it. Thus the exact value p is correct. This disproves a largest-
+constituent-K formula, but does not show that randomization beats the optimal
+deterministic tree; the draft explicitly acknowledges that limitation. I do
+not treat the example as evidence of a strict randomized separation.
+
+VERIFICATION AND REVIEW LIMITS.
+
+Executed with the installed Python 3.10 standard library:
+  python round_04/review/checks/referee_check.py
+
+New review artifacts:
+  review/checks/referee_check.py
+  review/checks/referee_check_results.json
+
+The exact census, both appendix tree checks, all 32 truth-table rows, and the
+12 frozen manifest file hashes passed. This review did not rerun the full
+65,536-function four-bit search or the complete supplied small-tree suites.
+Those reported totals were inspected in their code/documentation, not newly
+certified by this referee. No diamond SDP was run; the channel conclusions are
+analytic. The only new external reading was the two primary-source spot checks
+identified above. No Git operation, compiler/PDF attempt, external publication,
+paid compute, credential access or change to frozen files was performed.
+
+FINAL RECOMMENDATION.
+
+Retain the narrow deterministic technical result, restore its actual theorem
+statement, make the listed scope and reproducibility corrections, and assess
+the contribution against closer prior work before submission. The frozen draft
+does not warrant a publication or novelty certificate. Its central mathematics
+survives this hostile review, but correctness in a carefully restricted class
+is only part of the publication standard. No independent randomized optimum,
+physical hardware advantage, or unrestricted implementation optimum has been
+established. Author revisions should be recorded separately from this report.

@@ -1,0 +1,89 @@
+--- round_02/manuscript.tex
++++ round_03/manuscript.tex
+@@ -6,7 +6,7 @@
+ \newtheorem{proposition}[theorem]{Proposition}
+ \newtheorem{remark}[theorem]{Remark}
+ \newcommand{\N}{\mathbb N}
+-\title{Terminal response and optimal sparse interventions\texorpdfstring{\\}{ }near a parabolic critical branch}
++\title{Terminal response and worst-case bounded-run switching\texorpdfstring{\\}{ }near a parabolic critical branch}
+ \author{}
+ \date{7 November 2026}
+ \begin{document}
+@@ -20,13 +20,13 @@
+ $|R-S|\le C_0\rho^7+C_0\rho^2S$, where $S$ is the sum of omitted contractions
+ before crossing. It yields a delayed-intervention margin asymptotic
+ $M_n\sim C n^{-5/2}$. An elementary interchange inequality identifies the
+-exact worst schedule under a bound of $K-1$ consecutive baseline updates.
++exact minimum-margin schedule under a bound of $K-1$ consecutive baseline updates.
+ A complete-tail estimate then gives
+ $G_K=P_K\sim C\zeta(5/2)K^{-5/2}$.
+ The result allows arbitrary higher coefficients in two finite-regularity
+-functions while retaining quadratic flatness and terminal freezing. The
+-critical geometry is established background; the focus is terminal
+-transfer and constrained switching. A leakage example shows why leading
++functions while retaining quadratic flatness and terminal freezing. The prototype's
++critical geometry has established antecedents; the contribution concerns
++terminal transfer and constrained switching. A leakage example shows why leading
+ weighted local terms alone cannot determine the terminal observable.
+ \end{abstract}
+ 
+@@ -121,7 +121,9 @@
+ \]
+ This is an observation functional of an exact trajectory, with normalization
+ $1/2$; no disturbance is fed back into the recurrence. Since $r_0<s_0$,
+-it equals $\tfrac12\lim r_t$ for every schedule. Define
++write $R=\lim_{t\to\infty}r_t$ and obtain $m(\omega;z_0)=R/2$.
++If $\tau$ is the first threshold hit, terminal freezing gives $R=r_\tau$;
++otherwise $R$ still denotes the monotone limit. Define
+ \[
+  M_n=\inf_{\eta\in\{A,B\}^{\N_0}}m(B^nA\eta;z_0),\qquad
+  p_K=(B^{K-1}A)^\infty,\quad P_K=m(p_K;z_0),
+@@ -467,7 +469,8 @@
+  \qquad
+  \widetilde A(r,s)=\left(\frac{r}{1+\lambda r},W(r,s)\right).
+ \]
+-These maps remain isotone because $r\mapsto r/(1+\lambda r)$ is increasing.
++These maps remain isotone: $r\mapsto r/(1+\lambda r)$ is increasing,
++$1-F(\theta-s)$ is nonnegative and nondecreasing in $s$, and $W$ is unchanged.
+ With weight $3$ for $r$ and weight $1$ for $d$, their pre-crossing
+ expansions retain the leading weighted contraction $ard^2$ and accumulation
+ $br$. The added $O(r^2)$ loss has weight six, above the weight-five
+@@ -496,21 +499,24 @@
+ $A$ updates. Only the single-intervention and sparse periodic schedules
+ use the sharper remainder.
+ 
+-The results establish a terminal-response law for a constrained model
+-class. They do not establish that the class describes a particular physical
+-system, or that the theorem is historically first. The proof supplies its
+-own local estimates, exchange argument, and infinite-tail justification;
+-the extent of its significance beyond this class is a separate question.
+-
+ \section*{Reproducibility and review status}
+-The accompanying validation script checks the nine polynomial cancellation
+-identities independently of long-time numerical trajectories, verifies
+-references and environments in this source, and checks hashes of preserved
+-prior files. Symbolic checks do not certify the analytic proof. This is a
+-research manuscript prepared with AI assistance. The accompanying review
+-records distinguish independent AI mathematical and hostile editorial
+-reviews from human peer review. No submission or external endorsement is
+-implied. No numerical approximation to a critical state is used as proof.
++The package includes \texttt{validation/verify\_final.py}, a coefficient
++snapshot, and the validation receipts. The script matches the six printed
++energy coefficients to the snapshot, checks nine exact drift cancellations
++and the scaled ODE identities, and exhaustively checks the finite-word
++transformation for lengths at most twelve and $2\le K\le5$.
++Its citation-key, label, delimiter, and environment checks are syntactic;
++source attribution is assessed separately in the literature-review record.
++A workspace-only option checks preservation hashes; the mathematical and
++source checks can also run on the standalone package. These computations
++supplement the analytic proof and are not formal verification. No numerical
++approximation to a critical state is used as proof.
++
++This manuscript was prepared with AI assistance. The accompanying records
++identify two independent AI reviews of the complete supplied source,
++including a hostile review, and a separate scoped editorial/literature
++review. They are not human peer review or external endorsement. The source
++has not been compiled or visually checked as a PDF.
+ 
+ \begin{thebibliography}{9}
+ \bibitem{JM} W. T. Jamieson and O. Merino,

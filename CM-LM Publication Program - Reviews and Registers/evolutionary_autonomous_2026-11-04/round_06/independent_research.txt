@@ -1,0 +1,129 @@
+ROUND 06: INDEPENDENT ADVERSARIAL RESEARCH, before authored-note review
+4 November 2026
+
+Source inspected: round_05/manuscript_final.tex. This file records independent
+derivation and challenges, not a review of the yet-to-be-delivered round-06
+manuscript. The root author's hypotheses were supplied for challenge.
+
+1. EXCHANGE DOMAIN IS LARGER THAN THE INITIAL PROPOSED STRIP
+
+Let a=2/5, b=3/5, A=F_a, B=F_b. Work on Omega={min(r,s)<=a}.
+Put m=min(r,s), M=max(r,s), v=r+s-rs, and f_q(x)=min(x/q,1).
+Then U_q(r,s)=m f_q(M), v>=M, and after one step the first
+coordinate is <=a. Thus Omega is forward invariant. B<=A there.
+
+Chronological BA means A composed with B, whereas AB means B composed
+with A. Their first coordinates are respectively
+ m f_b(M) f_a(v) and m f_a(M) f_b(v).
+The ratio f_a/f_b is b/a on (0,a], b/x on [a,b], and 1 above b,
+so is nonincreasing. Consequently BA<=AB in the first coordinate.
+The second coordinate inequality follows from U_b<=U_a and monotonicity
+of V with the common intermediate second coordinate v. Zero endpoints
+follow directly or by continuity; no ratio at zero is needed.
+
+Every critical start has r+s<b, hence min(r,s)<b/2<a. Therefore the
+exchange argument applies from time zero for every critical start. A
+claim restricted to sufficiently large K is valid but unnecessarily weak:
+periodic extremality can be proved for EVERY K>=2 on the critical graph.
+
+2. ADMISSIBILITY-AWARE FINITE-WORD TRANSFORMATION
+
+Fix a length T, a legal word w having no B^K, and desired periodic prefix
+p of (B^(K-1)A)^infinity. Process positions from left to right. If the
+next target is A, w must already have A because the matched prefix ends
+in K-1 Bs. If the target is B but w has A, take the first subsequent B
+and bubble it left through the intervening As. Every AB->BA swap stays
+legal: in the interior the preceding run is zero, and at the target
+position it is shorter than K-1. If there is no subsequent B, replace
+the current A by B; all later letters are A, so legality is again clear.
+
+Each swap reduces the state after that pair by the exchange inequality;
+each replacement reduces it by B<=A. Isotonicity of all suffix maps
+preserves the endpoint inequality. At completion the endpoint is that
+of p. Since T was arbitrary, the periodic trajectory is a coordinatewise
+lower envelope at every finite time. This proves attainment, not merely
+an asymptotic infimum. No unconstrained bubble-sort step is being used.
+
+For any trajectory, r decreases and s increases, and r_1<=s_0. Hence
+the original full-trajectory readout margin equals R/2, R=lim r_t.
+The periodic schedule uses A, so the round-05 critical fairness theorem
+ensures positive margin and finite crossing of s=b. In Omega after the
+first update r<=a; after crossing, both modes freeze r exactly.
+
+3. REPEATED ENERGY INCREMENTS
+
+Use E, the low-law drift identity, and constants from round 05. Start
+at the critical point just before the first A, at time K-1, with
+rho=d_(K-1). Until escape, r<=L rho^2, 0<=d<=rho. Both laws have
+the same d update, so the old overshoot and sum-r bounds remain valid:
+ d_exit>=-J rho^2, sum r_t<4rho.
+At an A step, actual energy change equals the B-drift at the same
+prestate plus eps(1-A_const d'), eps=rd/b. Thus the sum of B-drifts
+is O(rho^4) even on this switched path. The initial critical energy
+and exit discrepancy are also O(rho^4).
+
+The root author's explicit constant computation is consistent: monotone
+sampling gives sum eps <= (L rho^3+4rho^2/K)/b. If K rho>=1, the
+discarded factor contribution is bounded by
+ (A_const/b)(L+4)rho^4 <12rho^4.
+The constants 100+100+17+12<250 therefore support
+ |R-sum eps|<250rho^4.
+Because K rho ->6/5, the condition holds eventually for the fixed
+critical initial state. This is not a uniform onset over the graph.
+
+4. SIMPLER SUMMABLE TAIL BOUND
+
+Let eps_j denote the jth A kick, at time jK-1, and set eps_j=0
+after escape. For j>J, every one of the preceding K-1 B steps has
+r*d/b >=eps_j because r and d decrease before escape. Their total
+r loss therefore bounds (K-1)eps_j from below. Different gaps are
+disjoint. As A leaves r fixed in the late strip, telescoping gives
+
+ sum_(j>J) eps_j <= r_at_A_J/(K-1).
+
+If the Jth kick has already escaped, its remaining tail is zero and
+the same bound holds trivially. This bound needs no global-in-j orbit
+approximation or escape-time asymptotic. It is preferable to a tail
+argument based solely on a nonuniform critical-orbit heuristic.
+
+5. FINITELY MANY BLOCKS AND THE CONSTANT
+
+At t=K-1, K^2r ->3 and Kd ->6/5 by round 05. On a fixed scaled
+time interval, set x=K^2r, y=Kd and u=t/K. B is an Euler step of
+ xdot=-xy/b, ydot=-h x
+up to O(K^-2) local errors in scaled coordinates. A omits the
+x decrement, an O(K^-1) discrepancy, at only finitely many steps
+on each fixed interval. All scaled variables stay bounded there;
+the map is locally Lipschitz. A discrete Gronwall/Euler estimate
+therefore gives uniform convergence to
+ x(u)=3/u^2, y(u)=6/(5u), u>=1,
+on each fixed compact interval. The limiting y is positive, so
+there is no escape before a fixed jth kick for all sufficiently
+large K. To avoid circularity the convergence proof may use the
+globally clipped field xdot=-x max(y,0)/b and then infer positivity.
+
+Consequently K^3 eps_j ->6/j^3 for each fixed j. The tail bound in
+section 4 gives limsup K^3 sum_(j>J)eps_j <=3/J^2. The accumulated
+energy error is O(K^-4). Passing K->infinity and then J->infinity
+proves K^3R ->6 sum_(j>=1)j^-3, and hence
+
+ K^3 G_K ->3 zeta(3).
+
+The zeta factor is produced by continuing required interventions;
+the first-deadline result alone would not establish it. Neither
+termwise convergence without a tail bound nor numerical agreement
+would be sufficient.
+
+6. INDEPENDENT FINITE CHECKS
+
+independent_adversary.py implements the full piecewise ordinal-sum
+maps using exact Fraction arithmetic. It checks exchange and forward
+invariance on an endpoint-inclusive rational grid, then validates
+the admissibility-preserving word transformation and endpoint
+domination for 382 legal finite words, six rational states, K=2..5,
+and lengths 1..6. Result: 6,728 checks passed. These finite checks
+corroborate, but do not replace, the continuum argument. No numerical
+state is represented as exactly critical. No Git commands, compiler,
+installation, external write, or paid service was used.
+
+Pending: hostile review of the actual authored round-06 note.

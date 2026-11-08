@@ -1,0 +1,108 @@
+Independent mathematical referee report -- 7 November 2026
+Reviewer: /root/manuscript_mathematical_referee
+
+Manuscript: "Terminal response and optimal sparse interventions near a parabolic critical branch," round_01.
+
+Verdict: Minor revision. I found no substantive mathematical blocker in the stated theorem or its complete proof. One scope statement should be corrected. The paper's significance and historical priority remain separate from this mathematical verdict.
+
+Materials and independence. I audited the complete manuscript source contained in the inherited write command. My attempted filesystem read was interrupted, so I did not independently retrieve or hash the on-disk file. The parent reports that the unchanged on-disk source has SHA-256 7ba26c59e31d80031894f1ad836405343969e06776bc9157596199c4a9d86623. I did not execute symbolic code, numerical experiments, a compiler, or historical scripts. I made no file changes. This report is an independent AI reasoning review, not human peer review or formal verification. References below identify sections and LaTeX labels rather than unverified line numbers.
+
+1. Hypotheses, model, and theorem quantifiers
+
+The local choices are mutually compatible. The proof first fixes positive bounds on g, a quadratic bound on f, and the constants L0,M,k,r_*; it then shrinks delta. All additional conditions improve under that last shrinkage.
+
+The positive Lipschitz continuation of g, the inequality L_g r_*<1, and the monotonicity of F establish isotonicity of both maps in (r,s). The manuscript correctly warns that this order is not the coordinatewise order in (r,d).
+
+The margin reduction to R/2 is justified by the explicit choice r_*<theta-delta: throughout every trajectory, r_t<=r_0<s_0<=s_t. Thus time zero and the full prefix cause no missing minimum.
+
+The uniformity claimed by Theorem thm:transfer fixes the model and local rectangle and varies the initial deficit, schedule, and crossing time. The later asymptotic theorem correctly fixes an exact critical initial state. I found no hidden assertion of parameter-uniform asymptotics.
+
+2. Critical branch: Lemma lem:branch
+
+The proof establishes existence rather than assuming a critical graph.
+
+* The cubic inner barrier includes the necessary check d'>0. Its leading gap k(a-3bk)d^5 has the correct sign. Isotonicity extends the boundary calculation to all smaller first coordinates.
+* For every noncrossing baseline orbit, telescoping d gives sum r_t<infinity, hence r_t->0. Telescoping r then gives r_0<=L0 d_0^3. Consequently r_0=M d_0^3 is a genuine crossing witness inside the rectangle.
+* The noncrossing slice set is downward closed and relatively closed. The treatment of a finite equality hit is important and correct: it produces a strict crossing on the next update.
+* The maximal noncrossing point must have limiting deficit zero. If its limiting deficit were positive, eventual strict entry into the invariant region would persist under a small increase of the initial first coordinate.
+* Uniqueness follows from the positive infinite product controlling the gap in s. The factors stay positive and their deficits are summable. This excludes two distinct ordered critical points.
+
+The same argument correctly classifies smaller slice points as having a strictly positive limiting deficit. It also identifies every critical baseline successor with the critical endpoint on its new slice. No endpoint differentiability of a graph is used.
+
+3. Polynomial drift and actual remainders: Lemma lem:energy
+
+The expansion in powers of r is structurally correct. For E=rH+P, the first two coefficients of the polynomial baseline drift are
+ -f5 H-g3 P',  -(1-f5)g3 H'+(g3^2/2)P''.
+Their asserted orders O(d^6) and O(d^3), together with the remaining factor r^3, give O(r rho^6) on r<=L0 rho^3, d<=rho.
+
+I examined the coefficient formulas and their use but did not rerun the nine exact algebraic assertions. Those identities should remain covered by the accompanying computational validation; this report should not be represented as an additional executed symbolic check.
+
+The treatment of actual Taylor remainders is adequate. The successor perturbations are O(r rho^6) and O(r rho^4), while E_r=O(1) and E_d=O(rho^2) on their interpolation. The resulting additional energy error is therefore O(r rho^6). The polynomial is valid at a negative successor deficit, so this argument does not require extending the positive-side Taylor assumptions across zero.
+
+The key uniform estimate is the bound on sum_(t<tau) r_t, not a bound on tau. The cap-inactivity and overshoot conditions justify that estimate through the crossing update. Consequently the accumulated absolute hypothetical baseline drift is O(rho^7), independently of the schedule's duration.
+
+4. Critical rates: Lemma lem:rates
+
+Telescoping the polynomial energy along an infinite critical tail yields |E(q(d),d)|=O(d^7). Combining this with the independently established q(d)=O(d^3) gives the required cubic coefficient without assuming smoothness of q.
+
+The reciprocal-square increment calculation is correct:
+ d_(n+1)^(-2)-d_n^(-2)=2a/3+O(d_n).
+Averaging proves the stated d_n rate, and substitution proves the r_n rate. These are sufficient for the coefficient in the delayed-intervention law.
+
+5. Crossing and uniform terminal transfer
+
+The proof of finite crossing is independent of the transfer estimate, avoiding circularity.
+
+The first intervention raises r strictly above the critical baseline successor while keeping the same successor s. The slice classification therefore forces its baseline tail to cross. Comparison with that baseline tail forces every subsequent switched tail to cross as well.
+
+The exact kick identity is valid because the modes share their successor deficit and the energy is affine in r. The initial energy is O(rho^7), and the exit error is O(rho^9), since both R and the crossing deficit have order at most rho^3. Summing the identity gives precisely
+ |R-S|<=C0 rho^7+C0 rho^2 S.
+
+The manuscript correctly restricts the sharper O(rho^7) remainder to families with S=O(rho^5). It does not incorrectly impose that sparse bound on all intervention schedules.
+
+The all-baseline tail attains the delayed-intervention infimum by coordinatewise comparison. The resulting constant C=a^2 D^5/(6b), including the half-margin normalization, is consistent.
+
+6. Exact bounded-run optimizer
+
+The direction of the interchange inequality is correct: A composed with B <= B composed with A. In temporal word order, moving a baseline symbol left across an intervention lowers the resulting state.
+
+The finite-word transformation accounts for the run constraint. A target intervention cannot be a first mismatch because the already matched K-1 baseline symbols force it. At a target baseline position, moving the first later baseline symbol left across intervening interventions preserves legality; at its final move, the matched preceding run has length less than K-1. If no later baseline symbol exists, direct replacement is legal because the suffix consists entirely of interventions.
+
+The result applies at every finite horizon. Taking limits of first coordinates therefore proves the exact infinite-schedule optimum. No unproved interchange between an infimum and an infinite-time limit is needed.
+
+7. Fixed-block convergence and the infinite tail
+
+The preceding-loss bound
+ sum_(j>J) epsilon_j <= r_(t_J)/(K-1)
+uses disjoint baseline blocks and remains valid when crossing truncates the kicks. This is the essential estimate that prevents a fixed-block argument from being mistaken for an infinite-tail proof.
+
+The time origin x=1+(t-t1)/K correctly aligns intervention prestates with integer x=j. The scaled baseline errors are O(K^(-3/2)) per update on each fixed stopped interval, and there are only finitely many O(K^(-1)) intervention omissions there. The stated discrete Gronwall bound follows.
+
+The stopped argument is closed by the positive distance of the limiting path from the selected neighborhood boundary and the positive lower bound D/sqrt(J) for its deficit. Thus fixed-j kick convergence is established without assuming that crossing has not occurred.
+
+Finally, the scaled tail has a bound tending to zero as J^(-3/2). Truncation, followed by K->infinity and then J->infinity, therefore justifies the zeta coefficient. I found no missing domination hypothesis.
+
+8. Required scope correction
+
+In "Examples and limitations," the sentence excluding uniform results for "arbitrary state-dependent interventions" is inconsistent with the schedule-uniform theorem as written.
+
+Any adaptive policy that selects only the two specified maps A,B generates a word along its trajectory. Theorem thm:transfer already covers that word, provided it contains an intervention. The bounded-run result likewise covers every resulting word that satisfies its constraint.
+
+Replace that exclusion with a distinction such as:
+ Adaptive choices between the two specified modes are covered pathwise. The results do not cover interventions that change the update maps or inject disturbances into the recurrence.
+
+This correction does not enlarge the proved mathematical claim; it accurately describes its existing quantifiers.
+
+9. Minor presentation clarification
+
+The phrase "Prior to crossing d<=0" in the model section can be read awkwardly. Prefer "Before the first time at which d<=0" or "At prestates with d>0." The later proof uses the intended meaning consistently.
+
+10. Scope of the verdict
+
+The leakage example correctly defeats an extension based only on leading weighted local terms and isotonicity. It does not contradict the theorem because it violates both terminal freezing and the exact omitted-contraction form.
+
+The manuscript's restrictions are substantial but explicit. I found no false theorem, substantive missing estimate, or need to change the coefficient or exponent. This mathematical review does not establish priority, physical applicability, journal suitability, or human peer-review acceptance.
+
+Recommendation: Incorporate the two wording corrections into a new preserved revision and verify that revision's source and algebraic checks. No further mathematical review round is needed solely to repeat the unchanged proof; targeted re-review is warranted if other reviewers require substantive changes. This remains in the current thread because the proof, review evidence, and preservation state are shared.
+
+Transcription note: Mathematical typography was normalized to plain text. All substantive findings, reasoning, access limitations, and verdict are preserved.

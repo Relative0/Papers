@@ -1,0 +1,61 @@
+Final source edition v1.0 | Python 3.10+ | standard library only
+Workspace: C:\Users\brian\Documents\Math Latex etc\Papers for Publication
+All commands below are PowerShell commands from the workspace root.
+
+NON-MUTATING FINAL CHECK (runs fixture generator only in a disposable copy):
+python -B output/tensor_logic_autonomous_2026-11-04/round_05/verify_final.py
+After final receipt exists, this also verifies all final receipt hashes.
+Output: PASS plus counts. No compiler or network is invoked.
+
+DIRECT CHECKER REPRODUCTION IN A DISPOSABLE COPY:
+$tlAudit = Join-Path $env:TEMP ('tl-policy-' + [guid]::NewGuid().ToString('N'))
+New-Item -ItemType Directory -Path $tlAudit | Out-Null
+Copy-Item -LiteralPath output/tensor_logic_autonomous_2026-11-04/round_05/policy_checker.py,output/tensor_logic_autonomous_2026-11-04/round_05/test_certificates.py -Destination $tlAudit
+python -B (Join-Path $tlAudit 'test_certificates.py')
+Expected: PASS, valid_cases 5, corruptions_rejected 19. Outputs are written in
+that disposable folder, not in prior/final artifact folders. It may be retained.
+The fixtures are handwritten; checker imports no sensor optimizer. Its trusted
+model is explicit finite alpha/target/sensor tables, nonnegative rational-string
+prices and prior (summing to one), plus observed-outcome prerequisites. Input
+certificates describe roots, nodes, leaf answers and exact cost claims. Digest
+matches canonical model JSON. Every feasible state, even zero-prior, is checked.
+
+EARLIER CHECKS (optional reproduction; not needed to validate prose revisions):
+Copy round_01/sensor_repair.py or round_02/adaptive.py into separate disposable
+folders before invoking python -B on those copies: each writes results.json
+beside itself. Round-3 check_worked.py is similarly self-contained and writes
+checks.json. Preserve the original retained results. Round-2's historical
+reviewer-only 4,096/100 counts cannot be replayed from their missing harness;
+do not substitute the new round-4 recipe or final audit for that old execution.
+The final independent audit records its exact new commands and retained code.
+
+SOURCE / TEXT SCOPE:
+draft/main.tex is complete editable LaTeX with inline bibliography (no BibTeX
+dependency). READING_COPY.txt is a readable transcription with equations in TeX
+notation; it is not a rendered edition. Final source checks resolve labels,
+references, citations and tested text corrections. No compilation was attempted
+in round 5. The earlier built-in attempt failed before source compilation:
+MiKTeX internal error texmfroot.cpp:238 exit 3221225477; bundled Tectonic fallback
+exit 127, WinError 5 access denied. No PDF produced. No retry/toolchain changes.
+Pagination and visual layout remain unverified; source checks cannot replace
+rendering. Later public release requires an authorized working rendering
+environment and every-page inspection, plus an accessible CM source citation.
+
+PROVENANCE:
+PRIOR_SNAPSHOT.json hashes every file present in rounds 1-4 at round-5 start.
+verify_final.py also validates the older round-1/2/3 receipts. Final receipt
+hashes delivered round-5 files (excluding itself). SOURCE_REGISTER.json retains
+local source paths/hashes and bibliography URLs; CLAIM_REGISTER.txt explains
+which sources were fully inspected versus limited to metadata/search excerpts.
+No optimizer/runtime/GPU benchmark, formal proof or human review is implied.
+
+FINAL INDEPENDENT AUDIT REPLAY (new evidence, not historical reviewer counts):
+$tlFinalCopy = Join-Path $env:TEMP ('tl-final-' + [guid]::NewGuid().ToString('N'))
+Copy-Item -LiteralPath output/tensor_logic_autonomous_2026-11-04/round_05 -Destination $tlFinalCopy -Recurse
+python -B (Join-Path $tlFinalCopy 'audit/independent_audit.py')
+This writes new audit results only in the copy. The embedded command path will
+therefore differ from the retained JSON. Expected: PASS; 5 retained valid and
+19 invalid cases; new shared internal-node and safe structural-cycle examples;
+independent addressing b=0,1,2 gives (static/installed,worst,expected) equal to
+(1,1,1), (3,2,2), (6,3,3). Those extra audit checks are not additional retained
+fixtures. No compiler is involved. Original final receipt remains unchanged.

@@ -1,0 +1,413 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\title{Randomized Recorded Predicate Measurements:\\Recovery Limits and Exact Tree Mixtures}
+\author{Research draft}
+\date{4 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study exact classical predicates implemented by adaptively measuring named
+computational-basis coordinates, with irreversible classical records and retained
+quantum data. For an input-independent mixture of exact trees, we prove that its
+optimal full diamond error after arbitrary terminal recovery is determined by
+simplex quadratic minima of within-leaf collision matrices. Recovery may access
+the chosen tree and its complete transcript. The mixture optimization has an
+exact finite semidefinite formulation. For the all-equal predicate on $n\ge2$
+bits, the exact deterministic and randomized errors at maximum depth $n$ are
+$2-1/(n-1)$ and $2-(n+2)/n^2$. A mixture of $n$ cyclic query orders attains the
+randomized optimum. Their positive gap for $n>2$ decays as $n^{-2}$, while both errors tend
+to $2$. The general recovery reduction overlaps an explicitly acknowledged
+unreviewed source; historical priority for the family evaluation is unresolved.
+The result is a technical companion for a restricted recorded-access interface,
+with no representation-specific or unrestricted quantum advantage established.
+\end{abstract}
+
+\section{Purpose and relation to existing work}
+A controller may have access to measurements of individual coordinates, record
+their outcomes classically, and then report a predicate while returning the
+quantum carrier. Computing the correct label does not suffice to implement the
+prescribed coarse measurement: recording extra distinctions can destroy coherence
+between inputs that share the label. We quantify the best terminal correction
+and optimize the choice of recorded control program under this explicit interface.
+CM truth tensors and classically valued LMs in a declared commuting frame can
+specify the predicate. An ordinary Boolean description specifies the same
+operators and compiler. Changing the physical basis requires resources absent
+from the interface; notation alone provides no quantum resource.
+
+Postprocessing approximation of channels is an established deficiency problem
+\cite{jencova}; reference-assisted channel norms and Schur channels are standard
+\cite{watrous}. Sequential measurement synthesis already treats instruments and
+state updates, including ancilla-assisted constructions \cite{reitzner}.
+Decision structures and randomized measurement distributions also occur in
+observable estimation \cite{hillmich}. Those broader implementation resources
+and estimation objectives differ from the contract below. Symmetry reduction
+in semidefinite programming is established \cite{gatermann}; a symmetric-looking
+mixture is not thereby optimal.
+
+The nonnegative-Schur recovery theorem and the orthogonal-error theorem with
+commuting effects in the unreviewed LUNEI repository \cite{lunei} directly cover
+our general recovery reduction, fiber by fiber. We acknowledge that overlap and
+give a complete proof for our interface. Its checked source snapshot and
+self-reported provenance are retained with the package. We adopt neither its
+other claims nor an independently verified authorship or peer-review status.
+The particular tree optimization and all-equal family are proved here, without
+asserting historical firstness. Negative search results and independent AI review
+do not establish novelty or publication readiness.
+
+\section{Operational contract}
+Let $f:\{0,1\}^n\to Y$ have finite output alphabet. On data space $D$ with basis
+$\{|x\rangle\}$, define the full classical--quantum Lueders target
+\begin{equation}\label{eq:target}
+ Q_y=\sum_{f(x)=y}|x\rangle\langle x|,\qquad
+ \mathcal L_f(\rho)=\sum_y|y\rangle\langle y|_C\otimes Q_y\rho Q_y.
+\end{equation}
+The input can be entangled with an untouched reference $R$. For channel
+differences we use the unhalved convention
+\begin{equation}\label{eq:norm}
+ \|\Phi-\Psi\|_\diamond=\sup_{\rho_{DR}}
+ \|((\Phi-\Psi)\otimes\operatorname{id}_R)(\rho_{DR})\|_1,
+ \qquad \dim R=\dim D.
+\end{equation}
+Its range for channels is $[0,2]$; the state optimization in this formula is
+valid for channel differences \cite[Theorem 3.51]{watrous}.
+
+An exact deterministic tree measures individually named computational-basis
+coordinates. Each invocation costs one query and writes its outcome to a
+classical history copied into an inaccessible environment. Later queries may
+depend on that history. There are no data rotations, interleaved encodings,
+coherent address queries, parity oracles, input copies, postselection or coherent
+erasure of the leaked record. Work processing depends only on the history and
+can be absorbed into terminal recovery. Correctness is required on the full
+cube before recovery. Every tree obeys the same worst-case depth budget $d$,
+not an expected-depth constraint. Repeated coordinate queries can be removed.
+Each nonempty leaf $h$ is a monochromatic subcube with output $g_t(h)$ and
+diagonal projector $R_{th}$. These projectors are orthogonal and sum to identity.
+
+A finite independent classical coin selects $t$ with probability $w_t$. Its
+most informative accessible recorded stage is
+\begin{equation}\label{eq:stage}
+ \mathcal E_w(\rho)=\sum_{t,h}w_t|t,h\rangle\langle t,h|\otimes R_{th}\rho R_{th}.
+\end{equation}
+Recovery is any CPTP map from the accessible flag and data to $C\otimes D$.
+It may use fresh input-independent ancillas, depend on both $t$ and $h$, alter
+the final label and act arbitrarily on the data. It cannot access the leaked
+environment, reference or original input. The final contract does not require
+the coin or detailed history to remain in the output. Define
+\begin{equation}\label{eq:error}
+ \epsilon(w)=\inf_{\mathcal R\ {\rm CPTP}}
+ \|\mathcal R\circ\mathcal E_w-\mathcal L_f\|_\diamond.
+\end{equation}
+The random choice is an expressly allowed classical resource. Counting trees
+or queries is not a claim of free randomness or general hardware efficiency.
+
+\section{Recovery of a fixed mixture}
+On every nonempty fiber $F_y=f^{-1}(y)$ define
+\begin{equation}\label{eq:collision}
+ C_y(i,j)=\sum_t w_t\,\mathbf1\{i,j\text{ reach the same leaf of }t\},
+ \qquad \nu(C)=\min_{q\ge0,\,\mathbf1^Tq=1}q^TCq.
+\end{equation}
+The collision matrix of one tree is a sum of outer products of leaf indicators.
+Thus each $C_y$ is real PSD, entrywise nonnegative, and has diagonal $1$ and
+entries at most $1$. The minimum is a convex quadratic program on a compact
+simplex.
+
+\begin{theorem}[Fixed-mixture recovery]\label{thm:recovery}
+Under the stated contract,
+\begin{equation}\label{eq:recovery}
+ \epsilon(w)=2\bigl(1-\min_y\nu(C_y)\bigr).
+\end{equation}
+Leaving the data unchanged, reporting $g_t(h)$, and forgetting the extra flag
+at the end attains this infimum, even against recovery retaining full flag access.
+\end{theorem}
+\begin{proof}
+First prove a lower bound for every recovery. Fix a fiber and any probability
+vector $q$ on it, and supply
+$|\psi_q\rangle=\sum_i\sqrt{q_i}|i\rangle_D|i\rangle_R$.
+The ideal output is the pure state $|y\rangle_C|\psi_q\rangle$.
+Restriction of a recovery to a fixed classical input flag $(t,h)$ is a CPTP
+map from $D$ to $C\otimes D$, with Kraus operators $A_{th,a}$. Put
+$v_{th,i}=(\langle y,i|A_{th,a}|i\rangle)_a$.
+Trace preservation gives $\|v_{th,i}\|^2\le1$, so the real part of each
+Kraus-vector inner product is at most $1$. The probability $F$ of acceptance
+by the projector onto the ideal output is therefore
+\begin{equation}\label{eq:overlap}
+ F=\sum_{t,h}w_t\sum_{i,j\in F_y\cap h}q_iq_j
+ \sum_a\langle y,i|A_{th,a}|i\rangle
+ \overline{\langle y,j|A_{th,a}|j\rangle}
+ \ \le\ q^TC_yq.
+\end{equation}
+The expression is real; all scalar coefficients are nonnegative, so the
+termwise real-part bound is legitimate. This permits arbitrary Kraus operators
+and label changes. Measuring the ideal-output projector and its complement
+gives full trace distance at least $2(1-F)$. Choosing minimizing $q$ and the
+worst fiber proves the lower bound in \eqref{eq:recovery} uniformly for every
+recovery, including one using the whole flag.
+
+For the upper bound use the recovery in the statement. On a single fiber its
+data action is the Schur channel with matrix $C=C_y$. For a pure input with
+arbitrary reference write $|\psi\rangle=\sum_i|i\rangle|v_i\rangle$ and
+$p_i=\|v_i\|^2$. The vectors $|i\rangle|v_i\rangle/\sqrt{p_i}$ for nonzero
+$p_i$ are orthonormal. Thus the output difference has the same nonzero spectrum
+as
+\begin{equation}\label{eq:B}
+ B_p=D_{\sqrt p}(J-C)D_{\sqrt p},
+\end{equation}
+where $J$ is the all-ones matrix. It has trace zero and at most one positive
+eigenvalue, being a rank-one positive matrix minus a PSD matrix. Consequently
+$\|B_p\|_1=2\lambda_{\max}(B_p)$, including the zero case. Its entries are
+nonnegative; replacing a Rayleigh vector by entrywise absolute values cannot
+decrease its quotient. Choose a nonnegative unit top vector $z$ and put
+$u_i=\sqrt{p_i}z_i$, $s=\sum_i u_i\le1$. If $s>0$, $r=u/s$ is a probability
+vector and
+\begin{equation}\label{eq:upper}
+ \lambda_{\max}(B_p)=u^T(J-C)u
+ =s^2(1-r^TCr)\le1-\nu(C).
+\end{equation}
+For $s=0$ the bound is immediate. Here $0\le\nu(C)\le1$.
+Convexity handles mixed inputs. For inputs spanning several fibers, both
+channels erase cross-fiber coherences and the differences are in orthogonal
+classical-output blocks. Their normalized input weights sum to one, so the
+trace norm is bounded by the maximum single-fiber bound. This includes every
+reference and proves the matching upper bound.
+\end{proof}
+Entrywise nonnegativity matters: a correlation matrix with off-diagonal $-1$
+can describe a known reversible phase gate, for which identity recovery need
+not be optimal. We claim no extension to arbitrary complex Schur channels.
+
+\begin{corollary}[Deterministic specialization]\label{cor:det}
+If one tree has $k_y$ nonempty leaves of output $y$ and $K=\max_y k_y$, its
+optimal recovery error is $2(1-1/K)$.
+\end{corollary}
+\begin{proof}
+For one tree $q^TC_yq=\sum_{h:g(h)=y}r_h^2$, where $r_h$ is its leaf mass.
+All probability distributions on the $k_y$ leaves are attainable. The minimum
+is $1/k_y$ by Cauchy--Schwarz, attained by equal masses.
+\end{proof}
+
+\section{Exact synthesis over finite tree mixtures}
+\begin{lemma}[Simplex certificate]\label{lem:kkt}
+For PSD $C$, a probability vector $q$ with $q^TCq=\lambda$ and
+$Cq\ge\lambda\mathbf1$ certifies $\nu(C)=\lambda$.
+\end{lemma}
+\begin{proof}
+For every probability vector $r$,
+$r^TCr-\lambda=(r-q)^TC(r-q)+2(r-q)^TCq\ge0$.
+The first term is nonnegative by PSD and the second because
+$r^TCq\ge\lambda=q^TCq$.
+\end{proof}
+Let $\mathcal T_d$ be the finite nonempty set of normalized correct trees with
+depth at most $d$. Set $C_y(w)=\sum_{t\in\mathcal T_d}w_t C_{ty}$ and
+\begin{equation}\label{eq:gamma}
+ \gamma_* =\max_{w\ge0,\,\mathbf1^Tw=1}\min_y\nu(C_y(w)).
+\end{equation}
+The best randomized error is $2(1-\gamma_*)$. The optimum exists by continuity
+on the finite weight simplex.
+
+\begin{theorem}[Finite SDP]\label{thm:sdp}
+The value $\gamma_*$ equals the following semidefinite-program value:
+\begin{equation}\label{eq:sdp}
+ \begin{aligned}
+ &\text{maximize }\gamma\text{ over }w,\gamma,(a_y,b_y)_y,\\
+ &w\ge0,\quad\mathbf1^Tw=1,\quad b_y\ge\gamma,\quad a_y\ge b_y\mathbf1,\\
+ &\begin{pmatrix}C_y(w)&a_y\\a_y^T&b_y\end{pmatrix}\succeq0
+ \quad\text{for every nonempty fiber }y.
+ \end{aligned}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Testing the PSD block on $(q,-1)$ for any simplex vector gives
+$q^TC_yq\ge2q^Ta_y-b_y\ge b_y\ge\gamma$. Hence every feasible value is
+at most \eqref{eq:gamma}. Conversely fix $w$ and choose a minimizer $q_y$.
+Set $b_y=q_y^TC_yq_y$, $a_y=C_yq_y$. Directional optimality toward every
+simplex vertex gives $a_y\ge b_y\mathbf1$. The block equals
+$[I;q_y^T]C_y[I,q_y]$ and is PSD. Setting $\gamma=\min_y b_y$ proves the
+reverse inequality. This does not invoke strong duality or a relaxation.
+\end{proof}
+The formulation is finite, potentially very large, and supplies no polynomial
+size or general efficient compiler claim. Partitions may be deduplicated.
+Pruning a monochromatic subtree increases collision entries and cannot decrease
+$\nu$, so such refinements are unnecessary for attaining the optimum.
+
+The earlier deterministic compilation context remains useful. On each restricted
+subcube, a terminal correct leaf contributes the output unit vector to its
+leaf-count profile. Querying a coordinate adds the profiles of its two children
+under the reduced depth budget. Keeping every componentwise nondominated
+profile is exact: addition preserves componentwise dominance, and every tree
+has either a terminal leaf or such a root decomposition. Induction on remaining
+depth proves this recurrence enumerates the attainable Pareto frontier. Minimizing
+the largest output coordinate then minimizes Corollary~\ref{cor:det}'s error.
+This does not justify retaining only one locally optimal scalar profile, and
+random mixtures require collision matrices rather than averaged leaf counts.
+Peripheral five-bit examples and the separate coherent linear compiler are
+retained as earlier supplements, not used as missing proofs for this paper.
+
+\section{The all-equal family}
+Let $f_n(x)=1$ exactly on $0^n,1^n$, for $n\ge2$, and set $d=n$.
+\begin{theorem}[Exact family optima]\label{thm:family}
+Under the same contract for every constituent tree,
+\begin{equation}\label{eq:family}
+ \epsilon_{\rm det}(n)=2-\frac1{n-1},\qquad
+ \epsilon_{\rm rand}(n)=2-\frac{n+2}{n^2}.
+\end{equation}
+The randomized value is attained by $n$ equally weighted cyclic query orders.
+The exact gap is $(n-2)/(n^2(n-1))$.
+\end{theorem}
+\begin{proof}
+A history containing both bit values certifies output zero. A uniform history
+with an unqueried coordinate admits both a constant extension and a nonconstant
+extension, so cannot be a correct leaf. Prune at the first mismatch. The pruned
+tree has two continuation chains, sharing their first query, with otherwise
+arbitrary branch-dependent orders $a^b_1,\ldots,a^b_n$ for $b=0,1$.
+They query every coordinate on the two constant inputs. Each chain has one
+zero leaf at every depth $j=2,\ldots,n$:
+\begin{equation}\label{eq:leaf}
+ x_{a^b_1}=\cdots=x_{a^b_{j-1}}=b,\qquad x_{a^b_j}=1-b.
+\end{equation}
+The two one-leaves are singleton constant strings. Hence every pruned tree has
+$(k_0,k_1)=(2(n-1),2)$. Refinement cannot reduce either count, and
+Corollary~\ref{cor:det} proves the deterministic value.
+
+For $n\ge3$ let $e_i$ be the singleton-one string and $\bar e_i$ its complement.
+The set $S=\{e_i,\bar e_i:0\le i<n\}$ has $2n$ distinct members in the zero
+fiber. Use the same distribution $q$, uniform on $S$, against every tree.
+In \eqref{eq:leaf}, each depth-two zero leaf contains exactly two members of
+$S$, of total mass $1/n$. Every later zero leaf contains exactly one member,
+of mass $1/(2n)$. This holds for arbitrary independent branch orders. Therefore
+every pruned tree has
+\begin{equation}\label{eq:adversary}
+ q^TC_{t0}q=2/n^2+2(n-2)/(4n^2)
+ =\frac{n+2}{2n^2}=: \lambda_n.
+\end{equation}
+Refining a leaf splits a nonnegative mass and cannot increase its sum of
+squares. Thus every unpruned tree has energy at most $\lambda_n$ as well.
+For any mixture, $\nu(C_0(w))\le q^TC_0(w)q\le\lambda_n$; Theorem
+\ref{thm:recovery} forces error at least $2(1-\lambda_n)$ against every
+allowed terminal recovery.
+
+For attainment fix a cycle of the coordinates. Tree $T_r$ queries
+$r,r+1,\ldots,r+n-1$ modulo $n$, stopping with output zero at the first
+outcome differing from the first; if all $n$ agree it returns one. Use weights
+$1/n$ for $0\le r<n$. Every tree is exact on the full cube at maximum depth
+$n$. For a nonconstant input define
+\begin{equation}\label{eq:cut}
+ d_{\rm cyc}(x)=\sum_{r=0}^{n-1}\mathbf1\{x_r\ne x_{r+1\bmod n}\}.
+\end{equation}
+This number is even because the cycle returns to its starting bit, and is at
+least two for every nonconstant string. On every member of $S$ it equals two.
+The leaf of $x$ in $T_r$ has $q$-mass $1/n$ when its first two outcomes differ,
+and $1/(2n)$ otherwise, because its eventual mismatch is then later. Exactly
+$d_{\rm cyc}(x)$ rotations have a depth-two mismatch. Consequently, on EVERY
+zero-fiber input, including those outside $S$,
+\begin{equation}\label{eq:off}
+ (C_0q)(x)=\frac{n+d_{\rm cyc}(x)}{2n^2}\ge\lambda_n.
+\end{equation}
+Equality holds on the support, hence $q^TC_0q=\lambda_n$ and Lemma
+\ref{lem:kkt} gives $\nu(C_0)=\lambda_n$. Additional off-support equality
+is possible; no uniqueness is asserted. The one-fiber collision matrix is
+$I_2$, so its minimum is $1/2\ge\lambda_n$. This matches the lower bound.
+
+At $n=2$ the two extreme-weight layers coincide: there are only two distinct
+zero inputs, $01,10$. Give each mass $1/2$, not four distinct atoms of mass
+$1/4$. Every correct tree queries both bits and all leaves are singleton.
+Both fiber matrices are $I_2$ for every mixture, so both errors equal one.
+This agrees with \eqref{eq:family}. Subtracting its expressions proves the gap.
+\end{proof}
+
+The family also has explicit SDP certificates: choose the cyclic weights,
+$\gamma=b_0=\lambda_n$, $a_0=C_0q$ from \eqref{eq:off}, and
+$b_1=1/2$, $a_1=(1/2,1/2)^T$. Each PSD block factors as in the proof of
+Theorem~\ref{thm:sdp}; the universal adversary bounds every mixture from above
+in $\gamma$. At $n=2$ use the two-atom distributions just specified.
+Only $n$ policies are used, with $2n$ leaves per tree. This is a concrete
+controller description, not a claim of optimal coin size or general hardware
+efficiency. The gap is positive for $n>2$ and asymptotic to $n^{-2}$, while
+both full errors tend to $2$. Large coherent states are therefore not efficiently
+preserved in the sense of small error by this family construction.
+
+\subsection{Explicit small instances}
+Use $x=\sum_i2^i x_i$. At $n=3$ the truth table is
+$[1,0,0,0,0,0,0,1]$. At $n=4$ it is
+$[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1]$.
+The concrete orders below all use the same first-mismatch stopping rule proved
+above; this specifies their complete trees without omitting any input case.
+\begin{center}
+\begin{tabular}{c|l|c|c|c}
+$n$&query orders&weight each&deterministic error&randomized error\\\hline
+3&012, 120, 201&$1/3$&$3/2$&$13/9$\\
+4&0123, 1230, 2301, 3012&$1/4$&$5/3$&$13/8$
+\end{tabular}
+\end{center}
+The respective gaps are $1/18$ and $1/24$. At $n=3$, on the zero fiber
+ordered as $1,2,3,4,5,6$, the collision matrix is $I_6+\operatorname{Adj}(C_6)/3$,
+where the cycle order is $1,3,2,6,4,5,1$. Its row sum is $5/3$ and the uniform
+minimum is $5/18$. This is a specialization of the family theorem in exactly
+the same access model.
+
+\section{A class where randomization cannot help}
+\begin{corollary}[Common separated-input witness]\label{cor:witness}
+Suppose one output fiber contains $k$ basis inputs that every admissible correct
+tree places in distinct leaves, and some admissible deterministic tree has
+$K=k$. Then no mixture improves its error $2(1-1/k)$.
+\end{corollary}
+\begin{proof}
+Every collision kernel restricts to $I_k$ on that common set. The uniform
+distribution there has energy $1/k$ for every mixture, so Theorem
+\ref{thm:recovery} gives the lower bound matched by the deterministic tree.
+\end{proof}
+For feasible budgets and $n\ge1$, AND uses its $n$ singleton-zero assignments.
+A leaf containing two would also contain the all-ones input and could not be
+monochromatic. A short-circuit tree attains $K=n$. OR is the complemented case.
+Parity has only singleton monochromatic subcubes and $K=2^{n-1}$.
+For $f(x)=Ax$ over $\mathbb F_2$, suppose $A$ has rank $r$ and $N$ nonzero
+columns. Every correct leaf must fix all $N$ active coordinates: an unqueried
+active bit can be flipped to change the output. An active-coordinate fiber
+has $2^{N-r}$ members. Fixing inactive bits supplies a common separated set
+of that size, and reading all active bits attains $K=2^{N-r}$. These are
+named-coordinate statements; a coherent parity oracle has a different cost.
+
+\section{Evidence, limitations and disposition}
+The proofs above contain every result needed for the main claims. Exact
+rational evidence supplements them. A dedicated audit reproduces the retained
+family checker from a disposable copy and evaluates the actual printed
+three- and four-bit orders, truth tables and errors. The full off-support
+certificate is checked on manageable sizes. Earlier independent small-tree
+enumerations include branch-dependent orders and constant-node refinements.
+Fresh versus retained checks, reviewed snapshots and hashes are recorded in the
+reproducibility guide and audit reports; repeated counts are not new independent
+experiments. Independent AI review is neither formal verification nor human
+peer review. PDF compilation and layout remain unverified under the unchanged
+toolchain restriction.
+
+The present disposition is a technical companion about disturbance-aware
+measurement implementation under a declared architecture. Historical novelty,
+publication suitability and hardware relevance remain unresolved. Neither
+CM/LM notation, coherent-oracle complexity nor unrestricted physical optimality
+is established by these results. The positive but shrinking family separation
+is the principal extension; the former open randomization boundary is resolved
+within this contract.
+
+\appendix
+\section{Retained supplements and source provenance}
+The package retains earlier material without using it as a substitute for the
+proofs here. Under the common research root, the deterministic Pareto examples
+and separate coherent compiler are in \path{round_05/manuscript.tex}; the
+mixture proof and exact three-bit certificates are in \path{round_06/}; the
+family addendum, expanded four-bit trees and independent rational checks are
+in \path{round_07/}. The final package's \path{ARTIFACT_INDEX.txt} identifies
+fresh audit evidence and the exact reviewed integrated snapshot.
+The checked LUNEI source is retained at
+\path{round_06/UNVERIFIED_EXTERNAL_CLAIM.tex}, with access records, repository
+metadata and immutable-commit hash verification. Its authorship and date are
+self-reported. Its directly overlapping proofs were checked in the investigation;
+its other complex-channel and storage claims were not adopted. The final
+claim/source register states these limits claim by claim.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

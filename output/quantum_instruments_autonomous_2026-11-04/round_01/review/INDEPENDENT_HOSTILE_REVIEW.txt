@@ -1,0 +1,241 @@
+INDEPENDENT HOSTILE REVIEW OF ROUND 1 QUANTUM INSTRUMENT CANDIDATES
+4 November 2026
+Reviewer: independent instrument_adversary subagent
+
+Verdict
+
+The core compression criteria are mathematically sound under their stated
+finite-dimensional, all-input-state, classical-record contract. They provide
+useful measurement semantics and a sharp operational obstruction. They do not
+yet support a standalone novelty claim: the matched baseline is ordinary
+Lueders instruments, Kraus/Choi rank-one structure, partition refinement, and
+pinching channels. The CM/LM representation supplies a symbolic interface.
+
+The strongest necessary revision is to distinguish pure projective context
+changes from feed-forward unitaries, resets, and disposal of ancillary quantum
+systems. For projectors alone on the full fixed carrier, a stronger deterministic
+history theorem holds. With extra operations it fails; the generic Kraus test
+remains valid. Global pairwise commutation of every node projector is unnecessary.
+
+No applicable filesystem AGENTS.md was found by scoped checks at workspace,
+output, dedicated research, round, and review paths or the workspace filename
+search. The supplied Brian preamble and delegated scope were followed. No Git
+operation, external mutation, or edit outside this review directory was made.
+
+1. General instrument compression: accepted
+
+Let a finite classical-record protocol have effective Kraus operators K_h on
+the same input/output Hilbert space and output label y=g(h). If ancillary
+systems are traced out, include their Kraus index in h. Let {Q_y} be a PVM.
+Then Phi_y(rho)=sum_{g(h)=y}K_h rho K_h^dagger equals Q_y rho Q_y for all density
+operators iff K_h=c_h Q_y for each h, with sum_{g(h)=y}|c_h|^2=1 for nonzero Q_y.
+For Q_y=0 all same-label Kraus operators must vanish.
+
+Proof: vectorization gives a positive Choi sum
+  sum_h |K_h>><<K_h|=|Q_y>><<Q_y|.
+Every summand's vector lies in the one-dimensional range on the right, since
+testing any orthogonal vector yields a sum of nonnegative squared moduli zero.
+This gives proportionality and the norm sum. Conversely those conditions give
+the map directly. Density matrices span the Hermitian matrices, hence all
+operators by complex linearity. Equality therefore includes all reference
+extensions, not just unentangled inputs.
+
+This is a routine rank-one CP-map result. It is not CM-specific. Equality of
+effects sum K_h^dagger K_h=Q_y is much weaker and must not be substituted.
+
+2. Stronger result for a finite projective-only adaptive tree: accepted
+
+Assume each node operation is literally rho -> P_{s,b} rho P_{s,b}, for a PVM
+at node s. Contexts may change with the recorded history. There are no
+interposed unitaries, resets, new quantum carriers, or subsystem traces, and
+the output retains the full original carrier.
+
+Under these assumptions exact compression to the PVM's Lueders instrument
+forces each nonzero target sector ran(Q_y) to follow one deterministic history.
+There is exactly one nonzero leaf operator with output y and it equals Q_y.
+Other leaves carrying y have zero operator. This is stronger than merely
+requiring the Kraus operators to be proportional to Q_y.
+
+Proof: fix y and psi in ran(Q_y). By the generic result all leaf vectors K_h psi
+are scalar multiples of psi, and leaves carrying other outputs vanish. For
+every prefix s, summing descendant tail products gives I by backward induction
+using sum_b P_{s,b}=I. Thus K_s psi=sum_{h extending s}K_h psi is proportional
+to psi as well. At the root, each projector maps every vector of ran(Q_y) to
+a multiple of itself. Linearity makes this scalar independent of the vector;
+idempotence makes it zero or one. Completeness makes exactly one outcome one.
+Repeat on that reached node. Every sector therefore has one deterministic
+path. A path cannot be assigned to distinct output labels. Summing over the
+target PVM sectors yields K_h=Q_y for the chosen leaf and zero otherwise.
+The reverse direction is immediate.
+
+The finite tree and full-carrier output assumptions matter. An infinite
+repeat-until-success procedure requires a separate limit analysis.
+
+Counterexample if feed-forward unitaries are allowed: measure Z on a qubit,
+then measure X; record both outcomes and use a history-dependent unitary that
+sends the measured X eigenstate back to the recorded Z eigenstate. Coarsen
+the record to the Z outcome. The result is exactly the Z Lueders instrument,
+although two X outcomes are possible within each Z output. The two Kraus
+operators per output are phase multiples of Q_y/sqrt(2), consistent with the
+generic theorem and inconsistent with deterministic history.
+
+Counterexample if ancillary quantum disposal is allowed: append an independent
+|+> ancilla, measure its Z basis, record the random outcome, and discard the
+ancilla. The system undergoes the identity channel. A random history was
+created with no system disturbance. The projective-only strengthening cannot
+be stated for a reduced output system without this qualification.
+
+3. Global commutation is not necessary: accepted counterexample
+
+In dimension four let E_j=|j><j| and A=E_0+E_1. On A's branch use the binary
+PVM generated by B=E_0+E_2. On its complementary branch use C=E_2+|+01><+01|.
+Although [B,C] is nonzero, the four actual leaf operators are E_0,E_1,E_2,E_3.
+Only the restrictions on reachable branches matter. Unused actions on the
+other branch can fail to commute. This refutes an overly global necessity
+claim while fitting the deterministic-history theorem above.
+
+4. Common-context compression and promises: accepted with quantifiers
+
+When all measured predicates use one common Boolean context, nonzero leaves
+are orthogonal projectors R_h forming a PVM. Put Q_y=sum_{g(h)=y}R_h. The
+record-coarsened instrument is sum_{g(h)=y}R_h rho R_h. It equals the Lueders
+instrument of Q_y on all inputs iff at most one nonzero R_h occurs per y.
+Equivalently, the classical history H is a function of the reported output F.
+This is partition refinement with the physical significance of lost coherence.
+
+For a fixed state rho, equality holds iff R_h rho R_k=0 whenever h!=k but
+g(h)=g(k). Necessity follows by taking that matrix block of the map equality;
+sufficiency follows by expanding Q_y rho Q_y. A single test state can hide
+the obstruction: complete Z dephasing fixes I/2 but does not fix |+><+|.
+
+For all states supported on a code subspace with projector S, the generic
+criterion is (K_h-c_h Q_y)S=0, with the normalization condition only for
+Q_y S!=0. This is the rank-one Choi argument on the restricted input domain.
+In the common-context case it is equivalent to Q_y ran(S) lying in one history
+sector per y (or being zero). This is an image condition, not an assumption
+that S commutes with the Q_y. It must not be inferred by checking basis states
+of S alone; coherent superpositions matter.
+
+5. Sharp disturbance cost: accepted, exact diamond norm
+
+Let k_y count nonzero R_h inside Q_y and let k=max_y k_y, for a nonempty
+finite-dimensional system. Let L be the CQ channel of the Q_y Lueders
+instrument and F the CQ channel after recording and forgetting the finer
+history. Then
+  ||F-L||_diamond = 2(1-1/k).
+With the operational half-diamond convention, the distance is 1-1/k.
+
+Upper bound: assign distinct integers j(h) in {0,...,k-1} to histories within
+each output sector. U=sum_h exp(2 pi i j(h)/k) R_h is unitary. Averaging the
+k powers of its conjugation, after L and leaving the output label untouched,
+removes exactly the within-output off-diagonal blocks, giving F. The r=0 term
+is L/k. Thus F=L/k+(1-1/k)M for a channel M. The diamond distance between two
+channels is at most two, giving the upper bound including all ancillas.
+
+Lower bound: in an output sector with k histories choose one unit vector in
+each R_h and prepare their uniform coherent superposition. L preserves its
+pure state; F produces the equal mixture. Their difference has eigenvalues
+1-1/k and -1/k with multiplicity k-1, giving trace norm 2(1-1/k).
+
+The count is the number of nonzero history blocks, not Hilbert-space rank,
+number of queries, or number of syntactic leaves. This is a sharp, useful
+operational theorem, but its proof is standard pinching/random-unitary
+reasoning. Historical priority for this exact packaging was not established.
+
+6. Two-projection boundary: accepted
+
+For orthogonal projectors P,Q, PQP is a projector iff P,Q commute. Indeed
+  PQP-(PQP)^2 = P Q (I-P) Q P = ((I-P)QP)^dagger ((I-P)QP).
+If PQP is idempotent the last expression vanishes, so (I-P)QP=0. Taking
+adjoints gives PQ(I-P)=0, hence QP=PQP=PQ. The converse is immediate.
+
+Thus sequential yes-yes probability is a sharp predicate for every input
+state exactly in the commuting case. Agreement for one input, or for a
+restricted code, does not imply global commutation.
+
+Do not conflate nondisturbance with commutation of discarded channels.
+The qubit Z and X nonselective Lueders channels commute (either order is
+complete depolarization), while the underlying rank-one projectors do not.
+Lueders nondisturbance says the first measurement can be OMITTED without
+changing specified later statistics; exchanging two noisy channels is different.
+
+7. Prior-art and matched-baseline assessment
+
+Primary sources inspected:
+
+Lueders 1951, translated/discussed by Kirkpatrick 2006:
+https://arxiv.org/html/quant-ph/0403007v2
+The original gives selective and nonselective projection updates and exact
+commutativity conditions. The translation's discussion explicitly distinguishes
+fine measurement from degenerate measurement and explains the coherence lost
+within a reported eigenspace. This directly anticipates the qualitative
+record-coarsening obstruction. The source was read in full relevant sections;
+its publication date must not be confused with the 2004 preprint posting.
+
+Busch and Singh 1998 (arXiv repost 2013):
+https://arxiv.org/html/1304.0054v1
+The paper states the sharp Lueders nondisturbance theorem and extends it for
+certain effect families. It supports the distinction between sharp and general
+unsharp settings, not an unrestricted equivalence for arbitrary instruments.
+
+D'Hondt and Panangaden 2006:
+https://arxiv.org/html/quant-ph/0501157v2
+Equations (7)-(10) give the Kraus-adjoint weakest precondition. Equations
+(16),(20) give recorded measurement and its predicate transformer. The text
+also treats quantum data, classical control, composition, context extension,
+and discarded data. Hence a frame-aware re-expression of these operations
+is not a new quantum operational semantics by itself.
+
+Toffano, Eigenlogic:
+https://arxiv.org/abs/1512.06632
+The inspected abstract explicitly supplies logical propositions as commuting
+projection operators with Boolean eigenvalues, assembled from elementary
+projectors. The basic predicate embedding has direct prior art. Only the
+abstract was inspected in this review; detailed theorem overlap beyond that
+claim was not checked here.
+
+The exact matched non-CM baseline is: ordinary Boolean functions f on a finite
+valuation set, projections P_f in a chosen basis, an adaptive measurement tree,
+standard CP instruments, and a classical output function g. It has exactly
+the same operators, maps, input/output access, histories, and resource costs
+as the proposed construction. Renaming f or P_f as CM/LM creates no measured
+advantage. The package should emphasize traceable symbolic correctness or a
+future implementation theorem, and retain this baseline in every comparison.
+
+8. Verification and recommendation
+
+independent_checks.py was run with SymPy 1.14.0 using exact rational arithmetic.
+It compares 27 adaptive depth-two qubit trees, 16 binary leaf labelings, and
+five target PVMs: 2,160 comparisons, with 12 exact channel equalities. In all
+cases equality agrees with the deterministic-history criterion. It also
+checks the four-dimensional branch-local example, the single-state trap,
+discarded-channel commutation trap, and exact disturbance witnesses k=1..8.
+The finite checks corroborate the proofs; they do not prove arbitrary arity.
+
+Go for a technical theorem/counterexample package and research continuation.
+No-go for claiming a standalone original research paper at this stage. The
+next useful question is a motivated restricted compilation/optimization
+problem, or a rigorously specified extension allowing feedback and disposal.
+Either must retain a matched standard quantum-instrument baseline. Continue
+in the current research thread because the operation contract is essential.
+
+9. Final draft disposition
+
+The final THEOREM_PACKAGE.txt was read after preparation, with particular
+attention to the operational contract and Theorems 1-7. No blocking proof or
+scope error was found. Theorem 1(c)'s range argument correctly establishes
+idempotence of the common positive operator; Theorem 3 correctly uses the
+algebraic sum of descendant Kraus products only as a proof device; and the
+Theorem 5 twirl supplies the reference-stable upper bound with the full-diamond
+normalization. Theorem 7 correctly uses the image Q_y ran(S), without requiring
+the code projector to commute with the measured projections.
+
+The draft incorporates the necessary exclusions from the deterministic-history
+theorem and explicitly includes counterexamples for recovery gates, ancillary
+disposal, noncommuting unused branch actions, and commuting discarded channels.
+The generic effective-Kraus criterion is retained for extended processes.
+Novelty and matched-baseline claims are appropriately restrained.
+
+Disposition: accept as the bounded round-1 internal theorem/counterexample
+package. No further correction is required from this targeted review. This
+is not independent human refereeing or a historical-priority certification.

@@ -1,0 +1,115 @@
+INDEPENDENT REVIEW OF THE NEW ROUND-06 NUMERICAL CERTIFICATES
+4 November 2026
+
+Reviewed root code: certified_checks.py
+SHA-256: 0e0b671daa8507f0baa276941aa471ad9a68beb7c379f9122ba56720552eb4e4
+Reviewed receipt: certified_results.json
+SHA-256: e6158fffc7ed016203863d5253f52540ed8f64c5abe4e4e4f94fce3408846d9a
+
+VERDICT: PASS. No numerical certification defect found. The intervals do
+enclose the periodic margins of ONE FIXED implicitly specified critical
+initial state, d0=1/100, s0=59/100, r0=phi(59/100). They are not a family
+of estimates obtained by choosing different critical initial states for K.
+The unedited earlier hostile_review.txt remains separately preserved.
+
+WHAT WAS INSPECTED
+
+The root's complete source was read. Its rational constants, scalar critical
+propagation, partition construction, directed integer update formulas,
+schedule phase, escape decision and aggregate receipts were inspected.
+The root reports 5,112 assertions, with 4,999 of these checking positive
+scalar interval domains. This count is not represented as thousands of
+independent mathematical results or independent trajectory implementations.
+
+FIXED INITIAL STATE AND THE PRE-ALPHA ENCLOSURES
+
+The scalar interval starts at exactly d0=1/100 for every K. Its n-th step
+encloses the SAME critical beta orbit using
+ d-(h+d)(P(d)+120d^4) and d-(h+d)(P(d)-120d^4).
+The source's whole-interval coefficient inequalities prove both scalar
+functions increasing on [0,1/100], their positivity and that the upper
+map lies below d. They also prove P(d)-120d^4 and P(d)+120d^4 are
+increasing there, and that the lower cubic bound is positive. Outward
+rounding plus the checked positive domains therefore propagates a genuine
+enclosure of the fixed orbit.
+
+The assignment states[n+1]=(dl,du) means the K row contains d_(K-1),
+exactly the prestate of the FIRST periodic alpha. There is no K-versus-K-1
+offset. Although later cubic boxes also contain other states, the actual
+fixed orbit point is guaranteed to lie in their union; choosing a covering
+box does not redefine the underlying initial state.
+
+PARTITION VALIDITY
+
+For K>=100, the 16 exact adjoining d subintervals cover the complete scalar
+interval without gaps. On [left,right], the box
+ [P(left)-120left^4, P(right)+120right^4] x [beta-right,beta-left]
+contains all critical graph points with d in that subinterval, after the
+specified outward rounding of r. Endpoints are included. Since every box
+was propagated to certified positive freeze, taking the minimum lower bound
+and maximum upper bound safely covers whichever box contains the true
+pre-alpha state. This preserves useful graph information without asserting
+that r and d are independent or that any box corner is exactly critical.
+
+DIRECTED PROPAGATION AND DOMAINS
+
+The initial boxes are entirely in 0<r<alpha<s<beta. On that invariant
+strip, alpha fixes r and beta uses r*min(s/beta,1), while both update
+s by r+s-rs. These are the correct full piecewise maps on this domain.
+Lower endpoints are rounded down and upper endpoints up. The integer
+formula -((-N)//Q) is the ceiling, including Python's signed floor-division
+semantics. The r beta denominator 3Q and numerator 5*r_int*s_int give
+the correct beta=3/5 scaling. New s endpoints are computed from OLD r,s
+before the r assignment, so the simultaneous update is correct.
+
+The coordinate maps are isotone on the physical square. Their rounded
+values remain in it: upper s cannot exceed 1, beta r cannot increase,
+alpha r is unchanged, and the eventual strict positive lower r check
+rules out a prior zero lower r. Thus no hidden extension of monotonicity
+outside its domain is required. Bounds may represent rounded bounding
+trajectories rather than exact corner trajectories; induction still gives
+valid enclosures at every step.
+
+The schedule starts step=0 at the first pre-alpha state, uses alpha when
+step mod K=0, and beta otherwise. This is precisely the tail of
+(beta^(K-1)alpha)^infinity after the already enclosed beta prefix.
+The loop stops only when the LOWER s endpoint is at least beta. Every
+contained true state has then crossed and has r<=alpha, so r freezes
+under both modes. Dividing its terminal r interval by two is the correct
+original full-path margin, by the already reviewed monotonicity argument.
+
+INDEPENDENT ADDITIONAL CHECKS
+
+independent_numerical_audit.py completed 1,988 exact assertions under
+Python 3.10.11. It checked all receipt partitions, cubic initial boxes,
+aggregate endpoints, K^3 normalization, alpha counts and outward decimal
+displays. It independently replayed the K=2 and K=10 cases using Fraction
+arithmetic and the FULL piecewise ordinal-sum maps, with directed rounding
+after each update. Exact endpoints and freeze step counts matched the root:
+192 updates for K=2 and 540 for K=10. This replay does not import or execute
+the root module. Its detailed manifest is independent_numerical_results.json.
+
+The longer K=100,1000,5000 runs were reviewed from their source and receipt
+structure, not independently rerun. The root's code uses the same verified
+update loop for them. No concern requiring a full redundant rerun arose.
+The largest reported freeze count is 380,821, below the explicit safety cap.
+
+LIMITS AND INTERPRETATION
+
+The receipts corroborate the theorem and supply genuine finite-K bounds;
+they are not the proof of the K^-3 exponent or 3*zeta(3) coefficient.
+The K=5000 displayed normalized interval, approximately
+[3.106309880696,3.625613586476], is relatively broad and should remain
+an enclosure, not be recast as a point estimate or numerical convergence
+rate. The asymptotic and sum-tail controls are proved separately in the note.
+
+No Git command, compiler, installation, external write, secret access or
+paid service was used. The earlier 6,728+10 independent checks are recorded
+separately in independent_results.json, not conflated with this numerical
+source review or the additional 1,988 audit assertions.
+
+NEXT STEP
+
+No numerical repair is required. Finish the authorized final table and
+artifact indexing in the current task. No further thread or model run is
+needed for this round's mathematical or numerical verification.

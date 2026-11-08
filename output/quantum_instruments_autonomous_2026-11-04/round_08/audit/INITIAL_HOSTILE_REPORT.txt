@@ -1,0 +1,185 @@
+Independent hostile integrated-manuscript audit: initial frozen review
+4 November 2026. AI source/text review; not human peer review or formal proof.
+
+This report is intentionally preserved as first issued. Corrections and the
+actual final acceptance, if any, belong in FINAL_RECHECK_REPORT.txt.
+
+Scope and evidence
+I read the complete frozen manuscript.tex and manuscript.txt, including every
+proof, abstract, contextual claim, example, limitation and appendix. I read the
+complete references.bib and reference_metadata.json, round_07/SOURCE_COMPARISON,
+the retained verifier source, and the relevant exact theorems/proofs in the
+round_06 pinned LUNEI snapshot. No earlier acceptance was taken as sufficient.
+No applicable on-disk AGENTS.md was returned by rg; the supplied Brian global
+instructions and delegated scope govern this review. Only this audit subtree
+was written. No Git or compiler invocation, installation, broad literature
+search, paid API/GPU, external mutation or new research round was performed.
+
+Initial reviewed SHA-256:
+manuscript.tex 3f7aef6c960a195c058a3616b3c60dc9f0ee2b867f940251caa6d792a6aecfbc
+manuscript.txt 0baf71e604154352249b0a08f56edd898f19bf3fa165e96bfd620d180aed4072
+references.bib 560cb76563804cf6c4c82543a19980d6029bf5a2ca8cd7342602aeffe1065121
+reference_metadata.json 3fb5bfccd78b4f9aa23dc98fd7821cce15f53b9b4788961ae97b05fd2511a4d4
+The audit/initial_reviewed copy preserves the supplied snapshot and its manifest.
+
+Required corrections sent to parent
+F1. Abstract overclaim/ambiguity: "Only n cyclic query orders attain the
+randomized optimum" can assert exclusivity or a necessary policy count. Neither
+is proved, and exclusivity is false. Other coordinate cycles, reversed orders
+and mixtures of already optimal strategies also attain it; at n=2 many coin
+choices give the same singleton partitions. The proved statement is that a
+mixture using n cyclic orders suffices. Requested replacement in TeX and text:
+"A mixture of n cyclic query orders attains the randomized optimum."
+The main theorem and later explicit no-optimal-coin-size disclaimer are already
+properly limited. This is a correction to the actual integrated abstract, not a
+counterexample to the optimal values.
+
+F2. Text representation: the finite SDP matrix lost its pmatrix delimiters in
+manuscript.txt. It appears as ampersand-separated entries without explicit
+matrix boundaries. The TeX is mathematically correct, but the text deliverable
+must retain a recognizable 2-by-2 block matrix. Requested preservation of its
+TeX pmatrix wrapper or equivalent explicit brackets during text generation.
+
+Disposition at initial snapshot: mathematical proofs pass the hostile review
+below; do not give unqualified final acceptance to this snapshot until F1-F2
+are corrected and the actual revised source/text are checked and hashed.
+
+Recovery lower bound: attempted falsification and result
+The potentially dangerous issue is recovery having t AND h and freedom to
+change data and labels. Restricting a CPTP recovery to any one classical input
+flag is itself CPTP; coherent processing of different flags does not restore
+cross-flag coherences absent from E_w. For each basis vector, its Kraus diagonal
+amplitude vector into |y,i> has squared norm at most one by trace preservation.
+The reference labels i make all other transitions disappear from the ideal
+purification overlap. Every coefficient w_t q_i q_j is nonnegative. Taking real
+parts before the termwise Cauchy-Schwarz bound therefore gives exactly the
+printed F <= q^T C_y q, including arbitrary complex Kraus entries and label
+changes. Fresh ancillas are already covered by CPTP Kraus operators.
+The ideal output on a single fiber is pure, so its projector measurement gives
+the unhalved trace norm lower bound 2(1-F). The same minimizing q works against
+every recovery; there is no illicit exchange of infimum and supremum. Taking
+the worst nonempty fiber gives 2(1-min_y nu(C_y)). The untouched reference has
+dimension at most dim D. The argument would fail if recovery accessed that
+reference or the leaked environment, or if the coin depended on the input;
+these are expressly excluded. No such access is smuggled into the witness.
+
+Reference-assisted upper bound: attempted falsification and result
+For the stated recovery, choose the sign ideal-minus-implemented for the
+Hermitian output difference. The orthogonal vectors |i>|v_i>/sqrt(p_i) give its
+nonzero spectrum B_p even when reference vectors |v_i> are nonorthogonal.
+Zero p_i are omitted without division by zero. B_p has trace zero, at most one
+positive eigenvalue, and nonnegative entries since 0<=C_ij<=1. This justifies
+both norm=2 lambda_max and a nonnegative unit top Rayleigh vector. Cauchy-Schwarz
+gives s<=1; the s=0 and B_p=0 cases are handled. The simplex minimum gives the
+printed uniform bound; 1-nu is nonnegative. Convexity includes mixed DR inputs.
+Across fibers the two channels both kill cross coherences, and differences sit
+in distinct classical-output blocks. Their weighted norm is bounded by the
+largest single-fiber error even with the same reference retained. Thus this is
+the full diamond norm, not an unassisted input-state norm or label-only error.
+The negative-correlation phase counterexample correctly limits the extension.
+
+Finite SDP: both directions checked, including boundary/singular cases
+The PSD block tested on (q,-1) gives q^TCq>=2q^Ta-b>=b>=gamma for EVERY simplex
+q. This bounds all fiber minima and the mixture objective. Conversely a
+minimizer q exists by compactness, and directions e_i-q give (Cq)_i>=q^TCq
+without any interior-point assumption. Set a=Cq,b=q^TCq; the printed congruence
+[I;q^T] C [I,q] is PSD including singular C. This constructs a feasible lift for
+each w with gamma=min_y b_y. No strong duality, hidden rank constraint or
+nonconvex product of decision variables appears in the displayed SDP itself.
+The finite tree set is conditioned on nonempty feasibility. Continuity of nu
+follows from a compact simplex and continuous quadratic form. Normalization
+removes repeated queries. Pruning increases entries, hence every nonnegative-q
+energy, hence nu; PSD order of the difference is not needed and not claimed.
+
+Deterministic and compilation context
+The leaf-mass expression is correct, all distributions over nonempty disjoint
+leaves are attainable, and the minimum is 1/k_y. min_y 1/k_y=1/max_y k_y has the
+right worst-fiber direction. The Pareto recurrence keeps all componentwise
+nondominated output profiles and respects child depth budgets. Root
+decomposition and monotonicity under addition justify dropping dominated
+profiles; dropping all but a scalar locally best profile would not. The text
+explicitly avoids that error and does not average leaf counts for mixtures.
+
+All-equal all-n theorem: attempted falsification and result
+Before the first mismatch a nonfull uniform history has both a constant and a
+nonconstant extension; stopping there is impossible. Pruning leaves two
+constant-history chains with a common first query and arbitrary remaining
+branch-dependent orders. They have exactly 2(n-1) zero leaves and two singleton
+one leaves. Refinements cannot improve the deterministic count objective.
+For n>=3 the 2n extreme-layer strings are distinct. A depth-two mismatch leaf
+contains two of them, and each later mismatch leaf contains one. This argument
+does not require identical branch orders. The universal energy is therefore
+(n+2)/(2n^2) for pruned trees. Splitting nonnegative leaf mass lowers the sum of
+squares, so unpruned trees obey the correct <= direction. This one adversary
+uniformly bounds every mixture, including flags and arbitrary recovery through
+the already proved reduction.
+For cyclic attainment EVERY nonconstant x has an even positive cycle cut count,
+at least two. Exactly that many rotations stop at depth two. The other rotations
+have later mismatch and the stated smaller q mass, including x outside support.
+The resulting Cq(x)=(n+d_cyc(x))/(2n^2) >= lambda is a full-space KKT certificate,
+not merely a support-restricted minimization. Equality holds on support and may
+also hold off support; the manuscript correctly makes no uniqueness claim.
+The one-fiber I_2 has minimum 1/2 and is not the active obstruction for n>2.
+At n=2 the support union has two distinct atoms, each of mass 1/2. All leaves
+are singleton. Both fiber minima are 1/2 and both errors are one; there is no
+double counting of the coincident layers. Subtraction gives gap
+(n-2)/(n^2(n-1)), positive for n>2 and asymptotic to n^-2. Both errors tend to 2,
+so no scalable small-error interpretation is justified or made.
+
+Printed small instances and exact evidence
+The actual TeX truth arrays and table order strings were parsed, not replaced
+by assumed cyclic formulas. Independent audit code checks both full collision
+matrices, KKT inequalities, SDP congruence entries and exact PSD by rational
+symmetric elimination. At n=3 the adjacency cycle 1,3,2,6,4,5,1 gives every
+offdiagonal collision 1/3, row sum 5/3 and minimum 5/18. The errors/gaps are
+3/2 versus 13/9, gap 1/18; n=4 gives 5/3 versus 13/8, gap 1/24.
+Independent code additionally checks all zero-fiber rows for n=2..10 and all
+pruned branch-dependent orders for n=2..4 (2,12,144 trees). Its 5,048 exact
+assertions passed on the initial snapshot. This code is new to this audit.
+Separately the byte-identical retained round_07 checker was copied to an audit
+disposable directory and rerun: 205,373 assertions; 90,112 tree-input evaluations;
+8,166 KKT rows, cyclic full inputs n=2..12; compressed all normalized correct
+tree counts n=2/3/4 equal 2/48/46,656. These are repeated retained checks, not a
+new independent exhaustive algorithm. The script and result files are retained.
+No general recovery SDP was solved and no finite test substitutes for all-n
+reasoning. No floating point optimizer is used in either exact check.
+
+Common-witness examples
+The corollary needs one COMMON separated set in one fiber and a deterministic
+tree with global maximum K=k; both conditions are present. AND's exactly-one-
+zero assignments cannot share a monochromatic subcube because their hull
+contains all ones. The short-circuit tree has n zero leaves and one one leaf.
+The complemented OR case and parity singleton subcubes have the stated K.
+For a linear map an unqueried nonzero column can change the output by flipping
+that one bit, so all active coordinates must be fixed in every leaf. Fixing
+inactive bits produces 2^(N-r) separated inputs in a common fiber, and reading
+the N active bits has exactly that many leaves per output. N=r=0 also works
+with K=1. Independent small partition checks cover AND, OR, parity, zero linear
+map, a rank-one map with an inactive column and a rank-two dependent-column map.
+No coherent-oracle or unrestricted quantum query lower bound follows.
+
+Citations, source substitution and novelty limits
+I freshly opened only the named primary references, with targeted passages;
+this is citation checking, not a renewed broad novelty search. Details and URLs
+are in SOURCE_CORRESPONDENCE.txt. All six cite keys match six bibliography keys.
+The metadata and exact URLs correspond to the text's restrained claims.
+LUNEI's retained nonnegative-Schur theorem supplies the unflagged formula; its
+flagged orthogonal-error theorem is needed for the stronger complete-stage
+claim. On a fiber use E_th=sqrt(w_t)|t,h> tensor R_th: ranges are orthogonal,
+effects w_t R_th commute and sum to identity on that fiber. Their nonnegative
+Gram kernel is exactly the manuscript collision matrix. Thus direct overlap
+really is present, not a loose analogy. The pinned local file hashes to
+9f678b812b4935d9d95318c2ae67c946c6efcb3470171a1aba40d766594e88fc, matching retained
+commit-content verification at 1f8519268459703c6bfd349162cf3b252c51dd6d. This fresh
+check verifies local preservation and actual theorem correspondence, not a
+new remote-commit verification or an author's identity/date/peer-review status.
+No other complex-channel/storage claims were used. Historical firstness for
+the family, publication suitability and hardware relevance remain unresolved.
+
+Overall initial assessment
+No mathematical counterexample or proof gap was found under the explicit
+recorded named-coordinate contract. F1-F2 must be fixed in the actual final
+deliverables and affected passages rechecked before final source acceptance.
+The final package remains source/text only; PDF compilation and layout were
+not attempted under the unchanged prohibition. AI review provides neither
+human peer review nor formal verification nor publication clearance.

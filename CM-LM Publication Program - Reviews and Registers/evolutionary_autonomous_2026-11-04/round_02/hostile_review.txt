@@ -1,0 +1,185 @@
+INDEPENDENT ADVERSARIAL REVIEW — EVOLUTIONARY CM/LM ROUND 02
+Date: 2026-11-04
+Reviewer: independent mathematical audit agent
+
+INDEPENDENCE AND MATERIAL
+I first derived the normalized system, worst-schedule reduction, escape test,
+critical-curve structure, fairness distinction, and tail bounds from the problem
+definition without reading the author's round-02 source. That derivation is
+saved in independent_derivation.txt. I separately wrote and ran exact checks
+in independent_round02_checks.py; their receipt is the matching .json file.
+Only after reporting those independent findings did I inspect the complete
+actual basin_note.tex and all its displayed proofs.
+
+Initial reviewed source SHA-256:
+9df1cfd78dd48c0f04fb6d32bc6fbf1bf5b5b52dacf95c63334944d73f8c3ff7
+Revised mathematical source inspected in full, SHA-256:
+1fdbf5d8f0a438d30e4d60b7a5a116aef9dee071d8623493aed668184f5aae8a
+These hashes identify the versions actually read. Later appended numerical or
+literature paragraphs may change the whole-file hash without changing the
+reviewed theorem/proof body; such changes should be recorded by the author.
+
+OVERALL VERDICT
+No blocking mathematical error or counterexample was found in the revised
+central results. The greedy reduction is proved, not inferred from one-step
+optimization. The basin characterization is exact but implicit; the source
+does not misrepresent it as an elementary closed form or a finite exact
+boundary-membership test. The distinction between all fair schedules having
+positive individual margin and a positive uniform infimum is handled correctly.
+The result is stronger than the earlier library-only common floor because it
+uses the fixed coupling. Historical novelty and specifically matrix-theoretic
+novelty remain unestablished, appropriately stated in the source.
+
+This is an independent AI review, not external peer review or formal proof
+verification. No compiler, Git operation, external communication, paid service,
+credential access, or unrelated-file mutation was used for this review.
+
+REQUIRED REPAIRS FROM THE FIRST SOURCE — ALL RESOLVED
+1. The fair-infimum definition contained a broken TeX command split across a
+   newline. The revised definition is correct.
+2. The boxed tail inequality lacked its closing display delimiter. Repaired.
+3. The rational-operation classifier initially claimed termination on every
+   off-boundary point without specifying an input representation. It is now
+   explicitly stated for rational initial coordinates. A computable-real version
+   would additionally require an interval oracle; no such unstated input model
+   is needed for the current claim.
+4. The post-escape choice of alpha needed an explicit mode comparison. The
+   revised block comparison supplies it.
+5. The symbol M in the tail bound needed identification with M_arb=M_fair.
+   This is now explicit.
+These were scope/exposition or source-syntax defects; none invalidated the
+central mathematical mechanism.
+
+THEOREM-BY-THEOREM AUDIT
+
+A. Normalization and gate formulas
+The normalized upper-half ordinal sum U_q is correct for q=2b-1. The common
+conorm V=r+s-rs follows because both complementary inputs lie in the shared
+lower-half product block. Boundary formulas agree. Exact independent checks
+compare these formulas to the original unnormalized definitions.
+
+B. Realizable lower envelope
+Both modes are isotone and share the full second coordinate. Their scalar
+first-coordinate minimum is isotone and is attained by one of the two modes.
+The comparison induction H(z_H)<=F_i(z_H)<=F_i(z_i) is valid at every step.
+The same adaptive word realizes the full infinite greedy trajectory. This
+argument would fail for a general vector componentwise minimum with incompatible
+minimizers, and the source explicitly avoids that unsupported generalization.
+
+C. Exact margin and finite escape
+r decreases, s increases, and r_1<=s_0, so the all-time/all-coordinate infimum
+is the first-coordinate limit R. The factor 1/2 correctly converts normalized
+margin to original distance from the threshold. Every finite greedy prefix
+extends to a fair infinite word, proving equality of uniform infima without
+asserting fair attainment. If s>=beta, both modes preserve the floor
+min(r,alpha)>0. Conversely the conorm limit identity R(1-S)=0 forces S=1 when
+R>0, hence finite crossing of beta. Equality at the section is harmless: the
+next step crosses strictly. Endpoint coordinates equal to one are covered.
+
+D. Identical zero basin and one-law reduction
+U_q>=rs, strictly in the open square, implies strictly increasing r+s there.
+Any zero greedy orbit must have limit (0,S), S<=beta, so every finite sum is
+strictly below beta. On that triangle the beta law is the unique minimizer.
+Thus the zero greedy orbit equals the constant-beta orbit. The converse uses
+the already-proved trajectory comparison. This is a zero-basin identity only;
+the source correctly does not identify positive sharp margins with the
+constant-beta margins.
+
+E. Rational zero certificate
+A(s)=(beta-s)^2/[2 beta(1-s)] lies strictly below beta-s. The displayed positive
+difference after one boundary update is algebraically correct:
+d^4(1+beta-d) /
+[8 beta^3(h+d)(h+d-d^2/(2 beta))].
+All denominator factors are positive in the declared range. Monotonicity in r
+and decrease of A in s extend boundary invariance to its lower region. A zero
+orbit with S<beta eventually enters the strict certificate because r tends to
+zero and A(s) tends to A(S)>0. No numerical-grid inference is involved.
+
+F. Strict terminal separation
+On the low triangle both coordinates of the low map are strictly increasing
+in both arguments. A strict ordered initial difference creates a positive s
+gap after at most one step. The product lower bound for this gap telescopes to
+(1-S_bar)/(1-s_bar,n)>0 because S_bar<=beta<1. Therefore two distinct ordered
+zero states have strictly ordered terminal S values. This is the key fact
+preventing an interval of critical states on one vertical fiber.
+
+G. Basin graph, continuity, involution and bounds
+The positive basin is open by finite strict crossing; the zero basin is its
+relatively closed lower complement. Each vertical slice has a positive attained
+maximal zero endpoint below beta-s. If that endpoint had S<beta, finite entry
+into a strict zero certificate would give a zero neighborhood extending to a
+larger r, contradiction. Hence the endpoint has S=beta. Strict separation gives
+S<beta below it, positive margin above it, and strict decrease of the boundary.
+Open strict-subcritical and positive regions establish continuity without an
+unproved stable-manifold theorem. Symmetry of each full update makes the basin
+symmetric, yielding the involution. The endpoint limits follow as stated.
+
+The stronger upper bound B=2A is valid. For a zero orbit, the identity
+r_t-r_(t+1)=g(s_t)(s_(t+1)-s_t), with g strictly decreasing, sums to
+r0<g(s0)(S-s0)<=g(s0)(beta-s0)=B(s0).
+The strict inequality is justified by the positive later s increments. Thus
+A<phi<B<beta-s holds. Boundary membership remains implicit, not finitely
+decidable by the supplied classifier.
+
+H. Fairness theorem
+The critical greedy tail remains critical and in the strict low triangle.
+The first alpha use raises r strictly above the critical successor while
+leaving s unchanged. The resulting state is supercritical, and the finite
+earlier prefix has a positive minimum, so every such entire schedule has
+positive individual margin. Fair schedules necessarily use alpha. Their
+uniform infimum is still zero because its first use can be delayed.
+
+For strict-subcritical states the eventually alternating construction is
+correct. Choose cap c_* strictly between S and beta after a long beta prefix.
+The low beta step contracts r by at least c_*/beta; alpha never raises r.
+Each pair increases s by at most twice its starting r. The strict geometric
+budget prevents a first exit past c_* and sends r to zero. The omitted explicit
+r<beta condition is already automatic: the prefix is a zero orbit and all
+subsequent conjunction updates are nonincreasing in time. This provides a fair
+zero witness with a period-two tail; sparse adaptive switching is unnecessary.
+
+I. Tail margin bounds and attainment
+The post-escape alpha minimizer is correctly justified by the three r regions.
+When r<=alpha, both modes fix r exactly. For r>alpha, the u,v recurrences and
+v_{n+k}<=w^k v_n are correct. Summing u_t v_t/w bounds the remaining r loss by
+u_n v_n/(w alpha). The resulting interval contains R/2 and shrinks geometrically.
+The positive infinite-product argument gives R>alpha when u_n>0. The case s=1
+has no tail loss. No general fair-attainment claim is made, appropriately.
+
+J. Finite approximation and interval statements
+For rational inputs, exact iteration and comparisons provide a sound partial
+classifier. It terminates for strictly subcritical and positive points and does
+not falsely label a boundary point. For fixed rational s, two trisection probes
+cannot both equal the unique boundary value; dovetailing therefore yields a
+terminating probe and contracts the bracket by at least 2/3. Repetition gives
+any requested positive-width certified bracket in finite work. Interval tests
+use the correct directions: lower s for positive crossing, upper r and s for
+the decreasing zero bound A. Increasing precision/horizon can recover strict
+off-boundary finite witnesses. The source makes no unjustified uniform runtime
+or finite exact equality-decision claim.
+
+INDEPENDENT NUMERICAL EVIDENCE
+All 1426 exact-arithmetic assertions passed in the independent script. They
+include original-versus-normalized formula comparison, all 64 length-six
+schedules for three states, invariant certificate checks and post-escape bounds.
+
+Original (3/5,3/5) is certified zero after one greedy step: normalized
+(r,s)=(1/15,9/25), while A(s)=3/40>1/15.
+Original (5/8,5/8) crosses beta at step six with r<alpha and then freezes under
+both laws. Its exact sharp original margin is
+61092616455638341346440042635544341488992859375 /
+2372982497830573269370006032025176143104900595712
+(approximately 0.025745076717375876, display only).
+Original (9/10,9/10) gives a rational tail bracket after eight steps whose
+decimal display is [0.3202010317905782,0.32021495185875654].
+These computations corroborate examples and finite identities; they do not
+replace the continuum or infinite-time proofs and do not certify priority.
+
+RECOMMENDED DISPOSITION
+Accept the revised mathematical body as a correct, useful architecture-specific
+analysis, subject to ordinary further scholarly review. Keep the novelty claim
+cautious: order comparison, invariant regions and monotone boundary arguments
+are established methods, and no matrix-specific theorem is proved. The precise
+fairness-boundary distinction and computable implicit basin are meaningful
+advances over the previous universal library bound within this project. Do not
+upgrade them to historical firstness based on this audit alone.

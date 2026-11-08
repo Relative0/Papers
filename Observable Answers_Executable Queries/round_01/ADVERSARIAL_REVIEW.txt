@@ -1,0 +1,240 @@
+Independent adversarial review: fixed-library observation repair
+Round 1 | 4 November 2026
+Reviewer: separate research subagent, reviewing the preceding feasibility study
+and the parent agent's precise proposed extension. This is not human peer review.
+
+VERDICT
+
+The earlier negative novelty conclusion survives. Its coarsest-partition theorem
+is correct and already explicitly disclaims an affordable acquisition algorithm.
+The fixed-library extension is more operationally meaningful, but its central
+optimization is weighted covering of decision-conflicting pairs. There is very
+close prior art in decision-relative discernibility functions and minimum
+test-cost reducts, in addition to functional dependency and test cover.
+
+The strongest useful refinement of the prior conclusion is that a feasible
+sensor library need not admit ANY coarsest realizable sufficient partition.
+This distinguishes a canonical abstract repair from a constrained acquisition
+solution. The explicit four-state example below proves this. It is an elementary
+obstruction, not an established claim of historical novelty.
+
+MATERIAL REVIEW FINDINGS
+
+1. The old result was not an acquisition result.
+
+The predecessor's Section 2 correctly says that appending f produces the unique
+coarsest abstract refinement of alpha making f observable. It also explicitly
+warns that f has first been computed and that appending it can simply store the
+answer. Therefore the new note should not present a previously hidden error as
+having been discovered. The new library restriction changes the admissible
+repairs and is a legitimate strengthened problem.
+
+2. Exact formulation and feasibility pass review.
+
+Let Omega be an explicitly given finite feasible-state set, alpha the already
+acquired observation, F the required output, and s_j deterministic available
+sensors. For every pair e={x,y} with alpha(x)=alpha(y), F(x)!=F(y), define
+D_e={j:s_j(x)!=s_j(y)}. Selected sensors J determine F exactly iff J intersects
+every D_e. Proof: all observation fibers are F-constant exactly when no such
+pair survives. Thus minimizing sum_{j in J} c_j is weighted hitting set on
+these clauses, equivalently weighted set cover on conflict pairs.
+
+The full library suffices iff every D_e is nonempty. This assumes any subset
+can be jointly acquired. A budget adds a separate cost constraint; sufficiency
+of the complete library does not imply affordable sufficiency.
+
+Empty D_e must be retained as a contradiction for total exact recovery. It is
+incorrect to discard it merely because some discernibility formulations omit
+empty entries. Those formulations may preserve only the discrimination the
+original inconsistent table already possessed.
+
+3. Explicit-table complexity claim passes review.
+
+For a Set Cover instance with universe U and available sets A_j, introduce a
+base state b with F(b)=0 and one state u for each universe element with F(u)=1.
+Use constant alpha, set s_j(b)=0 and s_j(u)=1 iff u is in A_j. The only conflict
+pairs are {b,u}; selecting sensors covers them iff selecting the corresponding
+sets covers U. Costs are unchanged. This proves NP-hardness even for a binary
+target and binary sensors. Rational-cost budget feasibility is in NP for
+explicit tables: scan the polynomially many pairs and add rational costs.
+
+Do not transfer NP membership or a polynomial verifier cost to arbitrary
+succinct circuits/BDDs without a separate argument. Constructing the pair
+relation or checking a proposed subset can then be computationally expensive.
+This reduction rederives a classical covering obstruction; it is not a novel
+hardness result attributable to CM/LM.
+
+4. Exact lazy clause generation passes review with stated assumptions.
+
+An exact master optimizer over a subset of conflict clauses provides a lower
+bound on the full optimum. An exact oracle either validates its selected
+subset globally, or returns a conflict yielding a violated new clause. A
+validated master optimum attains the lower bound and is globally optimal.
+Each failing iteration adds a previously unsatisfied clause, so finite explicit
+pair sets ensure termination (unless an empty clause proves infeasibility).
+Heuristic master solutions do not certify optimality. An incomplete oracle
+does not certify global sufficiency. This is standard constraint-generation
+reasoning, not a new CEGAR theorem.
+
+5. Minimum cost, irredundancy, and coarsest partition are distinct.
+
+With nonnegative costs, a minimum-cost set may include redundant zero-cost
+sensors. A cost optimum is not necessarily inclusion-minimal. Redundant
+zero-cost sensors can be removed, or a cardinality tie-break can be specified,
+if an irredundant reduct is wanted. Multiple equally cheap optima can remain.
+
+More strongly, there need not be a coarsest sufficient partition attainable
+from the library, even though the abstract coarsest repair always exists.
+
+COUNTEREXAMPLE: NO COARSEST REALIZABLE SUFFICIENT REPAIR
+
+Four states, constant alpha, and the following truth table; each sensor costs 1:
+
+ state       F     a  b  c  d
+   0         0     0  0  0  1
+   1         0     1  1  0  1
+   2         1     0  1  0  0
+   3         1     0  1  1  1
+
+Sensors {a,b} induce P={{0},{1},{2,3}}.
+Sensors {c,d} induce Q={{0,1},{2},{3}}.
+Both determine F. No singleton does, so minimum acquisition cost is 2.
+Neither partition refines the other. Their coarsest common coarsening is
+P_F={{0,1},{2,3}}, which is still sufficient but is not library-realizable:
+every available sensor splits at least one of F's classes, while the empty
+selection merges the two F classes. Any sufficient coarsest library partition
+would have to be a sufficient common coarsening of P and Q, hence P_F. This
+contradiction proves that no such coarsest library partition exists.
+
+This is a proof, not merely the result of finite testing. Independent enumeration
+also found exactly two minimum-cost subsets, {a,b} and {c,d}; all other feasible
+subsets are their supersets or other three/four-sensor sets. The example is
+appropriate as a conceptual boundary lemma. A publication novelty claim would
+still require evidence beyond this elementary constrained-family phenomenon.
+
+FRAME CONTRACTS: WHAT DOES AND DOES NOT CHANGE
+
+If two implementations compute exactly the same required F on Omega, and
+alpha, sensors and costs are unchanged, their conflict clauses and optimum
+are identical. A fixed injective output recoding also preserves the equality
+classes of F and hence the optimization problem.
+
+Matched internal CM/LM frames can expose this semantic equivalence before
+expensive symbolic expansion. They do not change the true optimum for an
+already fixed extensional contract. Including intermediate guard/frame entries
+instead creates a stronger output target, with more conflicts. The cost can
+increase or become infinite; that is a specification change.
+
+State-dependent polarity at the boundary is not a fixed injective recoding of
+F. For example, constant output 0 XOR an unobserved guard g becomes g. It can
+require a sensor. Consequently 'all frame changes preserve acquisition cost'
+would be false. Only proven same-interface transformations justify invariance.
+
+There is also an execution-model caveat: eliminating a syntactically internal
+guard avoids its sensing cost only if the implementation is allowed to omit
+the acquisition/operation. If a fixed physical workflow must perform it, a
+different constrained execution-cost problem results. This note's minimum
+sensor problem allows any decoder of the selected observations.
+
+PRIMARY PRIOR ART CHECKED INDEPENDENTLY
+
+Moret and Shapiro, On Minimizing a Set of Tests (1985), publisher abstract:
+cost/size minimization while retaining discrimination is already studied as
+minimum test set. Our target-relative requirement can omit same-F pairs, so
+full state identification is a stronger contract rather than an exact synonym.
+https://epubs.siam.org/doi/10.1137/0906067
+
+Hońko, Attribute reduction: a horizontal data decomposition approach (published
+online 2014, journal volume 2016), Definitions 7-8: relative discernibility clauses
+use distinguishing attributes of different-decision pairs, crediting earlier
+Skowron-Rauszer work. This is a direct algebraic antecedent. Its empty-entry
+omission preserves available discernibility; it need not recover every decision
+on an inconsistent table. The present exact problem must reject that case.
+https://link.springer.com/article/10.1007/s00500-014-1554-8
+
+Min, Hu and Zhu, Feature selection with test cost constraint, arXiv 2012 preprint,
+Section 2.2 Definition 5 and Problem 6: additive nonnegative test costs and minimum
+cost positive-region-preserving subsets are explicitly formalized. With a
+consistent full library, total exact recovery gives the same sufficiency
+condition. With an inconsistent one, preserving its positive region is weaker
+than our requirement. Existing alpha is handled as mandatory free information.
+https://arxiv.org/pdf/1209.5601
+
+The prior study's Jiang et al. functional-dependency comparison remains directly
+relevant for testing a candidate subset and constructing its readout. CEGAR
+offers an established refinement architecture, but should not be presented as
+identical to every cost-sensitive selection problem. The decision-relative
+discernibility/minimum-test-cost literature is the closest match here.
+
+VERIFICATION AND REVIEW SCOPE
+
+Read the complete predecessor FEASIBILITY_ASSESSMENT.txt and feasibility.py.
+The reviewer found no mathematical contradiction in the predecessor's stated
+limited claims. The 24-bit example is correctly qualified as a low-support
+symbolic example; it is not a performance comparison or acquisition benchmark.
+
+Independently ran a Python standard-library enumeration, without modifying old
+files: all 16 sensor subsets in the four-state example, plus all 4096 combinations
+of three-set families on a three-element universe and selected subsets for the
+Set Cover reduction. All checked cases satisfied the stated equivalences.
+The proof arguments above supply the general justification. The review did not
+execute the parent's new solver or review a final draft not yet available at
+the time of writing. No Git operation, external write, or paid service was used.
+
+Physical sensor availability, noiselessness, joint compatibility, calibration,
+nonperturbation, model completeness and additive static costs are assumptions.
+The finite model can prove a conditional result; it does not establish those
+physical facts. Adaptive sensing, stochastic error and state-dependent costs
+are separate problems, not automatic extensions of the static cover theorem.
+
+PUBLICATION AND NEXT-STEP RECOMMENDATION
+
+Keep the negative standalone-paper decision. The new library formulation and
+no-coarsest-realizable example improve precision but do not overcome direct
+prior art. No new substantive CM/LM-specific theorem is established. There is
+no unsupported conjecture being promoted to a result in this review.
+
+Before further research, require a concrete restricted sensor family or
+application in which CM/LM structure proves a better bound, preserves a useful
+decomposition, or enables a measurable improvement under the SAME observable
+and cost contract. If the only remaining ingredients are pair separation,
+weighted cover and standard cancellation, stop rather than draft a new paper.
+This single review round is complete; wait for the parent's tailored next task.
+
+IMPLEMENTATION-REVIEW ADDENDUM
+
+Subsequently inspected sensor_repair.py and results.json and independently ran
+the validation() and examples() functions through an import with Python -B.
+This avoided rerunning main(), modifying results.json, or creating bytecode.
+All 9,216 exhaustive three-state instances, 400 sampled multiclass/rational-cost
+instances, and 4,096 reduction subset checks passed again.
+
+The direct oracle groups states by acquired signatures, whereas conflict_rows
+builds pair-separation clauses. These are distinct implementations of the
+equivalent condition. solve_reference shares the grouping oracle with the lazy
+solver, so that comparison alone is not fully independent. The complete-master
+comparison adds a separate pair-based path. To strengthen this review, an
+additional raw-table implementation enumerated all subsets and computed
+pairwise validity, rational prices and tie-breaks without calling the module's
+signature, selected or price helpers. It agreed with solve_lazy on 200 further
+random finite instances. A specific duplicate/free/constant-sensor test also
+confirmed that the cardinality tie-break removes redundant zero-cost choices.
+
+solve_master is exhaustive and therefore exact for this bounded specification;
+the lazy loop's master lower bound and complete grouping oracle justify its
+global-optimality return. Empty clauses are explicitly retained and trigger
+infeasibility with a state-pair witness. Each oracle-returned pair is actually
+indistinguishable under the current selection, so the generated clause is
+violated; its uniqueness assertion is valid. The tie-break is consistent across
+all three solvers. The no-coarsest example enumerates every sufficient library
+partition and tests the correct refinement direction, in addition to checking
+the two incomparable witnesses.
+
+No material correctness issue was found under the declared finite deterministic
+model. Limitations remain explicit: exhaustive subset optimization is not a
+scalable solver; no noise, adaptive policy, sensor incompatibility, acquisition
+execution or independent proof-object checker is implemented. Frame-related
+examples in this new file model output-contract changes through truth tables;
+they do not themselves execute CM/LM frame kernels. The prior artifact supplies
+the symbolic frame-identity checks. This separation is acceptable if reported
+accurately, and does not create an additional integrated Tensor Logic runtime.

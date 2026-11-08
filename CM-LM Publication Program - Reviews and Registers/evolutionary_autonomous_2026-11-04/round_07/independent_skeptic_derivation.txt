@@ -1,0 +1,119 @@
+INDEPENDENT SKEPTICAL DERIVATION — ROUND 07
+Prepared before reading the new author note. Earlier rounds read only.
+
+1. Supported sufficient range and endpoint
+
+Fix 0 < alpha < beta < 1 and h = 1-beta. For beta/2 <= alpha,
+the triangle r+s<beta has min(r,s)<beta/2<=alpha, strictly even at
+the parameter endpoint. On this triangle U_beta<U_alpha. Therefore the
+round-05 zero-greedy reduction works without a strict beta/2<alpha
+assumption. All subsequent constant-beta basin arguments use beta and h,
+not alpha=h. First-alpha protection of every critical point follows.
+
+The exchange proof on Omega={min(r,s)<=alpha} is valid for EVERY pair
+0<alpha<beta<1. Its application to every critical initial state needs
+the parameter restriction (or an independent proof of initial membership).
+The round-06 finite-word exchange argument remains valid at equality.
+
+2. Independently derived polynomial
+
+C=1/(2 beta h), A=1/(2 beta), B=(2 beta+h)/(6 beta^2 h^2),
+Q=(3 beta+h)/(2 beta^2 h), E=r-C d^2-A r d+B d^3.
+
+Exact beta drift:
+Delta E = -3 B r d^3 + A r^2 d + Q r^2 d^2
+          +3 B r^2 d^3 - B(h+d)^3 r^3.
+
+SymPy independently expanded both sides and found exact equality.
+The critical graph cubic is AC-B=-(4 beta-h)/(12 beta^2 h^2).
+This coefficient can change sign; a proof must not assume it is negative.
+The scalar critical recurrence is
+d_next=d-d^2/(2 beta)-(2 beta+h)d^3/(12 beta^2 h)+O(d^4).
+
+3. One explicit parameter-dependent energy bound
+
+The following is an independent feasible choice, not claimed optimal.
+Let L=1/(beta h) and choose
+delta=min{h,beta/4,(beta-alpha)/2,sqrt(alpha/(2L)),1}.
+Let J=(h+delta)L, T=(1+J delta)/h,
+P=3B, Q1=A+Q delta+3B delta^2, Q2=B(h+delta)^3,
+H=T(P+Q1 L+Q2 L^2 delta),
+X=C J^2+A L J+B J^3 delta^2.
+All constants are finite and positive for fixed parameters.
+
+Critical tails satisfy r<=L d^2 and sum r<=d/h. Consequently summing
+the exact drift gives |E(r,d)|<=H d^4 for d<=delta.
+For a protected path started at a critical pre-alpha state (r*,rho),
+rho<=delta ensures r*<alpha and s>alpha, so each alpha step fixes r.
+Until first crossing, r<=L rho^2, 0<d<=rho, overshoot
+ -J rho^2<=d_exit<=0, and sum r<=T rho.
+Thus the sum of absolute hypothetical beta drifts is <=H rho^4,
+and |E(R,d_exit)-R|<=X rho^4. J delta<=1/2 ensures
+|d'|<=rho also on the crossing step.
+
+Each actual alpha adds epsilon(1-A d') to the hypothetical beta drift,
+where epsilon=r d/beta. For period K, the disjoint-beta-block tail
+bound gives S<=r* rho/beta+r*/(K-1). Taking K>=2 and K rho>=beta
+(eventually true since K rho->2 beta), S<=3L rho^3/beta.
+Therefore
+ |R-S| <= [2H+X+3AL/beta] rho^4.
+For one alpha followed by beta the same argument has S=epsilon.
+No uniform constant over the open parameter range is implied.
+
+4. Leading coefficients
+
+The energy bound yields r~C d^2, hence n d_n->2 beta and
+n^2 r_n->2 beta/h. One-kick transfer gives the original-coordinate
+M_n~(2 beta/h)n^(-3). For fixed j, the periodic scaled pre-alpha
+state at jK-1 has K^2r->(2 beta/h)/j^2, Kd->2 beta/j, so
+K^3 epsilon_j->(4 beta/h)/j^3. The round-06 disjoint-beta-block
+tail gives limsup K^3 sum_{j>J}epsilon_j <=(2 beta/h)/J^2.
+Thus G_K~(2 beta/h) zeta(3) K^(-3), provided the global periodic
+optimizer/positivity hypotheses above have been established.
+
+The late one-use law actually holds for every fixed 0<alpha<beta,
+including alpha<beta/2: sufficiently late critical states are in
+Omega and in the local mixed strip. This does NOT imply an early
+deadline or recurring-gap law there; an early zero-margin word can
+make the corresponding infimum exactly zero for all deadlines/gaps.
+
+5. Certified counterexample below the sufficient range
+
+beta=3/5, alpha=1/100, s0=1/5, exact implicit r0=phi_beta(1/5).
+Independent directed dyadic propagation certifies
+  11/50 < phi_beta(1/5) < 6/25.
+The lower endpoint enters the strict rational zero certificate after
+3 beta updates; the upper endpoint crosses beta after 23 updates.
+The strict lower endpoint is interior by the strict certificate (or
+the certificate's strict next iterate). No rounded point is called critical.
+
+Across this entire box, the first-step coordinate difference is
+ U_beta(r,1/5)-U_alpha(r,1/5)=2(35r-2)/495>0.
+Therefore the alpha successor is strictly below the critical beta
+successor at the same second coordinate, and is strictly subcritical
+for the beta law. This already proves failure of universal first-alpha
+protection, by taking a constant-beta tail.
+
+Stronger: (alpha beta)^infinity itself has ZERO MARGIN from the exact
+critical start. After 15 pairs, monotonicity and 80-bit upward dyadic
+rounding of the upper corner give
+ r <= 364294600485702452729/302231454903657293676544,
+ s <= 629770882596016946421965/1208925819614629174706176.
+For c=11/20 and lambda=c/beta=11/12,
+ (c-s_upper)-2r_upper/(1-lambda)
+ =830182727008321022239/6044629098073145873530880 >0.
+Each subsequent alpha-beta pair contracts r by at least lambda and
+increases s by at most twice its initial r. The strict geometric
+budget prevents any first crossing of c, including within a pair.
+Hence s<c forever and r->0. The word contains both symbols in every
+2-block, proving G_2=0 and G_K=0 for all K>=2 in this example under
+either one-sided or two-sided recurring contracts.
+
+This disproves extension to the ENTIRE smaller-alpha range. It does
+not establish beta/2 as a necessary or sharp parameter threshold.
+
+Artifacts: independent_skeptic_checks.py, independent_skeptic_receipt.txt.
+123 exact symbolic/rational assertions passed. These checks support the
+written proofs; their number is not a continuum proof or a proof-assistant claim.
+
+Awaiting the actual author note for a separate hostile review.

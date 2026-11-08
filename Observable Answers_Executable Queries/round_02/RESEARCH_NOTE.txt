@@ -1,0 +1,235 @@
+Adaptive acquisition from a fixed sensor library
+Autonomous round 2 | 4 November 2026
+
+VERDICT
+
+The useful result is a precise implementation contract separating path cost,
+expected cost, installed cost and legal acquisition histories. Exact finite
+checks and independent review support the recurrence and separation below.
+These are applications of established decision-tree methods, not a new CM/LM
+algorithm. The negative standalone-paper verdict from round1 is unchanged.
+
+1. MODEL AND THREE DIFFERENT OBJECTIVES
+
+Omega is an explicitly specified finite feasible-state set. Deterministic binary
+sensors s_1,...,s_m have nonnegative rational execution costs c_j. The required
+answer F is given in the reference model but is NOT an available sensor. Every
+feasible state must be answered correctly. A rational prior p has total mass1;
+some feasible states may have probability0. A test decision may depend only on
+previous readings and any explicitly supplied free initial observation alpha.
+Sensors are nonperturbing and readings do not change on repetition. All tests
+are available initially except in the single availability extension in Section5.
+
+Worst-case path cost: maximum sum of executed test costs over ALL feasible states.
+Expected path cost: sum_x p(x) times executed cost on x, subject to correctness
+on ALL feasible states, including probability-zero states.
+Installed cost: sum of installation prices of DISTINCT sensors used anywhere
+in the complete policy, paid once even if a sensor appears in many branches.
+Installation prices may be different from execution costs; examples set both
+to one. None of these objectives can silently substitute for another.
+
+The nonadaptive comparator buys/executes one fixed test subset, without choosing
+it based on paid readings. If free alpha is supplied, the comparison must state
+whether selection may depend on alpha. Our separation uses NO free address or
+other initial information, eliminating that ambiguity.
+
+2. EXACT FINITE DYNAMIC PROGRAM AND PROOF
+
+A history h records, for every sensor, either untested or its observed value.
+In the availability model, legal future tests depend on this record. The chosen
+gate depends on observed values, not the chronological order among previous
+tests; for a genuinely order-sensitive protocol retain the ordered history or
+a sufficient protocol state instead.
+
+Let B(h) be the feasible states consistent with h; q(B)=sum_{x in B} p(x).
+Let L(h) be the allowed untested sensors. Let h[j=v] extend h, and retain only
+outcomes with B(h[j=v]) nonempty. Define two separate optimum values W(h),E(h),
+where E is UNNORMALIZED expected future cost weighted by the original p.
+
+Terminal: if B is empty, or F is constant on B, set W=E=0. Empty histories
+represent unreachable branches; they impose no cost or acquisition obligations.
+Otherwise choose among tests j in L(h) whose every nonempty child is feasible:
+
+  W(h)=min_j {c_j + max_v W(h[j=v])},
+  E(h)=min_j {q(B(h))*c_j + sum_v E(h[j=v])}.
+
+If no such test exists, both values are infinity (impossible exact recovery).
+A child is feasible iff its W value is finite. NEVER multiply infinity by a
+zero probability: an impossible nonempty zero-mass child excludes its parent
+action. A feasible zero-mass subtree contributes zero expected cost, but still
+contains a correct policy. At a positive-mass history conditional expected cost
+is E(h)/q(B); at the root q=1. This avoids undefined conditioning at zero mass.
+
+The minimizers for W and E need not be the same tree. Keep separate argmins if
+extracting policies. The prototype computes their values separately, not a
+single supposed tree attaining both. results.json contains an explicit instance
+where optimum worst cost5 and expected cost16/5 cannot be attained by one tree.
+
+Proof by induction on the number of untested sensors. Every nonterminal legal
+tree begins with some j, pays c_j on each state still possible, and has a legal
+subtree for every feasible outcome. A missed or impossible child violates exact
+recovery. Inductively optimal child values yield the displayed costs. Conversely
+attach optimizing feasible children to the selected root test. For worst cost,
+independently minimizing each child minimizes their maximum; for expected cost,
+independently minimizing their weighted contributions minimizes their sum.
+The finite action minimum is attained when feasible.
+
+Each recursive action removes a test, so zero costs cannot cause cycling.
+Repeating an already read deterministic test adds no information and cannot
+help under our chosen availability rule. Without availability constraints,
+non-splitting tests can be omitted. WITH the gate, non-splitting tests must be
+retained because execution itself can unlock a later test.
+
+There are at most3^m history records for binary sensors. With explicit tables,
+belief construction and branching take polynomial work per record, giving an
+exponential but finite exact method. This is not a polynomial or new complexity
+bound, nor a symbolic-state scalability claim. Early terminal stopping is valid
+because there are no mandatory post-answer protocol actions and costs are
+nonnegative. Any such additional requirement changes the contract.
+
+For pre-existing alpha, start a policy in each nonempty alpha-fiber. Take the
+maximum fiber W for global worst cost, and sum unnormalized fiber E for expected
+cost. Installation cost couples those trees and cannot be summed branchwise.
+
+3. PROVED SEPARATION WITH NO QUERY SENSOR
+
+Let k=2^b. A state consists of b independent address bits a and k independent
+data bits d_0,...,d_{k-1}; EVERY assignment is feasible. The only sensors are
+the b+k individual bits, each costing1 to execute and1 to install. No address
+or data bit is free. The target is F(a,d)=d_index(a). Use the uniform rational
+prior on the 2^(b+k) states for expected-cost comparisons.
+
+Nonadaptive optimum is exactly b+k. Every data bit is essential: set the address
+to its index and vary only that bit. Every address bit is essential: choose two
+addresses differing only at that bit and assign their selected data values
+differently. Omitting any sensor leaves a same-reading/different-answer pair.
+Reading them all suffices.
+
+Adaptive worst optimum is exactly b+1. Upper bound: read the address and then
+its selected data bit. Lower bound: the unique real multilinear polynomial
+for F is sum_i d_i times the address minterm for i. Each term contains a
+nonzero degree-(b+1) monomial d_i*a_1*...*a_b; different d_i prevent cancellation.
+A binary coordinate-query tree of depth D has polynomial degree at most D,
+by induction using (1-x_j)P_0+x_j P_1 and multilinear reduction. Hence D>=b+1.
+Unit costs equate worst path cost and depth. This is the standard decision-tree
+degree lower-bound argument, written out here rather than claimed as new.
+
+Optimal expected cost is at most b+1 under the stated prior (indeed under any
+prior) by the same explicit policy. No exact formula for its optimum for all b
+is claimed. Thus the ratio of optimal nonadaptive cost to optimal expected cost
+is at least (k+b)/(b+1), and the worst-case ratio equals that quantity. This
+diverges with k. Exact computations for b=1,2 give expected costs2,3 respectively.
+
+The installed cost remains b+k: the union of tests occurring in ANY exact policy
+must determine F. Otherwise two states with identical readings on that union
+follow the same decisions and reach the same answer, a contradiction. Conversely
+any sufficient installed subset can be tested in a fixed order when every test
+is always available. Therefore minimum installed cost equals the round1 static
+cover optimum, for arbitrary nonnegative installation prices. This equivalence
+does not automatically extend to constrained availability.
+
+A tempting but misleading example grants the address for free and contrasts
+one adaptive data read with k fixed sensors. If the nonadaptive policy may select
+its one sensor after seeing that SAME free address, both cost1. The paid-address
+family above avoids gaining an advantage by giving the methods different inputs.
+
+4. PLAIN BOOLEAN BASELINE AND CM/LM BOUNDARY
+
+The reference implementation computes the address target by direct indexing.
+The matched plain Boolean baseline computes
+  OR_i (address_equals_i AND d_i)
+on exactly the same states, library, costs and prior. The truth tables and both
+adaptive optimum values agree. Random checks additionally verify fixed output
+complement leaves the optimum unchanged. No CM runtime, compilation-time speedup
+or numeric tensor embedding is benchmarked here.
+
+If a valid CM/LM frame rewrite leaves F unchanged and preserves sensor meanings,
+costs and availability, it leaves every legal decision policy and every cost
+unchanged. Frames may simplify the description or verification of the target;
+they cannot improve this unchanged information problem. Exposing extra internal
+guards, removing mandatory physical operations, or changing legal tests changes
+the problem instead. Prior XOR-AND versus existential OR-AND distinctions remain.
+
+5. ONE ADDITIONAL CONSTRAINT: OUTCOME-DEPENDENT AVAILABILITY
+
+Library sensors are g and t; t is executable only AFTER g has actually been read
+and returned1. The initial prerequisite is not satisfied merely because a model
+logically implies g=1. This is one history-dependent enablement rule, such as
+an instrument available only after a successful readiness test. Costs are g=0,
+t=1. It models exact deterministic readiness, not probabilistic sensor failures.
+
+Counterexample to static-cover sufficiency: Omega={(0,0),(0,1),(1,0),(1,1)} in
+(g,t) coordinates; required output t. Static pair cover selects t at cost1.
+But after g=0, the two t values remain possible and t is permanently unavailable.
+No exact adaptive policy exists. This remains impossible if both g=0 states
+have prior mass0: the requirement is correctness on all feasible states.
+
+Second boundary using the SAME rule: Omega={(1,0),(1,1)}, target t. The initial
+test g has constant result1 and gives no new state information, yet it must be
+executed to unlock t. The exact cost is1, with g followed by t. Discarding all
+non-splitting tests falsely declares this instance impossible. Belief B alone
+does not record whether the enabling action was performed: before and after g,
+B is unchanged but availability differs. History (or sufficient protocol state)
+must therefore be retained. The g=0 branch here is genuinely unreachable, and
+is correctly ignored rather than treated as an impossible feasible branch.
+
+This distinguishes zero-probability feasible states from impossible histories,
+and distinguishes knowing a predicate from having performed a prerequisite.
+These are useful executable contract checks; no novel control theory is claimed.
+
+6. SOURCES AND CLAIM MAPPING
+
+Hyafil and Rivest (1976), Constructing optimal binary decision trees is
+NP-complete. Primary-paper search extract describes expected-test-cost
+identification hardness. Our target may merge many states into one answer;
+we do not claim their theorem automatically supplies every complexity statement
+for this variant. Full PDF fetch timed out; no uninspected theorem is imported.
+https://people.csail.mit.edu/rivest/pubs/HR76.pdf
+
+Golovin and Krause, Adaptive Submodularity, arXiv1003.3967v5. Abstract and version
+note checked: adaptive greedy guarantees require structural hypotheses, and
+v5 documents a correction to a minimum-cost-cover result. We assume no such
+property and claim no greedy guarantee for this sensor library. Our exact
+enumeration/DP is independent of those approximation results.
+https://arxiv.org/abs/1003.3967
+
+Szyfelbein and Dereniowski, Precedence-Constrained Decision Trees and Coverings,
+arXiv2602.21312v4,12July2026. Full HTML abstract/introduction and definitions
+checked. Their tests obey a FIXED PARTIAL ORDER: every predecessor must already
+have been performed. They analyze worst and average identification objectives
+and connections with precedence-constrained covering. Our outcome-dependent
+g=1 gate is not merely a partial order, and our target need not identify the
+whole state. Their approximation/hardness bounds are not transferred to it.
+https://arxiv.org/html/2602.21312v4
+
+Round1's fixed-library covering and discernibility sources remain applicable
+to the static comparator and installed-cost equivalence. Existing decision-tree
+work already supplies the overall adaptive framework. The recurrence, addressing
+function separation and constraint examples are derivations/illustrations here,
+not historical novelty claims. No publishable new theorem has been established.
+
+7. VERIFICATION, OPEN RESULTS AND NEXT STEP
+
+adaptive.py uses exact Fraction costs/priors. Its dynamic program is compared
+with an independent enumerator that retains all attainable per-state path-cost
+vectors and optimizes only afterwards. Main checks:300 seeded small instances,
+including zero costs and zero priors; paid-address cases b=1,2; impossible gated
+acquisition; constant-result unlock; unreachable history; and an instance whose
+worst and expected optima require different trees. results.json records them.
+The independent reviewer separately checks recurrence and separation; see
+ADVERSARIAL_REVIEW.txt for its own counts and implementation audit.
+
+Open/negative results: no general exact expected-cost formula for the paid-
+address family is asserted; no approximation guarantee, polynomial succinct
+algorithm, CM-specific advantage or physical sensor validation is established.
+No novel conjecture is promoted to a theorem. No old/frozen artifact was edited,
+and no Git operation, external write, paid compute or credential read occurred.
+
+One recommended next research step, ONLY when round3 is assigned: design a
+small independently checkable policy certificate containing legal-action traces,
+leaf answers and separate cost claims, and test rejection of deliberately
+corrupted certificates (especially zero-mass and prerequisite branches).
+This would turn the contract distinctions into a useful verification interface;
+it should not be marketed as a new decision-tree algorithm. Continue this chat
+to reuse the exact models; GPT-6.1-sol at high reasoning should suffice for that
+bounded implementation/audit. Wait for the tailored round3 before starting it.

@@ -1,0 +1,186 @@
+INDEPENDENT ADVERSARIAL REVIEW — EVOLUTIONARY CM/LM ROUND 03
+Date: 2026-11-04
+Reviewer: fresh independent mathematical audit agent
+
+INDEPENDENCE AND MATERIAL
+I first read the actual round_02/basin_note.tex and derived the critical rate,
+protective increment, transfer mechanism and deadline reasoning independently,
+before reading any round-03 root draft. That derivation is saved in
+reviewer_independent_derivation.txt. I independently expanded the root's cleaner
+modified-energy proposal after we exchanged initial derivations, and wrote a
+separate executable verifier without importing the root's round-03 code.
+I then inspected every statement and proof in the actual delay_note.tex and
+read the root's certified_checks.py, including its fixed-orbit interval logic.
+
+First actual proof inspected, SHA-256:
+0be4961aa42156e52eddc8e86510f47f59d8092b4da3702157a4182ef6115dae
+Revised mathematical proof inspected, SHA-256:
+78375e4fcd035d9f644446fb7bdd3f9a732da21e12770ed6e44cb56444ad7b5d
+Repaired root numerical code inspected, SHA-256:
+793364ded7da97c3ca4346eac33ea802fc04bae6c431a2fc6182fb68801b6935
+Independent reviewer code, SHA-256:
+6b8cf13b688ff59cf12fa12843a61b1fbb445d2692cd68b56b681931e78069d2
+These identify the versions actually read. Later appended numerical/literature
+material may change the final source hash; the reviewed proof body should be
+preserved or any mathematical revision re-reviewed.
+
+VERDICT
+No blocking mathematical error or counterexample was found in the revised
+proof. The sharp asymptotic M_n~3/n^3, the refined correction
+-21 log(n)/n^4, the explicit local error bound, late monotonicity and deadline
+claims are justified. No derivative of the implicit critical boundary is
+assumed. The finite prefix and normalized-to-original factor 1/2 are included.
+This is an independent AI review, not external peer review or formal proof
+verification, and it does not establish historical novelty.
+
+FINDINGS AND RESOLUTION
+1. Minor self-containment issue: uppercase V in the late exchange formulas was
+   not defined in the first source. The root added V(r,s)=r+s-rs explicitly.
+   Resolved; no proof change was needed.
+2. Minor but real numerical-domain gap: the root initially seeded the scalar
+   interval with down(eta),up(eta). Since eta=1/100 is not dyadic, its upper
+   endpoint was slightly outside [0,eta], the domain on which monotonicity was
+   certified. The root now initializes dl=du=eta exactly as a Fraction, then
+   rounds only after the first update. I inspected the correction and the
+   rerun receipt: 226 assertions PASS. All later endpoints lie below eta.
+   Resolved. The displayed nine-decimal enclosures were unchanged.
+No remaining required mathematical or numerical correction was identified.
+
+PROOF AUDIT
+
+A. Contract, lower envelope and full prefix
+The contract is precisely n beta updates, one alpha, then arbitrary tails;
+the index n=0 is permitted. Both normalized modes are isotone and share the
+second coordinate, so one mode realizes the entire lower-envelope vector.
+The comparison induction is valid over whole trajectories, not merely one
+step. The first alpha successor lies strictly above the critical beta
+successor in its first coordinate, with the second unchanged. The source's
+strict terminal-separation argument rules out a zero tail, proving positivity
+for every finite n.
+
+The tail limit R is at most all prefix first coordinates. For n>=1 it is also
+at most r_n<=s_0; for n=0 the alpha output is directly <=s_0. Prefix second
+coordinates increase. Therefore the full-trajectory infimum really is R/2.
+No finite-prefix minimum was silently omitted, and the original factor 1/2
+has not been lost.
+
+B. Energy identity and accumulated bounds
+I independently verified the polynomial identity with
+E=r-(25/12)d^2-(5/6)rd+(125/27)d^3. Its exact drift is
+-3B r d^3 + A r^2 d + (275/36)r^2 d^2 +3B r^2 d^3
+-B(h+d)^3r^3. All weighted-degree-four terms cancel for arbitrary r,d,
+not only on a presumed differentiable critical graph.
+
+On 0<=d<=1/10, the root's bound |Delta E|<=14rd^3+2r^2d+r^3 is correct.
+With r<=L rho^2 and sum r<=4rho, the summed coefficient is
+4(14+2L+L^2/10)=1733/18<100. The lemma covers the final low step even when
+its output d becomes negative, since the identity is polynomial and the
+pre-update d is in the stated domain.
+
+C. Critical energy and cubic graph expansion
+The exact telescoping identity for r on a critical tail gives
+r<=d^2/[beta(h+d)]<=L d^2 and sum r<=d/h. Thus the energy error is bounded
+by 100d^4 without any graph derivative assumption. Solving
+r(1-Ad)=Cd^2-Bd^3+E gives the cubic coefficient AC-B=-625/216.
+The remainder coefficient 132725/1188 is below 120, as stated. This supplies
+an actual asymptotic graph enclosure, not a fitted polynomial.
+
+D. Protective increment and long-tail transfer
+For rho=d_n<=1/10, r<=Lrho^2<alpha and s>=1/2>alpha, so alpha leaves r
+unchanged and has the same second-coordinate successor as beta. The exact
+horizontal excess is epsilon=r rho/beta. The energy difference at the common
+d_+ is epsilon(1-Ad_+); the source's initial error bound
+11425/108 rho^4<106rho^4 is correct.
+
+Before escape, r remains below alpha and alpha<s<beta, so the greedy law is
+beta throughout even if r+s has already exceeded beta. The prior positivity
+argument ensures a finite first crossing; no finite simulated horizon is used
+to infer it. The overshoot |d_tau|<=Jrho^2 and sum r<=145rho/48 are valid.
+The final energy-to-R coefficient is exactly 3115625/186624<17. Combining the
+three errors gives less than 223rho^4, hence the advertised conservative
+250rho^4 bound. At crossing r<alpha and s>=beta, both modes freeze r exactly.
+The sharp late margin is therefore attained at a finite state. A fair tail
+after freeze is allowed and attains the same value.
+
+E. Leading critical and margin rates
+The cubic enclosure gives r_n~(25/12)d_n^2. Reciprocal increments then tend
+to 5/6, so n d_n->6/5 and n^2r_n->3. The transfer bound implies
+M_n=(125/72)d_n^3+O(d_n^4), yielding n^3 M_n->3. This derives the exponent
+and coefficient from exact identities and summable bounds; no phase plot or
+numerical extrapolation is used.
+
+F. Logarithmic refinement
+The next recurrence is correctly
+d_(n+1)=d_n-(5/6)d_n^2-(25/27)d_n^3+O(d_n^4).
+For w_n=1/d_n, the coefficient of 1/w_n is 175/108. Starting from w_n~(5/6)n,
+the first summation gives w_n=(5/6)n+O(log n); then
+1/w_n-1/((5/6)n)=O(log n/n^2) is absolutely summable. A second summation
+therefore gives w_n=(5/6)n+(35/18)log n+O(1). The resulting d expansion
+has logarithmic coefficient -14/5, and cubing it in the margin expression
+gives exactly -21 log(n)/n^4. The O(d_n^4) transfer error cannot change this
+logarithmic coefficient. The argument is valid for each fixed initial state;
+the source correctly allows the remainder and entrance index to depend on it.
+
+G. Deadline and late exchange
+The exact identity D_K=min_{0<=n<=K}M_n follows by partitioning allowed
+schedules by the first alpha position. It requires no assumed monotonicity.
+The leading D_K asymptotic follows from eventual two-sided M_n bounds and
+the positive finite minimum over early n.
+
+The source also proves, rather than assumes, the needed late exchange. For
+r<alpha<s<v=V(r,s)<beta, the delayed-kick state
+(rs/beta,V(rs/beta,v)) is coordinatewise below the one-step greedy successor
+of the earlier-kick state, (rv/beta,V(r,v)). Isotonicity gives
+M_(n+1)<=M_n. Once this late decreasing sequence falls below the finite early
+minimum, D_K=M_K. The refined deadline expansion follows legitimately.
+
+A first-switch deadline imposes no later fairness. Every-window or bounded-gap
+classes restrict the schedule set further and inherit a lower bound when they
+imply the same deadline, but equality or a periodic optimum is not asserted.
+This distinction is correct. Ordinary fairness without a gap bound permits
+unbounded delay and therefore gives zero uniform margin on the critical curve.
+
+NUMERICAL CERTIFICATION AUDIT
+The root's sparse-polynomial computation checks the energy identity exactly,
+and its reciprocal coefficient checks are exact Fractions. Its critical-orbit
+enclosures correspond to ONE fixed state, d_0=1/100 and r_0=phi(59/100), not
+rounded approximate boundary data. The scalar upper/lower maps come from the
+proved cubic enclosure. Their derivative/range bounds are coefficient bounds
+on the whole [0,eta], not grid samples. I checked those polynomial coefficients
+and the directions of the r and M enclosures. After the exact-initial-seed
+repair, the propagation is sound. The root receipt reports 226 assertions.
+
+The root's certified n^3 M intervals at n=100,1000,10000,100000 are, respectively,
+[0.164172987,0.384487588], [1.937170395,2.268571050],
+[2.860035618,2.910451742], [2.985134741,2.990415219]. These are corroborative
+finite enclosures, not a numerical proof of the limiting exponent or log term.
+
+My separate verifier passed 910 assertions, including exact drift and kick
+identities and directed 144-bit propagation of genuinely enclosed local
+critical inputs. The independently proved enclosure |Ecrit|<=56d^4 gave those
+inputs. For d=.01,.005,.002,.001, the resulting M/d^3 intervals are
+[1.375816295051973282,1.945209236049444263],
+[1.556905116879209231,1.839245842801966841],
+[1.664651916185733658,1.777025720571650703],
+[1.700418485718580390,1.756511877573131749].
+They approach the local coefficient 125/72. These examples vary d along the
+critical curve; they are explicitly not represented as one fixed orbit's
+n-asymptotic. They independently test the protective kick and terminal freeze.
+
+POSITIONING AND LIMITS
+The result is a meaningful quantitative advance for the fixed architecture:
+an exact switching-contract reduction, a sharp delay law, a proved log
+correction and an explicit local certificate. The parabolic and modified-energy
+ingredients have strong classical antecedents. I checked the algebra of the
+root's proposed parabolic coordinate transformation, but did not independently
+audit the newly located primary-source theorem or establish priority. No new
+matrix algebra or general fuzzy-logic theorem follows from this proof.
+
+RECOMMENDED DISPOSITION
+Accept the revised mathematical body and corrected numerical certification
+as internally sound, subject to ordinary scholarly review. Preserve the
+pointwise initial-state quantifier, factor 1/2, exact first-switch contract,
+and distinction from bounded-gap/periodic optimization in later drafting.
+No further mathematical reviewer run is required unless the proofs or their
+hypotheses change. No Git, compiler, external messaging, paid service,
+credential access or mutation of prior rounds was performed in this review.

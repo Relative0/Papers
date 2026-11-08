@@ -1,0 +1,203 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,longtable,hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\newcommand{\Lf}{\mathcal L_f}
+\newcommand{\ET}{\mathcal E_T}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\ND}{\operatorname{ND}}
+\title{Disturbance-Aware Compilation of Predicate Measurements}
+\author{Technical companion working draft; authorship to be finalized}
+\date{4 November 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Final research package, not a submission recommendation. PDF compilation and layout unverified.}
+\begin{abstract}
+We give a self-contained synthesis of recorded predicate measurements, recovery and exact tree optimization. For a fixed deterministic coordinate tree, the optimal full diamond error after arbitrary terminal recovery is determined by the largest number of nonempty leaves sharing an output. An output-wise Pareto recurrence minimizes that error under a worst-case query budget. Exact finite certificates exhibit a five-bit depth--disturbance tradeoff and failure of scalar subtree optimization. A coherent linear compiler illustrates a different implementation class. These results concern a declared recorded-access interface, not unrestricted quantum optimization. The appropriate present disposition is a modest technical companion: neither historical novelty nor a CM-specific advantage has been established.
+\end{abstract}
+
+\section{Purpose and a concrete use case}\label{sec:purpose}
+Consider a controller whose available operations measure individual computational-basis coordinates, write their outcomes to an irreversible classical log, and choose the next coordinate from that history. It must report a predicate and return the remaining quantum data to a downstream consumer. A verifier can compare candidate control programs with a prescribed coarse measurement, quantify their unavoidable disturbance, and reject a program that promises state preservation it cannot deliver. This is a software/interface conformance use case under an explicit architecture assumption, not a claim that a particular device implements it or that such access is physically universal.
+
+For example, to report a conjunction, short-circuit evaluation and full coordinate readout have the same worst-case query depth but different disturbance. Section~\ref{sec:examples} quantifies the difference. Coherent access would change the implementation problem (Section~\ref{sec:linear}). If the consumer needs only the classical answer, our retained-state contract and optimization are unnecessary.
+
+CM truth tensors and classically valued LMs can specify the function in a declared commuting frame. An ordinary truth table specifies precisely the same operators and compiler. Passive simultaneous relabeling preserves the analysis; an active basis change must be implemented and priced. We claim neither new projector algebra nor a notation-induced speedup.
+
+\section{Operational contract and distance}\label{sec:contract}
+Let $f:\{0,1\}^n\to Y$, with finite fixed output alphabet $Y$, and let $D$ have basis $\{\ket{x}\}$. Define
+\begin{equation}\label{eq:target}
+ Q_y=\sum_{f(x)=y}\ket{x}\bra{x},\qquad
+ \Lf(\rho)=\sum_y\ket{y}\bra{y}_C\otimes Q_y\rho Q_y.
+\end{equation}
+The input is arbitrary and may be entangled with an untouched reference $R$. Both the final classical label and quantum carrier are prescribed. For differences of channels we use the full diamond convention
+\begin{equation}\label{eq:norm}
+ \|\Phi-\Psi\|_\diamond=\sup_{\rho_{DR}}\|((\Phi-\Psi)\otimes\id_R)(\rho_{DR})\|_1,
+ \qquad \dim R=\dim D.
+\end{equation}
+Its range for channels is $[0,2]$; half-diamond distance is half this quantity.
+
+A finite deterministic tree queries individually named coordinate $Z$ measurements, one query per invocation. An outcome is recorded classically and copied into an inaccessible environment. No data rotations, interleaved encodings, parity oracle, coherent address register, original input copy or postselection are supplied. The tree must compute $f$ correctly before recovery. Work operations depend only on the transcript. Repeated coordinate queries on a path can be deleted; different branches may still query the same coordinate.
+
+Each nonempty leaf $h$ defines a monochromatic subcube $S_h$, label $g(h)$ and projector $R_h$. The projectors are orthogonal and sum to identity; $Q_y=\sum_{g(h)=y}R_h$. The most informative accessible recorded output is
+\begin{equation}\label{eq:record}
+ \ET(\rho)=\sum_h\ket{h}\bra{h}_H\otimes R_h\rho R_h.
+\end{equation}
+Recovery is any CPTP map $\mathcal R: B(H\otimes D)\to B(C\otimes D)$, applied only after this correct stage. It may use fresh input-independent ancillas, change the label and act arbitrarily on retained data, but cannot access the leaked environment or reference. Work-only processing can be absorbed into recovery. This generous recovery class strengthens the lower bound; the attaining recovery simply relabels and discards the detailed history.
+
+The selective operation is the unnormalized map $\rho\mapsto R_h\rho R_h$. Its trace is the outcome probability; normalization is defined only for positive probability. Retaining only $y$ sums these CP maps under its label. Discarding all outcomes gives $\sum_hR_h\rho R_h$, not a coherent sum of amplitudes. Equality of output probabilities alone does not imply equality with~\eqref{eq:target}. Random mixtures of trees are excluded from the deterministic optimization; Section~\ref{sec:random} analyzes that boundary.
+
+\section{Projective histories and exact compression}\label{sec:history}
+For a general finite recorded projective tree, node PVMs may differ and need not commute. Let $K_h$ be the chronological product of selected projectors on a fixed input/output carrier. There are no interposed data gates, resets, fresh ancillary systems or subsystem traces in the following history theorem.
+
+First, a general effective Kraus list implements the specified branch $\rho\mapsto Q_y\rho Q_y$ exactly if and only if
+\begin{equation}\label{eq:kraus}
+ K_{y,j}=c_{y,j}Q_y,\qquad \sum_j|c_{y,j}|^2=1
+\end{equation}
+for nonzero $Q_y$; zero branches require zero Kraus operators. Indeed its Choi matrix is $\sum_j|K_{y,j}\rangle\!\rangle\langle\!\langle K_{y,j}|$. Equality to the specified rank-one matrix $|Q_y\rangle\!\rangle\langle\!\langle Q_y|$ forces precisely~\eqref{eq:kraus}. This criterion remains valid with effective Kraus lists incorporating recovery or ancillary disposal.
+
+\begin{theorem}[Projective histories]\label{thm:history}
+In the projective-only contract, the full instrument equals the prescribed Lueders instrument if and only if every nonzero output sector follows one deterministic correctly labelled history. Equivalently, for each nonzero $Q_y$ exactly one nonzero leaf $h_y$ reports $y$ and has $K_{h_y}=Q_y$; all other leaves vanish.
+\end{theorem}
+\begin{proof}
+Necessity follows first from~\eqref{eq:kraus}. For any prefix $s$, completeness of each descendant PVM gives the algebraic identity $K_s=\sum_{h\succeq s}K_h$. Thus $K_s$ restricts to a scalar on every $\operatorname{ran}Q_y$. At the root this scalar is one. At a reached node the parent acts as identity on that sector, so each child projector restricts to a scalar idempotent, zero or one. Completeness makes exactly one child act as one. Induction gives a unique surviving path. Its label is correct by~\eqref{eq:kraus}. Conversely a deterministic path on each sector, meaning $P Q_y=Q_y$ for each selected projector on that path, annihilates that sector on every divergent path. The resulting leaf products are the claimed $Q_y$, so the instrument is the target.
+\end{proof}
+No global commutation of off-path operators was assumed. The exclusions matter: append a separate $\ket{+}$ ancilla, measure it and discard it. The system channel is identity despite two histories. The Kraus criterion survives, but the fixed-carrier history theorem does not apply.
+
+\section{Recovery-optimal fixed-tree error}\label{sec:recovery}
+Define the leaf counts and recovery objective by
+\begin{align}
+ k_y(T)&=|\{h:R_h\ne0,\ g(h)=y\}|,\quad K(T)=\max_y k_y(T),\label{eq:counts}\\
+ \varepsilon(T)&=\inf_{\mathcal R\ \mathrm{CPTP}}\|\mathcal R\circ\ET-\Lf\|_\diamond.\label{eq:objective}
+\end{align}
+The infimum has precisely the access restrictions and source/target spaces in Section~\ref{sec:contract}.
+\begin{theorem}[Orthogonal refinement and terminal recovery]\label{thm:recovery}
+For the recorded stage~\eqref{eq:record},
+\begin{equation}\label{eq:recovery}
+ \varepsilon(T)=2\left(1-\frac1{K(T)}\right).
+\end{equation}
+This holds for any finite orthogonal fine PVM with coarse output labels, including unequal sector dimensions and unequal counts across outputs. Identity on data with history relabeling attains the infimum.
+\end{theorem}
+\begin{proof}
+Write $K=K(T)$ and choose an output with $K$ leaves. Pick a unit vector $e_\ell$ in each of its orthogonal sectors. With $\omega=e^{2\pi i/K}$, the states
+\begin{equation}\label{eq:phase}
+ \psi_j=\frac1{\sqrt K}\sum_{\ell=0}^{K-1}\omega^{j\ell}e_\ell,
+ \qquad 0\le j<K,
+\end{equation}
+are orthonormal. Every one has the same complete accessible recorded output $\tau=K^{-1}\sum_\ell\ket{h_\ell}\bra{h_\ell}\otimes\ket{e_\ell}\bra{e_\ell}$. Any fixed recovery therefore gives a common state $\sigma$. The ideal outputs $P_j=\ket{y}\bra{y}\otimes\ket{\psi_j}\bra{\psi_j}$ are orthogonal rank-one projectors, so some $j$ satisfies $\operatorname{tr}(P_j\sigma)\le1/K$. The binary test $\{P_j,I-P_j\}$ implies $\|\sigma-P_j\|_1\ge2(1-1/K)$. This works for every recovery and already supplies a diamond lower bound without a reference.
+
+For the upper bound, relabel $h$ as $y$ and discard the rest, giving $\mathcal F_T$. Number leaves within output $y$ by $j(h)=0,\ldots,k_y-1$ and put $W=\sum_h\omega^{j(h)}R_h$. This is unitary and
+\begin{equation}\label{eq:twirl}
+ \mathcal F_T=\frac1K\sum_{t=0}^{K-1}(\id_C\otimes\operatorname{Ad}_{W^t})\circ\Lf.
+\end{equation}
+Cross-output coherences have already vanished. Within an output the root-of-unity sum kills every block between distinct leaves because their indices differ by a nonzero integer of magnitude less than $K$. Thus unequal $k_y$ need not divide $K$. The identity term has weight $1/K$; each other channel differs from $\Lf$ by diamond norm at most two. The triangle inequality proves the upper bound, including all references. No sector-rank assumption was used.
+\end{proof}
+Exact recovery is possible iff $K=1$. Otherwise full error is at least one. A fixed partition's refinement cannot decrease its counts. For Boolean outputs, zero-error deterministic coordinate implementation is possible exactly for constants and literals: a normalized binary tree with at most two leaves stops or makes one query. Known-state or code-subspace promises change these conclusions.
+
+\section{Depth-constrained compilation}\label{sec:dp}
+For a partial assignment $\alpha\in\{0,1,*\}^n$ and an at-most remaining depth $d$, let $\mathcal P(\alpha,d)$ contain the coordinatewise nondominated feasible output-count vectors. Coordinates always use the same original alphabet $Y$; absent labels have count zero. Write $\alpha_{i,b}$ for fixing a free coordinate to $b$ and $e_y$ for a unit vector.
+\begin{theorem}[Exact profile recurrence]\label{thm:dp}
+The nondominated feasible profiles are exactly
+\begin{equation}\label{eq:dp}
+\mathcal P(\alpha,d)=
+\begin{cases}
+ \{e_y\},&f|_\alpha\equiv y,\\
+ \varnothing,&f|_\alpha\text{ nonconstant},\ d=0,\\
+ \ND\displaystyle\bigcup_{i\text{ free}}\{a+b:a\in\mathcal P(\alpha_{i,0},d-1),\ b\in\mathcal P(\alpha_{i,1},d-1)\},&\text{otherwise}.
+\end{cases}
+\end{equation}
+\end{theorem}
+\begin{proof}
+At a constant subcube stopping dominates every further split. Otherwise a correct tree queries a free coordinate after repeated queries are removed. Its two children have budget $d-1$ and their profiles add. Conversely each such pair yields a feasible parent. If a child profile is dominated, replacing it by a dominating feasible profile preserves its depth bound and cannot increase any coordinate after adding a sibling. Induction gives both attainability and coverage of every nondominated parent. The scalar maximum is not used in pruning.
+\end{proof}
+With backpointers the recurrence reconstructs trees. For feasible budgets,
+\begin{equation}\label{eq:budget}
+ K_d(f)=\min_{p\in\mathcal P(*^n,d)}\max_y p_y,
+ \qquad \Delta_d(f)=2(1-1/K_d(f)).
+\end{equation}
+An empty set means infeasible, not error two. The first feasible budget is deterministic query complexity $D(f)$; $K_d$ can decrease at larger budgets. One can instead retain joint pairs $(d,p)$, merging as $(1+\max(d_0,d_1),p_0+p_1)$ and pruning in all coordinates. A cap on total leaves imposes $\sum_y p_y\le B$. For $L$ leaves, there are $L-1$ internal query nodes and $2L-1$ total nodes, distinct from executed worst-case depth. There are $3^n$ subcubes and potentially large profile frontiers; no polynomial complexity for succinct specifications is claimed.
+
+\section{Exact counterexamples and evidence}\label{sec:certificates}
+All truth tables use $x=\sum_{i=0}^{n-1}2^i x_i$. On four bits, let $g^{-1}(1)=\{0,1,2,3,7,8\}$. Its depth-four frontier is $\{(4,4),(5,3)\}$. A locally minimum maximum chooses $(4,4)$. Adding an $\mathrm{OR}_4$ sibling with profile $(1,4)$ instead favors $(5,3)$: the parent maxima are eight and seven. This is a fixed-selector-root composition example, not a claim that the selector root is unrestrictedly optimal.
+
+For a whole-root failure on five bits, define
+\begin{equation}\label{eq:hset}
+ h^{-1}(1)=\{0,4,5,6,7,8,10,12,14,15,20,22,23,24,26,27,28,31\}.
+\end{equation}
+Its minimum depth is five and frontier is $\{(7,9),(8,8)\}$. Recursively keeping every locally minimum-maximum profile, even all ties and all root choices, returns $\{(7,9),(8,9)\}$ and misses $K=8$. Both true frontier profiles have sixteen leaves, so minimum total leaves alone can select a worse disturbance. This is tie ambiguity, not a demonstrated strict incompatibility between the two global minima.
+
+For the depth tradeoff define
+\begin{equation}\label{eq:fset}
+ f_*^{-1}(1)=\{4,6,8,10,14,17,18,19,20,22,24,25,30,31\}.
+\end{equation}
+\begin{center}
+\begin{tabular}{cccc}\toprule
+Budget & Feasible Pareto frontier & $K_d$ & $\Delta_d$\\\midrule
+$0,1,2,3$ & $\varnothing$ & --- & infeasible\\
+$4$ & $\{(8,7)\}$ & $8$ & $7/4$\\
+$5$ & $\{(7,7)\}$ & $7$ & $12/7$\\\bottomrule
+\end{tabular}
+\end{center}
+The full error improves by $1/28$. The deeper tree reorganizes the partition; it does not refine the depth-four tree. The appendix supplies the entire truth table and ordered paths for both trees.
+
+These optima are exact finite computational certificates using Theorem~\ref{thm:dp}, not an analytic asymptotic separation. An independent census retains all $(d,k_0,k_1)$ multiplicities without dominance pruning, including constant-subcube refinements. It counts $1{,}682{,}360{,}694$ realizations for $f_*$ in 98 distinct triples, exactly 18 of depth at most four, and none of depth at most three. For $h$ it counts $3{,}192{,}201{,}216$ in 87 triples. These are aggregate counts, not billions of materialized objects. Independent small-tree checks previously covered 371 functions and 1,346 budget comparisons. The headline census and witnesses are rechecked in the final audit; no claim that every earlier search was rerun is made.
+
+\section{Arbitrary-arity test families}\label{sec:examples}
+Throughout this section, $n\ge1$; nullary predicates are constants.
+For $\mathrm{AND}_n$, the all-one input forces depth $n$. The $n$ assignments with exactly one zero require different zero leaves: a subcube containing two of them also contains all ones. Thus $k_0\ge n$, $k_1\ge1$, and short circuiting attains $(n,1)$. For $\mathrm{OR}_n$ the dual profile is $(1,n)$. For parity every monochromatic subcube is a singleton, yielding $(2^{n-1},2^{n-1})$. Consequently
+\begin{equation}\label{eq:families}
+ \Delta(\mathrm{AND}_n)=\Delta(\mathrm{OR}_n)=2(1-1/n),\qquad
+ \Delta(\mathrm{PARITY}_n)=2(1-2^{1-n}).
+\end{equation}
+All have minimum depth $n$; $n=1$ gives zero error. Full readout for conjunction instead has profile $(2^n-1,1)$, strictly worse than short circuiting for $n\ge2$. Thus worst-case query depth, total leaves and largest output-wise count are different measures. The variable leaf dimensions of short-circuit evaluation require no modification of Theorem~\ref{thm:recovery}.
+
+\section{Coherent linear compilation}\label{sec:linear}
+Let $A\in\mathbb F_2^{m\times n}$ have rank $m\ge1$, $N$ nonzero columns and weight $w=\operatorname{wt}(A)$. In this different interface the only data access is a classically named coupling
+\begin{equation}\label{eq:query}
+ O_i:\ket{x}_D\ket{b}_t\longmapsto\ket{x}_D\ket{b\oplus x_i}_t.
+\end{equation}
+Every invocation costs one query; other gates act only on workspace. There is no superposed address or free data encoding. Protocols are finite, have finitely many classical outcomes per workspace measurement and are exact on every input.
+\begin{theorem}[Named-coordinate linear compiler]\label{thm:linear}
+Exact worst-case coherent query complexity for the full syndrome instrument is $N$. A construction uses $m$ workspace qubits, $2(w-N)$ work CNOTs, $m$ preparations and measurements, at most $m$ cleanup X gates, and $m$ final classical bits. Only the query count is claimed optimal.
+\end{theorem}
+\begin{proof}
+For nonzero column $a_i$, choose a pivot $p$ with $(a_i)_p=1$. Let $W_i$ fan out bit $p$ to its other one positions by workspace CNOTs. Then $W_i^{-1}=W_i$ and $W_i e_p=a_i$. The sequence $W_i,O_i,W_i$ translates any syndrome string by $a_i x_i$. All columns therefore map $\ket{x}\ket{0^m}$ to $\ket{x}\ket{Ax}$. Measuring only that register implements the target including references. Conditional X clears measured work while retaining the classical label. Counting nonpivot entries gives $2(w-N)$ CNOTs.
+
+For necessity, fix a positive-probability full history on basis input $x$. If active coordinate $i$ was never queried, the input $x\oplus e_i$ induces the same query actions and workspace outcomes along that history, with the same nonzero probability. Its required syndrome differs. Exactness forbids one final label on both. Hence every nonzero history queries every active coordinate. Finite-outcome Kraus histories justify this argument; it asserts no continuous-outcome or coherent-address lower bound.
+\end{proof}
+A literal reversible baseline copies active bits into $N$ work qubits, computes the syndrome in $m$ more using $w$ CNOTs, measures the syndrome, undoes those gates and uncopies the bits. It costs $2N$ queries, $2w$ work CNOTs and $N+m$ work qubits. Reversible cleanup is established prior art~\cite{bennett}. The direct construction is cheaper in this named-query measure.
+
+The canonical recorded implementation queries exactly the active bits. It attains $K=2^{N-m}$, hence error $2(1-2^{m-N})$. Every correct deterministic recorded stage must query those bits by the same skipped-coordinate argument, so its $K$ is at least this value. Extra inactive measurements can increase $K$ and the error; equality is not asserted for arbitrary extra queries. Ordinary XOR circuits have the same bounds, and classical answer computation also requires $N$ named reads. This is instrument preservation, not a classical function-query speedup.
+
+\section{Randomization and excluded implementations}\label{sec:random}
+For $f(x_0,x_1)=x_0$, mix a tree querying only $x_0$ with a tree querying both bits, using the latter with probability $p$. Both are correct within query budget two. Discarding the coin at output gives a channel difference equal to $p$ times additional one-bit dephasing relative to the target, hence full diamond error $p$.
+
+This remains recovery-optimal even if recovery sees the coin and transcript. Fix $x_0=0$ and use $\ket{+}$ and $\ket{-}$ on the other bit. The full recorded outputs have trace-norm separation $2(1-p)$: one coin branch distinguishes them and the other is identical. Recovery contracts that separation. If its worst-case error is $\epsilon$, the triangle inequality against the orthogonal ideal outputs gives
+\begin{equation}\label{eq:random}
+ 2\le 2\epsilon+2(1-p),\qquad \epsilon\ge p.
+\end{equation}
+The upper construction attains $p$. Thus the maximum constituent $K$ does not determine a mixture's error. This does not separate optimal randomized and deterministic implementations: the deterministic optimum for this literal is already zero. No randomized optimum for general nonlinear functions is established. Nor do our optima cover interleaved data preprocessing, general quantum query algorithms, weak measurements, accessible coherent environments, or promises on input codes.
+
+\section{Closest prior work and appropriate positioning}\label{sec:prior}
+Lueders' distinction between refined and degenerate measurements~\cite{lueders} supplies the underlying state-change issue. Yao et al.'s uniform-unitary representation of pinching, Appendix B, equations (78)--(79)~\cite{yao}, directly precedes the upper-bound technique. Neither mechanism should be presented as a new measurement principle.
+
+The recovery objective itself is established: Jencova defines channel deficiency by minimizing diamond distance over postprocessings in Section IV~\cite{jencova}. Our $\varepsilon(T)$ is precisely that type of deficiency for the pair $(\Lf,\ET)$. The orthogonal-phase test is a concrete discrimination witness. We derive its exact value for this refinement family, not a new general recovery metric. Inspection of that general characterization does not establish priority for the particular closed form.
+
+Beny and Oreshkov's Theorem 1 optimizes recovery toward an arbitrary target channel through complementary channels~\cite{beny}; its objective is worst-case entanglement fidelity. One cannot substitute their fidelity value for the full diamond constant here. Kretschmann, Schlingemann and Werner give dimension-independent continuity/information-disturbance bounds~\cite{ksw}; those general estimates likewise do not automatically certify the sharp constant in this special family. Our self-contained proof avoids such a metric substitution. Exact historical novelty of the special-case formula remains unknown.
+
+Van der Linden et al., Sections 3--4, already develop Pareto fronts, child cross-products and order-preserving merges~\cite{linden}. Theorem~\ref{thm:dp} specializes that familiar machinery to labelled leaf counts; it is not a new general algorithmic principle. Kothari et al. distinguish tree-realizable partitions from arbitrary monochromatic subcube partitions~\cite{kothari}. Their maximum-codimension objective differs from the largest number of parts under one output. Optimizing arbitrary bounded-codimension partitions relaxes our feasible tree family; it does not provide a free measurement primitive.
+
+What is derived here is the explicit combination of a refinement-specific deficiency value, its leaf-profile compiler and independently certified examples. This is a useful technical synthesis and controller-verification exercise under the contract in Section~\ref{sec:purpose}. No retrieved source establishes historical firstness of that combination. No hardware, resource advantage over matched Boolean descriptions, or general quantum optimum has been demonstrated. We recommend retaining a modest companion, not pursuing this package as a standalone new-theory paper on the present evidence. The claim/source/novelty matrix records source access limits and separates standard machinery from derivations and finite certificates.
+
+\section{Verification and limitations}\label{sec:verification}
+The supplied independent checker uses integer multiplicity convolution without Pareto pruning and parses the concrete appendix paths. Its final audit is performed from a disposable copy; retained source and prior frozen artifacts remain unchanged. General channel statements are analytic, not SDP-certified. Independent AI review is neither human peer review nor formal proof verification. No compiler is invoked: the known MiKTeX internal-error/fallback access-denied problem remains unresolved, and PDF/layout are unverified. The reproducibility guide specifies exact commands, dependencies, hashes and the distinction between rerunning supplied cases and discovering them.
+
+\appendix
+\section{Truth table and attaining trees}\label{sec:appendix}
+The complete table and ordered-path trees below use $x_0$ as the least significant bit. An ordered path lists the actual query order; together all paths specify the whole tree, not merely a partition.
+\input{witness_tables}
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

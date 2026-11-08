@@ -1,0 +1,293 @@
+Bounded feasibility: CM/LM certificates for Boolean Tensor Logic
+4 November 2026
+
+DECISION
+
+The selected method is feasible, but does not establish a substantive new
+research result beyond existing methods. Do not start a separate combination
+paper on this basis. We implemented exact certification, counterexample
+extraction, readout synthesis and observation repair on reduced ordered binary
+decision diagrams (ROBDDs). The main certificate is directly covered by prior
+Boolean functional-dependency work. Broader closure/repair has strong
+abstract-interpretation and partition-refinement precedents.
+
+The most useful CM/LM-specific finding is a correction to the earlier proposed
+certificate architecture: preserve the declared observable interface; do not
+automatically demand that every internal frame coordinate descend to the
+observation quotient. Matched internal frames can cancel. Premature refinement
+can then retain exponentially many distinctions that the outputs never use.
+This is an elementary consequence of the existing matched-frame identity,
+not a new cancellation theorem or an advantage over ordinary symbolic algebra.
+
+1. THE CHOSEN REPRESENTATION AND FRAGMENT
+
+Domain: X={0,1}^n, with an explicit finite bit encoding. Predicates and binary
+relations are supplied as ROBDDs under a declared common variable order. A
+relation uses x and y copies of the domain. Initial observations are a vector
+alpha(x)=(p_1(x),...,p_k(x)); states with equal vectors are indistinguishable.
+
+Programs are finite acyclic expression DAGs built from:
+  * Boolean predicates, constants, pointwise AND/OR/NOT/XOR;
+  * existential relational preimage Pre_R f(x)=exists y: R(x,y) AND f(y);
+  * fixed input-bit polarity changes;
+  * explicitly typed 2-by-2 formula-valued CM/LM kernels, frames and pairing.
+The modal preimage is a restricted join/projection operation sufficient to test
+the connection to Tensor Logic. For Boolean inputs it equals
+  Q[x]=step(sum_y R[x,y] P[y])
+with step(z)=1 exactly when z>0. Negation here is Boolean complement on the
+finite declared domain. There is no recursion, approximate embedding, numeric
+learning, arbitrary real nonlinear layer, or claim about all Tensor Logic.
+
+XOR-AND matrix multiplication belongs to the CM/LM branch. Existential image
+uses OR-AND. They are never silently identified. A fixed bit flip is different
+from a formula-dependent polarity frame S_g: the latter can expose g unless
+it cancels or is already observable.
+
+Why ROBDDs: exact Boolean semantics, shared subexpressions, canonical equality,
+explicit failed assignments, and direct relational operations. They avoid a
+floating-point tolerance contract and approximate-rank choices. This is the
+most promising first feasibility test for exact logical certificates, not a
+claim that ROBDDs are best for every tensor workload. Low-rank numerical
+formats would require a separate exactness/error contract and contraction
+cost analysis. Their general investigation is outside this bounded task.
+
+2. CERTIFICATE AND REPAIR: PRECISE CLAIMS
+
+For a computed output f define the conflict function
+  Bad_alpha,f(x,x') = [alpha(x)=alpha(x')] AND [f(x) XOR f(x')].
+Then f=h o alpha for some Boolean readout h iff Bad is identically zero.
+Proof: equal observation vectors must have equal outputs; conversely assign
+h each attained vector's common output. A satisfying pair witnesses failure.
+One possible readout is h(z)=exists x: [alpha(x)=z] AND f(x).
+
+This specializes the existing BDD image construction and two-copy dependency
+test in Jiang et al. (2010), Sections 2.1.1 and 3.1, Theorem 3. [J]
+
+Repair: append the output, alpha'(x)=(alpha(x),f(x)). Its fibers are precisely
+the nonempty intersections of old classes with f^{-1}(0) and f^{-1}(1).
+Any refinement preserving the old observations and making f observable must
+separate those intersections. Thus this is the unique coarsest partition
+repair for this target. With several required outputs append their vector.
+This is a direct common-refinement argument. Coarsest partition does not mean
+the cheapest predicate formula, smallest BDD, lowest-rank tensor or optimal
+restricted-library repair. None of those optimization claims is established.
+
+An important computational limitation: this repair assumes f has been computed
+in the symbolic reference semantics. Appending it does not automatically give
+an inexpensive way to evaluate a previously inaccessible observation at run
+time. It can amount to storing the answer. Synthesis may also make a large
+readout. The prototype therefore establishes semantic feasibility, not an
+efficient incremental deployment procedure.
+
+3. END-TO-END SYMBOLIC EXAMPLE
+
+Use 24-bit states x=(p,t,u,...) and initially observe only p. Let
+  R(x,y) = NOT p(x) AND t(x) AND p(y),
+  Q(x)   = exists y: R(x,y) AND p(y).
+The result is Q=NOT p AND t.
+
+Two states x=(0,0,0,...) and x'=(0,1,0,...) have identical initial observation
+but Q values 0 and 1. The checker returns exactly that conflict. Appending Q
+splits the p=0 class into two, giving three classes in total:
+  p=1;  p=0,t=0;  p=0,t=1.
+The synthesized readout is exact on all reachable observation signatures.
+Values on unreachable signatures are chosen as zero; no minimal-readout claim.
+
+Flip input bit t. Q becomes NOT p AND NOT t, equivalently NOT p AND NOT Q.
+The repaired observations already suffice, so this operation needs no repair.
+
+Now add
+  R2(x,y) = NOT p(x) AND NOT t(x) AND u(x) AND p(y),
+  Q2(x)   = exists y: R2(x,y) AND p(y).
+States (0,0,0,...) and (0,0,1,...) agree on (p,Q) but disagree on Q2.
+Appending Q2 increases the class count from three to four. The new readout
+is again checked by substituting the observations and comparing ROBDD roots.
+
+Measured reachable nonterminal BDD nodes:
+  R: 3; Q: 2; initial same-observation relation: 3; conflict: 5.
+The represented state domain has 16,777,216 elements and R has 2^45 edges.
+Neither was enumerated. Only the three relevant bits were enumerated to
+independently count the example's classes. This is deliberately an easy
+low-support family, not evidence of real-world scalability or GPU speedup.
+All the compression comes from ordinary BDD sharing; CM/LM adds no additional
+compression in this example. There was no third-party runtime benchmark.
+
+4. STRONGEST DERIVED STATEMENT: CERTIFY AFTER FRAME CANCELLATION
+
+Recall S_g=[[g,NOT g],[NOT g,g]], with S_g^2=I in the formula Boolean ring.
+For constants C,D and formula labels a,b,c, the matched-frame law is
+  (S_a C S_b)(S_b D S_c) = S_a (CD) S_c.
+Internal b is absent from the right-hand side. With guards that are independent
+of the current observations, the left intermediate factors need not descend
+to the quotient, although the composed observable result can descend exactly.
+
+Concrete separation. Start with the one-class observation quotient and k
+independent guards g_i(x)=x_i. Construct k pairs S_gi S_gi and export only
+their products (or their composed product). Every exported matrix is I.
+A contract preserving the exports needs one class. A contract also preserving
+every intermediate frame entry must distinguish all 2^k guard assignments.
+Proof: each guard occurs as a diagonal entry; all k-bit patterns occur. The
+products are constant by involution. Both bounds are attained.
+
+This exponential gap is between TWO DIFFERENT SPECIFICATIONS. It does not
+compare two algorithms solving the same problem and is not a speedup theorem.
+If intermediate matrices are externally visible, preserving them is a valid
+stronger requirement; the distinction cannot be removed by decree. If only
+the contracted interface is visible, cancellation avoids unnecessary repair.
+
+For the tested XOR-AND fragment, a useful implementation order is therefore:
+  declare observable outputs and arithmetic;
+  cancel matched internal frames using checked algebraic identities;
+  verify boundary pairings/readouts and their observation dependencies;
+  refine only when an actual required observable fails.
+Cancellation cannot be moved through an arbitrary pointwise operation,
+threshold or unmatched contraction without an additional proof. Nor does
+the Boolean identity certify a real relaxed implementation.
+
+This is the strongest clean statement derived in the bounded study, but its
+proof is the existing CM/LM law plus elementary counting. Ordinary tensor
+gauge cancellation and compiler simplification have the same mechanism. [G]
+We have not identified a new historical theorem or CM-exclusive method here.
+
+The checker verifies all 1,024 output-cell identities from all 256 pairs of
+binary Boolean C,D while a,b,c remain symbolic. It separately verifies the
+16 logical-pairing identities. Thus the link to CM/LM was tested, not merely
+mentioned around an unrelated partition example.
+
+5. WHY THIS IS NOT YET A COMPRESSED NUMERIC-TENSOR CERTIFICATE
+
+A compact observation signature is a code for states, not a linear encoding
+of all observable functions. If the observation partition has r atoms, its
+real function algebra has dimension r. For its indicator matrix B, a linear
+encoder E and decoder D with DEB=B must satisfy rank(EB)=r and d>=r.
+This follows because B has r independent nonempty disjoint columns.
+
+For k independent observation bits, the signature has k components but the
+algebra has 2^k atoms. Each component has a one-node BDD. Even their joint
+equality relation can have only 3k BDD nodes in an interleaved order. Yet
+recovering every function in the algebra by a fixed linear decoder still
+requires dimension at least 2^k. A small logical certificate does not itself
+produce a small exact numeric embedding. This restates the earlier finite
+function-space rank boundary; it is not a new lower-bound result.
+
+The bound does NOT apply to nonlinear decoding, thresholded selected queries,
+or a fixed small list of outputs instead of the entire observable algebra.
+Nor does the prototype verify a learned tensor encoder supplied by a user.
+It certifies symbolic quotients and readouts. Treating that as a general
+embedding-space certificate would overstate what was accomplished.
+
+6. COST: THE SUCCINCTNESS QUALIFICATION CANNOT BE OMITTED
+
+The prototype uses a unique node table and memoized Boolean Apply. With a
+shared order, a binary Apply has the classical product-of-input-sizes bound.
+Canonicity, equivalence checking and witness extraction are existing BDD
+facilities. [B] Fixed polarity flips swap low/high branches and preserve the
+reduced graph size; arbitrary variable permutations can change it drastically.
+
+For a truthful overall bound, sum the size-products of every Apply invoked,
+plus the traversals used for substitution/quantification. Bound all actual
+intermediate diagrams, not just the input widths or final certificate size.
+Renaming, combining observation equalities, image construction and building
+readouts are charged. A zero final root does not imply cheap verification.
+The implementation recomputes symbolic obligations; it does not emit a
+separately verified proof object or a constant-size proof of a costly equality.
+
+Observed graph sizes for equality of two k-bit vectors (no complemented edges):
+   k      interleaved order       grouped order
+   4            12                     45
+   8            24                    765
+  12            36                 12,285
+These match 3k and 3*2^k-3. Under grouped order, all first-copy assignments
+leave distinct residual tests of the second copy. Under interleaving each
+pair is resolved immediately. This is a standard ordering effect, included
+to prevent a false bounded-width complexity claim.
+
+We have established neither a polynomial bound from arbitrary succinct inputs
+nor a smaller certificate/repair complexity than the standard symbolic baseline.
+Erasing the CM names leaves the same Boolean operations and the same normal-
+form identities. The ordinary backend is also the baseline for these tests.
+Adding frame labels does not supply an unexplained asymptotic saving.
+
+7. CLOSEST EXISTING METHODS AND THE PUBLICATION TEST
+
+[J] Jiang et al., To SAT or Not to SAT: Scalable Exploration of Functional
+Dependency, IEEE TC 2010. Inspected Sections 2.1.1 and 3.1, Theorem 3 and
+Corollary 1; direct antecedent, also with incremental SAT support.
+https://people.eecs.berkeley.edu/~alanmi/publications/2010/tc10_sat.pdf
+
+[B] Bryant, Graph-Based Algorithms for Boolean Function Manipulation, 1986.
+Provides the underlying canonical representation and manipulation machinery;
+inspected operation bounds and equality/satisfiability discussion.
+https://www.cs.cmu.edu/~bryant/pubdir/ieeetc86.pdf
+
+[A] Ranzato and Tapparo, Generalizing the Paige-Tarjan Algorithm by Abstract
+Interpretation, 2006 preprint. Sections 2.2-4 connect operation closure,
+strong preservation and complete-shell/partition refinement. Requiring all
+Boolean/modal contexts, rather than this finite list of outputs, would move
+our proposal into that established problem. Inspecting a finite acyclic DAG
+does not certify every future rule or arbitrary recursive closure.
+https://arxiv.org/pdf/cs/0612120
+
+[D] Zhang et al., On Abstraction Refinement for Program Analyses in Datalog,
+PLDI 2014. Already combines logic-program analysis, counterexample-based
+abstraction refinement and optimization over an abstraction family. Different
+application semantics from our exact quotient test; nevertheless, merely
+adding Datalog/Tensor Logic notation does not create a new refinement method.
+https://xinpl.github.io/papers/pldi14a.pdf
+
+[S] Fried, Tabajara and Vardi, BDD-Based Boolean Functional Synthesis, CAV 2016.
+Further antecedent for generating implementations from Boolean relations.
+No new synthesis algorithm is claimed for the existential-image readout here.
+https://www.cs.rice.edu/~lm30/RSynth/CAV2016.pdf
+
+[G] Evenbly, A Practical Guide to the Numerical Implementation of Tensor
+Networks I, 2022. General invertible changes of internal tensor-network bases
+are established gauge operations. The CM Boolean involutions furnish a
+particularly simple instance; the present computation stays in that ring.
+https://arxiv.org/abs/2202.02138
+
+There are also nearby local projects: the CM compiler's semantic boundary
+already demands separate Boolean and numerical contracts; the deferred
+certified-guard-synthesis brief already requires a restricted library/cost
+model and novelty beyond standard machinery. The LM-modal bridge review
+likewise reserves a specification/technical-companion role for elementary
+translation contracts. These were read as evidence, not instructions to
+change the current task or existing manuscripts.
+
+Novelty assessment by proposed contribution:
+  Exact certificate with a small failure witness: existing functional dependency.
+  Readout synthesis: existing image computation/Boolean synthesis.
+  Coarsest target repair: elementary common refinement.
+  Closure under arbitrary modal contexts: established complete-domain analysis.
+  Internal-frame elimination before refinement: existing CM/LM identity and
+      standard cancellation; useful specification correction.
+  Better compressed-representation complexity: not established.
+  Better numeric embedding/training behavior: not tested or claimed.
+
+The investigation therefore closes the current standalone-paper candidate
+with a no-go decision. It does not prove that no future CM/LM/Tensor Logic
+result exists. A distinct application-driven result might arise, but none is
+created by renaming these constructions or combining their familiar proofs.
+
+8. REPRODUCIBILITY, LIMITS AND NEXT ACTION
+
+Run with Python 3.10+; only the standard library is required:
+  python output/tensor_logic_bounded_feasibility_2026-11-04/feasibility.py
+The script writes results.json. Tests include independent truth-table oracles
+for dependency and Boolean operations, small relational matrix-vector oracles,
+exhaustive four-state partition comparisons, symbolic frame identities, and
+explicit variable-order size checks. The large example uses no full-state
+enumeration. This is executable mathematical evidence, not a machine-checked
+proof in a proof assistant, comprehensive library benchmark or exhaustive
+literature-priority search. The report supplies the proofs and limitations.
+
+No original manuscript or prior report was edited; no commit or publication.
+The existing Finite Jet worktree changes are unrelated. File hashes and local
+source anchors are in verification_receipt.json.
+
+No further investigation is required for this bounded question. Stop the
+standalone-paper route here. Preserve this result as a technical note. When
+the CM compiler or an actual Tensor Logic backend next needs a representation
+contract, reuse the boundary-versus-intermediate distinction and the failure
+witnesses. A new development project is justified by such a concrete need,
+not by another open-ended search for a combination-paper theorem.

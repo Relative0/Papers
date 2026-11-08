@@ -1,0 +1,302 @@
+CM/LM inside tensor-based inference: a worked example and publication gate
+4 November 2026, Asia/Bangkok
+
+DECISION
+
+The integration works as an exact representation of a small logical inference
+program. In this example, CM/LM adds explicit operator tables, formula-valued
+polarity frames and an organized correspondence between symbolic and numeric
+evaluation. It adds no new answers, probability semantics, gradients or learning
+behavior beyond ordinary Boolean lineage and weighted model counting.
+
+NO-GO for a new research paper whose contribution is simply combining CM/LM
+with Tensor Logic to preserve shared dependencies and learn from query answers.
+The example is useful as an explanatory application or appendix. A new paper
+would require another substantive result. This is a bounded assessment of this
+proposal, not a claim that no further CM/LM research could be publishable.
+
+The most decisive prior-art finding is particularly close: the DeepProbLog 2018
+paper's Section 3/Figure 1 uses the query
+hears_alarm(mary) AND (burglary OR earthquake), the same Boolean shape as ours.
+It compiles query formulas to SDDs, evaluates probabilities and subsequently
+computes gradients. Thus the overlap is more direct than a general resemblance.
+https://proceedings.neurips.cc/paper/2018/file/dc5d637ed5e62c36ecb73b654b05ba2a-Paper.pdf
+
+1. INPUTS, QUERY AND TENSOR EXECUTION
+
+For one object x, let A=Enabled(x), B=ChannelB(x), C=ChannelC(x). There are two
+rules: Q(x) follows from A and B; Q(x) also follows from A and C. These are two
+alternative derivations using the SAME A fact. Facts are identified by their
+ground atom, not by their location in the expression or by a repeated parameter.
+
+  U = A AND B
+  V = A AND C
+  Q = U OR V = A AND (B OR C).
+
+A Tensor Logic-style Boolean execution is
+
+  R[x,0]=A; R[x,1]=A; D[x,0]=B; D[x,1]=C
+  Q[x] = step(sum_y R[x,y] D[x,y]),   step(t)=1 iff t>0.
+
+The summation is explicit here for readability; Tensor Logic uses implicit
+projection of indices absent from the left-hand side. With A=B=C=1 the two
+witnesses produce a count of 2 and step(2)=1. Replacing this aggregate by XOR
+would yield 0. Therefore the example retains existential OR aggregation.
+
+The executable tensor_rule function implements exactly this small contraction
+and threshold. It is a reference evaluator, not a full language interpreter or
+an integration with a third-party Tensor Logic runtime.
+
+2. CM AND FORMULA-VALUED LM CONSTRUCTION
+
+Using the manuscript's true-first order, the operator tables are
+
+  C_AND = [[1,0],[0,0]],     C_OR = [[1,1],[1,0]].
+
+For a bit a, |a>=(a,1-a)^T. A CM gate uses <a|C|b>. XOR-AND contraction is
+correct for this selector because exactly one term survives. Compute U and V
+with C_AND, then Q with C_OR. This evaluates the two rules without confusing
+one-hot gate selection with summation over multiple relational witnesses.
+
+The symbolic version uses the formula Boolean ring, with XOR as addition and
+AND as multiplication. Complement is 1 XOR X. Let
+
+  S_X = [[X,NOT X],[NOT X,X]],
+  M_AND(A,B) = S_A C_AND S_B.
+
+The four entries are AB, A NOT B, (NOT A)B, (NOT A)(NOT B). Its upper-left
+entry U is AB. Construct V in the same way from A,C. Then
+
+  M_OR(U,V) = [[U OR V, U OR NOT V],
+               [NOT U OR V, NOT U OR NOT V]].
+
+Its upper-left cell is Q. In particular, <1|M_OR(U,V)|1> selects Q. Pairing
+with |U> and |V> themselves would select the agreement-relative OR value 1 OR 1;
+that is a different operation and is not used to read the root query.
+
+The code actually constructs these matrices by S_X C S_Y over an exact Boolean
+algebra backend. It represents each formula by its eight-world truth mask. This
+is an extensional implementation of formulas modulo equivalence, not a symbolic
+parser or a scalable method of formula manipulation. It makes the small example
+fully auditable and supports dependent inputs such as U and V.
+
+The root local LM has reference operands (U,V). The two child LMs have frames
+(A,B) and (A,C); those child 2x2 arrays must not be directly combined entrywise
+as if their local coordinates meant the same thing. To demonstrate the global
+superposition theorem, the code separately lifts U and V into a common
+three-variable polarity frame (A,B,C), and checks L(Q)=L(U) OR L(V).
+
+3. PROGRAM-LEVEL GUARANTEE AND ITS SCOPE
+
+For a finite acyclic Boolean circuit with fixed base atoms, let E(Q) be its
+Boolean formula and L its common-frame polarity lift. At each gate, L preserves
+the pointwise Boolean operation. Induction over a topological ordering gives
+
+  executing the lifted circuit = L(E(Q)).
+
+At any valuation, taking the all-positive polarity cell returns the circuit's
+answer at that valuation. Conversely, evaluating every polarity cell at the
+all-true valuation reconstructs Q's numeric truth tensor. More generally the
+manuscript's signed reindexing law describes the entire valued LM tensor.
+
+This is a real correctness argument, but it is a direct extension of the local
+homomorphism law by structural induction. It does not establish new expressive
+power. The stated fragment avoids recursion, negation-as-failure, aggregation
+over infinite domains and language-level operational termination questions.
+
+True-first output tensor for the eight (A,B,C) assignments:
+
+  111 110 101 100 011 010 001 000
+    1   1   1   0   0   0   0   0.
+
+The generated worlds.csv compares direct Boolean evaluation, the tensor rule,
+numeric CM gates and symbolic LM evaluation on every world. All agree. It also
+shows the wrong parity answer at 111.
+
+4. EXACT PROBABILITY AND A DIFFERENT SOFT INTERPRETATION
+
+Assume the three BASE events A,B,C are mutually independent Bernoulli events.
+Their two derived branches U,V are dependent because they share A. Probabilities
+are external numerical data, not a Boolean valuation: p_A=0.6 does not mean a
+truth assignment sends the Boolean formula A to the Boolean scalar 0.6.
+
+The exact query probability is a sum over satisfying worlds:
+
+  P(Q) = sum_w 1_Q(w) product_i p_i^(w_i)(1-p_i)^(1-w_i)
+       = a(b+c-bc) = ab+ac-abc.
+
+The program computes this sum and its probability derivatives from the LM's
+query truth mask. It independently compares them with ordinary formula lineage
+and the factored expression. The model assumption matters: correlated base
+events would require a specified joint distribution instead of these weights.
+
+An alternative recursive soft program uses xy for AND and x+y-xy for OR at
+each node, giving
+
+  S(Q) = ab+ac-a^2bc.
+
+It is a legitimate declared soft function, but generally not this query's
+probability. Its discrepancy is a(1-a)bc, nonnegative on the unit cube.
+The exact correction follows from event identity A AND A=A. Merely converting
+the Boolean ring's ANF to real addition is also invalid: Q's GF(2) ANF is
+AB XOR AC XOR ABC, while its real multilinear probability polynomial has a
+negative ABC coefficient. The code uses possible-world semantics, not that
+invalid coefficient conversion.
+
+At (a,b,c)=(0.6,0.7,0.5):
+
+                         Exact probability      Recursive soft
+  query value                  0.510                  0.594
+  derivative in a              0.850                  0.780
+  derivative in b              0.300                  0.420
+  derivative in c              0.180                  0.348
+
+The Boolean functions agree at the cube's vertices. Their numerical extensions
+and gradients disagree in the interior. Neither this distinction nor the
+probability repair relies on CM/LM: ordinary Boolean lineage produces it too.
+
+5. LEARNING THROUGH THE QUERY
+
+To complete the dataflow, let each fact probability be sigmoid(theta_i) and use
+one positive query label with loss -log P(Q). Then
+
+  d loss/d theta_i = -(dP/dp_i) p_i(1-p_i) / P(Q).
+
+The script checks these derivatives against centered finite differences, then
+runs 25 gradient steps of size 0.1. These three trainable logits are the minimal
+learnable input layer. No neural perception network, dataset or generalization
+experiment is claimed. One query label cannot identify all three fact parameters.
+
+The exact LM path and the ordinary exact baseline have identical trajectories
+to tolerance 1e-12. Their query value rises from 0.51 to approximately 0.679826,
+and their loss decreases from 0.673345 to 0.385918. The soft path optimizes a
+different objective and reaches approximately 0.745163 under its own evaluator.
+Those final objective values are not a comparative accuracy benchmark.
+
+If a neural network supplied the three probabilities, the displayed gradient
+would continue through that network by the chain rule. This is an architectural
+extension; the current runnable example stops at trainable logits.
+
+6. ABLATION: WHAT SURVIVES WITHOUT CM/LM?
+
+Remove every CM and LM and retain the formula Q=(A AND B) OR (A AND C), with
+stable identities for its input events. Direct evaluation supplies the same
+truth table. Weighted model counting supplies the same probabilities and
+derivatives. The ordinary factored circuit A AND (B OR C) also evaluates the
+probability directly here because the children at its conjunction are independent.
+
+The signed-frame bookkeeping remains useful: swapping A and B without transporting
+the expression changes the answer at (1,0,1). However, an ordinary typed tensor
+IR or named-variable formula representation can track that swap too. The example
+demonstrates a representation error, not a unique CM/LM error-detection ability.
+
+For this common-frame fragment, L is an isomorphism onto its image and all-true
+valuation gives its inverse. Any combination of lifted Boolean gates can be
+transported back to the unlifted circuit. The LM layer is therefore eliminable
+without changing query semantics. Its engineering value would have to come from
+an additional useful operation, invariant, interface or algorithm.
+
+The dense reference implementation stores eight formula masks of eight bits for
+the global LM versus eight bits for Q's truth table. This illustrates redundant
+materialization, not an inherent lower bound on symbolic LM implementations.
+Implicit or shared representations can avoid that redundancy, but ordinary
+symbolic circuits can use sharing as well. No runtime advantage is asserted.
+
+7. CLOSEST METHODS AND WHY THEY MATTER
+
+Provenance Semirings, Green, Karvounarakis and Tannen (PODS 2007), Proposition
+3.5 and Theorem 4.3, already supply query/evaluation commutation through semiring
+homomorphisms and a provenance factorization framework. For the positive Boolean
+fragment here, use formula annotations with OR and AND; Boolean valuation is a
+homomorphism. This directly anticipates the generic program-level commuting
+claim. The LM polarity/frame architecture is additional representation structure,
+but this example does not show it strengthening that query guarantee.
+https://www.cs.ucdavis.edu/~green/papers/pods07.pdf
+
+DeepProbLog, Manhaeve et al. (NeurIPS 2018), Sections 3-4, supplies the especially
+close comparison noted at the start: symbolic query compilation, probability
+evaluation and gradients, with neural predicates as inputs. Our three-logit
+example is much smaller. We have not run its implementation as a benchmark.
+https://proceedings.neurips.cc/paper/2018/file/dc5d637ed5e62c36ecb73b654b05ba2a-Paper.pdf
+
+Scallop, Li, Huang and Naik (PLDI 2023), Section 4 and especially 4.5, provides
+a provenance-based differentiable relational language with multiple numerical
+interpretations. Its top-k proof mode retains Boolean formulas in DNF with
+bounded proof sets. Thus programmable differentiation plus provenance is also
+an existing language-level capability; individual modes have their own bounds
+and approximations, and are not all being called exact here.
+https://arxiv.org/html/2304.04812
+
+Expectation is not a general homomorphism from Boolean events to the ordinary
+real sum-product semiring. The exact probability step needs world summation or
+appropriately compiled structure. The provenance commutation result does not
+justify substituting marginal probabilities directly for shared Boolean facts.
+
+These primary sources were inspected for the specific overlapping mechanisms.
+They suffice to reject novelty for this worked construction. They do not prove
+that every possible frame-aware symbolic tensor extension is already known.
+
+8. PUBLICATION ASSESSMENT AND THE SURVIVING QUESTION
+
+Candidate claim                         Assessment from this example
+Logical rules as array operations      Established; no new result here.
+Boolean formula-valued query answers   Established lineage/provenance mechanism.
+Valuation commutes with execution      Standard homomorphism/induction argument.
+Exact shared-event probabilities       Established possible-world/WMC method.
+Learning through exact logical query   Established neural probabilistic logic.
+CM/LM polarity and pairing interface   Faithful application of existing local theory.
+New practical or mathematical benefit  Not demonstrated by the ablation.
+
+The earlier suggestion to pursue dependence preservation should therefore be
+narrowed. It is a useful demonstration of semantic discipline, but it is not
+the differentiator needed for a new paper. Combining two named frameworks does
+not itself create an additional contribution.
+
+The strongest remaining CM/LM-specific research question is whether the complete
+frame/polarity/pairing architecture enables a useful transformation or certificate
+that ordinary labelled circuits cannot provide as simply or efficiently. A
+concrete gate would compare both representations on repeated operator transport,
+composition and query changes, using the same sharing, data and numerical contract.
+A positive result would need a new theorem, a clearly stronger guarantee, or a
+reproducible practical advantage over a matched ordinary representation.
+
+This is an unproved possibility. Prior local compiler/decomposition experiments
+already contain negative runtime results, so a large performance campaign is not
+justified merely by the tensor connection. Finite Jet does not change this gate:
+the present example is discrete plus probability evaluation, not whole-orthant
+sign realization. Observation refinement would introduce a different question
+about preserving query distinctions under representation updates; no such update
+theorem is established here.
+
+Recommended action: retain this example as an application/expository supplement
+and stop the standalone combination-paper effort at this gate. Reopen it only
+when a specific operation or preservation problem supplies a contribution beyond
+the existing mechanisms above. Manuscript insertion would be a separate editorial
+choice; no source manuscript was modified in this task.
+
+9. REPRODUCIBILITY AND SCOPE
+
+Run with standard Python 3:
+  python example.py
+
+No third-party packages or network calls are used. Outputs:
+  results.json: numerical results, checks and limitations;
+  worlds.csv: exhaustive eight-world comparison;
+  learning.csv: all three 25-step training traces.
+
+Passed checks: all 8 Boolean worlds, all 32 root LM cell valuations, 384 signed
+frame/valuation cases, 125 probability/gradient grid points including endpoints,
+global-lift reconstruction and superposition, numerical loss-gradient checks
+(maximum error about 5.2e-12), and equality of both exact learning traces.
+
+The source CL normal form and lift statements were checked at lines 320-347,
+475-501 and 719-751 of the September 27 final revised manuscript. Full paths
+and hashes are in the preceding comparison's source_register.json, referenced
+by this folder's verification receipt. The October 13 compiler semantic-boundary
+section is also relevant background. Tensor Logic v3's supplied main.tex remains
+preserved in that comparison folder. The current work uses TL-style reference
+equations and does not claim conformance testing of an external interpreter.
+
+All checks are scoped to the worked finite acyclic example. No general-purpose
+compiler, recursion semantics, benchmark suite or full manuscript proof audit
+has been added. Existing unrelated workspace changes were left intact.

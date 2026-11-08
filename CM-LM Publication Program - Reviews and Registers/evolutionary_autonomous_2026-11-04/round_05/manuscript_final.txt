@@ -1,0 +1,903 @@
+DELAY-SENSITIVE READOUT ROBUSTNESS IN A SWITCHED GRADED NETWORK
+Final research source, 4 November 2026
+Readable text companion; mathematical formulas retain conventional TeX notation.
+All proof paragraphs and equations are preserved. Bracketed identifiers match LaTeX labels.
+
+
+
+ABSTRACT
+
+We analyze a fixed two-node network switched between two product ordinal-sum
+conjunctions and their dual disjunctions. A realizable monotone lower envelope
+gives the exact worst-schedule readout margin. Its zero basin is bounded by a
+continuous strictly decreasing involution with rational inner and outer
+certificates. On this boundary every fair schedule has positive individual
+margin, although the uniform infimum over fair schedules is zero. For a fixed
+critical initial state, requiring a protective switch after $n$ uses of the
+other mode gives the sharp full-trajectory margin
+$M_n=3/n^3-21\log(n)/n^4+O(n^{-4})$.
+A polynomial almost-invariant controls the transfer to the terminal margin
+with an explicit error bound. A deadline on the first protective use has the
+same asymptotics, supported by a proved late exchange comparison. The
+contribution is model-specific switching-margin analysis; established monotone
+and nilpotent-parabolic methods are acknowledged and historical priority
+remains unresolved.
+
+
+
+
+INTRODUCTION AND SCOPE
+
+Boolean AND/OR readouts conceal how close a graded trajectory approaches its
+threshold. In this example the readout stays positive at every finite time,
+yet its worst observation margin can vanish. Switching assumptions matter:
+fairness permits arbitrarily long initial delays, whereas a finite deadline
+excludes them. We give both a global basin characterization and a quantitative
+law for the cost of delaying the protective mode on its critical boundary.
+
+The state, coupling and two modes are fixed throughout. The ordinal-sum
+construction is standard [KMP-III]. Monotone basin geometry and bracketing
+have substantial antecedents [BKP-2016,SM-2017,SKZA-2026]. Nilpotent-parabolic
+theory closely anticipates the local critical geometry [CF-2020]; the
+particular switched terminal-margin transfer is the current candidate
+contribution. The full comparison is given in Section [sec:position].
+No historical firstness is claimed.
+
+
+
+DECLARED SYSTEM AND QUANTITIES
+
+For $b\in\{7/10,4/5\}$, let $T_b$ be the product ordinal sum on
+$[0,1/2],[1/2,b],[b,1]$: within a block $[l,u]$ it equals
+$l+(x-l)(y-l)/(u-l)$, and between blocks it equals $\min(x,y)$.
+Let $S_b(x,y)=1-T_b(1-x,1-y)$. Starting in $(1/2,1]^2$, update
+\[
+(x_{t+1},y_{t+1})=(T_{b_{i(t)}}(x_t,y_t),S_{b_{i(t)}}(x_t,y_t)).
+\]
+Schedules are arbitrary infinite words on two symbols unless explicitly called
+fair, meaning each symbol occurs infinitely often, with no gap bound.
+An adaptive selector also generates such a word along each trajectory.
+The initial state is fixed throughout any infimum over schedules.
+
+Normalize $r=2x-1$, $s=2y-1$, and put
+\[
+\alpha=2/5,\qquad \beta=3/5,\qquad h=1-\beta=\alpha.
+\]
+Both coordinates lie in $(0,1]$. The maps become
+\[
+F_q(r,s)=(U_q(r,s),V(r,s)),\qquad V(r,s)=r+s-rs,
+\]
+where $q\in\{\alpha,\beta\}$ and
+\[
+U_q(r,s)=\begin{cases}
+rs/q,&r,s\le q,\\
+q+(r-q)(s-q)/(1-q),&r,s\ge q,\\
+\min(r,s),&\text{otherwise}.
+\end{cases}
+\]
+The boundary formulas agree. Define the lower-envelope map
+\[
+H(r,s)=(\min(U_\alpha(r,s),U_\beta(r,s)),V(r,s)).
+\]
+The readout margin of a schedule is
+$M_i(r,s)=\tfrac12\inf_{t\ge0}\min(r_t,s_t)$.
+Write $M_{\rm arb}=\inf_i M_i$ and $M_{\rm fair}=\inf_{i\ {\rm fair}}M_i$.
+These concern exact states and observation errors only. The threshold itself
+is excluded at every finite time; no Boolean value is assigned to a limiting tie.
+
+
+
+WORST-SCHEDULE REDUCTION AND A FINITE ESCAPE TEST
+
+
+LEMMA: Realizable lower envelope
+[lem:envelope]
+Every $F_q$ and $H$ is coordinatewise nondecreasing. For each initial state
+$z\in(0,1]^2$ and every schedule, $H^t(z)\le F_{i(t-1)}\cdots F_{i(0)}(z)$
+coordinatewise at every finite time. A single schedule realizes all the
+$H$ iterates by selecting a minimizing first coordinate at each step.
+
+
+PROOF
+
+The ordinal-sum conjunctions and the common conorm are nondecreasing; a finite
+minimum of nondecreasing scalar functions is nondecreasing. If the induction
+hypothesis holds, $H(z_t^H)\le F_{i(t)}(z_t^H)\le F_{i(t)}(z_t^i)$.
+The second coordinate is identical for both modes, so a minimizing mode
+attains the entire vector $H(z_t^H)$, not just one component. This shared
+coordinate is essential: a componentwise minimum of general vector maps
+need not be realizable by a single mode.
+
+END PROOF
+
+
+For every trajectory, $r_{t+1}\le\min(r_t,s_t)$ and
+$s_{t+1}\ge\max(r_t,s_t)$, so $r_t$ decreases, $s_t$ increases, and $r_t\le s_t$
+for $t\ge1$. Positivity is strict at finite times. Let $(R,S)$ be their limit.
+Continuity of $V$ gives $R(1-S)=0$.
+
+
+THEOREM: Exact uniform margin and finite escape
+[thm:escape]
+Let $(r_t,s_t)=H^t(r_0,s_0)$ and $R=\lim_t r_t$. Then
+\[
+M_{\rm arb}(r_0,s_0)=M_{\rm fair}(r_0,s_0)=R/2.
+\]
+This number is positive if and only if $s_t\ge\beta$ for some finite $t$.
+If such a time is $n$, the exact trajectory thereafter satisfies
+$r_t\ge\min(r_n,\alpha)>0$. If there is no such time, $R=0$ and $S\le\beta$.
+
+
+PROOF
+
+Since $r_1\le s_0$, the infimum over all times and both greedy coordinates is
+$R$. Lemma [lem:envelope] gives the universal lower bound and a realizing
+arbitrary schedule. Every finite greedy prefix can be extended to a fair
+infinite schedule. Taking infima over finite times therefore gives the same
+uniform infimum for fair schedules; it does not assert attainment by a fair word.
+
+When $s\ge\beta$, either $r\le\alpha$, in which case both modes give $r'=r$,
+or $r\ge\alpha$, in which case both give $r'\ge\alpha$. Thus the stated
+positive floor is invariant once reached. Conversely, if $R>0$, then $S=1$,
+so the increasing sequence $s_t$ crosses $\beta<1$ in finite time. This proves
+the equivalence and the remaining assertions.
+
+END PROOF
+
+
+
+
+REDUCTION OF THE ZERO BASIN TO ONE LAW
+
+Every normalized ordinal sum satisfies $U_q(r,s)\ge rs$, strictly for
+$r,s\in(0,1)$. In the upper block the difference is
+$q(1-r)(1-s)/(1-q)$; the lower and mixed blocks are immediate. Thus
+$k_t=r_t+s_t$ is nondecreasing, and strictly increases in the open square.
+If a greedy orbit has zero margin, its limit is $(0,S)$ with $S\le\beta$.
+Every finite state on this orbit must consequently satisfy $r_t+s_t<\beta$.
+In particular both coordinates are below $\beta$.
+
+On the triangle $r+s<\beta$, at least one coordinate is below $\alpha$
+because $2\alpha>\beta$. If both are below $\alpha$, then
+$U_\alpha=rs/\alpha>rs/\beta=U_\beta$; if just one is, the mixed-block value
+$\min(r,s)$ is also strictly greater than $rs/\beta$.
+Thus the greedy mode is uniquely $\beta$ throughout that triangle.
+
+
+PROPOSITION: Identical zero basin
+[prop:one-law]
+The zero-margin basin for arbitrary switching is precisely the zero-margin
+basin of the constant $\beta$ law. Every zero greedy orbit obeys
+\begin{equation}[eq:low]
+r_{t+1}=r_ts_t/\beta,\qquad s_{t+1}=s_t+(1-s_t)r_t
+\end{equation}
+at every time and remains in $r+s<\beta$.
+
+
+PROOF
+
+A zero greedy orbit remains in the triangle just proved, hence coincides with
+the constant-$\beta$ orbit. Conversely a zero constant-$\beta$ orbit bounds
+the greedy orbit above by Lemma [lem:envelope], forcing the greedy limit
+of the first coordinate to be zero as well.
+
+END PROOF
+
+This identifies the zero basin, not the positive margin values: a different
+mode can be worst after escape. In particular $r+s\ge\beta$ implies positive
+margin, including equality, since the sum strictly increases at the next step
+unless an endpoint already guarantees escape.
+
+
+
+A SHARP IMPLICIT BOUNDARY WITH RATIONAL CERTIFICATES
+
+For $0<s<\beta$, put $d=\beta-s$ and define
+\[
+\mathcal A(s)=\frac{(\beta-s)^2}{2\beta(1-s)},\qquad
+\mathcal B(s)=\frac{(\beta-s)^2}{\beta(1-s)}=2\mathcal A(s).
+\]
+
+
+LEMMA: A rational zero certificate
+[lem:zero]
+If $0<s<\beta$ and $0<r\le \mathcal A(s)$, then the margin is zero.
+The region is invariant under [eq:low]; its boundary maps strictly
+inside it. Every zero orbit with $S<\beta$ eventually enters its strict interior.
+
+
+PROOF
+
+Since $\mathcal A(s)<\beta-s$, the initial point is in the low triangle. At the
+boundary write $r=d^2/[2\beta(h+d)]$. Then
+$d'=d-d^2/(2\beta)>0$ and $r'=r(1-d/\beta)$.
+Direct subtraction gives
+\[
+\frac{(d')^2}{2\beta(h+d')}-r'
+=\frac{d^4(1+\beta-d)}
+{8\beta^3(h+d)(h+d-d^2/(2\beta))}>0.
+\]
+For smaller $r$ at the same $s$, both next coordinates decrease, and $\mathcal A$
+decreases with $s$, so invariance follows. The second coordinate never reaches
+$\beta$, proving zero margin. If $S<\beta$, then $r_t\to0$ while
+$\mathcal A(s_t)\to \mathcal A(S)>0$, proving eventual strict entry.
+
+END PROOF
+
+
+
+LEMMA: Strict terminal separation
+[lem:separation]
+For two distinct coordinatewise ordered initial states in the zero basin,
+the corresponding low-law terminal second coordinates are strictly ordered.
+
+
+PROOF
+
+The low map is strictly increasing in both arguments on the low triangle.
+Thus after at most one step the second-coordinate gap $\Delta s$ is positive.
+Writing the upper orbit with bars, subsequent gaps satisfy
+\[
+\bar s_{t+1}-s_{t+1}
+=(1-\bar r_t)(\bar s_t-s_t)+(1-s_t)(\bar r_t-r_t)
+\ge(1-\bar r_t)(\bar s_t-s_t).
+\]
+The product of these factors from any fixed time $n$ has positive limit:
+\[
+\prod_{t=n}^{\infty}(1-\bar r_t)
+=\frac{1-\bar S}{1-\bar s_n}>0,
+\]
+because $\bar S\le\beta<1$. Hence the positive gap cannot disappear.
+
+END PROOF
+
+
+
+THEOREM: Exact basin graph
+[thm:graph]
+There is a unique function $\phi:(0,\beta)\to(0,\beta)$
+whose graph separates the zero and positive basins as specified below.
+It is continuous and strictly decreasing, and satisfies
+\[
+\phi(\phi(s))=s,\quad
+\lim_{s\downarrow0}\phi(s)=\beta,\quad
+\lim_{s\uparrow\beta}\phi(s)=0.
+\]
+For $0<s<\beta$ the zero basin is exactly $0<r\le\phi(s)$;
+all remaining points of $(0,1]^2$ have positive uniform margin.
+On $r=\phi(s)$, the low orbit tends to $(0,\beta)$.
+Below that graph it tends to $(0,S)$ with $S<\beta$. Furthermore
+\[
+\mathcal A(s)<\phi(s)<\mathcal B(s)<\beta-s.
+\]
+This is an exact implicit characterization; no elementary closed formula for
+$\phi$ is asserted.
+
+
+PROOF
+
+The positive basin is open by Theorem [thm:escape] and continuity of finite
+iterates. Indeed, a hit at equality $s_n=\beta$ is followed by a strict crossing,
+because $r_n>0$ and $\beta<1$. The zero basin is its relatively closed complement
+and is downward closed by monotonicity. At each fixed $s\in(0,\beta)$,
+Lemma [lem:zero] gives a nonempty zero interval in $r$, while $r+s\ge\beta$
+gives positive points. Its maximal endpoint $\phi(s)$ is therefore attained,
+positive, and less than $\beta-s$.
+
+If the endpoint orbit had $S<\beta$, it would enter the strict certificate
+region. Continuity would then give a neighborhood of zero points, including
+a larger $r$, a contradiction. Thus its limit is $(0,\beta)$.
+Lemma [lem:separation] forces every smaller $r$ to have $S<\beta$ and every
+strict coordinatewise increase of a boundary point to be positive.
+Consequently $\phi$ is strictly decreasing.
+
+A point below the graph has $S<\beta$ and hence lies in the interior of the
+zero basin by the strict-entry argument. A point above it lies in the open
+positive basin. Fixing values of $r$ arbitrarily close on either side of
+$\phi(s)$ and using these open neighborhoods proves continuity of $\phi$.
+Both modes are symmetric in their inputs; swapping the initial coordinates
+gives exactly the same state after one update. The basin is therefore symmetric,
+so its boundary is symmetric and $\phi$ is an involution. The upper bound
+$\phi(s)<\beta-s$ gives the limit at $\beta$; involution gives the limit at zero.
+
+At $r=\mathcal A(s)$ the certificate maps strictly inside itself, so this is an interior
+zero point; hence $\mathcal A(s)<\phi(s)$. For any zero orbit, set
+$g(s)=(\beta-s)/[\beta(1-s)]$, a strictly decreasing function. Equation [eq:low]
+gives $r_t-r_{t+1}=g(s_t)(s_{t+1}-s_t)$. Summing this identity and using
+$r_t\to0$, $s_t\uparrow S\le\beta$ yields
+\[
+r_0=\sum_{t\ge0}g(s_t)(s_{t+1}-s_t)
+<g(s_0)(S-s_0)\le g(s_0)(\beta-s_0)=\mathcal B(s_0).
+\]
+The strict inequality holds because $s_1>s_0$ and every subsequent increment
+is positive. Apply it to the critical point to obtain $\phi(s)<\mathcal B(s)$.
+Finally $\mathcal B(s)<\beta-s$ follows from $\beta-s<\beta(1-s)$ for $s>0$.
+
+END PROOF
+
+
+
+
+FAIRNESS: INDIVIDUAL ROBUSTNESS WITHOUT A UNIFORM MARGIN
+
+
+THEOREM: Boundary fairness distinction
+[thm:fairness]
+On the critical graph, the constant-$\beta$ schedule has zero margin, but every
+schedule that uses $\alpha$ at least once has positive margin. In particular
+every fair schedule is individually robust although $M_{\rm fair}=0$ there.
+At every strictly subcritical point $r<\phi(s)$, a fair zero-margin schedule
+exists. Above the graph all schedules share a positive uniform margin.
+
+
+PROOF
+
+Every critical greedy iterate remains critical: its tail still has $S=\beta$.
+On its low triangle $U_\alpha>U_\beta$ strictly. The first $\alpha$ step thus
+places the state strictly above a critical point with the same second coordinate,
+which Theorem [thm:graph] puts in the positive basin. All subsequent schedules
+then have a positive uniform floor for that reached state. The finite preceding
+prefix also has positive margin. Fair schedules must have such a first step.
+Their uniform infimum is nevertheless zero by Theorem [thm:escape].
+
+For a strictly subcritical state, follow $\beta$ toward $(0,S)$, $S<\beta$.
+Choose a rational cap $c_*$ with $S<c_*<\beta$. Eventually the current state
+satisfies $s<c_*$ and $2r/(1-c_*/\beta)<c_*-s$. Now alternate $\beta,\alpha$
+forever. As long as $s\le c_*$, each pair reduces $r$ by at least the factor
+$\lambda=c_*/\beta<1$: the $\beta$ step contracts by that factor or more and
+the $\alpha$ step cannot increase $r$. The second coordinate increases by at
+most twice the pair's starting $r$. The total possible increase is therefore
+at most $2r/(1-\lambda)<c_*-s$. A first-exit argument proves $s<c_*$ forever,
+and the contraction gives $r\to0$. Thus a finite $\beta$ prefix followed by a
+period-two fair tail suffices. The supercritical claim is Theorem [thm:escape].
+
+END PROOF
+
+No general assertion that a fair schedule attains the positive worst margin
+is made. Equality of uniform infima is weaker than attainment.
+
+
+
+SHARP MARGIN BRACKETS AND A FINITE APPROXIMATION PROCEDURE
+
+After $s_n\ge\beta$, the greedy mode is $\alpha$ (ties allowed): for
+$r\le\alpha$ both modes return $r$; for $\alpha<r<\beta$ the $\beta$ mode
+returns $r$ while the $\alpha$ mode is at most $r$; for $r\ge\beta$ compare
+$U_q=rs+[q/(1-q)](1-r)(1-s)$ and use $\alpha<\beta$.
+In this section $M=M_{\rm arb}=M_{\rm fair}$. For
+$r_n\le\alpha$, both modes leave $r$ fixed and $M=r_n/2$ exactly.
+For $r_n>\alpha$, put $u_t=r_t-\alpha$, $v_t=1-s_t$ and $w=1-\alpha=\beta$.
+Then
+\[
+u_{t+1}=u_t(1-v_t/w),\qquad v_{t+1}=v_t(w-u_t).
+\]
+Thus $u_t$ decreases, $0\le v_{n+k}\le w^k v_n$, and
+\[
+\boxed{\quad
+\frac12\max\left\{\alpha,r_n-\frac{(r_n-\alpha)(1-s_n)}{w\alpha}\right\}
+\ \le M\le\frac{r_n}{2}.
+\quad}
+\]
+Indeed $r_t-r_{t+1}=u_tv_t/w$, and summing the geometric upper bound gives
+the estimate. Its width tends to zero geometrically. If $u_n>0$, then the
+infinite product for $u_t$ has positive limit: $v_t/w<1$ uniformly after escape
+and its sum is finite. Hence $R>\alpha$ in this case. The endpoint $s_n=1$
+has zero tail loss.
+
+For rational initial coordinates there is an exact off-boundary classifier using only rational operations:
+iterate $H$, return POSITIVE upon $s_t\ge\beta$, and return ZERO upon entry
+to $r_t\le \mathcal A(s_t)$ with $s_t<\beta$. It terminates on every rational point off the
+critical graph, and never falsely labels a boundary point. It need not terminate
+on the boundary. A finite grid alone cannot distinguish boundary membership.
+
+For any fixed rational $s\in(0,\beta)$, an arbitrarily small certified bracket
+for $\phi(s)$ can be computed in finite work. Start with the certified endpoints
+$\mathcal A(s)$ and $\mathcal B(s)$. At the two trisection points, dovetail the classifiers until
+at least one terminates. At most one point can be the boundary, so termination
+of at least one is guaranteed. Update the appropriate endpoint; the width
+shrinks by at least a factor $2/3$. Repeat to the requested positive tolerance.
+Exact rationals suffice in principle; directed interval arithmetic can control
+integer growth. With intervals, use a lower bound on $s_t$ for POSITIVE and
+upper bounds on $r_t,s_t$ for the ZERO certificate, and refine precision and
+horizon when inconclusive. Continuity and the strict off-boundary certificates
+justify eventual certification under such refinement. No uniform running-time
+bound or finite exact boundary-membership algorithm is claimed.
+
+
+
+CRITICAL DELAY CONTRACT AND MAIN QUANTITATIVE RESULT
+
+A critical state is a point $(r_0,s_0)=(\phi(s_0),s_0)$ of
+Theorem [thm:graph]. Fix one such state $z_0$ throughout this section and
+all following asymptotics. Its constant-$\beta$ orbit has
+$z_n=(r_n,\beta-d_n)$, $r_n,d_n>0$, and $(r_n,d_n)\to(0,0)$, with
+\begin{equation}[eq:critical-low]
+r'=r(1-d/\beta),\qquad d'=d-(h+d)r.
+\end{equation}
+The contract is exactly $n\ge0$ initial $\beta$ updates, then one $\alpha$
+update, followed by arbitrary switching. Define $M_n$ as the infimum of
+$\frac12\inf_{t\ge0}\min(r_t,s_t)$ over all such tails, including the entire
+forced prefix. A first-use deadline $K$ permits the first $\alpha$ at any
+index $0\le n\le K$, with no later restriction; denote its sharp margin by
+$D_K$. Thus $K$ counts the allowed preceding $\beta$ updates, not the ordinal
+number of the protective update.
+
+
+
+MAIN RESULT
+
+
+THEOREM: Sharp delay law
+[thm:main]
+For every fixed critical initial state, all $M_n$ are positive and
+\[
+M_n=\frac12\lim_{j\to\infty}\pi_1 H^j(F_\alpha z_n).
+\]
+As $n\to\infty$,
+\begin{align*}
+n d_n&\longrightarrow6/5,&n^2r_n&\longrightarrow3,\\
+M_n&\sim3n^{-3},&D_K&\sim3K^{-3}.
+\end{align*}
+More precisely, for each fixed initial state,
+\[
+M_n=\frac3{n^3}-\frac{21\log n}{n^4}+O(n^{-4}),\qquad
+D_K=\frac3{K^3}-\frac{21\log K}{K^4}+O(K^{-4}).
+\]
+The logarithm is natural. The remainder constants and the index after which
+the estimates apply may depend on $z_0$. A uniform local bound, whenever
+$0<d_n\le1/10$, is
+\begin{equation}[eq:explicit]
+\left|2M_n-\frac{r_nd_n}{\beta}\right|\le250d_n^4.
+\end{equation}
+For those late switches the worst greedy tail reaches a finite-time freeze,
+so the sharp value is attained, including by a continuation that is fair.
+The sequence $M_n$ is nonincreasing once $d_n\le1/10$, and $D_K=M_K$ for
+all sufficiently large $K$ (with the onset depending on the fixed initial state).
+
+
+
+
+REDUCTION FOR THE FORCED PREFIX
+
+Lemma [lem:envelope] applies after the forced prefix. The strict terminal
+separation of Lemma [lem:separation] and the escape test of
+Theorem [thm:escape] give the following argument.
+At a critical state, the $\alpha$ successor has the same second coordinate and
+a strictly larger first coordinate than the critical $\beta$ successor. If its
+greedy tail had zero margin, the preceding strict separation would force its
+terminal second coordinate to exceed $\beta$, a contradiction. It therefore
+has positive margin. Its terminal $R$ is at most the first coordinate just
+after $\alpha$, hence at most every first coordinate of the prefix. For $n\ge1$
+it is also at most $r_n\le s_0$; for $n=0$ the $\alpha$ conjunction itself is
+at most $s_0$. All prefix second coordinates are at least $s_0$. Consequently
+the full-trajectory margin is exactly $R/2$. This proves the exact formula and
+positivity in Theorem [thm:main] for all $n$, including zero.
+
+
+
+A POLYNOMIAL ALMOST-INVARIANT WITH EXPLICIT BOUNDS
+
+The scalar constants below are distinct from the certificate functions
+$\mathcal A,\mathcal B$. Use the constants
+\[
+A=5/6,\quad C=25/12,\quad B=125/27,\quad J=25/12,\quad L=25/6,
+\]
+and define
+\[
+E(r,d)=r-Cd^2-Ard+Bd^3.
+\]
+Direct polynomial expansion of [eq:critical-low] gives the identity
+\begin{equation}[eq:drift]
+E(r',d')-E(r,d)
+=-3Brd^3+Ar^2d+\frac{275}{36}r^2d^2+3Br^2d^3-B(h+d)^3r^3.
+\end{equation}
+All terms of weighted degree four cancel when $d$ has weight one and $r$
+has weight two. Identity [eq:drift] is an algebraic equality, including
+the final step whose new $d'$ may be negative.
+
+
+LEMMA: Accumulated energy error
+[lem:energy]
+Suppose a finite or infinite low-law segment has pre-update values
+$0\le d_t\le\rho\le1/10$, $0\le r_t\le L\rho^2$, and
+$\sum_t r_t\le4\rho$. Then the sum of the absolute energy changes is at most
+$100\rho^4$.
+
+
+PROOF
+
+For $0\le d\le1/10$, the three coefficient bounds in [eq:drift] give
+\[
+|\Delta E|\le14rd^3+2r^2d+r^3.
+\]
+Indeed $3B=125/9<14$, $A+(275/36)/10+3B/100=125/72<2$, and
+$B(h+1/10)^3=125/216<1$. Summing yields the bound
+\[
+4(14+2L+L^2/10)\rho^4=(1733/18)\rho^4<100\rho^4.
+\]
+
+END PROOF
+
+
+
+LEMMA: Critical energy and boundary expansion
+[lem:critical]
+For every critical state with $0<d\le1/10$,
+\[
+|E(r,d)|\le100d^4,\qquad
+\left|r-\frac{25}{12}d^2+\frac{625}{216}d^3\right|\le120d^4.
+\]
+
+
+PROOF
+
+On a critical tail, telescoping [eq:critical-low] gives
+\[
+r=\sum_{t\ge0}\frac{d_t}{\beta(h+d_t)}(d_t-d_{t+1})
+\le\frac{d^2}{\beta(h+d)}\le Ld^2,
+\qquad \sum_{t\ge0}r_t\le d/h<4d.
+\]
+Apply Lemma [lem:energy] with $\rho=d$ to this infinite tail and use
+$E(r_t,d_t)\to0$. Solving
+$r(1-Ad)=Cd^2-Bd^3+E$ gives the cubic coefficient
+$AC-B=-625/216$. The remainder is bounded by
+\[
+\frac{100+A(625/216)}{1-A/10}d^4
+=\frac{132725}{1188}d^4<120d^4.
+\]
+This is an asymptotic expansion of the graph obtained from orbit estimates;
+no derivative of the graph was assumed.
+
+END PROOF
+
+
+
+
+TRANSFER OF THE PROTECTIVE INCREMENT TO THE TERMINAL MARGIN
+
+Fix a critical state $(r,\beta-\rho)$ with $0<\rho\le1/10$. The preceding
+bound gives $r\le L\rho^2<\alpha$ and $s\ge1/2>\alpha$. Thus $\alpha$
+leaves $r$ unchanged. Put
+\[
+d_+=\rho-(h+\rho)r,\qquad
+\epsilon=r\rho/\beta.
+\]
+The critical $\beta$ successor is $(r-\epsilon,d_+)$; the protective successor
+is $(r,d_+)$. Also
+$0<\rho-\rho^2/\beta\le d_+\le\rho$.
+Their energies differ exactly by $\epsilon(1-Ad_+)$, so
+\begin{equation}[eq:initial-error]
+|E(r,d_+)-\epsilon|
+\le\left(100+\frac{L}{2\beta^2}\right)\rho^4
+=\frac{11425}{108}\rho^4<106\rho^4.
+\end{equation}
+
+Until the protective orbit first reaches $d\le0$, its first coordinate stays
+below $\alpha$ and its second stays between $\alpha$ and $\beta$.
+In this strip $H=F_\beta$, so [eq:critical-low] is exact. Positivity already proved
+ensures this first crossing time $\tau$ is finite. At crossing,
+\[
+-J\rho^2\le d_\tau\le0,\qquad 0<r_\tau\le L\rho^2,
+\]
+because $J=(h+1/10)L$. Telescoping the second recurrence before crossing yields
+\[
+\sum_{t<\tau}r_t\le\frac{d_+-d_\tau}{h}
+\le\frac{1+J/10}{h}\rho=\frac{145}{48}\rho<4\rho.
+\]
+Thus Lemma [lem:energy] bounds the total energy drift by $100\rho^4$.
+At crossing both laws fix $r_\tau$ forever, so the terminal first coordinate
+is $R=r_\tau$ exactly. The overshoot estimate gives
+\[
+|E(R,d_\tau)-R|
+\le(CJ^2+ALJ+BJ^3/100)\rho^4
+=\frac{3115625}{186624}\rho^4<17\rho^4.
+\]
+Combining the initial error, accumulated drift and exit error gives
+\[
+|R-\epsilon|<(106+100+17)\rho^4<250\rho^4.
+\]
+Since the full original-coordinate margin is $R/2$, this proves
+[eq:explicit]. It also proves finite freeze and late-switch attainment.
+
+
+
+CRITICAL-ORBIT ASYMPTOTICS AND THE UNIVERSAL COEFFICIENT
+
+Lemma [lem:critical] gives $r_n\sim Cd_n^2$. Therefore
+\[
+\frac1{d_{n+1}}-\frac1{d_n}
+=\frac{(h+d_n)r_n}{d_nd_{n+1}}\longrightarrow hC=5/6.
+\]
+Cesaro averaging implies $nd_n\to6/5$, hence $n^2r_n\to3$.
+The transfer estimate then gives
+\[
+M_n=\frac{r_nd_n}{2\beta}+O(d_n^4)
+=\frac{125}{72}d_n^3+O(d_n^4)\sim\frac3{n^3}.
+\]
+This proves the leading law without numerical extrapolation.
+
+For the refinement, the cubic boundary expansion gives
+\[
+d_{n+1}=d_n-\frac56d_n^2-\frac{25}{27}d_n^3+O(d_n^4).
+\]
+Let $w_n=1/d_n$. Expanding the reciprocal, with the denominator bounded away
+from zero for late $n$, yields
+\[
+w_{n+1}-w_n=a+\frac b{w_n}+O(w_n^{-2}),
+\qquad a=5/6,\quad b=175/108.
+\]
+We already know $w_n\sim an$. Summation first gives $w_n=an+O(\log n)$.
+It follows that $1/w_n-1/(an)=O(\log n/n^2)$, whose absolute sum converges.
+The $O(w_n^{-2})$ remainders are also summable. Summing again proves
+\[
+w_n=\frac56n+\frac{35}{18}\log n+O(1),\qquad
+d_n=\frac6{5n}-\frac{14}{5}\frac{\log n}{n^2}+O(n^{-2}).
+\]
+Substitute into $M_n=(125/72)d_n^3+O(d_n^4)$ to obtain
+$M_n=3/n^3-21\log n/n^4+O(n^{-4})$.
+The constants in these last remainders are for the fixed initial state; the
+local energy bounds do not supply a uniform entrance index over the entire
+critical curve.
+
+
+
+WHAT A FIRST-SWITCH DEADLINE CERTIFIES
+
+Partitioning schedules by their first $\alpha$ index gives the exact identity
+\[
+D_K=\min_{0\le n\le K}M_n>0.
+\]
+This does not require $M_n$ to be monotone. For the leading asymptotic, use
+$(3-\varepsilon)n^{-3}\le M_n\le(3+\varepsilon)n^{-3}$ for all sufficiently
+large $n$, and the positive minimum of the finitely many earlier values.
+The lower bound at any late $n\le K$ is at least $(3-\varepsilon)K^{-3}$;
+the upper bound follows from $D_K\le M_K$.
+
+There is also an explicit late exchange argument. When $d_n\le1/10$, write
+$(r,s)=z_n$ and $v=r+s-rs$. Then $r<\alpha<s<v<\beta$ and
+\[
+H(F_\alpha z_n)=(rv/\beta,V(r,v)),\qquad
+F_\alpha(F_\beta z_n)=(rs/\beta,V(rs/\beta,v)).
+\]
+The second vector is coordinatewise smaller than the first. Isotonicity of
+all subsequent $H$ iterates and the exact terminal-margin reduction imply
+$M_{n+1}\le M_n$. Eventually this decreasing tail falls below the positive
+minimum of all earlier values, so $D_K=M_K$ for sufficiently large $K$.
+The refined deadline expansion follows immediately. This proves the exchange
+used here; no periodic schedule is assumed optimal, and no claim about early
+monotonicity is required.
+
+A deadline on the first protective use imposes no later fairness requirement.
+An every-window requirement involving $\alpha$, or bounded gaps for both modes,
+restricts schedules further; when it implies the same first deadline, $D_K$
+is a valid lower bound, but its sharpness for that stricter class is not proved
+here. Ordinary fairness without a gap bound gives no first deadline and has
+zero uniform margin on the critical curve, by Theorem [thm:fairness]. Continuous-
+time minimum/average dwell-time assumptions are different contracts again.
+
+
+
+RELATION TO PRIOR WORK AND LIMITS
+[sec:position]
+The ordinal-sum inputs are established constructions [KMP-III]. Related
+decreasing basin boundaries occur in monotone difference equations
+[BKP-2016]; their equilibrium hypotheses differ from this map. Order
+geometry and oracle bracketing are prior methodology [SM-2017].
+Finite-abstraction invariant-set algorithms [SKZA-2026] do not provide
+finite exact continuum boundary membership here. All basin assertions above
+were proved directly for the declared system.
+
+The closest local antecedent is Cuf\'i-Cabr\'e and Fontich [CF-2020].
+Set $u=d$, $v=-(h+d)r/h$. This locally invertible analytic change gives
+\[
+u'=u+hv,\qquad v'=v(1-u/\beta)(1+hv/(h+u)).
+\]
+Their reduced form (2.2) has $c=h>0$, $p=0$ (take $k=4$),
+$q(u)=-u/\beta$, $l=2$, and analytic remainder
+$hv^2(1-u/\beta)/(h+u)$. Thus $k>2l-1$ and $b_l=-1/\beta<0$:
+the analytic case-3 hypotheses of Theorem 2.1 hold. That theorem supplies a
+local invariant parameterization, $C^1$ at the origin and analytic away from
+it, with $K^v_2=-1/(2\beta h)$ and restricted quadratic coefficient
+$R_2=-1/(2\beta)$. These match our independently derived local coefficients.
+This local existence result does not by itself identify the global basin or
+prove the switched terminal-margin estimate. No additional global regularity
+claim is imported. General parabolic-curve
+asymptotics also have substantial theory [LHS-2014]; its
+tangent-to-identity hypothesis does not directly match our unreduced Jordan
+linearization. No unproved smoothness of $\phi$ is imported.
+
+The explicit transfer estimate [eq:explicit], full-prefix sharp margin
+and first-use deadline law form the present candidate model-specific
+contribution. The focused prior-source comparison does not establish priority.
+First-use deadlines, bounded gaps and fairness are distinct from minimum or
+average dwell-time contracts [DRT-ADT]; no stability theorem from that
+literature is applied here.
+
+Two accessible discrete-control comparisons help delimit the claim.
+Sadraddini and Belta [SB-2016], Theorem 1, construct a robust controlled
+invariant lower set from a safe finite control sequence whose worst-disturbance
+endpoint is below its start; Theorem 2 studies attraction under repetition.
+Their state/disturbance monotonicity, rectangular disturbance bounds and
+lower-set safety specification support a chosen repeated control policy.
+Here the tail after one prescribed intervention is arbitrary and the objective
+is its sharp infimum margin; their result does not establish our delay law or
+justify a periodic worst schedule.
+
+Liu, Yang and Ozay [LYO-2020], Theorem 1, reconstruct the maximal controlled
+invariant set for a linear discrete system with persistent input delay from an
+auxiliary set and finite-prefix constraints. Their setup has polytopic bounds
+and uses the predecessor-limit assumption $C_{\max}=V_\infty$ (Proposition 1).
+This is related methodology for handling a forced initial interval, but its
+continuing feedback/disturbance quantifiers differ from our one-time first-use
+deadline and adversarial switching tail. Neither comparison clears historical
+priority. The present scope is best presented as a focused technical note or
+companion analysis of this fixed graded realization.
+
+All asymptotic statements fix the critical initial state. No uniform entrance
+index over the full curve, perturbation of the state at each update, stochastic
+stability, or optimal periodic schedule under bounded gaps has been proved.
+Observation margin refers to distance from the fixed threshold $1/2$ along an
+exact trajectory. An observation error strictly smaller than that margin in
+each coordinate preserves its positive readout; this is not a process-noise
+claim. The labels remain AND/OR, and no new matrix multiplication, inverse,
+matrix-specific algebra or general fuzzy-logic theorem is inferred.
+
+
+
+REPRODUCIBILITY AND EVIDENCE
+
+The proofs establish continuum assertions; finite checks corroborate algebra,
+certificates and examples. Companion artifacts are indexed in
+ARTIFACT_INDEX.txt and REPRODUCIBILITY.txt. Retained
+round-2 code checks the basin certificates and examples; retained round-3 code
+checks the drift, transfer constants and critical-orbit enclosures. Independent
+implementations and review reports accompany both. Appendix computations
+identify which tests follow one fixed implicit critical state and which vary
+the point on the curve. No rounded input is declared exactly critical.
+This working draft is supplied as editable source and readable text.
+Compilation and visual PDF/layout verification have not been performed.
+
+\appendix
+
+
+CERTIFIED BASIN EXAMPLES
+
+
+The root implementation uses exact fractions and outward-rounded dyadic
+intervals. A separate reviewer implementation uses exact fractions and
+enumerates finite switching words. Both independently obtained the same
+exact freezing example. The original-coordinate conclusions are:
+
+\begin{tabular}{c|c|l}
+Initial $(x_0,y_0)$ & Uniform margin & Certificate\\\hline
+$(3/5,3/5)$ & $0$ & Rational zero region after one step\\
+$(5/8,5/8)$ & $\approx0.0257450767174$ & Exact freeze after six steps\\
+$(9/10,9/10)$ & $[0.320206257759,\ 0.320206257761]$ & Directed tail bracket
+\end{tabular}
+
+The exact second-row value is
+\[
+\frac{61092616455638341346440042635544341488992859375}
+{2372982497830573269370006032025176143104900595712}.
+\]
+For the zero example, the first normalized state is $(1/15,9/25)$ and
+$\mathcal A(9/25)=3/40>1/15$. The root code also certifies a fair zero witness consisting
+of twelve $\beta$ steps followed by alternating $\beta,\alpha$ forever, using
+the strict cap budget in Theorem [thm:fairness].
+
+Certified outward decimal brackets for selected values of the normalized
+boundary are shown below. These are enclosures of a proved continuum curve,
+not a phase diagram used as evidence for that curve. No rounded point is
+declared to lie exactly on the boundary.
+
+\begin{tabular}{c|c}
+$s$ & Bracket containing $\phi(s)$\\\hline
+$1/10$ & $[0.348886329808,\ 0.348891556688]$\\
+$1/5$ & $[0.229526262871,\ 0.229532953277]$\\
+$3/10$ & $[0.137358682740,\ 0.137368359934]$\\
+$2/5$ & $[0.066346029004,\ 0.066354949545]$\\
+$1/2$ & $[0.018378239541,\ 0.018387271589]$
+\end{tabular}
+
+The receipts contain the exact rational enclosure endpoints and their finite
+certificates. Root checks passed 663 assertions; independent checks passed
+1426. These counts describe finite verification, not a proof-assistant result.
+
+
+
+CERTIFIED DELAY COMPUTATIONS
+
+
+The root verifier expands the drift identity as a sparse polynomial over exact
+rationals, checks the coefficient/constant inequalities and the late exchange,
+and propagates directed scalar enclosures for one fixed critical initial state:
+$d_0=1/100$, $s_0=59/100$, $r_0=\phi(59/100)$. The implicit $r_0$ is never
+replaced by a rounded point asserted to be critical.
+
+Put $P(d)=(25/12)d^2-(625/216)d^3$. The proved cubic enclosure bounds the
+critical next $d$ between
+\[
+L_*(d)=d-(h+d)(P(d)+120d^4),\qquad
+U_*(d)=d-(h+d)(P(d)-120d^4).
+\]
+Both scalar functions are increasing on $[0,1/100]$ and map positive points
+there into that interval. For example,
+\[
+L_*'(d)=1-\frac53d-\frac{25}{9}d^2-\frac{9743}{54}d^3-600d^4>0.98;
+\]
+the lower bound for $U_*'$ obtained by omitting its positive cubic/quartic
+terms is also greater than $0.98$. Their range bounds and monotonicity of
+$P(d)\pm120d^4$ are checked by rational coefficient inequalities on the entire
+interval. Exact rational seeding and outward rounding after each subsequent
+step preserve the enclosure. Combining it with [eq:explicit] gives:
+
+\begin{tabular}{r|c}
+$n$ & Certified interval containing $n^3M_n$\\\hline
+100 & $[0.164172987,\ 0.384487588]$\\
+1000 & $[1.937170395,\ 2.268571050]$\\
+10000 & $[2.860035618,\ 2.910451742]$\\
+100000 & $[2.985134741,\ 2.990415219]$
+\end{tabular}
+
+These are proof-based enclosures, not estimates used to infer the exponent or
+logarithmic coefficient. Their initial-state transient illustrates why no
+uniform onset over the full critical curve was asserted.
+
+A separate implementation by the independent reviewer encloses critical inputs
+using a sharper energy constant, applies one $\alpha$ step and propagates the
+actual greedy map to certified escape/freeze. For $d=1/100,1/200,1/500,1/1000$
+the resulting intervals for $M/d^3$ surround $125/72$. Those tests vary the
+initial point along the curve and are explicitly distinct from the fixed-orbit
+$n$ asymptotic. Exact receipts and scripts accompany both sets of computations.
+The root passed 226 assertions and the independent verifier passed 910.
+
+\begin{thebibliography}{9}
+
+[KMP-III]
+Erich Peter Klement, Radko Mesiar, Endre Pap. Triangular norms. Position paper III: continuous t-norms.
+2004.
+https://doi.org/10.1016/S0165-0114(03)00304-X.
+
+[BKP-2016]
+Arzu Bilgin, Mustafa RS Kulenovic, Esmir Pilav. Basins of attraction of period-two solutions of monotone difference equations.
+2016.
+https://link.springer.com/article/10.1186/s13662-016-0801-y.
+
+[SM-2017]
+Aivar Sootla, Alexandre Mauroy. Geometric Properties of Isostables and Basins of Attraction of Monotone Systems.
+arXiv:1705.02853, 2017.
+https://arxiv.org/html/1705.02853.
+
+[SKZA-2026]
+Yasin Sonmez, Mahmoud Khaled, Majid Zamani, Murat Arcak. Real-Time Synthesis of Robust Controlled Invariant Sets for Monotone Systems.
+2026.
+https://arxiv.org/html/2609.14115.
+
+[CF-2020]
+Clara Cufi-Cabre, Ernest Fontich. Differentiable invariant manifolds of nilpotent parabolic points.
+UAB prepublication, October 2020.
+https://mat.uab.cat/dpt/Publ/prep/p04_20.pdf.
+
+[LHS-2014]
+L. Lopez-Hernanz, F. Sanz Sanchez. Parabolic curves of diffeomorphisms asymptotic to formal invariant curves.
+arXiv:1411.2945v1, 11 November 2014.
+https://arxiv.org/html/1411.2945.
+
+[DRT-ADT]
+Matteo Della Rossa, Aneel Tanwani. Converse Lyapunov Results for Stability of Switched Systems with Average Dwell-Time.
+arXiv:2405.03560v2.
+https://arxiv.org/html/2405.03560.
+
+[SB-2016]
+Sadra Sadraddini and Calin Belta.
+Safety Control of Monotone Systems with Bounded Uncertainties.
+IEEE CDC, 2016. DOI: 10.1109/CDC.2016.7799014.
+https://sadraddini.com/wp-content/uploads/2018/04/cdc16monotone.pdf.
+
+[LYO-2020]
+Zexiang Liu, Liren Yang and Necmiye Ozay.
+Scalable Computation of Controlled Invariant Sets for Discrete-Time Linear Systems with Input Delays.
+ACC, 2020; arXiv:2003.04953.
+https://web.eecs.umich.edu/~necmiye/pubs/LiuYO_acc20.pdf.
+\end{thebibliography}
+

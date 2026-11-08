@@ -1,0 +1,77 @@
+--- Revision_Preservation_2026-10-14\Sources_and_PDFs\43adabc58921649f\Current_Compiler_Study\02_CONTRACT_REVISION_20260926\reproducibility\semantic_boundary_20261013\baseline\Operator_Level_CM_Compiler_Revised_Draft.tex
+
++++ CM Compiler Computation (Research Manuscript)\Current_Compiler_Study\02_CONTRACT_REVISION_20260926\Operator_Level_CM_Compiler_Revised_Draft.tex
+
+@@ -27,3 +27,3 @@
+
+ \fancyhead[L]{\small Operator-Level Boolean Computation with Correspondence Matrices}
+-\fancyhead[R]{\small Contract revision, 26 September 2026}
++\fancyhead[R]{\small Semantic audit, 13 October 2026}
+ \fancyfoot[C]{\thepage}
+@@ -70,3 +70,3 @@
+
+ \author{Brian Theory}
+-\date{Compiler contract and evidence revision --- 26 September 2026}
++\date{Compiler contract and evidence revision --- 26 September 2026\\Semantic-boundary addition and audit --- 13 October 2026}
+ 
+@@ -416,2 +416,25 @@
+
+ 
++\subsection{Semantic boundary under real-valued relaxation}
++\label{sec:soft-boundary}
++
++The invariant in Equation~\eqref{eq:invariant} is Boolean. A real-valued interpretation requires a separate contract. For a truth table $C=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)\in\B^{2\times2}$ and $p,q\in[0,1]$, ordinary real contraction gives
++\begin{equation}
++ B_C(p,q)=[p,1-p]C[q,1-q]^T
++ =d+(b-d)p+(c-d)q+(a-b-c+d)pq.
++ \label{eq:soft-contraction}
++\end{equation}
++For independent Bernoulli inputs this is the probability of the represented Boolean event. More generally, let $e$ be a finite propositional expression over $n$ distinct base-event identities and let $B_e$ be the unique multilinear polynomial interpolating its Boolean truth table. Under the product Bernoulli model with marginal vector $p$, $B_e(p)=\Pr_p(e=1)$. For a correlated model $\mu$, the probability is instead $\sum_x e(x)\mu(x)$; marginals alone need not determine it. Weighted model counting supplies the established model-sum interpretation, and semantic loss uses the negative logarithm of the satisfying-assignment probability~\cite{Kimmig2017,Xu2018}. These are ordinary real operations, distinct from the XOR--AND contraction.
++
++This whole-table interpretation need not agree with recursively applying soft kernels to subexpressions with shared variables. PALO's approximate propositional semantics uses $pq$ for conjunction, $p+q-pq$ for disjunction, $1-p+pq$ for implication, and $1-p-q+2pq$ for primitive equivalence; it explicitly recognizes the independence approximation and the failure of several classical laws~\cite[Sections~3.2, 3.5--3.6]{Stehr2022}. In particular, the Boolean fusion already established in Equation~\eqref{eq:worked-fusion},
++\[
++ (X\Rightarrow\neg Y)\bxor(\neg Y\Rightarrow X)\equiv X\Leftrightarrow Y,
++\]
++does not preserve recursive soft evaluation with negation $1-p$ and XOR kernel $u+v-2uv$. At $p=q=1/2$, both implications have value $3/4$, so the source has value $3/8$, whereas the fused equivalence has value $1/2$. This compares the declared propositional kernels, not PALO's full quantified, batched, or learning semantics.
++
++For expressions built from the bilinear kernels in Equation~\eqref{eq:soft-contraction} and negation $1-p$, let $s_e$ be the recursive polynomial with one free coordinate per distinct base-event identity. A sufficient condition for $s_e=B_e$ is disjoint syntactic base-variable supports at every binary composition. More generally, equality on the full cube $[0,1]^n$ holds exactly when $s_e$ is affine separately in every coordinate, after coefficient cancellation. Both polynomials agree at the Boolean corners; uniqueness of multilinear interpolation proves sufficiency, and equality on the full cube implies polynomial identity, proving necessity. This full-cube criterion need not be necessary on a restricted parameter image. Distinct independent events may share a parameter $t$: their conjunction then has probability $t^2$, whereas repeating one event gives probability $t$. Event identity must therefore be kept separate from parameter identity. Polynomial expansion can grow exponentially; same-frame metadata alone does not establish this additional contract.
++
++A future numerical backend should distinguish Boolean equivalence, equality of the recursive soft function, almost-sure event equality under a specified joint model, and thresholded-decision equality on a declared domain. Equal marginals alone do not authorize contextual replacement: independent fair events $X,Y$ both have probability $1/2$, but $\Pr(X\land X)=1/2$ and $\Pr(X\land Y)=1/4$. Almost-sure equality permits replacement in Boolean contexts evaluated under that same model. A decision contract must specify its threshold, tie rule, and placement. PALO inserts crispification at each propositional interpretation~\cite[Section~3.7]{Stehr2022}; at threshold $1/2$ with a $\geq$ tie rule, inputs $p=q=3/5$ give crisp conjunction $1$, while thresholding their final soft product $9/25$ gives $0$.
++
++For a common differentiable parameterization $p=\phi(\theta)$, identity $s_e\circ\phi=s_f\circ\phi$ on an open parameter domain is sufficient for equality of mathematical parameter gradients there. Equality only at selected points or on a lower-dimensional input set does not guarantee equality of ambient input gradients: $p$ and $pq$ agree on $q=1$, but have gradients $(1,0)$ and $(1,p)$ there. Function equality is not necessary for gradient equality; an additive constant is a counterexample. Custom backward rules and floating-point evaluation need separate contracts. These distinctions bound possible extensions of this Boolean compiler; no integrated differentiable backend, training improvement, or CM-specific advantage is claimed. Ordinary framed truth tables support the same checks.
++
+ \section{Implementation architecture and cost model}
+@@ -709,3 +732,3 @@
+
+ 
+-First, \emph{legality is local}: equality of canonical row/column metadata is a direct certificate for same-frame fusion. Second, signed normalization is fixed and cheap after recognition: transpose and row/column swaps act directly on four bits. Third, the fused result remains another four-bit token in the same frame, so the rewrite composes without expanding the operands. Fourth, provenance can say whether the token was derived structurally, retabulated, or assembled from both mechanisms.
++First, \emph{Boolean legality is local}: for valid child tokens, equality of canonical row/column metadata certifies same-frame Boolean fusion. The numerical contracts in Section~\ref{sec:soft-boundary} require additional checks. Second, signed normalization is fixed and cheap after recognition: transpose and row/column swaps act directly on four bits. Third, the fused result remains another four-bit token in the same frame, so the rewrite composes without expanding the operands. Fourth, provenance can say whether the token was derived structurally, retabulated, or assembled from both mechanisms.
+ 
+@@ -784,2 +807,4 @@
+
+ The runner verifies snapshot hashes, runs the 123 selected tests, recounts the recovered records, and reruns the supplied reference checker without executing historical timing workers. The complete runner passed in a fresh Python 3.10.11 virtual environment without system site packages or optional backends; \texttt{requirements-checks-lock.txt} records its transitive dependency versions. Separate analysis and reference-check commands are \texttt{python check\_historical.py} and \texttt{python check\_audit.py}. The P14 interval replay uses the archived seed and raw rows without importing its historical compiler; the v4 study has its own frozen run and analysis files. V5's \texttt{verify\_run001.py} independently checks raw-row counts, pair coverage, truth digests, hashes, and the reported median. \texttt{verify\_manifest.py}, run from the revision directory, checks the delivered file manifest; \texttt{build.py} builds the manuscript with pdfLaTeX. The obsolete checker under the preserved historical manuscript is not the entry point for this revision.
++
++A separate supplementary diagnostic under \path{reproducibility/semantic_boundary_20261013} contains \texttt{semantic\_contract\_checker.py} and its exact-rational result record. It checks 12,288 bounded compositions and examples supporting Section~\ref{sec:soft-boundary}; its 42,918 assertions concern these elementary semantic bridges, not the pinned compiler implementation, training, novelty, or a numerical performance advantage. Run \texttt{python semantic\_contract\_checker.py} from that supplementary directory. The original 123-test compiler suite and historical freezes retain their distinct scope. A subsequent adversarial audit is recorded under \path{reproducibility/semantic_boundary_audit_20261013}, including exact checks of the domain, event-identity, gradient and crispification distinctions; it preserves the preceding supplement as historical evidence.
+ 
+@@ -939,2 +964,20 @@
+
+ 
++\bibitem{Kimmig2017}
++Angelika Kimmig, Guy Van den Broeck, and Luc De Raedt.
++\newblock Algebraic model counting.
++\newblock \emph{Journal of Applied Logic}, 22:46--62, 2017.
++\newblock doi:10.1016/j.jal.2016.11.031.
++
++\bibitem{Stehr2022}
++Mark-Oliver Stehr, Minyoung Kim, and Carolyn L. Talcott.
++\newblock A probabilistic approximate logic for neuro-symbolic learning and reasoning.
++\newblock \emph{Journal of Logical and Algebraic Methods in Programming}, 124:100719, 2022.
++\newblock doi:10.1016/j.jlamp.2021.100719.
++
++\bibitem{Xu2018}
++Jingyi Xu, Zilu Zhang, Tal Friedman, Yitao Liang, and Guy Van den Broeck.
++\newblock A semantic loss function for deep learning with symbolic knowledge.
++\newblock \emph{Proceedings of Machine Learning Research}, 80:5502--5511, 2018.
++\newblock \url{https://proceedings.mlr.press/v80/xu18h.html}.
++
+ \end{thebibliography}

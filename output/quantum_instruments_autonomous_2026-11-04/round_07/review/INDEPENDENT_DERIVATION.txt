@@ -1,0 +1,161 @@
+Supplementary round 07: independent hostile derivation
+4 November 2026. Source/text only; no compilation or layout verification.
+
+Scope and independence
+
+This reviewer read the accepted round-06 fixed-mixture collision theorem and
+derived the family optimum before receiving the coordinator's candidate.
+The first independent attaining strategy was a uniform random query order.
+After reporting the formulas and proof to the coordinator, the reviewer received
+the stronger n-tree cyclic construction and checked it independently. The final
+parent family note has not yet been supplied at the time of this derivation;
+its eventual full-text review and SHA256 acceptance will be recorded separately.
+
+The allowed model is the round-06 recorded named-coordinate model. Every
+component tree computes f_n exactly at worst-case depth at most n. An independent
+classical tree coin and the entire history are available to arbitrary terminal
+CPTP recovery, but inaccessible environmental copies of the records cannot be
+erased. The target is the full classical-label and retained-quantum-data Lueders
+instrument, including an arbitrary untouched reference. All errors below are
+unhalved diamond errors, not merely classical-label or basis-state errors.
+
+Conclusion
+
+For f_n(x)=1 exactly on 0^n and 1^n, and every n>=2,
+
+  epsilon_det = 2 - 1/(n-1),
+  epsilon_rand = 2 - (n+2)/n^2,
+  epsilon_det - epsilon_rand = (n-2)/(n^2(n-1)).
+
+The advantage is strictly positive precisely for n>=3. Every exact tree needs
+depth n. The stated randomized value allows arbitrary mixtures of all admissible
+trees, including branch-dependent orders and refinements after a mismatch.
+
+1. Structural reduction and deterministic bound
+
+A history with both bit values certifies output zero. A history with only one
+bit value, but at least one unqueried coordinate, admits both an all-constant
+extension and a nonconstant extension. Such a history cannot be an exact leaf.
+An all-constant input therefore requires all n coordinates to be queried.
+
+Prune a tree at each first mismatch. This merges only zero leaves. After a root
+query, the surviving equal-zero path and equal-one path can select independent
+orders of the remaining coordinates. This independence is allowed throughout
+the argument. Each of the two paths has one zero leaf at each depth 2,...,n,
+and ends in its all-constant singleton one-leaf. Thus every pruned exact tree has
+2(n-1) zero leaves and two one-leaves. An unpruned exact tree refines the zero
+leaves and cannot reduce their number. Repeated queries do not create distinct
+input subcubes and can be removed; under depth n they cannot occur along an
+all-constant path in any event.
+
+Hence every exact tree has K>=2(n-1), attained by any fixed-order tree stopping
+at first mismatch. The accepted deterministic formula 2(1-1/K) gives the claimed
+deterministic optimum. This argument does not assume a common query order for
+the two root branches or prohibit later refinements in competing trees.
+
+2. Universal randomized lower bound for n>=3
+
+Let S be the 2n distinct assignments of weights 1 and n-1. Put q_x=1/(2n) on S
+and zero elsewhere in the zero-fiber. In any pruned exact tree, each of its two
+depth-two zero leaves contains exactly two S-assignments: one whose unique one
+is the queried one-coordinate, and one whose unique zero is the queried
+zero-coordinate. Each such leaf has mass 1/n. Each later zero leaf contains
+exactly one S-assignment and has mass 1/(2n). Consequently every pruned tree t
+has
+
+  q^T C_t0 q = 2/n^2 + 2(n-2)/(4n^2) = (n+2)/(2n^2) = lambda.
+
+If a leaf of q-mass a is refined into masses a_1,...,a_m, then
+sum_j a_j^2 <= (sum_j a_j)^2 = a^2. The same witness energy is therefore at
+most lambda for every unpruned tree, including arbitrary mismatch refinements.
+The inequality persists under every classical mixture w. Since
+nu(C_0(w)) <= q^T C_0(w)q <= lambda, the accepted collision theorem forces
+epsilon(w)>=2(1-lambda), uniformly over all permitted terminal recovery maps.
+
+3. Independent first attaining construction
+
+Choose a uniformly random coordinate permutation and stop at first mismatch.
+This is a mathematical distribution, not an enumerated factorial policy list.
+For a zero input x of weight k, and a singleton-one input e_i with x_i=1, the
+same-leaf probability is
+
+  1/k - (k-1)/(n(n-1)).
+
+If x_i=0 the same-leaf probability is zero: the two assignments have no common
+one-coordinate, whereas a zero leaf must fix at least one zero and one one.
+Summing the nonzero probabilities over singleton-one inputs gives
+1-k(k-1)/(n(n-1)). Complementing gives the singleton-zero sum
+1-(n-k)(n-k-1)/(n(n-1)). Therefore
+
+  (C_0 q)_x = 1/(2n) + k(n-k)/(n^2(n-1)) >= lambda,
+
+with equality when k=1 or n-1, because k(n-k)>=n-1. Collision matrices are PSD,
+so these inequalities and equality on the support are an exact simplex KKT
+certificate. They imply nu(C_0)=lambda. The one-fiber matrix is I_2 and has
+minimum 1/2, which is at least lambda. This independently proves attainment.
+
+4. Sparse cyclic construction supplied by coordinator and independently checked
+
+Fix a cyclic order of all n coordinates. Use its n rotations with equal weight
+1/n, and stop at first mismatch. For an input x, let d(x) count changes across
+the n directed consecutive edges of that cycle, including the closing edge.
+For every nonconstant x, d(x)>=2.
+
+For any one of these trees, (C_t0 q)_x is the q-mass of x's leaf. It equals 1/n
+when the first two queried bits differ, and 1/(2n) when they agree: in the latter
+case the eventual first mismatch must occur at depth at least three. Exactly
+d(x) of the n rotations have differing first two bits. Thus
+
+  (C_0 q)_x = (n+d(x))/(2n^2) >= lambda.
+
+Every x in S has d(x)=2, so equality holds on the support of q. This is again
+a complete PSD-plus-simplex-KKT certificate, and uses only n trees. Equality
+also holds on other inputs having one cyclic interval of ones; uniqueness of
+the minimizing q is neither claimed nor needed. In particular, off-support
+inequalities are not replaced by equal-row-sum assumptions.
+
+For completeness, if r is any zero-fiber simplex vector, PSD gives
+
+  r^T C_0 r - lambda
+    = (r-q)^T C_0(r-q) + 2(r-q)^T C_0 q >= 0.
+
+Here r^T C_0 q>=lambda and q^T C_0 q=lambda. Together with the universal bound,
+this proves the exact randomized optimum for all n>=3.
+
+5. The n=2 overlap exception
+
+For n=2 the weight-one and weight-(n-1) layers are the same two assignments;
+they are not four distinct inputs. Every monochromatic subcube is a singleton.
+Every exact tree therefore has C_0=C_1=I_2, independently of its first query,
+and both optima equal 1. The displayed all-n formulas specialize correctly.
+No 2n-distinct-support counting argument is applied at n=2.
+
+6. Independent finite checks
+
+Run: python output/quantum_instruments_autonomous_2026-11-04/round_07/review/independent_check.py
+
+The checker uses only the Python standard library and exact Fraction arithmetic.
+It constructs the actual n cyclic trees and all their input histories for
+n=2,...,12, evaluates every zero-fiber row of C_0 q directly from leaf masses,
+and verifies correctness, depth, leaf counts, the transition formula, all KKT
+inequalities, support equality, and the exact error formulas. PASS.
+
+Separately, it generates every normalized function-blind tree shape for n<=4
+before rejecting trees that do not exactly compute f_n. The two branches may
+choose their next query independently, and constant subcubes may be refined.
+The n=4 root product is streamed; no list of factorial policies is materialized.
+
+  n    all shapes    exact shapes    min zero leaves    max q-energy
+  2             9               2                  2             1/2
+  3           244              48                  4            5/18
+  4        238145           46656                  6            3/16
+
+All exact trees obey the universal witness bound. Tree shapes can have identical
+leaf partitions; these counts intentionally count them separately. The general
+proof, not the finite enumeration, supplies the all-n conclusion. Results and
+additional counts are retained in independent_results.json.
+
+No objection to the formulas or sparse construction was found. This is a
+conditional mathematical verification using the accepted round-06 collision
+theorem, not a fresh audit of that theorem or any historical-priority claim.
+The parent family note still requires full-text read and hash acceptance.

@@ -1,0 +1,236 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\B}{\{0,1\}}
+\newcommand{\Q}{Q}
+\title{Boolean Compatibility and Readout Margins\\for Evolving Graded CM/LM Semantics\\Round 1: Audited Technical Synthesis}
+\author{Research working note prepared for Brian}
+\date{4 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We distinguish exact Boolean abstraction from uniform separation from the threshold. In a nonempty finite library of continuous, strict-half-cut-compatible t-norms with their standard-negation duals, the greatest common idempotent below the input bound gives the optimal uniform readout margin over all finite formulas and the associated feedback class. Every fair scalar self-conjunction schedule approaches that bound. This is a compositional application of classical fixed-point iteration, not a new convergence theorem. We exhibit separately robust laws whose alternation has zero uniform margin, an explicit coupled-network transition, and a polynomial system with no finite deterministic observation refinement. Autonomous closure under hidden switching requires an additional fiber condition. Historical novelty of the synthesis remains unestablished.
+\end{abstract}
+
+\section{Scope and claim status}
+This is a separate proof pilot, not a revision of an existing manuscript. The symbolic and numeric CM/LM conventions are inherited from the September 27 foundations manuscript. Its Boolean normal form and pairing theorems are not asserted for graded scalars. The finite-jet comparison uses the October 14 manuscript, not the earlier parent draft.
+
+This successor preserves the frozen pilot separately and incorporates an independent hostile proof audit. The sharp margin theorem and switching counterexample survive, but their convergence mechanism is a classical common-fixed-point argument. The defensible claim is a compositional certificate and a worked limitation of Boolean CM/LM observations, not an established new matrix theorem. The proof audit is by a second AI agent, not external peer review or formal verification. Primary-source comparison and the complete reviewer/response record accompany this note.
+
+\section{Compatibility contract}
+Set $c=1/2$, $D=[0,1]\setminus\{c\}$, and define $Q(x)=0$ for $x<c$ and $Q(x)=1$ for $x>c$. Let $N(x)=1-x$. A continuous t-norm $T$ is associative, commutative, nondecreasing in each coordinate, and satisfies $T(x,1)=x$. Set $S(x,y)=1-T(1-x,1-y)$. The permitted formula language consists of binary $T,S$, unary $N$, finitely many variables, and constants $0,1$. Every formula is finite, repeated variables and constants-only terms are allowed, and all evaluation is deterministic. Networks have a positive finite number of coordinates. In particular, residual implication is not automatically included.
+
+\begin{theorem}[Exact cut criterion]\label{thm:cut}
+The following are equivalent:
+\begin{enumerate}
+\item $T$ maps $D^2$ into $D$ and $Q(T(x,y))=Q(x)\land Q(y)$ there.
+\item $T(t,t)>c$ for every $t>c$.
+\end{enumerate}
+Either condition implies $T(c,c)=c$. Under these conditions $S,N$ also preserve $D$ and Boolean abstraction, and every finite formula has exact Boolean abstraction.
+\end{theorem}
+\begin{proof}
+Necessity follows by using $x=y=t$. For sufficiency, if an argument is below $c$, then $T(x,y)\le\min(x,y)<c$. If both are above $c$, put $t=\min(x,y)$ and use monotonicity. Continuity at $(c,c)$ and $T(c,c)\le c$ imply equality. Standard negation exchanges the two sides of the cut, so duality gives the assertion for $S$. Structural induction proves the formula statement, including shared variables: no probabilistic independence is assumed.
+\end{proof}
+
+For a general cut $c\in(0,1)$ the same conjunction criterion holds. Standard negation preserves a single complementary cut only at $c=1/2$. If conjunction compatibility is required at every cut, then $T=\min$: otherwise $T(x,x)<x$ for some $x$, and any cut strictly between these values contradicts compatibility. Diagonal idempotence implies $T(x,y)=x$ when $x\le y$, by monotonicity and $T\le\min$.
+
+\begin{example}[Continuous non-idempotent compatible conjunction]\label{ex:split}
+The ordinal sum of two product t-norms is
+\[
+T_*(x,y)=\begin{cases}
+2xy,&x,y\le1/2,\\
+1/2+2(x-1/2)(y-1/2),&x,y\ge1/2,\\
+\min(x,y),&\text{otherwise}.
+\end{cases}
+\]
+Boundary formulas agree. This is a continuous t-norm. To see associativity directly, order three arguments. If all are in the same half, affine rescaling reduces to product associativity. If two are in the lower half and one in the upper, both bracketings return the lower-half product. If one is lower and two upper, both return the lower argument. The other axioms follow directly. It satisfies Theorem~\ref{thm:cut}, though $T_*(3/4,3/4)=5/8\ne3/4$.
+
+The upper-half product can instead be replaced by minimum, leaving the lower-half product intact; call this $T_{\rm safe}$. The same proof works. This provides a non-idempotent graded conjunction with strong margin preservation.
+\end{example}
+
+Ordinary product and Lukasiewicz conjunction fail the cut criterion: at $x=y=3/5$ they give $9/25$ and $1/5$. Minimum passes. Idempotence at the cut alone is insufficient: an upper-half scaled Lukasiewicz component gives $T(3/5,3/5)=1/2$.
+
+\paragraph{Residual implication boundary.}
+For $T_*$, the residuum $x\Rightarrow_T y=\sup\{z:T_*(x,z)\le y\}$ sends $(x,y)=(2/5,1/5)$ to $1/4$. Both inputs threshold to false, but the result is false, whereas Boolean implication is true. Thus a theorem for the stated De Morgan language cannot be promoted to one for all operations of a residuated fuzzy logic. Material implication $S(N(x),y)$ does satisfy the cut contract.
+
+\paragraph{CM/LM transport.}
+An involutive polarity lift $\mathcal L_f(x)[\alpha]=f(x_1^{\langle\alpha_1\rangle},\ldots,x_n^{\langle\alpha_n\rangle})$, with positive polarity the identity and negative polarity $N$, retains reindexing equivariance. Pointwise term superposition commutes with this lift and with evaluation in the chosen graded algebra. Crisp coordinate selection also preserves all term operations. After $Q$, these objects recover the Boolean truth functions, CMs, and symbolic LM lifts in the existing calculus. Graded equality is equality in the declared semantics; Boolean-equivalent formulas need not be graded-equal. For example $T_*(x,x)\ne x$.
+
+The formula frame $\left[\begin{smallmatrix}x&1-x\\1-x&x\end{smallmatrix}\right]$ has determinant $2x-1$ under real multiplication and is generally not an involution. This refutes direct transplantation of that Boolean proof into real matrix arithmetic; it is not a theorem about every possible fuzzy matrix product.
+
+For real averaging $q_w(a)=\sum_iw_i a_i$, with $w_i\ge0$, $\sum_iw_i=1$, preservation of all pointwise products holds iff one weight is one. Indeed, applying multiplicativity to each coordinate indicator gives $w_i=w_i^2$. More generally the product defect is exactly covariance:
+\[
+q_w(ab)-q_w(a)q_w(b)=\operatorname{Cov}_w(a,b).
+\]
+This is classical probability algebra, and explains why soft pairing requires a separate contract.
+
+\section{An exact optimal margin theorem}
+For $a\in(c,1]$ define the input domain
+\[
+D_a=[0,1-a]\cup[a,1],\qquad
+e_T(a)=\max\{e\in[c,a]:T(e,e)=e\}.
+\]
+The maximum exists: the set is nonempty by Theorem~\ref{thm:cut} and closed by continuity.
+
+\begin{theorem}[Sharp uniform formula margin]\label{thm:margin}
+Assume Theorem~\ref{thm:cut}. Over all finite formulas in $T,S,N,0,1$ and all assignments of their variables in $D_a$,
+\[
+\inf |\varphi(x)-c|=e_T(a)-c.
+\]
+Every formula output stays in $D$ and has its Boolean formula value after thresholding. If $e_T(a)>c$, every formula output belongs to $D_{e_T(a)}$. The infimum is sharp using only repeated conjunction of one variable set to $a$.
+\end{theorem}
+\begin{proof}
+Write $e=e_T(a)$. If $e>c$, $D_e$ is closed under the generators. Negation exchanges its two intervals. For conjunction, an argument at most $1-e$ forces the result to be at most $1-e$; two arguments at least $e$ give a result at least $T(e,e)=e$. Duality proves closure under $S$. Constants belong to $D_e$. Since $D_a\subseteq D_e$, induction gives the lower bound. If $e=c$, the zero lower bound is automatic, and exactness still follows from Theorem~\ref{thm:cut}.
+
+For sharpness, set $p_1=a$ and $p_{n+1}=T(p_n,a)$. This nonincreasing sequence has a limit $L$. Every idempotent $d\le a$ satisfies $p_n\ge d$ by induction. Associativity gives $p_{2n}=T(p_n,p_n)$; continuity yields $L=T(L,L)$. Hence $L\le e$, while the previous lower bound gives $L\ge e$. Thus $p_n\downarrow e$. Each $p_n>c$ by the exact cut criterion. Therefore $|p_n-c|\downarrow e-c$.
+\end{proof}
+
+\begin{corollary}[Feedback and the two exactness regimes]\label{cor:feedback}
+Every synchronous feedback network whose coordinate updates are finite formulas in the stated language has an exact Boolean quotient on $D^n$. From initial coordinates in $D_a$, all finite iterates have distance at least $e_T(a)-c$ from the threshold. The bound is optimal across this network class. Exactness permits a zero uniform margin.
+\end{corollary}
+\begin{proof}
+Coordinatewise application of Theorem~\ref{thm:cut} gives $Q^nF=F_BQ^n$, and iteration gives $Q^nF^t=F_B^tQ^n$. Invariance of $D_e^n$ gives the positive margin case; the zero case is trivial. For sharpness use the scalar feedback $x_{t+1}=T(x_t,x_t)$ with $x_0=a$. Its values are the t-norm powers $p_{2^t}$ from the preceding proof and tend to $e$.
+\end{proof}
+
+For $T_*$ the only idempotents are $0,c,1$. For $c<a<1$ the optimal uniform margin is zero. By contrast, $T_{\rm safe}$ is idempotent everywhere above $c$, so its optimal margin is $a-c$. Both have identical Boolean conjunction tables and exact Boolean feedback quotients. Their graded robustness differs sharply.
+
+\paragraph{Interpretation of robustness.}
+The bound concerns distance of exact states and internal gate values from the threshold. Observation errors strictly smaller than that distance preserve Boolean readout. It does not guarantee stability under errors injected back into the dynamics, parameter uncertainty, or perturbations that change the gate law. Such guarantees require a perturbed-system invariant or an error-propagation theorem. The bound is an infimum, not necessarily an attained minimum. If the optimal margin is $\delta$, every error magnitude strictly below $\delta$ is uniformly safe; for every $\epsilon>\delta$ some formula and assignment in the declared class admit a readout error smaller than $\epsilon$ that reaches the tie. At magnitude exactly $\delta$, safety depends on attainment. When $\delta=0$, all finite exact evaluations still avoid the tie. No assertion about applying $Q$ to a limiting tie is made.
+
+\paragraph{Finite-depth sharpness.}
+For $T_*$ set $r(x)=2|x-c|$. Case analysis gives $r(T_*(x,y))\ge r(x)r(y)$; by duality this holds for $S_*$, and negation preserves $r$. On the lower half the expression is $r(x)+r(y)-r(x)r(y)$; on the upper half it is the product; in a mixed pair it is one input margin. A formula with $L$ variable occurrences (counted in its unfolded tree) and input normalized margins at least $m>0$ therefore has normalized margin $r(\varphi)\ge m^L$, equivalently $|\varphi-c|\ge m^L/2$. Constants have margin one. The bound is attained by an all-conjunction tree on repeated equal true inputs. In particular, self-conjunction feedback satisfies
+\[
+x_t=c+\tfrac12(2x_0-1)^{2^t},\qquad x_0>c.
+\]
+It is Boolean-true at every finite time but tends to the threshold when $x_0<1$. An unfolded-tree bound does not claim a circuit-size bound for shared subexpressions.
+
+\section{Switching can destroy individually persistent margins}
+\begin{proposition}[Classical fair deflationary iteration]\label{prop:fair}
+Let $h_1,\ldots,h_m:[c,a]\to[c,a]$, with $1\le m<\infty$, be continuous nondecreasing maps satisfying $h_j(x)\le x$. Let $e$ be their greatest common fixed point. Such a point exists: every map fixes $c$, and their common fixed set is compact. If every index occurs infinitely often in $i(0),i(1),\ldots$, then the trajectory
+\[
+x_0=a,\qquad x_{t+1}=h_{i(t)}(x_t)
+\]
+decreases to $e$. In particular, a fixed cyclic schedule suffices.
+\end{proposition}
+\begin{proof}
+The sequence is nonincreasing and bounded below, hence has a limit $L$. Every common fixed point $d\le a$ remains a lower bound by monotonicity, so $L\ge e$. For each $j$, take the infinite subsequence $t_k$ with $i(t_k)=j$. Both $x_{t_k}$ and $x_{t_k+1}$ tend to $L$; continuity gives $h_j(L)=L$. Thus $L$ is a common fixed point at most $a$, and $L\le e$.
+\end{proof}
+This is the one-dimensional continuous version of classical chaotic iteration. Apt's Chaotic Iteration Theorem, Section 2.1 of \emph{The Essence of Constraint Propagation}, applies with the order on $[c,a]$ reversed: the least element is $a$, the join is minimum, and deflationary maps become inflationary. That theorem identifies the common fair-iteration limit; here continuity additionally makes the limit a fixed point. Binary associativity and CM/LM structure play no role in this step.
+
+Fairness needs no bound on the gaps between uses of a gate, but gives no rate uniform over all fair schedules. Include $h_1(x)=x$ and $h_2(x)=c+2(x-c)^2$, with $c<a<1$. Arbitrarily long initial strings of index 1 can precede a fair tail, keeping the state at $a$ for arbitrarily long. Without fairness, the constant index-1 schedule never reaches the common floor $c$.
+
+Continuity cannot simply be deleted from this scalar lemma. For $c<d<a$, set $h(x)=(x+c)/2$ for $x\le d$ and $h(x)=(x+d)/2$ for $x>d$. This map is monotone and deflationary, preserves the strict region $x>c$, and fixes only $c$, but iteration from $a$ converges to $d$, which is not fixed. This is a counterexample about scalar maps; no claim that it is a t-norm diagonal is needed.
+
+\begin{theorem}[Optimal margin for a finite switched library]\label{thm:switched}
+Let $T_1,\ldots,T_m$, with $1\le m<\infty$, be continuous t-norms satisfying Theorem~\ref{thm:cut}, with duals $S_j$ and common standard negation. For $c<a\le1$, take the infimum over all finite formulas in this library, all their input assignments in $D_a$, and, equivalently, over all finite times and coordinates in the associated class of finite synchronous networks under arbitrary switching of finite coordinate formulas. That infimum is
+\[
+e_{\mathcal T}(a)-c,\qquad
+e_{\mathcal T}(a)=\max\{e\in[c,a]:T_j(e,e)=e\ \text{for all }j\}.
+\]
+The lower bound holds at every finite time, even for state-dependent selection. It is optimal over this entire class, not necessarily for any particular fixed network. Every fair scalar switched self-conjunction trajectory starting at $a$ converges to the common floor and witnesses sharpness. Autonomous Boolean closure under hidden selection is a separate assertion, as described below.
+\end{theorem}
+\begin{proof}
+The common idempotent set is closed and contains $c$. If $e>c$, $D_e$ is invariant under every generator by the proof of Theorem~\ref{thm:margin}; hence under every finite formula and any sequence of such updates. If $e=c$, the zero bound is automatic and strict-cut compatibility still excludes every finite-time tie. For sharpness, apply Proposition~\ref{prop:fair} to $h_j(x)=T_j(x,x)$ restricted to $[c,a]$. Its hypotheses follow from the t-norm axioms and continuity. Every fair schedule therefore converges from $a$ to $e$, staying strictly above $c$ at each finite time. Every finite prefix unrolls to an allowed one-variable formula. Conversely every network coordinate at a finite time unrolls to a finite formula for a fixed sequence of selected branches, so the universal lower bound applies. All witness branches have the same Boolean self-AND update. No independence or schedule-observation assumption is needed for this witness.
+\end{proof}
+
+The pilot's alternative $g(x)=\min_jT_j(x,x)$ construction is also valid: a finite minimum is continuous and attained, and $g(L)=L$ forces every $T_j(L,L)=L$. The cyclic proof removes adaptive selection from the sharpness witness. Neither proof justifies silently replacing the finite library by an arbitrary infinite one. At $a=1$, the common floor is 1, all inputs and outputs are Boolean, and the margin $1/2$ is attained. At a zero floor margin, strict-cut preservation prevents attainment by a finite formula.
+
+\paragraph{Switching and closure are distinct contracts.}
+For an exogenous schedule, $Q^nF_t=(F_t)_BQ^n$ gives a nonautonomous Boolean evolution. An autonomous map requires a fixed update or an enlarged schedule state with its own specified update. For hidden state-dependent choice $F(z)=F_{\sigma(z)}(z)$, the uniform margin remains valid, but an autonomous Boolean quotient exists exactly when $Q^nF$ is constant on each $Q^n$ fiber. A sufficient condition is that every selectable branch has the same Boolean map. It is not enough that branches separately descend: $F(x)=x$ for $x>3/4$, and $F(x)=1-x$ otherwise, sends $9/10$ to $9/10$ and $3/5$ to $2/5$. The two inputs have the same Boolean observation and their outputs differ. This selector preserves any symmetric domain $D_e$, so it also directly separates margin preservation from closure.
+
+\begin{example}[Individually robust laws with fragile alternation]\label{ex:switch}
+For $b\in(c,1)$ let $T_b$ be the ordinal sum of rescaled product t-norms on $[0,c]$, $[c,b]$, and $[b,1]$, with minimum for pairs in different intervals. On an interval $[l,u]$ its formula is $l+(x-l)(y-l)/(u-l)$. Its idempotents are exactly $0,c,b,1$, and it preserves the strict half-cut.
+
+Take $b_1=7/10$, $b_2=4/5$, and $a=9/10$. Repeating only $T_{b_1}$ self-conjunction has optimal readout radius $1/5$; repeating only $T_{b_2}$ has radius $3/10$. Alternating them has radius zero, although the Boolean state and the Boolean CM label (AND) stay unchanged at every finite step. The states decrease; both even and odd subsequences have the same limit, which by continuity must be idempotent for both laws. The only common idempotent in $[c,a]$ is $c$.
+
+This is a concrete failure of separate robustness certificates under composition. Boolean operator labels alone cannot distinguish these semantics. The ordinal sums and fixed-point convergence are classical; no exact prior occurrence of this numerical example was established, and that alone provides no evidence of substantive novelty.
+\end{example}
+
+\paragraph{Persistent disturbances require a stronger model.}
+For any t-norm, the perturbed self-conjunction $x_{t+1}=\max(0,T(x_t,x_t)-\eta)$ with fixed $\eta>0$ satisfies $x_{t+1}\le\max(0,x_t-\eta)$, hence $x_t\le\max(0,x_0-t\eta)$. It reaches zero by $\lceil x_0/\eta\rceil$ steps and leaves the strict true region in finite time. The last clipped decrease may be smaller than $\eta$. A universal disturbance guarantee therefore needs restorative dynamics, resets, restrictions on disturbances, or a finite horizon. Readout robustness does not imply this stronger guarantee.
+
+\section{A coupled two-node robustness transition}
+Consider
+\[
+x_{t+1}=T_*(x_t,y_t),\qquad y_{t+1}=S_*(x_t,y_t),
+\qquad x_0,y_0\in(c,1].
+\]
+The Boolean dynamics is $(b,d)\mapsto(b\land d,b\lor d)$; in the chosen region its orbit is constantly $(1,1)$. Put $r_t=2x_t-1$, $s_t=2y_t-1$, and $k=r_0+s_0$. Then
+\[
+r_{t+1}=r_ts_t,\qquad s_{t+1}=r_t+s_t-r_ts_t.
+\]
+
+\begin{theorem}[Coupled limit and exact readout radius]\label{thm:coupled}
+The normalized sum $r_t+s_t=k$ is invariant, and
+\[
+(r_t,s_t)\longrightarrow(\max(0,k-1),\min(k,1)).
+\]
+The infimum, over all times and both coordinates, of distance to $c$ equals
+\[
+\frac{\max(0,k-1)}2=\max(0,x_0+y_0-3/2).
+\]
+Thus the same constant Boolean orbit admits a positive uniform readout margin precisely when $x_0+y_0>3/2$.
+\end{theorem}
+\begin{proof}
+Conservation is immediate. Since $0<r_t,s_t\le1$, $r_t$ decreases and $s_t$ increases. Their limits satisfy $R=RS$ and $R+S=k$. If $k\le1$, positivity of $R$ would give $S=1$ and $R=k-1\le0$, so $R=0$. If $k>1$, $r_t=k-s_t\ge k-1>0$, so $S=1$ and $R=k-1$. To compute the infimum include time zero: $\inf_t r_t=R$, $\inf_t s_t=s_0$, and $R\le s_0$ because $r_0\le1$. Divide by two.
+\end{proof}
+
+For $k<1$, $r_t\le r_0 k^t$. For $k=1$, $r_{t+1}=r_t(1-r_t)$ and $r_t\sim1/t$: indeed $1/r_{t+1}-1/r_t=1/(1-r_t)\to1$, and averaging the increments proves the asymptotic. These rates describe the approach to the threshold, not a finite-time change of truth. For $k>1$, writing $r_t=k-1+u_t$ gives $u_{t+1}=(2-k)u_t-u_t^2$.
+
+The predicate $x+y>3/2$ distinguishes persistent readout robustness within a single Boolean state and fixed pair of CM operator labels. It illustrates why margins can be relevant even after exact Boolean closure has been achieved. The recurrence itself is elementary; historical novelty is unestablished.
+
+\section{Closure beyond the connective-generated class}
+\begin{proposition}[Exact deterministic quotient]
+For a state map $F:Z\to Z$ and observation $P:Z\to A$, a deterministic quotient $G:P(Z)\to P(Z)$ with $PF=GP$ exists iff $P(z)=P(z')$ implies $P(Fz)=P(Fz')$. It is then unique on $P(Z)$.
+\end{proposition}
+\begin{proof}
+Necessity follows from the commuting equation. For sufficiency define $G(Pz)=P(Fz)$; the hypothesis gives well-definedness.
+\end{proof}
+This classical fiber criterion applies equally when $P$ includes CM labels, guards, or finitely many memory variables derived from the state. Current operator labels alone are not a closure proof.
+
+\begin{theorem}[A polynomial two-node obstruction]
+For $F(x,y)=(y^2,x)$ on $(0,1]^2$, no finite deterministic quotient refining the total observation $B(x,y)=(\mathbf1_{x>1/2},\mathbf1_{y>1/2})$ exists. The obstruction persists on the invariant subset whose iterates avoid threshold ties.
+\end{theorem}
+\begin{proof}
+At even times, $F^{2t}(r,r)=(r^{2^t},r^{2^t})$. For every integer $j\ge0$, choose $r_j=2^{-1/(3\cdot2^j)}$. Its even-time observations stay $(1,1)$ for $t\le j+1$ and first become $(0,0)$ at $t=j+2$. No iterate of either coordinate equals $1/2$, since the relevant exponent is a power of two divided by $3\cdot2^j$. Thus these initial states have infinitely many distinct future observation traces. Two states in a single deterministic quotient state would have identical traces, contradicting finiteness. This argument permits arbitrary finite cells, not just polynomial guards.
+\end{proof}
+
+The example already fails one-step Boolean closure: $(3/5,3/5)$ and $(3/5,9/10)$ have the same observation but different next observations. Adding finitely many instantaneous operator labels cannot repair infinite-horizon deterministic closure. A nondeterministic finite abstraction, or a finite-horizon description, is a different contract and remains possible.
+
+For horizon $H$, the word $P_H(z)=(Bz,BFz,\ldots,BF^Hz)$ is the coarsest observation retaining that entire word. Its next-state map is exact from horizon $H$ to horizon $H-1$ by deletion of the first symbol. It does not in general give an autonomous fixed-horizon quotient. This is standard finite-trace refinement.
+
+\section{Regularity comparison and evolutionary operators}
+For the multilinear expectation extension $\widetilde f$ of a Boolean function, exact half-threshold recovery on all input half-cubes occurs iff $f$ is affine parity. This is consistent with the finite-jet corollary cited in the pilot; the following direct proof removes dependence on an uninspected manuscript in this round. Put $P(u)=2\widetilde f((u+1)/2)-1$. For each essential variable $i$, two adjacent Boolean vertices have opposite outputs. On the corresponding open orthant of the other coordinates, continuity and the opposite signs on the two sides of $u_i=0$ force $P(0,u_{-i})=0$. A polynomial vanishing on that open set vanishes identically there, so $u_i$ divides $P$. Inessential variables do not occur in the unique multilinear interpolant. Multilinearity now gives $P=K\prod_{i\in I}u_i$; evaluation at a vertex yields $K\in\{-1,1\}$. These are exactly affine parities, including constants. Conversely the extension of $f=b\oplus\bigoplus_{i\in I}\alpha_i$ satisfies
+\[
+1-2\widetilde f(p)=(-1)^b\prod_{i\in I}(1-2p_i),
+\]
+which proves threshold compatibility. It is not a new independent theorem claim. The nonsmooth ordinal-sum construction avoids its analytic hypothesis.
+
+For an exogenous sequence of compatible update formulas $F_t$, stepwise semiconjugacy yields the exact Boolean evolution $b_{t+1}=(F_t)_B(b_t)$. If all steps use the same $T,S,N$, the idempotent margin certificate remains invariant. Different steps may use different t-norms; Theorem~\ref{thm:switched} gives the optimal common-barrier guarantee for a finite library under arbitrary switching. If operator choice depends on hidden continuous state, the combined abstraction must satisfy the fiber criterion; the switching sequence cannot silently be treated as known input.
+
+\section{Prior art and research decision}
+\begin{enumerate}
+\item Klement, Mesiar and Pap, \emph{Triangular norms. Position paper I: Basic analytical and algebraic properties}, \url{https://www.flll.jku.at/div/research/technical_reports/flll-tr-0208.pdf}. Indexed Proposition 6.5 and Corollary 6.6 inspected again; direct PDF retrieval timed out. These connect powers with idempotents and give closedness. The key single-law ingredient is classical.
+\item Klement, Mesiar and Pap, \emph{Triangular norms. Position paper III: continuous t-norms}, \url{https://doi.org/10.1016/S0165-0114(03)00304-X}. Publisher abstract inspected; PDF timeout. The continuous ordinal-sum representation is established prior art.
+\item Apt, \emph{The Essence of Constraint Propagation}, \url{https://arxiv.org/html/cs/9811024}. Definitions 2--4 and the Section 2.1 Chaotic Iteration Theorem and proof inspected in full. This is a direct antecedent for Proposition~\ref{prop:fair} under reversed order. Its theorem itself cites earlier Cousot--Cousot work; no historical-firstness claim for Apt is intended.
+\item Bokharaie, Mason and Wirth, \emph{On the D-Stability of Linear and Nonlinear Positive Switched Systems}, \url{https://www.conferences.hu/mtns2010/proceedings/Papers/139_392.pdf}, Theorem 4.1 and its hypotheses inspected. Shared order bounds under arbitrary switching predate this note. Their continuous-time homogeneous cooperative setting is different and does not directly imply the sharp t-norm margin formula.
+\item Tian and Liu, \emph{Stability analysis for a class of switched positive nonlinear systems under dwell-time constraint}, \url{https://doi.org/10.1186/s13662-018-1547-5}. Introduction and discrete-time Theorem 2 inspected. Dwell-time stability methods are prior art; no claim that their hypotheses hold for our maps is made.
+\item Fodor, \emph{Left-continuous t-norms in Fuzzy Logic: an Overview}, \url{https://acta.uni-obuda.hu/Fodor_2.pdf}. Inspected definitions and structural discussion. Standard t-norm, strong-negation, duality, and ordinal-sum context; no novelty claimed for these.
+\item Gispert, Godo and Esteva, \emph{Non-falsity and general threshold-preserving companions of MTL logics}, IJAR 196 (September 2026), 109699, \url{https://doi.org/10.1016/j.ijar.2026.109699}. Publisher indexed abstract and excerpts inspected; full theorem-by-theorem comparison remains open. Their consequence relations preserving designated intervals are not automatically the gatewise Boolean homomorphism used here, but this is close priority literature.
+\item Petersen et al., \emph{Deep Differentiable Logic Gate Networks}, \url{https://arxiv.org/html/2210.08277}. Full relevant real-gate and operator-mixture sections inspected in the preceding assessment. Ordinary product relaxations and learnable gates predate this pilot.
+\item Cummins et al., \emph{Boolean models coarsely sample continuous dynamics of regulatory networks}, \url{https://arxiv.org/html/2606.14925v1}. Relevant model/refinement sections inspected in the preceding assessment. Discrete/continuous refinement and richer hidden dynamics have strong prior art.
+\item \emph{Formal analysis of piecewise affine systems through formula-guided refinement}, \url{https://www.sciencedirect.com/science/article/abs/pii/S0005109812004931}. Abstract-level comparison only: formula-relative finite quotients and refinement are established methods.
+\end{enumerate}
+
+Targeted searches included t-norm powers, ordinal sums, fair common-fixed-point iteration, threshold-preserving fuzzy logics, and switched monotone systems. Search non-detection is not evidence of firstness. The fair-schedule extension improves the presentation and removes an adaptive witness, but does not improve the novelty assessment. Full theorem-level comparison with the 2026 threshold-logic paper remains incomplete because publisher and preprint full-text requests were denied; the direct fixed-point antecedent already prevents treating the present mechanism as new.
+
+\paragraph{Decision.}
+The strongest defensible result is a sharp universal readout certificate for a declared graded connective library, with a concrete evolutionary switching failure invisible to Boolean operator labels. The proofs are correct after the two wording repairs documented in the response record. The convergence mechanism is elementary classical mathematics and the current application adds no matrix-specific theorem. Keep this as a technical synthesis or a supporting section; a standalone substantive novelty claim is not supported. A more demanding next target is an exact architecture-dependent robust basin for the coupled two-node network under switching between $T_{7/10}$ and $T_{4/5}$ and their duals. This would require information beyond the universal common floor. It is a target only, not a result of this round.
+
+\paragraph{Verification.}
+The frozen verifier was copied to the reproduction directory before execution, where all 6625 exact-arithmetic assertions passed. Additional round-1 checks cover the normalization correction, clipped disturbance, selector nonclosure, positive shared barriers, cyclic/greedy finite witnesses, fairness limitations, and the discontinuous-map counterexample. Finite checks complement the proofs; they do not prove convergence, formal correctness, or priority. Static TeX checks are separate from compilation. No original manuscript was edited and no Git operation was run in this round.
+\end{document}

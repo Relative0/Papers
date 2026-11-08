@@ -1,0 +1,166 @@
+--- round_05/draft/main.tex
++++ round_06/draft/main.tex
+@@ -9,7 +9,7 @@
+ \newcommand{\supp}{\operatorname{supp}}
+ \title{Observable Contracts and Executable Acquisition\texorpdfstring{\\}{ }for CM/LM Programs}
+ \author{Technical companion working draft}
+-\date{4 November 2026\quad---\quad Round 5, version 1.0 (source edition)}
++\date{4 November 2026\quad---\quad Round 6, version 1.1 (source edition)}
+ \begin{document}
+ \maketitle
+ \begin{abstract}
+@@ -271,8 +271,10 @@
+ address bits $a$ and $k$ data bits $d_0,\ldots,d_{k-1}$. Sensors read individual
+ bits, all execution and installation prices are one, $\alpha$ is constant, and
+ $F(a,d)=d_{\operatorname{index}(a)}$. The static and installed optima are $b+k$;
+-the adaptive worst optimum is $b+1$. Expected adaptive cost is at most $b+1$
+-under any prior, in particular the uniform rational prior used in the checks.
++every correct policy uses at least $b+1$ queries on every input. Reading the
++address and then its selected data bit uses exactly $b+1$ queries on every input.
++Thus both the adaptive worst optimum and the expected optimum under every
++fixed prior are exactly $b+1$, including priors with zero-mass feasible states.
+ \end{proposition}
+ \begin{proof}
+ Each data coordinate is essential by setting the address to its index and
+@@ -282,28 +284,59 @@
+ sensors together suffice, proving the static claim; Proposition~\ref{prop:install}
+ proves the installed claim.
+ 
+-Read the address, then the selected data sensor, for the adaptive upper bounds.
+-For the worst lower bound, the real multilinear polynomial for the target is
+-\[
+- P(a,d)=\sum_{i=0}^{k-1}d_i\prod_{r=1}^b
+-       a_r^{i_r}(1-a_r)^{1-i_r},
+-\]
+-where $i_r$ is address bit $r$ of $i$. Each summand has a nonzero degree-$(b+1)$
+-monomial involving $d_i$ and every address bit; no other summand contains $d_i$,
+-so it cannot cancel. Thus $\deg P=b+1$. A depth-$D$ coordinate decision tree
+-computes a polynomial of degree at most $D$: recursively combine child
+-polynomials as $(1-x_j)P_0+x_jP_1$ and multilinearize on the Boolean cube.
+-Multilinear interpolation is unique (successive evaluation at each coordinate's
+-two values proves uniqueness). Therefore any such tree for $F$ has depth at
+-least $b+1$. Unit prices equate depth and worst cost. This is the standard
+-degree method; broader degree/decision-tree relations are classical
+-\cite{nisan}. No exact formula for the optimal expectation for all $b$ is needed.
+-\end{proof}
+-The worst-cost ratio $(k+b)/(b+1)$ diverges. The same expression lower-bounds
+-the static-to-optimal-expected ratio under the uniform prior. This compares
+-methods with exactly the same paid input access. Supplying the address free
+-would permit even a nonadaptive selection conditioned on that information to
+-pick the relevant single data sensor, invalidating that alternative comparison.
++Fix any terminating feasible transcript ending at a correct leaf with answer
++$v$, and consider the coordinate values acquired along that particular path. Every full input agreeing with those values follows the
++same transcript: inductively the deterministic policy sees the same earlier
++readings and chooses the same next test. Thus the consistent inputs form the
++entire subcube specified by the distinct coordinates read on that path.
++
++Suppose $r$ address coordinates remain unread. Exactly $2^r$ addresses are
++compatible with the transcript. For each such address $i$, coordinate $d_i$
++must have been read and must equal $v$. Otherwise, if it is unread, complete
++the address to $i$ and set $d_i=1-v$, retaining every acquired value. If it was
++read with a different value, simply complete the address to $i$. In either
++case the full feasible cube supplies an input following this leaf but having
++target $1-v$, a contradiction. Conversely, if every compatible addressed
++coordinate has been read with the same value, the target is constant on that
++subcube.
++
++Consequently the path has read at least
++
++\[
++ (b-r)+2^r \ge b+1
++\]
++distinct coordinates, since $2^r\ge r+1$ for every integer $r\ge0$ (by induction).
++For $b=0$ this requires the sole data coordinate, so the same proof applies.
++Additional irrelevant tests cannot reduce this count. Although our model uses
++each test at most once, allowing repeated queries at unit price cannot weaken
++the lower bound: total queries are at least distinct queried coordinates.
++
++Reading all address bits and then the selected data bit attains $b+1$ on every
++input. Therefore it is simultaneously optimal at every input. For any fixed
++prior $p$, summing the pointwise lower bound gives
++$\sum_xp(x)C_T(x)\ge(b+1)\sum_xp(x)=b+1$, attained by the same policy.
++No full-support assumption on $p$ is needed.
++\end{proof}
++This is the ordinary decision-tree certificate argument: a leaf's observations
++certify its answer, and here every input has certificate complexity $b+1$.
++The standard pointwise certificate and strict instance-optimality definitions
++are given in \cite[Definitions 2.2 and 2.5]{grossman}. The derivation above
++specializes those established notions; no historical-firstness claim is made.
++It replaces the weaker polynomial-degree proof in the preceding source edition.
++
++The full feasible cube is essential. A prior changes weights, not which inputs
++require exact answers. A promise changes feasibility: for $b=1$, restricting
++to $d_0=d_1$ permits reading only $d_0$, at cost $1$, even with both addresses
++possible. Concentrating a prior on those same inputs while keeping the entire
++cube feasible still requires cost at least $2$ on every path of an exact policy.
++Restricting feasibility to a single known input even permits zero tests.
++
++The static-to-worst and static-to-optimal-expected ratios are both exactly
++$(k+b)/(b+1)$ for every prior, and diverge with $b$. The static subset here is
++globally fixed and all its readings are paid; it must be sufficient on the full
++cube. Supplying the address free changes that comparator: conditional static
++selection can then choose its single relevant data coordinate. Composite
++sensors, bounded-error answers and nonunit prices are outside this proposition.
+ 
+ \section{A worked CM/LM interface and its Boolean baseline}\label{sec:worked}
+ Formula-valued matrices here multiply over the Boolean ring: addition is XOR,
+@@ -504,29 +537,25 @@
+ 
+ \appendix
+ \section{Reproducibility and claim locations}
+-Run Python 3.10 or later, standard library only, from the workspace root. The
+-existing scripts are \texttt{sensor\_repair.py} in sibling \texttt{round\_01}
+-and \texttt{adaptive.py} in \texttt{round\_02}. Their exact commands and hashes
+-are in this round's \texttt{REPRODUCIBILITY.txt} and
+-\texttt{ROUND\_RECORD\_AND\_RECEIPT.json}. Prior checks are reused rather than
+-rerun merely for this prose draft. The retained round-3 \texttt{check\_worked.py} validates
+-Section~\ref{sec:worked} over all Boolean valuations with an ordinary Boolean
+-baseline. Generated JSON records the finite results. For this successor run
+-\texttt{python -B test\_certificates.py} inside \texttt{round\_05}; it imports
+-only the separate \texttt{policy\_checker.py}, not either optimizer. The JSON
+-fixtures and results preserve the hand-designed policies and corruptions. Use \texttt{main.tex} as
+-the project's main document; its bibliography is included below, with no external
+-BibTeX dependency. Compilation success and visual-inspection scope are recorded
+-separately from mathematical checks.
++The preserved rounds 1--5 contain the static/adaptive implementations,
++matrix checks and independent policy verifier. Their historical counts are
++unchanged. Round 6 adds an independent partial-assignment certificate check and
++skeptical review; these new checks are recorded separately in its audit folder.
++Exact commands, source delta, prior hashes and public-source comparison are in
++\texttt{REPRODUCIBILITY.txt}, \texttt{SOURCE\_DELTA.diff}, and
++\texttt{PROVENANCE.txt}. The complete source is \texttt{draft/main.tex}.
++Bibliography entries are inline. The text edition retains mathematical TeX.
++No compiler was retried and no rendered PDF or layout verification is claimed.
+ 
+ \begin{thebibliography}{10}
+ \bibitem{cmlm} Brian Theory. \emph{Correspondence and Logical Matrices:
+-A Typed Boolean Operator Calculus}. Local revised research manuscript,
+-September 2026; final adversarial-review bundle dated 27 September 2026. Frame normal form, partition selectors, logical pairing and
+-matched-frame composition. Exact workspace source path and hash are supplied in the accompanying claim
+-register. This unpublished reference is locally available, not a public
+-bibliographic dependency. The specific frame and pairing identities used here
+-are displayed and derived in Section~\ref{sec:worked}.
++A Typed Boolean Operator Calculus}. September 27, 2026 revision, public
++reading copy 1. Sections 3.2, 4 and 5.1; Theorems 3.1, 4.1 and 5.4.
++\url{https://www.b-theory.com/manuscripts-html/correspondence-matrices/}.
++Accessed 4 November 2026. The linked public source package's
++\texttt{manuscript.tex} has the same SHA-256 as the local source cited in the
++preceding edition; exact provenance is recorded in the accompanying note.
++This public working manuscript is not presented as externally peer reviewed.
+ \bibitem{domingos} P. Domingos. \emph{Tensor Logic: The Language of AI}.
+ arXiv:2510.12269v3. \url{https://arxiv.org/html/2510.12269v3}.
+ \bibitem{jiang} J.-H. R. Jiang, C.-C. Lee, A. Mishchenko and C.-Y. Huang.
+@@ -545,9 +574,10 @@
+ \bibitem{hyafil} L. Hyafil and R. L. Rivest. Constructing optimal binary decision
+ trees is NP-complete. \emph{Information Processing Letters} 5(1), 15--17, 1976.
+ \url{https://doi.org/10.1016/0020-0190(76)90095-8}.
+-\bibitem{nisan} N. Nisan and M. Szegedy. On the degree of Boolean functions as
+-real polynomials. \emph{Computational Complexity} 4, 301--313, 1994.
+-\url{https://doi.org/10.1007/BF01263419}.
++\bibitem{grossman} T. Grossman, I. Komargodski and M. Naor.
++Instance Complexity and Unlabeled Certificates in the Decision Tree Model.
++\emph{LIPIcs, ITCS 2020}, 151:56:1--56:38, 2020.
++\url{https://doi.org/10.4230/LIPIcs.ITCS.2020.56}.
+ \bibitem{szyfelbein} M. Szyfelbein and D. Dereniowski.
+ \emph{Precedence-Constrained Decision Trees and Coverings}.
+ arXiv:2602.21312v4, 12 July 2026.
