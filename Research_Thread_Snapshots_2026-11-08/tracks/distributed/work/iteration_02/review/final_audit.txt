@@ -1,0 +1,174 @@
+INDEPENDENT AI FINAL AUDIT — ITERATION 02
+Date: 4 November 2026
+Scope: latest outputs/iteration_02/report.txt, checks.py and checks.json.
+This is AI review, not external peer review or publication-priority certification.
+
+VERDICT
+
+No remaining substantive mathematical or numerical blocker found in the reviewed
+version. U1 and U2 are correct under their stated finite, closed-query model.
+The classification, table bounds, retirement-based witness routing and matched
+communication comparison are appropriately qualified. The two concrete issues
+reported during review were corrected before the final validation below.
+
+CORRECTIONS CONFIRMED
+
+1. Example A's independent-offset witness has acquisition times (0,3), receipts
+   (2,3), and therefore delays (2,0), not (2,2). The report now gives (2,0).
+   Both meet D=2, so the original counterexample and its counts were unaffected.
+
+2. The first checker scanned every record separately for each module and scanned
+   every module at each time. That overhead did not match linear interval/event
+   setup. The latest clock_domains groups interval bounds in one pass; construct
+   computes completion/lifetime bounds in one pass and uses start/end events.
+   The report now separately charges explicit domains, bag names and ordinary
+   tuple/index/bit costs. The factor-predicate bound remains O((1+H+m)V).
+
+MATHEMATICAL AUDIT
+
+The sign convention and clock domains are correct. With tau=h-d, the horizon
+gives h-H<=d<=h and the receipt contract gives h-r<=d<=h-r+D. Intersecting these
+for every record of the same module is essential. The solver uses exactly one
+offset variable per module and retains it through gaps between its factors.
+
+Omega, Sigma and Theta have the right nesting. Sigma is joint offset consistency
+with every true-time report intersection nonempty, with no initial or transition
+restriction. It can be decided by the same solver using full I and transition
+cap n. Sigma-empty has quantifiers FOR ALL offsets, THERE EXISTS a conflicting
+slice; the report correctly avoids asserting one common conflicting reference
+time. Sigma-nonempty/Theta-empty includes initial-state incompatibility as well
+as transition incompatibility. Theta-nonempty is existential explanation, not
+clock identification or robustness to all clock choices.
+
+U1 is necessary by Hamming-distance triangle inequality and sufficient by
+shortest flip paths padded with stays. Equal stamps require equal full states.
+The every-d-in-K conclusion depends on full-state reports, one module, free
+initial/final states and absence of other body constraints; these hypotheses
+are stated. The result would not automatically survive a total flip budget,
+partial state observations, additional modules or a restricted initial state.
+
+For U2, every report's candidate times span at most 2*kappa and fit its completion
+bag. ell=max(1,2*kappa) also covers transitions when kappa=0. Body variables and
+clock variables each have contiguous bag occurrence intervals. Clock lifetime
+endpoints must count toward a, as stated. The selector uses a chosen shared d_j;
+it is not a disjunction permitting new independent times at each record.
+
+The recurrence keeps a joint separator relation. Running intersection justifies
+forgetting; multiplying separate coordinate projections would not. The induction
+and witness backtracking are sound. Bag/separator cardinality bounds V and W
+follow directly from their body and clock variable counts. The theorem's dense
+Boolean storage bounds are distinct from Python sets/tuples and from the cost
+of storing backpointers, and the report makes that distinction. The expansion in
+H is pseudo-polynomial when H is given in binary. No practical claim for large
+n, kappa or overlapping clock lifetimes follows from these bounds.
+
+CERTIFICATE AUDIT
+
+The supplied negative trace is valid: recomputing each full projection reproduces
+its true tuples, and the final zero-variable table is empty. A deliberately
+altered first-layer table was rejected. Verification checks equality, including
+omitted/false entries, rather than accepting arbitrary underapproximations.
+Direct positive validation checks the original shared-clock reports and dynamics.
+
+Nonblocking reusable-tool improvement: verify_certificate currently uses assert
+for supplied table equality/schema, and does not require exactly H+1 layers or
+check the informational t/bag fields. A valid early empty prefix can therefore
+be accepted without the advertised full final-layer trace. This is still sound
+as an UNSAT argument because an empty prefix has no completion; it is a format
+strictness issue, not a false-UNSAT counterexample. For a hardened public verifier,
+use explicit rejection, enforce the advertised schema/layer count, and specify
+whether early-empty-prefix certificates are allowed. With Python -O, the current
+routine still recomputes actual prefix feasibility, but skips validation of the
+provided table contents. No hardened-verifier claim is needed for this artifact.
+
+WIRE AND DEADLINE AUDIT
+
+For a publicly ordered separator, its dense truth table contains exactly the
+product of variable domain sizes, hence P_t=g+N^b_t*product_j |K_j|. There are H
+forward adjacent-bag messages, including empty tables. sum P_t and H(g+W) are
+valid inference upper bounds under the stated placement; they are not total
+input-distribution costs. The separate unbatched ingest formula charges each
+record's payload/header at each physical hop. Public scope, schedule, domain and
+route metadata are explicit assumptions. The sequential deadline formula is a
+conservative upper bound only with the declared per-link bandwidth, delivery and
+local-compute bounds; the report correctly separates acquisition D from solver
+transport delta and excludes unstated shared-channel guarantees.
+
+The reverse witness phase is valid: a selected outgoing separator tuple indexes
+the saved bag witness, which determines the preceding separator tuple. Its clock
+encoding uses ceil(log2 |K_j|) bits under public domain order. For root collection,
+E_t=B_t minus S_t is exactly the set whose last bag is t. Running intersection
+therefore makes the E_t disjoint and exhaustive. Each non-root chunk travels
+H-t hops, giving the stated additional sum (H-t)[g+L(E_t)]. The root's E_H needs
+no upload. This is an upper bound with unbatched chunks, not an optimal protocol
+or a witness-latency theorem. A root-verifiable UNSAT proof also needs routed
+tables and factor data; that cost is not hidden inside the decision bit.
+
+The concrete one-link comparison is arithmetically and semantically matched:
+raw 8+2+2=12 bits requires 4 wire rounds at 3 bits/round; the exact local summary
+8+1=9 bits requires 3. Adding one compute round gives 5 versus 4. Among the 16
+ordered state pairs, 12 have Hamming distance <=1 and 4 do not. A central control
+scheme with the same local-summary rights also costs 9 bits and 4 total rounds.
+The closed input/query, fixed public metadata, source ownership, single decision
+output and no-free-silence assumptions are all material and explicitly stated.
+
+NUMERICAL AND CODE VALIDATION
+
+Loaded the latest checks.py with runpy.run_path(..., run_name='audit'), so its
+output writer did not execute. Re-ran examples(), exhaustive(), metric_checks(),
+scaling() and wire_check(). Canonicalized the computed object through JSON and
+confirmed exact equality with the latest saved checks.json.
+
+Reproduced 512 + 1,728 + 1,024 + 193 = 3,457 frontier/brute comparisons,
+824 metric comparisons and 16 wire cases: 4,297 comparison cases total, plus
+the four constructive scaling checks and examples. The new lifted partial-state
+MIND M4 parity test also passes: one shared clock/stamp is UNSAT, while a distinct
+uncertain clock for the last context admits a one-flip history.
+
+Scaling tuples (p,H,enumerated bag assignments,inference wire bits) reproduced:
+  (1,6,596,164), (4,24,2516,692), (16,96,10196,2804),
+  (64,384,40916,11252).
+All have a=1, maximum bag cardinality 192 and separator cardinality 48.
+The 3^p full-offset counts do not establish an empirical speed ratio against an
+existential search that might stop early; the report correctly limits the claim.
+
+Separately ran 400 deterministic seeded small instances using an independent
+oracle that enumerates offsets directly in [-k,k], checks the original receipt
+and horizon inequalities, intersects allowed full-state sets at true times, and
+propagates reachable states for each complete offset assignment. It does not use
+the checker's clock-domain intersection or frontier decomposition. Parameters
+included n in {1,2}, H=0..4, k=0..2, D=0..4, up to five reports and three modules,
+arbitrary allowed-state subsets, arbitrary initial subsets and cap=0..n. Some
+receipt times were deliberately perturbed beyond the generating contract.
+
+All 400 agreed for both Theta feasibility and relaxed Sigma feasibility; 317
+had nonempty Omega, 195 nonempty Sigma and 124 nonempty Theta. Returned witnesses
+were checked directly, and every constructed retirement partition and V/W bound
+was checked. These are bounded seeded checks, not exhaustive coverage or a
+replacement for the proofs. Earlier independent enumeration also reproduced
+Example A's 0 shared/18 relaxed pairs and Example B's 36 pairs, 18 per direction.
+
+LITERATURE / CLAIM LIMITS
+
+The existing primary-source positioning remains appropriate:
+Dechter-Meiri-Pearl's temporal constraint networks supply the global-consistency
+antecedent, not a simple-temporal polynomial algorithm for arbitrary selectors:
+https://ftp.cs.ucla.edu/pub/stat_ser/r113-L-reprint.pdf
+DPOP supplies elimination, separator tables and width-sensitive message size:
+https://www.eecis.udel.edu/~decker/courses/886f06/pubs/DPOP.pdf
+Cairo-Rizzi's execution strategies concern controllability across realizations,
+unlike this retrospective existential feasibility problem:
+https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.TIME.2017.8
+The earlier literature_review.txt records reading depth and further antecedents.
+No novelty, biological, consciousness or architectural-superiority claim is
+established by these finite results.
+
+SCOPE AND NEXT STEP
+
+This final audit wrote only this review file. It did not run the output-writing
+main program, modify iteration_01 or inherited files, use Git, or begin iteration
+3. No additional mathematical repair is required by this review. Incorporate
+this audit into the existing iteration-02 handoff and stop at that boundary.
+Strict certificate-format hardening can be deferred until external/untrusted
+certificate ingestion is actually intended; it belongs with the same checker
+context and does not warrant a new research phase now.

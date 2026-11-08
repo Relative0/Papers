@@ -1,0 +1,453 @@
+B-THEORY SENSOR RELIABILITY AND METACOGNITION
+Iteration 02 of 03: changing reliability and mode-conditional guarantees
+4 November 2026 | AI-assisted derivation and exact internal checks
+
+RESULT
+
+A known sensor-mode transition can be included without changing actuator
+polarity. In the staged experiment specified below, with at most two paid
+independent reference readings and accepted error constrained to at most 1/10
+separately in each CURRENT sensor mode:
+
+  Maximum common coverage is exactly 3/4.
+  Minimum worst-mode expected reference count is (19/8)*gamma.
+  At refresh probability h=1/4, minimum prior-average expected reference count
+  is (11539/5000)*gamma, for every 0 <= gamma <= 3/4.
+
+Including the mandatory initial diagnostics, the latter sensing-cost frontier
+is 3/100 + (11539/62500)*gamma. At coverage 3/4 it costs 0.168468, with accepted
+risks 0.0776 in healthy/reversed modes and 0.1 in the uninformative mode.
+
+The correctly updated unconstrained Bayes controller instead stops buying
+references above the exact refresh threshold 1453/3328. At h=1/4 its actions
+coincide with the stale estimator's actions, but its forecasts are better
+calibrated. Neither Bayes controller satisfies the required U-mode risk bound.
+Thus correcting the reliability model and enforcing a subgroup guarantee are
+different operations. An equally informed compiled lookup policy matches the
+updated controller exactly.
+
+These are finite-model results, not external peer review or established claims
+of publication novelty. Iteration 01 is preserved; its complete file hashes are
+recorded in iteration01_hashes.json. No Git commands were used in this turn.
+
+1. INTERFACE, TIMING, COSTS, AND CONDITIONING
+
+Retain theta in {0,1}, fixed and fair during the episode. Physical output is
+x=a XOR theta. Choosing terminal estimate d and command a=g XOR d produces
+loss 1{d != theta}. There is no final execution noise.
+
+Initial sensor mode L0 has probabilities pi=(2/5,2/5,1/5) on H,R,U, independent
+of theta. H observes its physical input through a BSC with epsilon=1/10; R
+reverses the input before the same noise; U returns a fresh fair bit. The precise
+event order is:
+
+  (i) Pay cC=1/50 for C: inject known physical input zero, bypassing the
+      actuator, and observe through L0.
+ (ii) Apply exactly one known transition before the routine probe:
+          T_h(l,m)=(1-h)1{l=m}+h*pi(m).
+(iii) Pay cP=1/100 for routine residual P through the new mode L1.
+ (iv) With L1 now fixed, choose zero, one, or two independent reference readings
+      Q1,Q2, each costing cQ=2/25. Each returns theta XOR F_i with independent
+      F_i~Bernoulli(delta=1/5), independent also of modes and primary noise.
+  (v) Act with d=0 or 1, or abstain. No transition occurs after P or between
+      a reference and execution. Abstention costs rho=1/4 for Bayes comparisons.
+
+The independent reference's orientation and noise law are stipulated. They
+are not identified merely by the word independent. The calibration port is
+also trusted to supply the stated physical input without repairing the sensor.
+
+This is a finite Markov transition contract, with one opportunity for refresh.
+h is the probability of refreshing from pi; a refresh can return the same mode.
+Because pi is stationary, actual Pr(L1 != L0)=h*(1-sum pi(m)^2)=16h/25.
+In the main numerical case h=1/4, the actual change probability is 4/25.
+
+The initial C,P pair is mandatory and costs 3/100 even if the controller later
+abstains. This is a staged diagnostic interface, not an optimization over all
+possible orders, omissions, or repetitions of C and P. The guarantees below
+cover every randomized policy within this interface. A different initial
+interface could alter cost optimality. Sensing-cost frontiers exclude terminal
+failure and abstention penalties; the Bayes comparison includes both.
+
+For acceptance event A, define, for each CURRENT mode m=L1,
+  C_m = Pr(A | L1=m),
+  E_m = Pr(A and d != theta | L1=m),
+  R_m = E_m/C_m when C_m>0.
+The requirement is C_m>=gamma and E_m<=(1/10)C_m for each m separately.
+For gamma>0 this is exactly R_m<=1/10. At zero coverage the ratio is undefined,
+and the linear inequality 0<=0 is used only as the closed feasible boundary.
+
+These probabilities average over theta's fair prior, initial mode conditional
+on current mode, whether refresh occurred, sensor/reference noise, and private
+policy randomization. They are not conditioned on L0, on a detected change, or
+on every individual six-state point. They are also not guarantees for every
+realized history. No subgroup claim is inferred from aggregate calibration.
+
+2. FILTERING THE CHANGE AND A BASIC INFORMATION LIMIT
+
+After C, the joint posterior over theta,L0 is b0. Prediction must precede the
+routine likelihood update:
+  bminus(theta,m)=sum_l b0(theta,l) T_h(l,m),
+  b1(theta,m) proportional to bminus(theta,m) K_P(P|theta,m).
+References then multiply by the known likelihood depending only on theta.
+The stale estimator uses h=0 in the prediction, regardless of the true h.
+
+Let D=C XOR P. Reversibility of T_h under pi gives
+Pr(L0=l | L1=m)=(1-h)1{l=m}+h*pi(l). Write S=1,-1,0 for H,R,U and k=4/5.
+Conditional on current H or R, the sign correlation between C and the noiseless
+routine polarity is k^2(1-h). Hence
+  e_H=e_R=Pr(D != theta | L1=H or R)=9/50+(8/25)h,
+  e_U=1/2,
+  e=Pr(D != theta)=61/250+(32/125)h.
+At h=1/4 these are e_H=e_R=13/50 and e=77/250.
+
+Proof. The initial-mode sign, conditional on the current mode sign, has mean
+(1-h)S because sum pi(m)S(m)=0. The two fresh primary noises each contribute
+factor k. For U the P answer is independent of theta. Average the resulting
+correlation over the stationary mode probabilities to obtain e. This also
+shows explicitly why treating C as a current calibration is stale.
+
+Limitation: C,P alone cannot identify h in this experiment. Their joint
+distribution is uniform on four answers for every h: C is fair by H/R symmetry,
+and P is fair after marginalizing the independent fair theta. Thus even many
+independent C,P episodes contain no information about the refresh rate.
+
+Positive identification statement: with an independent paid reference, write
+X_C=(-1)^C, X_P=(-1)^P, X_Q=(-1)^Q. Then
+  E[X_C X_P X_Q]=(192/625)(1-h).
+Indeed the theta signs cancel, the three noise factors are k^2*(3/5), and
+E[S0 S1]=(1-h)*E[S0^2]=(4/5)(1-h). Thus replicated C,P,Q laws identify h when
+the other stipulated quantities are known. This is population-law identification,
+not exact recovery of a change event from one episode. No estimator or sample
+complexity guarantee for learning h is claimed here; h is known in the policies.
+
+3. SHARP MAXIMUM COVERAGE AND WORST-MODE COST: ANALYTIC PROOFS
+
+Theorem 1. Under the contract, any policy with R_m<=1/10 and C_m>=gamma for
+all current modes has gamma<=3/4. For every gamma in [0,3/4], the minimum of
+max_m E[N_Q|L1=m] is exactly (19/8)gamma.
+
+Proof of the lower bound. Condition on current U. The entire C,P pair is
+independent of theta; it can supply randomization but no polarity information.
+After zero references, theta error is at least 1/2. After one, it is at least
+1/5. After two independent references, agreeing answers have posterior error
+1/17 and disagreeing answers have posterior error 1/2. Wrong-way decisions
+only increase these errors.
+
+Let b,c,d be U-conditional accepted masses respectively at uninformative leaves
+(zero references or two disagreeing references), one-reference leaves, and
+two-agreeing-reference leaves. Let q1,q2 be U-conditional probabilities of
+buying the first and second reference. Put C_U=b+c+d. Risk feasibility implies
+  (1/2)b+(1/5)c+(1/17)d <= (1/10)(b+c+d),
+or
+  4b+c <= (7/17)d.
+Since a one-reference acceptance and a second reference are disjoint events,
+q1>=c+q2. Given any first answer and the U history, the chance that a second
+answer agrees is 17/25. Thus d<=(17/25)q2 and
+  E[N_Q|U]=q1+q2 >= c+(50/17)d.
+Subtracting (19/8)(b+c+d) from this bound leaves at least (25/8)b>=0, using
+4b+c<=(7/17)d. Therefore max_m E[N_Q|m]>=(19/8)C_U>=(19/8)gamma.
+
+Proof of maximum coverage. Imagine furnishing all policies with two reference
+answers at no extra cost, whether or not they originally bought them. Under U
+this richer experiment has posterior error 1/17 on probability mass 17/25 and
+1/2 otherwise. At any acceptance coverage C its error mass is at least
+  C/2 - (1/2-1/17)(17/25) = C/2-3/10.
+Combining with error <=C/10 gives C<=3/4. Since this bound already holds in a
+richer experiment, adaptive policies in the actual interface cannot exceed it.
+
+Attaining policy. After C,P, independently start referencing with probability
+4gamma/3; otherwise abstain. After Q1, accept d=Q1 with probability 7/32.
+Otherwise buy Q2 and accept iff Q1=Q2, reporting their common bit. This policy
+ignores C,P for decisions. In every mode,
+  coverage=(4gamma/3)[7/32+(25/32)(17/25)]=gamma,
+  accepted error mass=(4gamma/3)[(7/32)(1/5)+(25/32)(1/25)]
+                     =gamma/10,
+  expected references=(4gamma/3)(1+25/32)=(19/8)gamma.
+It attains the lower bound for every h. Worst-mode sensing cost is therefore
+  3/100 + (19/100)gamma.
+At gamma=3/4, the expected reference count is 57/32 and sensing cost is 0.1725.
+
+With at most ONE reference, positive U coverage cannot reach risk 1/10:
+every attainable posterior has error at least delta=1/5. This yields a simple
+necessary reference-budget boundary. Allowing abstention does not change it.
+
+4. SHARP PRIOR-AVERAGE COST AT h=1/4
+
+Worst-mode cost and prior-average cost differ. Early stopping can save reference
+measurements more often in H/R while retaining the U bound.
+
+Theorem 2. At h=1/4, over the full staged policy class, the minimum prior-average
+expected number of references is
+  Nmean*(gamma)=(11539/5000)gamma,  0<=gamma<=3/4.
+Minimum total sensing cost is
+  Smean*(gamma)=3/100+(11539/62500)gamma.
+No feasible positive-coverage policy exists above gamma=3/4 by Theorem 1.
+
+An explicit attaining policy at maximum coverage:
+  - Buy Q1 after C,P.
+  - If Q1=D, accept d=Q1 with probability 7/16; otherwise continue.
+  - Buy Q2 whenever the first stage did not accept.
+  - Accept iff Q2=Q1, using that common answer; otherwise abstain.
+For smaller gamma, run this policy with probability 4gamma/3 and abstain
+otherwise, after paying the same mandatory C,P cost.
+
+For a mode with D-error e_m, Q1 agrees with D with probability
+A_m=4/5-(3/5)e_m. Starting from the always-two-reference agreement policy,
+the early-accept rule adds accepted mass
+(7/16)Pr(Q1=D,Q2!=Q1)=(7/16)(4/25)=7/100.
+Thus coverage is 17/25+7/100=3/4 in every mode. Its error mass is
+  1/25+(7/100)e_m,
+and expected references are
+  2-(7/16)A_m.
+At h=1/4, exact results at gamma=3/4 are:
+
+Current mode   Coverage   Error mass   Accepted risk   Expected references
+H              3/4        291/5000     97/1250=.0776   6873/4000
+R              3/4        291/5000     97/1250=.0776   6873/4000
+U              3/4        3/40         1/10            57/32
+Prior average  3/4        1539/25000   513/6250=.08208 34617/20000
+
+The sensing cost is exactly
+  3/100+(2/25)(34617/20000)=42117/250000=0.168468.
+Including failure and rho=1/4 abstention gives total Bayes loss 0.292528. This policy
+solves the subgroup-constrained sensing-cost problem, not unconstrained total
+Bayes loss. It need not win the latter comparison.
+
+Certificate of optimality. A realization variable x(history,action) records
+the product of policy probabilities along that history, excluding observation
+likelihoods. There are 4 initial C,P histories, 8 one-reference histories, and
+16 two-reference histories. Actions are d=0,d=1,abstain,query at the first
+two stages, and the three terminal actions at the last stage: 96 variables.
+At each of 28 histories, their sum equals one at an initial history or equals
+its parent's query variable. Chance factors enter the objective and risk
+constraints through exact latent-history likelihoods.
+
+This describes every randomized policy in the staged interface. Conversely,
+divide child realization weights by the incoming weight to recover conditional
+action probabilities; zero incoming nodes may be assigned arbitrarily.
+Mode coverage and error masses are linear in these variables. We impose three
+coverage inequalities and three error-minus-alpha-coverage inequalities, and
+minimize the prior-average reference count. A worst-mode version adds a scalar
+upper bound and three inequalities, giving 97 variables.
+
+SciPy/HiGHS proposes a numerical primal and dual solution. Their coordinates
+are reconstructed as rational numbers. The saved verifier then checks primal
+nonnegativity, every flow equality, every risk/coverage inequality, dual signs,
+all reduced costs, and EXACT equality of primal and dual objectives, with no
+floating-point tolerance. Nine certificates are saved in certificates.json.
+The --verify command needs only the standard library, not the solver.
+
+For h=1/4, the mean-cost dual has zero intercept and slope 11539/5000 in gamma.
+The coefficient matrices and objective do not depend on gamma, so its feasibility
+gives Nmean >=(11539/5000)gamma on the entire interval, not just tested points.
+The explicit scaled policy attains equality throughout. This is a certified
+finite frontier, not inference from plotting three grid points.
+
+The same explicit policy satisfies the risk constraints for ALL h in [0,1],
+because e_H=e_R<=1/2 and e_U=1/2. Its achieved reference count is
+  [(11427+448h)/5000]gamma.
+Optimality across that whole h continuum is not established here. Additional
+exact optimality certificates at h=0,1/2,1 and gamma=3/4 match that expression.
+The main full-frontier optimality claim fixes h=1/4.
+
+5. STALE, UPDATED, AND COMPILED CONTROLLERS
+
+For this comparison alone, optimize total expected loss with rho=1/4, cQ=.08,
+up to two references, and the same mandatory pair cost .03. The constraint
+R_m<=.1 is NOT imposed. The prior actuator error after C,P is e above.
+
+Let p<=1/2 be a current posterior MAP error and V1(p) the optimal remaining
+loss with at most one reference. Direct thresholding of the two outcomes gives
+  V1(p)=p                       for p<=1/5,
+        13/100+(7/20)p           for 1/5<=p<=12/35,
+        1/4                     for p>=12/35.
+For example, the cost of one required reference in the middle range is its
+price plus the agreeing error and charged disagreement rejection. Comparing
+this with stopping gives the displayed breakpoints.
+
+After the first reference agrees with D, posterior error is e/(4-3e)<=1/5;
+stop and accept. After disagreement it is (1-e)/(1+3e). This enters the
+reference-worthy region when e exceeds 23/71. Therefore the optimal incremental
+value after C,P, for e in [61/250,1/2], is
+  V(e)=min{1/4, 13/100+(7/20)e, 22/125+(26/125)e}.
+The first sensing branch buys one reference and accepts only agreement with D.
+The second buys another reference after the first disagrees with D; it accepts
+only if the two references agree. The stop option is immediate abstention.
+
+This proves two exact refresh thresholds:
+  h_branch=1419/4544: start following a disagreement with a second reference;
+  h_stop=1453/3328: immediate abstention becomes optimal.
+At equality optimal policies can tie. The corresponding stationary actual
+mode-change probability at the stopping threshold is 1453/5200. A single-
+reference lookahead would give the different threshold 173/448; applying it
+to the two-reference interface is incorrect. The fresh reviewer checked this
+distinction and the exact dynamic program verifies the stated branches.
+
+Selected true-rate comparisons (all losses include the mandatory .03):
+
+True h  Controller                 Total loss  Coverage  Accepted risk in U
+1/4     stale assumes h=0           .2678       .6152     .2
+1/4     correctly updated          .2678       .6152     .2
+1/4     compiled updated mapping   .2678       .6152     .2
+2/5     stale                      .28124      .59216    .2
+2/5     updated                    .2780512    .84        1/7
+1/2     stale                      .2902       .5768     .2
+1/2     updated                    .28         0         undefined
+
+At h=1/4, H/R accepted risk is 13/161 for both controllers. On the fixed scored
+event Y=1{theta=1}, evaluated on all episodes including abstentions, the stale
+forecasts have Brier loss about .146723973 and reliability error .002669946.
+The correctly updated forecasts have Brier loss .144054027 and reliability
+error exactly zero. Thus at this rate updating improves forecasts without
+changing the action mapping. The shared action policy still fails the U-mode
+risk target .1. Correct aggregate posterior calibration is not the constraint.
+
+At higher refresh rates the stale policy also loses on control. At h=1/2 its
+incremental loss .2602 exceeds immediate abstention's .25, and the updated
+controller recognizes this. This is a genuine policy change driven by the
+known transition model, rather than a claim that adaptation always changes
+actions or that every correct filter satisfies every safety criterion.
+
+The compiled comparator stores the same action and posterior forecast for
+each of 28 possible C,P,reference-prefix histories. It needs no named self-model
+module. compiled_policy.json supplies the h=1/4 table; the code checks the
+action mappings and resulting metrics for equality. Identical information and
+mapping imply identical behavior path by path. No equality of implementation
+cost, training efficiency, or biological mechanism is established.
+
+6. MISSPECIFICATION: MARGINAL REFERENCE QUALITY IS INSUFFICIENT
+
+Replace fresh reference errors by one episode error F~Bernoulli(1/5), and set
+Q1=Q2=theta XOR F. F is independent of primary noise and mode changes. Each
+individual reference retains known orientation and marginal accuracy .8, but
+the two errors are perfectly correlated.
+
+For either maximum-coverage attaining policy, the second reference now always
+agrees with the first. At nominal gamma=3/4, acceptance coverage becomes one
+in every mode, while accepted error becomes .2. The expected reference counts
+remain unchanged because continuation depends only on Q1 and the primary pair.
+The exact enumeration reproduces both policies' failed guarantees.
+
+More strongly, under current U this altered experiment has only one informative
+reference bit, regardless of whether it is read twice. Every nonempty accepted
+posterior has minimum error .2, so a risk target .1 forbids positive U coverage.
+The failure is structural. Repeating the observation does not manufacture an
+independent reliability anchor. Neither a retained marginal-accuracy certificate
+nor correct orientation fixes this problem.
+
+Stale h=0 forecasts when the actual h>0 provide a separate transition-model
+misspecification example. They lose calibration and, beyond the thresholds
+above, can make inferior control decisions. The explicit subgroup-constrained
+policy happens to remain risk-feasible for every h in the declared family,
+but this limited robustness does not cover correlated reference errors,
+unknown orientation, omitted failure modes, or different switch timing.
+
+7. PRIMARY ANTECEDENTS AND RESEARCH STATUS
+
+All new accesses were on 2026-11-04. Sources/manifest.json records direct
+retrievals and failures; the following comparisons distinguish inspected
+passages from full-paper or novelty audits.
+
+[1] Shiryaev, A.N. (1963), On Optimum Methods in Quickest Detection Problems.
+Theory of Probability and Its Applications 8(1), 22-46.
+https://www.mathnet.ru/php/archive.phtml?jrnid=tvp&option_lang=eng&paperid=4645&wshow=paper
+https://doi.org/10.1137/1108002
+The primary MathNet abstract, read through the web tool, relates posterior
+change probability to delay/false-alarm optimization. Direct snapshot retrieval
+returned403; the full Russian article was not reviewed. The present problem
+has one scheduled transition opportunity and a terminal control decision. It
+does not establish a new quickest-change detection rule or a detection-delay
+theorem.
+
+[2] Adams, R.P. and MacKay, D.J.C. (2007), Bayesian Online Changepoint Detection.
+https://arxiv.org/abs/0710.3742
+https://www.cs.princeton.edu/~rpa/pubs/adams2007changepoint.pdf
+Full seven-page author PDF obtained; run-length recursion and change-prior
+Sections2-2.1 inspected. Their recursion propagates run-length uncertainty
+using a hazard and predictive likelihood. This is an antecedent for proper
+prediction across possible changes. Our six-state transition update is much
+simpler, with known h, no learned run length, and no empirical detection study.
+
+[3] Nitinawarat, S. and Veeravalli, V.V. (2015), Controlled Sensing for Sequential
+Multihypothesis Testing with Controlled Markovian Observations and Non-Uniform
+Control Cost. Sequential Analysis34(1); author preprint1310.1844v2.
+https://arxiv.org/abs/1310.1844
+https://arxiv.org/pdf/1310.1844
+Full24-page preprint obtained; abstract and observation/cost/risk scope inspected.
+It explicitly treats controlled Markovian observations, accumulated control
+cost, and distinct decision-risk constraints. General adaptive sensing and
+cost/risk tradeoffs are therefore established antecedents. Its asymptotic tests
+and decision-risk definitions are not identified with our finite conditional-on-
+acceptance constraints. This is not a full theorem-by-theorem priority audit.
+
+[4] Fleming, S.M. and Daw, N.D. (2017), Self-evaluation of decision-making:
+A general Bayesian framework for metacognitive computation.
+https://www.princeton.edu/~ndaw/fd17.pdf
+Reuse of the full author PDF and inspected model/discussion passages saved in
+iteration01. Its second-order evaluation of a coupled decision system already
+connects self-evaluation and evaluation of another actor. This study adds a
+declared latent reliability transition and checks decision/report consequences;
+it does not derive a human confidence model, meta-d-prime, or a consciousness
+measure. A compiled controller with the same conditional information matches it.
+
+[5] B-Theory R4 and MIND M5, actual manuscript snapshots from iteration01:
+https://www.b-theory.com/manuscripts-html/reflective-self-models/
+https://www.b-theory.com/manuscripts/mind-five-finite-constructions-r1-2026-10-05.pdf
+R4 already contains latent actuator change, known observation quality, and an
+architectural null; M5 already treats calibration and a compiled sufficient
+statistic. Here the actuator is fixed and the sensing mechanism can change
+between calibration and use. The primary contribution candidate is the exact
+mode-conditional reference frontier, timing threshold, and fragility example,
+not Bayesian filtering or architectural equivalence as new general ideas.
+
+The inherited self-diagnosis paper also already provides full-support and
+controlled-sensing principles. All new theorems here are finite specializations.
+The exact construction and frontier may be useful research material, but an
+exhaustive novelty determination and external mathematical review remain open.
+
+8. VERIFICATION, LIMITATIONS, AND NEXT QUESTION
+
+Proof status: Theorem1 has an analytic lower bound and attaining randomized
+policy. Theorem2 combines an explicit attaining policy with exact rational
+primal-dual certificates, including an argument covering the entire gamma
+interval. The Bellman threshold is derived piecewise, not estimated by a sweep.
+The no-reference h-identification limit, triple-moment identification, and
+correlated-reference failure follow from the specified probability model.
+
+Exact checks: Fraction latent-history summation; probability normalization;
+policy/forecast comparison; Bellman values at branch boundaries and interior
+points; nine finite LP primal-dual certificates; explicit attaining-policy
+checks; correlated-noise counterexamples; and preserved iteration01 hashes.
+SciPy is used to discover certificates, but --verify checks them without a
+solver. Certificate vector and matrix dimensions are asserted before any zip
+operation, as requested by the skeptical reviewer.
+
+A fresh independent AI reviewer checked timing and conditioning, derived the
+worst-mode bound, audited the realization-flow formulation, checked all nine
+certificates, and independently summed the maximum-coverage mean-optimal
+policy over latent histories. The reviewer also distinguished refresh from
+actual change probability and corrected a provisional one-reference threshold
+for the two-reference interface. This is internal AI review, not peer review.
+
+Remaining scope limits: mandatory C,P order; at most two references; known
+epsilon,delta and mode catalog; fair actuator prior; stationary initial mode
+prior; no changes after P; reference errors fresh in the positive results;
+randomized policies allowed; no physical hazards, operation budgets, empirical
+data, or learning of h. The average-cost frontier is proved for h=1/4, while
+the worst-mode frontier holds for every h in the declared family. More general
+policy classes are not covered by the certificates.
+
+Focused final-iteration question: retain the same timed interface and known
+reference marginal error delta=.2, but replace fresh errors by a declared bound
+on Pr(F1=F2=1). Determine the sharp robust coverage/cost frontier and the exact
+dependence threshold at which positive mode-conditional coverage becomes
+impossible. This targets the demonstrated failure and is narrower than a broad
+unknown-model extension. A new independent reference modality should be added
+only if its quality, dependence assumptions, and cost are explicitly specified.
+
+Continue in this chat: the likelihood construction, finite realization LP,
+certificates, and subgroup definitions are reusable. GPT-6.1 Sol at high
+reasoning effort is an available workhorse recommendation for that finite
+extension; no measured price or cache saving is claimed. Iteration02 is complete;
+stop for the coordinator's third prompt. No publication, outside messaging,
+paid API, GPU, credential access, security change, or Git command was performed.

@@ -1,0 +1,517 @@
+RESOURCE-LIMITED SELF-MODELS — ITERATION 1 OF 3
+Exact finite-controller frontiers with an efficient compiled comparator
+Prepared for Brian, 4 November 2026 (Asia/Bangkok)
+Status: research-development results; proof arguments and exact synthetic checks.
+This is one substantive iteration. Iterations 2 and 3 have not been run.
+
+RESULT
+
+A named modular self-model has no intrinsic risk advantage over a compiled
+implementation allowed to retain and update the same sufficient statistic.
+There is, however, an exact and useful resource frontier. In the smallest
+nontrivial benchmark below, one persistent bit with clock access gives optimal
+classification error 19/125 = 0.152. Two persistent bits give the full-information
+optimum 13/125 = 0.104. Requiring an exact probability report changes the frontier:
+four terminal states are necessary, whereas three states suffice for the optimal
+binary action. A homogeneous two-state deterministic controller has minimum
+error 1/5, exposing the importance of the clock and update-code contract.
+
+These statements concern a fixed, known, static noisy actuator-state model.
+They are not results about subjective awareness, unknown faults, adaptive
+sensing, damage recovery, or a learned architecture. The principal contribution
+of this iteration is a reproducible comparison contract, a fully solved small
+case, and a defensible transfer extension. Publication priority is not claimed.
+
+1. INHERITED BASELINE AND WHAT WAS ACTUALLY READ
+
+The original review and its source inventory/checks were read at:
+  C:/Users/brian/Documents/Codex/2026-11-04/task-4/source/
+The existing diagnosis paper's foundations and experiments were read at:
+  C:/Users/brian/Documents/Codex/2026-11-04/task-2/paper/
+No inherited file was edited or executed in place. The inventory contains URLs
+and hashes, not the original 162-page corpus itself; this iteration makes no
+claim to have re-read that entire corpus.
+
+Fresh public HTML was fetched for the actual R4, acquisition, and hierarchical
+manuscripts, plus the structured-factorization project page. Their raw HTML
+SHA-256 hashes match the corresponding inherited inventory entries. R4 already
+separates evidence processing from estimator naming and says equal engineering
+costs were not established. Its strong tracker trio shares a mapping. We retain
+that null instead of treating it as an architecture advantage.
+Source: https://www.b-theory.com/manuscripts-html/reflective-self-models/
+
+The existing diagnosis paper already uses per-port counts under independent
+fair actuator/parity variables. Therefore, merely replacing a history table by
+a counter would duplicate its efficient comparator. The new calculation asks
+which risks remain attainable when the number of controller states is capped.
+
+One inherited wording needs correction. A variable-length symmetric binary
+channel does not always require a separate sample-count register: the signed
+excess d_t = number of ones minus number of zeros determines posterior odds
+by itself. A finite maximum horizon still bounds its range and memory. Time
+must be charged when the update, stopping rule, or task requires it; it is not
+automatically required for every posterior statistic. This correction is made
+here without changing the inherited report.
+
+2. THE FAIR CONTROLLER CONTRACT
+
+Physical interpretation: theta is a binary actuator polarity, assigned to the
+actuator by the supplied mechanism and measurement port. It is fair and fixed
+during an episode. Receive exactly N observations
+
+  Y_t = theta XOR E_t,   E_t iid Bernoulli(eta),   0 < eta < 1/2.
+
+The prior, noise rate, observation access, terminal time, and loss are supplied
+identically to every comparator. No training is needed in this first model.
+All 2^N words have positive probability under both theta values.
+
+A streaming controller starts in a fixed state M_0 and updates
+
+  M_t = f_t(M_{t-1}, Y_t).
+
+It has at most S distinguishable states at every time. At time N it reports
+either a binary estimate g(M_N), with loss 1[g(M_N) != theta], or a probability
+q(M_N), with scalar squared loss (q(M_N)-theta)^2. This scalar Brier convention
+does not sum the two class-coordinate scores. The terminal readout sees the
+terminal state only. Earlier outputs are write-only and cannot act as memory.
+Observations cannot be re-read. There is no early stopping or sensing choice.
+
+Class C: arbitrary time-dependent f_t, given a public time index. This is the
+finite-horizon clocked class. Class H: one deterministic update f at every step,
+with the same externally supplied terminal readout signal at time N. H is a
+subclass of C. Their separate frontiers must not be presented as a comparison
+at equal total system resources: public time is an additional input in C.
+
+Budget ledger, to be reported as a vector rather than one ambiguous number:
+
+Resource             Declared charge
+-------------------  ----------------------------------------------------------
+Persistent state     S states; B=ceil(log2 S) physical register bits suffice.
+Clock/termination    Public index in C; none needed for f in H. A standalone
+                     generic clock for 0,...,N uses ceil(log2(N+1)) bits, though
+                     a fused implementation can use fewer than product storage.
+Code                 Under literal tables: 2*S*B update bits in H; at most
+                     2*N*S*B in C, plus initial state and readout. These are
+                     representation-dependent upper costs, not minimal code.
+Numeric precision    Updates here use finite labels, not hidden real registers.
+                     Exact rational readout and grid readout are separate cases.
+Output               One binary bit, or the declared probability alphabet /
+                     rational serialization. It cannot feed back as free memory.
+Scratch / work       Table-lookup transducer model; one lookup per observation.
+                     Gate count, physical scratch, latency, and energy are not
+                     measured by the probability enumeration.
+Learning             Zero training for the supplied-model frontier. A future
+                     learner must pay for retained parameters, samples, search,
+                     restarts, validation, and optimizer effort explicitly.
+External estimator   Its memory, retained messages, buffers, and scheduler count
+                     if comparing total resources. It is not a free oracle.
+
+At N=3, a literal two-state H update table uses four bits, versus at most twelve
+bits for three arbitrary C update tables. A separate clock adds two persistent
+bits to the one-bit C data register. These numbers explain why the 0.2 versus
+0.152 result is not a free architectural improvement. Compact arithmetic or
+Boolean programs may be smaller than literal tables; both comparators must
+have access to the same primitive operations and encoding conventions.
+
+The S=3 and S=4 rows below both fit in two physical bits. If the only budget is
+two unrestricted bits, the envelope includes the S=4 row. A three-state cardinality
+constraint is a finer mathematical contract, not a claim that it saves a whole
+physical bit over four states.
+
+3. PROVED BOUNDARIES FOR GENERAL ODD N
+
+Theorem A — compilation null, under matched access and state accounting.
+Suppose a modular controller has finitely many joint configurations, including
+all persistent module variables, interface buffers, scheduler state, and retained
+random seeds. Encode the joint configuration as one compiled controller state.
+Copy initialization, joint update, and readout. Induction on the observations
+gives identical outputs on every path. The number of compiled states need not
+exceed the number of possible joint configurations.
+
+For the comparator used here, compilation retains the compact counter or vector
+of counters and their arithmetic updates. It need not materialize a history
+table or a Cartesian transition table. Consequently no modular risk advantage
+follows from renaming or relocating this statistic. The theorem does not assert
+equal minimum code length, verification effort, communication latency, or learning
+cost under an arbitrary compiler. Those dimensions need their own model.
+
+Theorem B — exact minimum state capacity for Bayes classification.
+Let N=2k+1. In both C and H, the minimum state capacity that attains the
+full-information Bayes classification risk is exactly k+2. That risk is
+
+  R_B(N,eta) = sum_{j=k+1}^N binom(N,j) eta^j (1-eta)^(N-j).
+
+Proof. The likelihood ratio for a word with c ones is
+  ((1-eta)/eta)^(2c-N).
+N is odd, so the unique Bayes action on every positive-probability word is its
+strict majority. Examine time t=k+1, with k observations remaining. Prefix
+counts 0,...,k+1 induce k+2 different functions of the suffix: constant zero,
+each of the k distinct nonconstant count thresholds, and constant one. Any two
+different functions have a common suffix on which their required outputs differ.
+If their prefixes share a controller state, subsequent identical observations
+cannot separate them. Thus at least k+2 states are necessary, even in C.
+
+For sufficiency, maintain c_t = min(k+1, c_{t-1}+Y_t), starting at zero, and
+report one iff c_N=k+1. This has exactly k+2 states and a homogeneous update.
+Thus even the stronger lower bound is attained without a data-update clock.
+The external finite terminal time remains part of the contract. This is a
+standard residual-function / finite-automaton argument specialized here, not
+a claimed new theory of majority computation.
+
+Theorem C — a positive gap below the Bayes-capable state count.
+For S<k+2 in C (and hence in deterministic H),
+
+  R_S >= R_B + delta_N,
+  delta_N = (1/2)(1-2 eta)[eta(1-eta)]^k.
+
+Proof. Theorem B forces at least one word to receive the wrong Bayes action.
+The excess risk for reversing the action on a word is the absolute difference
+of its two joint hypothesis-word probabilities. The smallest positive difference
+occurs at c=k or c=k+1, and equals delta_N. More mistaken words only add risk.
+This bound is not asserted sharp at every deficient S and N.
+
+Independent fresh randomization cannot improve the unrestricted finite-horizon
+class C optimum: pre-draw a table entry's random choice for every (t,state,input)
+and the readout. Fixing those choices gives a deterministic C controller with
+the same state cap; randomized risk averages those deterministic risks. Squared
+loss also never benefits from randomly varying an output at a fixed state.
+This reasoning does NOT extend the enumerated H frontier to homogeneous
+randomized updates: fixing time-indexed coins can leave H. Retained private
+random state is chargeable memory.
+
+Theorem D — exact probability reports require more states.
+At fixed N the N+1 counts have N+1 distinct posteriors
+
+  p_c = 1 / [1 + (eta/(1-eta))^(2c-N)].
+
+An exact terminal posterior report therefore requires at least N+1 terminal
+states, attained by storing the uncapped count 0,...,N. This uses
+ceil(log2(N+1)) persistent bits and a homogeneous increment update. The same
+bound holds for attaining full-information expected Brier risk. If H_N is the
+observation history and p=P(theta=1 | H_N), then for any history-derived state M
+and state report q,
+
+  E[(theta-q)^2] = E[p(1-p)] + E[(p-q)^2].
+
+Equality with full-information risk requires q=p almost surely. Distinct count
+posteriors cannot share a state. This lower bound is about the output task;
+it cannot be imported into a binary-action-only task.
+
+For eta=1/5 the extreme posterior is 1/(1+4^N). An explicitly serialized exact
+rational can require Theta(N) output bits despite an O(log N)-bit persistent
+count. A symbolic expression is a different output contract. No infinite-
+precision probability register is smuggled into the controller state here.
+
+4. THE COMPLETE THREE-OBSERVATION FRONTIER
+
+Set N=3 and eta=1/5. Each entry is a globally optimal risk within the indicated
+class, not an optimizer's best run. Exact readout means the optimal rational
+posterior of that controller's terminal state; the controller need not preserve
+the full history posterior.
+
+ S   Data bits   C classification   H classification   C exact Brier
+---  ---------   ----------------   ----------------   ------------------------
+ 1      0        1/2 = 0.5          1/2 = 0.5          1/4 = 0.25
+ 2      1        19/125 = 0.152     1/5 = 0.2          22/175 = 0.125714285714
+ 3      2        13/125 = 0.104     13/125 = 0.104     18064/203125 = 0.088930462
+ 4      2        13/125 = 0.104     13/125 = 0.104     688/8125 = 0.084676923
+
+H exact Brier values equal the displayed C values except at S=2, where H's
+minimum is 4/25 = 0.16. For S>=4 these N=3 frontiers have reached their respective
+full-information floors; additional states cannot improve them.
+
+The C, S=2 classification optimum also has a short analytic proof. Theorem C
+gives R>=0.104+0.048=0.152. The two-state time-dependent rule
+
+  M_1=Y_1; M_2=M_1 AND Y_2; M_3=M_2 OR Y_3
+
+differs from majority on exactly the word 001 and attains that bound. Its final
+one-state probabilities under theta=0 and theta=1 are 29/125 and 116/125. Optimal
+state reports are q(0)=3/35 and q(1)=4/5, yielding Brier risk 22/175. The rule
+need not be symmetric under bit complementation; that extra restriction was
+not imposed. Three homogeneous states suffice by counting ones capped at two.
+Four states suffice for the exact posterior by preserving counts 0,1,2,3.
+
+Finite output precision produces another exact frontier. Restrict q to
+{0,1/2^b,...,1}. The table gives optimal C Brier risk, re-optimizing the
+controller as well as its readout for each b.
+
+ S    b=0       b=1       b=2       b=3        b=4        Exact readout
+---   -------   -------   -------   --------   --------   -------------
+ 1    .5        .25       .25       .25        .25        .25
+ 2    .152      .152      .13025    .1278125   .12603125  .125714285714
+ 3    .104      .104      .095      .0898125   .08925     .088930461538
+ 4    .104      .104      .086      .086       .084875    .084676923077
+
+Here b counts fractional grid bits, not the complete output register. There
+are 2^b+1 output symbols, requiring b+1 bits to encode. Literal readout tables
+use at most S(b+1) bits. Rounding any state's exact posterior to the nearest
+grid point increases Brier risk by at most 2^(-2b-2). Joint re-optimization can
+improve on simply rounding a previously selected controller.
+
+An important negative control: compressing AFTER seeing the entire word is a
+different problem from computing a compression online. An offline two-code
+encoder can store the majority, reaching classification .104 and Brier
+1456/15625 = .093184. A streaming two-state C controller cannot attain either:
+its best values are .152 and .125714285714. A low-cardinality final statistic
+does not establish a low-memory acquisition procedure. The offline Brier
+optimum was checked over all partitions of the four posterior counts; for
+squared-error quantization, splitting equal posterior values is unnecessary.
+
+As a bounded additional check, every deterministic homogeneous transition table
+with S=1,2,3,4 was evaluated at N=5. Their classification minima are respectively
+1/2, 1/5, 301/3125=.09632, and 181/3125=.05792. The last is full-information
+majority risk and agrees with Theorem B's four-state threshold. Exact Brier
+values and controller witnesses for these additional rows are in exact-results.json.
+No complete N=5 clocked deficient-memory frontier is claimed.
+
+5. HOW THE EXHAUSTIVE CERTIFICATE WORKS
+
+Conditional on theta=h, terminal-state probabilities have denominator 5^t.
+Represent a reachable state by the pair (a_s,b_s) of integer numerators under
+theta=0 and theta=1. On input zero the pair contributes (4a_s,b_s), and on input
+one it contributes (a_s,4b_s). An arbitrary deterministic next-state update is
+exactly a partition of these state/input pieces into at most S groups. Sum each
+group and canonically sort the resulting pairs, retaining multiplicity.
+
+Start from [(1,1)], enumerate all such partitions at each time, and retain one
+witness per resulting vector. This quotient is complete: future attainable
+distributions depend only on the current ordered collection of mass pairs,
+not on the particular history that produced it. Any relabeling is a permitted
+transition relabeling. Consequently merging equal vectors loses no risk value.
+This is exhaustive enumeration with an equivalence reduction, not a heuristic
+posterior-bin search.
+
+At terminal time, write D=2*5^N. Optimal classification and Brier risks are
+
+  sum_s min(a_s,b_s)/D,
+  sum_s a_s*b_s / [D*(a_s+b_s)].
+
+Zero-mass states are omitted. Grid scores use exact integer numerators and
+test the two grid points surrounding b_s/(a_s+b_s). All optimizations compare
+Python integers or Fraction objects; floating-point decimals are displays.
+
+For S=1,2,3,4 the numbers of distinct terminal mass vectors at N=3 are
+1,24,152,304. These are equivalence classes of attainable distributions, not
+counts of all controller programs. H is checked independently by enumerating
+S^(2S) literal tables: 1,16,729,65536, respectively, with fixed initial state 0.
+Other fixed initial labels are covered by state relabeling.
+
+Validation completed:
+  * All 28 C objective winners (classification, exact Brier, five grids for each
+    S) were re-evaluated by literal observation-word probabilities.
+  * A separate implementation, without the mass-vector quotient, enumerated all
+    16^3=4096 labelled two-state C update-table triples and all 65536 associated
+    hypothesis/word paths. Both minima match exactly.
+  * Capped-count majority decisions were checked on all 2730 words for odd
+    horizons 1,3,5,7,9,11. Residual widths and the positive-margin formula agree.
+  * Sixteen two-component posterior entries verify the factorization below;
+    a full-support correlated-prior counterexample is checked exactly.
+  * One independent AI reviewer checked the proof arguments and independently
+    enumerated the two-state case. AI review is not external peer review.
+
+The main enumeration took about 4.3 seconds in the recorded run; the separate
+two-state checker finished successfully in about two seconds of tool wall time.
+These timings describe the verification scripts, not deployed-controller
+performance. Re-run instructions and exact fractions are in this folder.
+
+6. A JUSTIFIED MODULAR TRANSFER EXTENSION
+
+Specify d actuator bits theta_j with a product prior, component-local trusted
+measurement ports, and a product likelihood. Observations may be gathered on
+a fixed public component schedule. For a history of selected component ports,
+with selection probabilities depending only on recorded history and common
+policy randomness, those policy factors cancel from Bayes' rule. The posterior
+factorizes:
+
+  P(theta | history) = product_j P(theta_j | component-j observations).
+
+With known fixed component noise eta_j, a count or signed log-likelihood
+statistic per component suffices. Under a finite maximum of n_j measurements,
+count storage has at most product_j(n_j+1) configurations, or sum_j
+ceil(log2(n_j+1)) bits in ordinary separate registers. The latter may exceed
+ceil(log2(product_j(n_j+1))) because of register rounding. Scheduling and
+component-address storage are additional resources.
+
+For additive weighted Hamming loss, choose each posterior marginal MAP action.
+Additivity itself permits marginal decisions even without independent states;
+the product assumptions justify computing each marginal from local observations
+alone. A compact compiled implementation stores the same vector of statistics
+and uses the same updates. It therefore matches the modular implementation
+path by path, including on new component combinations consistent with the model.
+
+For a reference-environment transfer task, suppose component j produces
+  output_j = command_j XOR theta_j XOR w_j,
+where a new reference environment supplies known w_j=0. A body-port estimate of
+theta_j transfers without re-estimating the environment's parity. This uses a
+supplied causal boundary and trusted local ports, not an inference of self from
+Boolean syntax. Both modular and compiled sufficient-statistic controllers
+receive those same assumptions and obtain the same transfer.
+
+A genuinely local change to only one component's measurement kernel preserves
+the other components' likelihood factors, provided the prior and mechanism
+factorizations still hold. If reliability changes MIDSTREAM, old and new samples
+cannot generally be pooled in an unweighted count: retain separate counts by
+known regime or a correctly weighted likelihood statistic, and charge its
+precision/code. If the actuator itself changes, specify a transition model or
+reset; static-theta proofs do not become tracking guarantees automatically.
+
+Counterexample 1 — even full-support priors can break local updating.
+Let P(00)=P(11)=3/8 and P(01)=P(10)=1/8, with independent component sensor errors
+1/5. On Y=(0,1), the true posterior P(theta_1=1 | Y)=13/41, whereas a module
+using only Y_1 reports 1/5. Every physical state and every observation word has
+positive probability. A Boolean state space with two coordinate variables
+does not establish a product probability model.
+
+Counterexample 2 — shared noise creates informative interactions.
+Independent fair actuator bits observed through one common flip E have
+Y_j=theta_j XOR E. The parity theta_1 XOR theta_2 is observed exactly, even
+though each bit is wrong with probability eta. Multiplying independent local
+beliefs would assign parity error 2 eta(1-eta), an incorrect positive value.
+
+Task-relevant compression also depends on future access. If each of d fair
+bits is measured once through independent noise eta, then a fixed known
+coordinate task needs only that observation bit. If the requested coordinate J
+is supplied only after all observations, matching full-information error eta
+for a uniformly random J requires at least 2^d retained states. Proof: the
+unique optimal response to every query j is Y_j. Two distinct observation
+vectors differ on a query and cannot share a retained state. Storing the whole
+observation vector attains the bound. This is a standard random-access type
+distinction, not a reason to privilege a particular architecture.
+
+The justified next experiment is therefore an inductive-bias test, not a
+competition against a history table. Train modular and compiled-factorized
+learners on the same local calibration data; evaluate held-out combinations
+under identical data, retained bits, code primitives, readout precision, CPU
+search budget, and selection procedure. Include a learned unrestricted finite
+controller and explicitly coupled negative controls. A factorized compiled
+learner may tie the modular learner. That outcome is a successful falsification
+of a naming-based advantage. No sample-complexity or learning advantage has
+been proved or empirically measured in this iteration.
+
+7. PRIMARY-LITERATURE COMPARISON AND PRIORITY STATUS
+
+All URLs below were accessed on 4 November 2026. acquisition-ledger.json records
+actual retrieval timestamps, status, final URLs, byte counts, and hashes for the
+nine freshly downloaded HTML sources. It records reading depth separately;
+retrieval alone does not mean a full theorem audit.
+
+[1] Hellman and Cover (1970), Learning with Finite Memory.
+    https://doi.org/10.1214/aoms/1177696958
+    Author-hosted publication list:
+    https://ee.stanford.edu/~hellman/publications.html
+    The established starting point for finite-state hypothesis testing. The
+    original long-run randomized theory is compared through the checked related-
+    work discussion in [3] and author bibliography, not a full original-proof
+    audit. The present finite known-horizon values are not a replacement for it.
+
+[2] Cover, Freedman, and Hellman (1976), Optimal Finite Memory Learning
+    Algorithms for the Finite Sample Problem, Information and Control 30:49–85.
+    https://isl.stanford.edu/~cover/papers/paper39.pdf
+    https://statistics.stanford.edu/technical-reports/optimal-finite-memory-learning-algorithms-finite-sample-problem
+    The indexed primary abstract already studies optimal finite-sample machines,
+    time-varying versus invariant rules, and exploitation of known sample size.
+    The 1975 Stanford report metadata and primary abstract were checked. The
+    scanned 37-page PDF was not fully text-extracted or theorem-audited here.
+    Thus the general problem formulation is clearly antecedent; novelty of any
+    particular small rational table remains unestablished.
+
+[3] Berg, Shayevitz, and Ordentlich (2020), Binary Hypothesis Testing with
+    Deterministic Finite-Memory Decision Rules.
+    https://arxiv.org/html/2005.07445v1
+    Full HTML model, related work, main statements, and counting construction
+    were inspected. Its target is long-run error/error exponents for invariant
+    deterministic machines, rather than our fixed terminal-time risk. Its
+    clock and randomization distinctions directly support keeping those classes
+    separate. Its count-and-time constructions are not contradicted by our
+    externally stopped capped counter. No asymptotic exponent is imported.
+
+[4] Berg, Ordentlich, and Shayevitz (2021), Deterministic Finite-Memory Bias
+    Estimation, COLT/PMLR 134:566–585.
+    https://proceedings.mlr.press/v134/berg21a.html
+    Proceedings abstract and metadata checked. It establishes order-1/S minimax
+    long-run squared-error risk for estimating an unknown Bernoulli parameter.
+    Here the unknown variable is a two-point latent polarity and the channel
+    parameter is known. These are different estimation targets and horizons;
+    our four-state exact posterior result does not challenge their rate.
+
+[5] Tishby, Pereira, and Bialek, The Information Bottleneck Method.
+    https://arxiv.org/abs/physics/0004057
+    Primary abstract checked. Task-relevant compression is established. Mutual
+    information or final codebook size alone does not price sequentially
+    computing a statistic, a clock, or the output channel. Our offline/online
+    two-state gap makes that distinction concrete, without claiming a new
+    information-bottleneck method.
+
+[6] Scholkopf et al. (2021), Towards Causal Representation Learning.
+    https://arxiv.org/abs/2102.11107
+    Primary abstract checked as a transfer-context pointer. Local causal
+    mechanisms require assumptions beyond statistical or Boolean decomposition.
+    No general out-of-distribution theorem is attributed to this toy benchmark.
+
+[7] B-Theory R4, actual manuscript (see Section 1).
+    https://www.b-theory.com/manuscripts-html/reflective-self-models/
+    Fresh manuscript read for model, equivalence, resource caveats, and scope.
+    The new frontier preserves its strongest compiled control and replaces
+    unconstrained retention by explicit state/clock/readout budgets.
+
+[8] B-Theory, From Observable States to Acquirable Predictive Models.
+    https://www.b-theory.com/manuscripts-html/acquirable-predictive-models/
+    Fresh manuscript inspected for predictive equivalence, report versus exact
+    transcript distinctions, and acquisition restrictions. Our loss/budget
+    contract is an additional streaming-computation constraint, not a new proof
+    of its deterministic sensing theorem. No RF gate is imposed in this baseline.
+
+[9] B-Theory, Hierarchical Concepts Under Finite Resolution.
+    https://www.b-theory.com/manuscripts-html/hierarchical-concepts/
+    Fresh manuscript inspected for observation maps, finite quotients, and its
+    separation of symmetry index from entropy. A hierarchy of finite controller
+    partitions is a possible organization tool. Metric resolution or symmetry
+    alone does not bound task risk or justify independent component updates.
+
+[10] B-Theory, Structured Boolean Factorization project page.
+     https://www.b-theory.com/structured-boolean-factorization/
+     This is a project summary, not the complete theorem-note reading copy.
+     It concerns representation alignment/exact Boolean factors and explicitly
+     reports that pilot runtime work did not establish speedup. Its semantic
+     factorization does not supply a prior or independent noise kernel. The
+     unavailable full note was not audited, and no priority judgment about its
+     specialist mathematical results is made here.
+
+Established antecedents: finite-memory testing, sufficient statistics, threshold
+automata, squared-loss conditional variance, and task-dependent compression.
+Derived here: their explicit specialization into this resource ledger, rational
+frontier certificate, quantized-output table, and matched transfer comparison.
+Candidate contribution: a compact, independently checkable benchmark that makes
+acquisition memory, clock, precision, and compiled factorization visible at once.
+Unresolved priority: whether these exact small tables or packaging appear in
+older finite-memory testing work. Nothing here supports calling them novel
+general theorems or an architectural discovery.
+
+8. LIMITS AND THE NEXT SUBSTANTIVE QUESTION
+
+The full C frontier is solved only at N=3. H was exhaustively solved for S<=4
+at N=3 and N=5. General odd-N results give the exact Bayes-capable capacity and
+a positive lower gap below it, not a full deficient-memory curve. No unknown
+sensor parameter, change-point process, calibration training, active diagnostic
+port choice, code-minimization theorem, real-time latency, robot test, or
+external peer review was completed. Model correctness is stipulated.
+
+Recommended iteration 2 question:
+  If sensor reliability has two known regimes, with a publicly signaled or
+  hidden switch, what is the exact matched-budget error/Brier frontier when
+  old and new evidence must share a finite register? Does a modular regime-aware
+  learner improve transfer over an equally factorized compiled learner when
+  both pay for their learned parameters, clock, and arithmetic precision?
+
+An alternative narrowly mathematical question:
+  Can the clocked N=5 deficient-memory frontier be certified efficiently under
+  an explicit total code-plus-clock budget, and how far is it above the offline
+  posterior-quantization bound? Choose this if the main next aim is a tighter
+  theorem rather than a learning/transfer experiment.
+
+Continue this research chat for either closely related next turn: the model,
+proofs, and exact witnesses are active shared context. Iteration 2 should select
+one question, not pretend both are already answered. No additional approval is
+needed for the same bounded, local CPU research scope. This iteration stops
+here so the coordinator can choose the next substantive prompt.

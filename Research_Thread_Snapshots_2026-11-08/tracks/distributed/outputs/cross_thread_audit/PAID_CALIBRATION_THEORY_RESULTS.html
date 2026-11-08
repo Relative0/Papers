@@ -1,0 +1,307 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Paid calibration: analytic results</title><style>body{margin:40px auto;max-width:980px;padding:0 24px;color:#172433;background:#faf9f6}pre{font:17px/1.6 Georgia,serif;white-space:pre-wrap;overflow-wrap:anywhere}h1{font:30px Georgia,serif}a{color:#10568a}</style><h1>Paid calibration: analytic results</h1><pre>PAID CALIBRATION: ANALYTIC RESULTS AND PUBLICATION DECISION
+6 November 2026 | Derivation record, not a manuscript | Version 1
+
+DECISION
+
+The requested derivations yield a useful technical addendum to sensor I3.
+They do not presently justify a separate paper. We obtain:
+1. An exact three-category sufficient statistic for the full paid calibration
+   record, and strictly more Fisher information than reference disagreement.
+2. The exact decision frontier for every closed ambiguity interval [l,u].
+3. A full-observation testing lower bound and a matching-order calibration
+   upper bound, with a sharp finite-versus-infinite feasibility distinction.
+
+“Matching-order” is essential: the finite sample optimum n* and its leading
+constant are not solved. Full-record information can improve constants;
+an actual finite-sample saving over the disagreement baseline is not established.
+These are analytic derivations with exact algebra checks, not externally
+reviewed theorems or certified historical novelty. No simulation, fitted model,
+optimization experiment, hardware study or manuscript drafting was undertaken.
+
+INPUTS AND CONTRACT
+
+Use the full contract in PAID_CALIBRATION_CONTRACT_AND_PRIOR_ART.txt, next to
+this file. In particular, t belongs to Theta=[0,T], T=1/25=.04; known reference
+marginal error is 1/5; h=1/4 is the known one-time primary-mode refresh. A
+calibration episode buys all C,P,Q1,Q2, costs .19, and exposes all four bits.
+Fresh fair target theta and fresh noise/modes are independent across episodes
+conditional on the same fixed t. Deployment is frozen after n calibration
+episodes and retains the inherited mandatory C,P and at most two references.
+No truth or mode labels are exposed. Costs here are sensing charges only.
+
+PC1: for each actual t, with probability &gt;=1-delta over training and learner
+coins, the selected policy simultaneously has coverage &gt;=gamma, accepted error
+&lt;=.1 and expected reference count &lt;=b in every current mode H,R,U. The three
+population properties hold on the same good-training event. Let n* be the
+least fixed sample count allowing PC1. Assume 0&lt;gamma&lt;3/4, 0&lt;delta&lt;1/2 and
+0&lt;=b&lt;=2. Later endpoint statements also explain what happens at gamma=3/4.
+Finite realized deployment error fractions are not the guarantee.
+
+1. FULL OBSERVATION LIKELIHOOD
+
+Write signs using (-1)^bit and define B=P XOR theta. The primary modes have
+conditional sign means s=(4/5,-4/5,0) and stationary probabilities (.4,.4,.2).
+The C and B means are zero, and their correlation is
+ a = (3/4)*sum_m pi_m*s_m^2 = 48/125.
+The refresh contribution (1/4)*(sum pi_m*s_m)^2 vanishes. Therefore
+ Pr(C=c,P=p | theta) = [1+a*(-1)^(c+p+theta)]/4.
+
+Let A(t)=3/5+2t and d=(3/5)*a=144/625. Summing over the fair theta yields
+
+ Pr_t(c,p,q1,q2) =
+   (1/5-t)/4,                         if q1!=q2;
+   [A(t)+d*(-1)^(c+p+q1)]/8,          if q1=q2.
+
+These are probabilities of individual four-bit records. The sixteen records
+collapse to three categories W:
+ D: references disagree, probability p_D(t)=2/5-2t;
+ +: references agree and c+p+q1 is even, p_+(t)=519/1250+t;
+ -: references agree and c+p+q1 is odd, p_-(t)=231/1250+t.
+There are eight equally likely records within D and four within each agreement
+category; the conditional distribution within a category is independent of t.
+
+Consequently the category counts (N_D,N_+,N_-) are sufficient for iid training,
+with likelihood proportional to p_D(t)^N_D*p_+(t)^N_+*p_-(t)^N_-.
+They are also minimal sufficient: the likelihood ratio of two count records is
+constant on the parameter interval only if their count differences vanish.
+To see this, differentiate its logarithm; the three distinct linear factors
+have distinct roots, forcing each residue/count difference to be zero.
+Only two counts need storage since the total is n.
+
+Information added by C,P is strict, not merely possible. For references alone,
+agreement orientation is a fair coin independent of t once agreement is known.
+For the full record, Pr(+ | agreement)=(A+d)/(2A) varies with t. Thus the
+full record can generate disagreement by discarding information, but the
+parameter-dependent agreement split prevents recovery of the whole experiment
+from disagreement by a t-independent randomization. For example, the full
+category probabilities p_+ and p_- change with t in a way that would require
+negative conditional splitting probabilities if produced from D alone.
+
+More explicitly, the per-episode Fisher information is
+ I_full(t)=4/(2/5-2t)+1/p_+(t)+1/p_-(t),
+ I_D(t)=4/(2/5-2t)+4/A(t),
+ I_full(t)-I_D(t)=4*d^2/[A(t)*(A(t)^2-d^2)] &gt; 0.
+All denominators are positive on Theta. This establishes a strict statistical
+information difference, not an exact improvement in the minimum n for every
+PC1 target. Both procedures pay .19 per calibration episode under this contract.
+
+2. EXACT ARBITRARY-INTERVAL DEPLOYMENT FRONTIER
+
+For 0&lt;=l&lt;=u&lt;=T define
+ K=3/5-8u, M=1+K, L=6/5+2l-8u, R=2+K.
+Then the maximum common coverage is
+ Gamma(l,u)=L/M,
+and, for 0&lt;=gamma&lt;=Gamma(l,u), the minimum worst-law/worst-current-mode
+expected reference count is
+ B(l,u;gamma)=(R/L)*gamma.                     (1)
+The sensing charge adds .03+.08*B. This covers the whole inherited adaptive,
+randomized policy class, including policies using C,P. It is not just a bound
+for a reference-only subclass. The attaining policy happens to ignore C,P.
+
+Proof of the lower bounds.
+Condition on current mode U. C,P carries no theta information here; all prefixes
+before a second reference have t-independent distributions. Bit symmetrization
+and replacing terminal reports by the best-polarity report give nonnegative
+realization weights:
+ a0 = accepted mass before any reference;
+ x  = accepted mass after one reference;
+ w,v = acceptance weights after reference agreement/disagreement;
+ q1,q2 = query probabilities.
+These obey q1+a0&lt;=1, q2+x&lt;=q1, w,v&lt;=q2 and
+ C_U(t)=a0+x+(3/5+2t)w+(2/5-2t)v,
+ E_U(t)&gt;=(a0/2)+(x/5)+t*w+(1/5-t)v,
+ N_U=q1+q2&gt;=x+2w.
+Using the minimum error at each reference leaf is a relaxation, so these
+inequalities also bound arbitrary, possibly wrong-polarity policies.
+
+The risk constraint at u implies 4a0+x+M*v&lt;=K*w.
+Set z=K*w-x-4a0-M*v&gt;=0. At l this gives
+ C_U(l)=L*(w-v)-3a0-z.
+With s=R/L,
+ N_U-s*C_U(l) &gt;= v+(3s-4)*a0+(s-1)*z &gt;=0.
+Indeed s&gt;=13/6 throughout the stated interval range. Thus N_U&gt;=s*gamma.
+Also a0+x+w&lt;=1 implies M*(w-v)&lt;=1+3a0+z, hence
+ C_U(l)&lt;=L/M+(L/M-1)*(3a0+z)&lt;=L/M.
+Here L/M&lt;=3/4. Both bounds hold for the full class because they hold after
+conditioning on U.
+
+Attainment.
+After compulsory C,P, buy Q1 with probability M*gamma/L. After Q1, accept its
+answer with probability K/M; otherwise buy Q2, accepting only if it agrees.
+On every current mode and every actual t in [l,u],
+ C_m(t)=gamma*(K+3/5+2t)/L,
+ E_m(t)=gamma*(K/5+t)/L,
+ N_m(t)=R*gamma/L.
+Coverage is minimized at l. E_m(t)-.1*C_m(t) is increasing in t and equals
+zero at u. The initial query probability is &lt;=1 precisely at the capacity.
+This proves (1) exactly. Arbitrary real coins are permitted by the contract;
+rational l,u,gamma give rational coins.
+
+Endpoint checks.
+l=0 recovers the old robust theorem. l=u recovers the old known-law theorem:
+ Gamma(t,t)=3/4, B(t,t;gamma)=((13/5-8t)/(6/5-6t))*gamma.
+For width h=u-l,
+ Gamma(l,u)=3/4-2h/(8/5-8u).                   (2)
+Thus any positive interval width reduces the capacity below 3/4. This alone
+is a statement about interval-robust policies; the next argument establishes
+limits for ALL calibration learners rather than just interval wrappers.
+
+3. A FULL-OBSERVATION LOWER BOUND
+
+Let F_t(gamma,b) be the set of deployment policies satisfying all three PC1
+population criteria at t in every mode. For a fixed policy those criteria
+are affine inequalities in t (multiply accepted risk by coverage). Therefore
+F_l intersects F_u if and only if some policy is feasible throughout [l,u].
+By section 2,
+ F_l intersection F_u is empty precisely when
+ gamma&gt;Gamma(l,u) OR b&lt;B(l,u;gamma).           (3)
+
+For any such incompatible pair l,u, PC1 implies that the event A={output policy
+belongs to F_l} has probability at least 1-delta under l and at most delta
+under u. Data processing for relative entropy gives
+
+ n* &gt;= kl(1-delta,delta)/KL(p(l),p(u)),         (4)
+
+and also the bound with the KL direction reversed. Here kl is binary KL with
+natural logarithms, and
+ KL(p(l),p(u)) = sum_{j in {D,+,-}} p_j(l)*log(p_j(l)/p_j(u)).
+This is EXACTLY the full sixteen-record KL: the within-category kernels are
+parameter-independent. Identically distributed independent learner coins do
+not change the information bound. Taking the strongest incompatible pair
+can tighten (4). No disagreement-only lower bound is substituted for full data.
+
+The inequality is a direct specialization of standard two-experiment testing/
+change-of-measure arguments; see Kaufmann, Cappe and Garivier (2016), Lemma 1
+and Appendix A.1. This is attribution of the proof method, not an invention claim.
+<a href="https://www.jmlr.org/papers/volume17/kaufman16a/kaufman16a.pdf">https://www.jmlr.org/papers/volume17/kaufman16a/kaufman16a.pdf</a>
+
+4. MATCHING-ORDER UPPER AND LOWER BOUNDS
+
+Constants for T=.04 are
+ M_T=32/25=1.28; L_T=24/25=.96; R_T=57/25=2.28;
+ oracle worst-law count = (R_T/L_T)*gamma = (19/8)*gamma.
+Define the two tolerable interval widths
+ w_cov=(M_T/2)*(3/4-gamma),
+ w_cost=(L_T-R_T*gamma/b)/2,                   (5)
+when b&gt;0. These encode coverage slack and cost slack; they are not actual
+confidence-interval widths until a statistical procedure supplies such an
+interval. Let w=min(w_cov,w_cost).
+
+Complete feasibility classification for this PC1 contract:
+A. If b&lt;(19/8)*gamma, n*=infinity: even a known-law policy fails at T.
+B. If b=(19/8)*gamma, n*=infinity for 0&lt;delta&lt;1/2. For arbitrarily close l&lt;T,
+   (3) holds with u=T and the KL in (4) tends to zero. No finite n can meet
+   all those testing inequalities.
+C. At gamma=3/4 the same conclusion holds even with extra cost budget: every
+   positive-width pair is coverage-incompatible. gamma&gt;3/4 is impossible
+   already at a known law. These extend the original contract&#x27;s gamma&lt;3/4.
+D. If 0&lt;gamma&lt;3/4 and b&gt;(19/8)*gamma, both widths are positive.
+   If w&gt;=T, n*=0: the original [0,T] policy already meets gamma,b certainly.
+   Equivalently gamma&lt;=11/16 and b&gt;=(57/22)*gamma.
+   If 0&lt;w&lt;T, n* is finite and satisfies
+
+ kl(1-delta,delta)/(84*w^2)
+     &lt;= n* &lt;= ceil(log(2/delta)/(2*w^2)).      (6)
+
+The lower bound is a real-valued inequality for the integer n*. For delta
+bounded above by .1, (6) gives n*=Theta(log(1/delta)/w^2) with absolute constants.
+It is a rate match, not an exact n*, matching leading constants or a proof that
+the disagreement-based procedure is finite-sample optimal.
+
+Proof of the upper bound.
+Use the disagreement average qhat with true mean q=.4-2t and
+that=(.4-qhat)/2. Hoeffding&#x27;s inequality gives
+ Pr(|that-t|&gt;w/2)&lt;=2*exp(-2*n*w^2).
+Intersect [that-w/2,that+w/2] with Theta. On its coverage event it is a nonempty
+interval of width &lt;=w. If empty, use an arbitrary bounded fallback; this can
+only happen outside the good event. Use the attaining interval policy.
+For width h&lt;=w and upper endpoint u&lt;=T, (2) is smallest at u=T and (1)&#x27;s
+slope is largest there: the latter derivative at fixed h is
+ (6+16h)/(6/5-6u-2h)^2 &gt; 0.
+The two inequalities (5) therefore guarantee coverage gamma and count &lt;=b.
+All modes and all three criteria hold on the SAME interval-coverage event.
+This construction discards extra primary information and still supplies an
+upper bound for the full-record optimum. It does not prove those data useless.
+
+Proof of the lower rate.
+Choose d0 with w&lt;d0&lt;=2w and d0&lt;T; for example
+ d0=min(2w,(T+w)/2).
+For l=T-d0,u=T, either the coverage or cost threshold in (5) is exceeded,
+so (3) holds strictly. All category probabilities are uniformly positive:
+p_+&gt;=519/1250, p_-&gt;=231/1250 and p_D&gt;=8/25.
+The standard KL&lt;=chi-square inequality gives, in either direction,
+ KL(p(l),p(u)) &lt;= d0^2*(1250/519+1250/231+25/2)
+                &lt;21*d0^2 &lt;=84*w^2.
+Combine with (4). Thus the inverse-square slack penalty cannot be removed by
+using the full primary record, a direct policy-testing learner, or additional
+private randomization. Better constants remain possible.
+
+5. WHAT THIS CHANGES FOR BEING/BECOMING AND MIND
+
+The original robust theorem priced decisions when the sensor law was unknown
+but bounded. The extension prices evidence needed to shrink that uncertainty.
+It distinguishes knowledge useful for acting now from knowledge about the
+measurement mechanism shared across episodes. The latter can be purchased,
+but attaining the exact uniform known-law benchmark requires unbounded evidence.
+That is a concrete limit on finite self-calibration under the declared model.
+It supplies no claim about subjective awareness or a unique self-model architecture.
+
+These results correct two possible overstatements:
+* Primary readings are informative about t even without ground-truth labels.
+  A lower bound based only on reference disagreement would have been too strong
+  if presented as a full-record bound.
+* Positive confidence-set width is not merely a nuisance of one wrapper:
+  incompatible-policy testing turns exact-cost/coverage endpoint failures into
+  impossibilities for any finite-data learner under PC1 with delta&lt;1/2.
+
+6. PAPER OR ADDENDUM?
+
+Recommendation: technical addendum to sensor I3, subject to an independent proof
+review. The three-category likelihood and the exact interval decision geometry
+are useful specialized additions. The ceiling impossibility and rate-matched
+lower bound make the extension more than a plotted calibration demonstration.
+However, the interval proof is a short modification of the inherited proof,
+and sufficiency, Fisher information, Hoeffding concentration and KL testing
+are established tools. The full observation class has been addressed at rate
+level, but not at the exact finite-sample optimum.
+
+The previous prior-art comparison remains applicable. Learn then Test already
+handles selective error and multiple criteria; Xu et al. already study active,
+budgeted anytime-valid calibration. The additions here concern this particular
+unlabeled latent-sensor likelihood and its exact decision geometry. No exhaustive
+priority review establishes that even this specialization is historically new.
+<a href="https://arxiv.org/html/2110.01052">https://arxiv.org/html/2110.01052</a>
+<a href="https://arxiv.org/html/2406.10490">https://arxiv.org/html/2406.10490</a>
+
+A standalone paper would need a wider reusable theorem or a substantively
+stronger optimum/separation, not extra examples or simulations. Neither is
+required to make the current addendum useful. Do not extend the project merely
+to manufacture a paper. Physical evidence remains a separate research task.
+
+7. CHECKS, LIMITS AND NEXT DECISION
+
+PAID_CALIBRATION_THEORY_CHECKS.json records 25 passing exact algebra checks:
+all sixteen likelihood coefficient pairs were directly summed from latent
+states; category normalization, primary correlation, the KL coefficient bound,
+interval elimination identities, Fisher difference and derivative identities
+were checked using Fraction and symbolic algebra. The checker is
+work/cross_audit/check_paid_theory.py in this task. It runs no simulation, fitting,
+optimization or empirical experiment. These checks do not certify the complete
+argument in a proof assistant and are not independent human review.
+
+No upper bound using the full three-category likelihood was optimized. No
+exact finite-n improvement from using C,P, expected stopping-time optimum,
+leading-constant match, unknown marginal/polarity extension, empirical benefit
+or general architectural advantage is claimed. All inherited assumptions remain
+necessary. Bad-training outcomes remain charged and must not be hidden in an
+unconditional reliability claim; see the preceding contract for cost accounting.
+
+This theoretical phase is complete. Recommended next action: independent review
+of the likelihood reduction, the U-mode relaxation, incompatible-policy event
+and endpoint limits, followed by an addendum integration decision. Keep that
+review in this chat because it reuses the contract and derivations. A frontier
+mathematical reasoning model at high effort is appropriate if commissioning a
+separate reviewer; no reviewer was spawned here. Experiments and manuscript
+drafting are not warranted as the next step. Stop after review if the addendum
+is accepted; no further research run is necessary merely to enlarge the scope.
+</pre></html>

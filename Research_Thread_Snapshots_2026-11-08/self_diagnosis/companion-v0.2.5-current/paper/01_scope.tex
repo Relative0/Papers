@@ -1,0 +1,350 @@
+\section{Question, antecedents, and model boundaries}
+\label{sec:scope}
+Restored performance, present-state knowledge, and knowledge of an original
+fault are different outcomes. A repair can improve the first while destroying
+the last. The question here is operational: which origin distinctions can
+a controller report through its declared ports while leaving the system
+healthy, and how do order, noise, and cost change that answer?
+
+The intended reader works with finite-state diagnosis, adaptive experiments,
+or control and is familiar with elementary probability and decision trees.
+The running witness has three binary fault components, two health ports, and
+an immutable label $L=a_0b_0$. Its first port reading selects which component
+should be repaired first to preserve that label. Restored state $000$ is
+the same on every successful path; it does not identify the original label.
+A fixed order models a precommitted maintenance sequence while still allowing
+diagnostics and their timing to react to evidence. This is a mathematical
+restriction, not a claim that a particular device uses it.
+
+\par\noindent\begin{minipage}{\linewidth}
+\tableheading{Contribution hierarchy and reading path. Specialized statements
+are relative to the declared reset/port class; external priority is unresolved.}
+{tab:contributions}
+\small
+\begin{center}
+\begin{tabular}{>{\raggedright\arraybackslash}p{.28\linewidth}>{\raggedright\arraybackslash}p{.62\linewidth}}
+\toprule
+Question & Result and status\\
+\midrule
+What survives a repair? & The two-bit axis normal form
+(Theorem~\ref{thm:axis}) and exact cost/error benchmark
+(Proposition~\ref{prop:frontier2}); the oracle bound supplies established
+Bayesian machinery, not the main novelty claim.\\
+When does order help? & Series/series feasibility equivalence, then a
+series/parallel separation and class-specific minima
+(Theorems~\ref{thm:series}--\ref{thm:minimal}). These are specialized structural results; the origin-count spine
+bound is an elementary general observation, not a reset-specific
+novelty claim.\\
+What changes with noise? & Common-channel floor and amplification,
+no-skip restoration costs, and exact cap-$N$ benchmarks
+(Theorems~\ref{thm:blocks}--\ref{thm:noisyfloor},
+Proposition~\ref{prop:noskips}, Section~\ref{sec:bellman}).
+No new general amplification or scalable planning method is claimed.\\
+Which error guarantee? & Exact cap-four statewise-minimax certificates
+and a fixed-acquisition randomized-report optimum
+(Sections~\ref{sec:minimax}--\ref{sec:terminalreport}). These use standard
+finite-game/Bayes-support methods and do not optimize minimax costs.\\
+Where must coins enter, and what do guarantees cost? & The complete
+cap-four optimal-action audit requires acquisition randomization for exact
+optimality (Section~\ref{sec:acquisitioncoins}). A separate uniform-mean-read
+optimum under four statewise error constraints is certified at one point
+(Section~\ref{sec:statewisecost}); no full frontier is claimed.\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}\par\medskip
+\normalsize
+The main path is contract $\to$ local reportability $\to$ repair-order
+separation $\to$ common-noise transfer. Separate counterfactual, compound-action,
+and prospective validation examples are in the appendices.
+
+Repair as experiment and decision-theoretic troubleshooting are established
+ideas \cite{breese1996}. Adaptive state identification, the distinction between
+initial-state testing and homing, and the significance of reliable resets
+have substantial finite-machine antecedents \cite{yannakakis2006,lee1994,turker2016}.
+Initial-state estimation with sensor failures is also established \cite{yin2017}.
+Our fixed-order baseline permits adaptive diagnostics and stopping.
+At exact deterministic feasibility it normalizes to a saturated preset
+word (Proposition~\ref{prop:fixednormalization}); this is not a cost or
+noisy finite-budget equivalence. A coordinate repair to health is
+also different from a reset that recreates the unknown original specimen.
+
+The preceding acquisition manuscript \cite{acquisition} and companion
+baseline \cite{baseline} distinguish static acquisition from state-changing
+interventions. Their known static-channel oracle does not automatically
+identify a pre-repair port with the same physical port after repair.
+The stage and physical state matter. Controlled information and
+state-independent strategy emulation have direct decision-theory ancestry
+\cite{deoliveira2018,renou2025}; the finite examples and stated reductions here
+do not establish external originality. Appendix~\ref{app:sources} records
+what was actually read and what remains unavailable.
+
+\subsection{Relation to state-changing testing}
+The deterministic local-reset model has a direct Mealy representation.
+Use physical bit vectors as states. Diagnostic input $e$ leaves state $x$
+unchanged and emits $q_e(x)$; reset input $R_j$ changes state to $R_jx$
+and emits a common dummy symbol. Reporting $\ell(H)$ is initial-label
+identification on the supported start set $S$, and is full initial-state
+distinguishing on $S$ when $\ell$ is injective there. The physical state
+space and $S$ need not coincide: the running witness has four supported
+starts in an eight-state physical cube. All resets are legal, so remaining resets
+can be appended after retaining the report; restoration changes costs but
+adds no exact adaptive feasibility obstruction in this perfect-reset class.
+
+State-changing initial-state experiments, merging obstructions and adaptive
+versus preset tests have established antecedents
+\cite{yannakakis2006,vandenbos2021,moerman2022}.
+Known start subsets and experiments without reset-to-start are also established
+\cite{moerman2022}. Repair/configuration experiments and cost-sensitive
+observation--repair planning are established in troubleshooting
+\cite{breese1996,heckerman1994}. We claim no new general formalism or
+general advantage of adaptive distinguishing experiments.
+
+At exact deterministic feasibility, our fixed-order diagnostic syntax
+normalizes to a saturated preset schedule
+(Proposition~\ref{prop:fixednormalization}). This does not preserve
+cost, finite-read budgets or noisy risk.
+
+Thus the four-origin example is a restricted adaptive-versus-preset
+realization, even against our adaptive-diagnostic fixed-order syntax.
+Its distinctive objects are the coordinate-reset/port characterizations,
+specified monotone-port realization, component bound and exact finite-model
+cost/risk expressions. Their external priority remains unresolved. The
+four-origin lower bound is an elementary unresolved-spine observation that
+already applies to deterministic total-input experiments; it is not
+specifically a reset-model novelty claim. Neither saturation nor appended
+completion is a cost, finite-read-budget or noisy-risk equivalence.
+
+Generic identification theorems require matching their hypotheses.
+The published injectivity/completeness criterion in
+\cite{vandenbos2021} has a no-compatible-distinct-state-pair assumption.
+We do not transfer it automatically to an arbitrary origin label or a
+restricted start set. An elementary encoding, a generic solver, and a
+different objective each leave result-level historical comparison to be
+done; none establishes novelty or non-subsumption.
+
+\subsection{Shared notation and information contract}
+The origin is $H\in S$, with $S$ finite and each $\pi(h)>0$.
+The complete physical state after $t$ actions is $X_t$ and the controller's
+entire retained information is $T_t$: its action/answer record and any
+retained private random information. A finite-valued origin label
+$\ell(H)$ is fixed throughout the experiment. A current-state target,
+such as health of $X_t$, is a different variable.
+
+Actions are chosen from the available history and private randomness
+independent of $H$. Fresh private draws are independent of the origin and
+physical innovations; previously drawn variables still retained by the
+controller are included in $T_t$. Every causally persistent response type
+must be part of $X_t$ when a current-state sufficiency claim is made. An origin/current
+belief is bookkeeping, not an additional sensor exposing $H$.
+The record is retained perfectly: a repair does not delete the
+controller's notes or silently remove private information it still uses.
+
+\par\noindent\begin{minipage}{\linewidth}
+\tableheading{Notation separates origin targets, current ports, and decisions.
+Local models below state their supports and action contracts explicitly.}
+{tab:notation}
+\small
+\begin{center}
+\begin{tabular}{>{\raggedright\arraybackslash}p{.25\linewidth}>{\raggedright\arraybackslash}p{.65\linewidth}}
+\toprule
+Symbol & Meaning\\
+\midrule
+$H,S,\pi$ & Immutable origin, supported origin set, positive origin prior.\\
+$X_t,T_t$ & Changing complete physical state and entire retained information.\\
+$I,C_A,L$ & Origin labels: two-bit actuator fault, two-bit original
+success of $A$, and three-bit joint fault $a_0b_0$, respectively.\\
+$P(x),Q(x)$ & Current three-bit port values. $Q$ is not an origin target.\\
+$\operatorname{pr}_j$ & Projection deleting coordinate $j$.\\
+$J,\mu,R_{\rm stop}(\mu)$ & Executed-reset set, posterior on origins,
+and minimum immediate Bayes label error.\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}\par\medskip
+\normalsize
+
+In the local-reset models, $X_t\in\{0,1\}^m$, with $1$ meaning faulty.
+$R_j$ silently sets coordinate $j$ to zero and leaves all others unchanged.
+All such resets are legal, commute, and are idempotent. Diagnostics read
+specified functions of current state without changing it. No repair returns
+a free success bit, no full-state assay is implicit, and no rerun from the
+unknown origin is available. Restoring means ending at $X=\healthy$.
+
+\begin{definition}[Policy classes and success]
+An \emph{order-adaptive} policy may choose its next reset after diagnostics.
+A \emph{fixed-order} policy selects a permutation of the reset coordinates
+before observations, but may adapt diagnostic times, ports, and stopping.
+It may pass a coordinate only if omitting its reset preserves the required
+restoration guarantee; a passed coordinate cannot be repaired later.
+A randomly selected fixed permutation is independent of $H$.
+
+\emph{Exact origin reporting and certain restoration} means statewise
+almost sure finite termination with correct report and $X=\healthy$ at
+every supported origin. In a noisy experiment we instead specify
+statewise or prior-averaged report error, retaining the separately stated
+restoration requirement.
+\end{definition}
+
+Finite deterministic protocols suffice for the positive exact results.
+For exclusions, almost surely finite randomized policies are included.
+In a finite-origin deterministic model, intersect the probability-one sets
+of successful random tapes over all origins. Fixing a tape in that
+intersection gives one terminating deterministic policy for all origins,
+so randomization does not supply missing exact information.
+
+\subsection{Assumption map}
+\label{sec:assumptions}
+The following contracts are kept separate throughout.
+\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{.19\linewidth}>{\raggedright\arraybackslash}p{.71\linewidth}}
+\caption{Assumption contracts used in the results. A changed contract is
+not silently transferred to another model.}\label{tab:assumptions}\\
+\toprule
+Model & Assumptions and objective\\
+\midrule
+\endfirsthead
+\toprule
+Model & Assumptions and objective (continued)\\
+\midrule
+\endhead
+Erasure certificate & Finite origin, countable retained records (or the
+standard Borel expectation form), finite
+complete current state, future kernels factoring through state and retained
+record. Oracle information, not an actual-port sufficiency claim.\\
+Two-bit local repair & One deterministic port; initial answer known and its
+cost sunk; silent perfect local resets; exact reporting/restoration and
+explicit positive action prices.\\
+Three-bit order & Deterministic two-port readout; no free initial reading;
+silent perfect resets; fixed order chosen before evidence. Feasibility
+minimality and exact costs are class-specific.\\
+Noisy bridge & Fresh independent common binary-symmetric channels (BSCs),
+known polarity, rates below
+$1/2$; perfect resets. Small original-label error and certain restoration;
+all actual reads and repairs charged.\\
+Finite-cap minimax & Same four physical origins, common fresh BSC $1/5$,
+hard individual-read cap, forced report and certain restoration.
+Private mixtures and terminal-report coins are origin-independent;
+memory, private coins and computation are unpriced. Maximum-origin
+error is optimized; expected read counts are reported separately.\\
+Perturbed repair & Complete reset-kernel total variation (TV) bounds;
+matching diagnostic laws;
+each reset once; matched finite policy class. Joint failure is probabilistic,
+rather than certain restoration.\\
+One-use coupling & Separate model with immutable response types and a shared
+one-use resource. Unknown same-unit coupling, not physical erasure.\\
+\bottomrule
+\end{longtable}
+\normalsize
+
+\subsection{A current-state oracle and irreversible loss}
+\label{sec:erasure}
+A diagnostic prefix, possibly randomized, yields the entire retained
+record $T$ and complete state $X$. Assume the conditional law of every future controlled
+trajectory, given $T,X$ and future chosen actions, has no further dependence
+on $H$. For countable records put
+\[
+ m(t,x,l)=\sum_{h:\ell(h)=l}\pi(h)\Prb(T=t,X=x\mid H=h).
+\]
+
+\begin{proposition}[Oracle erasure certificate]
+\label{prop:erasure}
+For countable records every allowed continuation has Bayes origin-label error at least
+\[
+ G=1-\sum_{t,x}\max_l m(t,x,l).
+\]
+An oracle revealing $X$ in addition to retained $T$ attains this error.
+$G=0$ exactly when every positive-mass $(t,x)$ fiber has one origin label.
+\end{proposition}
+\begin{proof}
+With $(T,X)$ supplied, future controlled observations can be simulated using
+only those variables and state-independent private randomness. A terminal
+report is therefore a garbling of $(T,X)$. At $(t,x)$ its correct mass is
+at most $\max_l m(t,x,l)$. Sum over fibers. A maximizing oracle report attains
+the bound. All nonmaximal label masses vanish in a fiber exactly when the
+fiber has one label, proving the zero-error statement.
+\end{proof}
+
+Appendix~\ref{app:records} gives the conditional-expectation form for general retained records, including continuous private seeds.
+
+The proof is a finite Bayes/data-processing argument, not a new general
+information principle. A positive $G$ certifies irreversible loss under
+the complete-state contract. A zero $G$ does not show actual-port recovery:
+two current states can carry opposite labels while all available ports are
+constant. Omitting a persistent response type can create a false merge;
+Appendix~\ref{app:coupling} exhibits this danger explicitly.
+
+For deterministic prefixes, opposite-label origins mapping to the same
+current state \emph{and retained record} cannot subsequently be separated.
+Noninjectivity of the physical state map alone is insufficient if the
+record already identifies the origin. The expected oracle error cannot
+decrease under further physical processing with its generated record:
+the later state/record is a garbling of the earlier complete state/record.
+The actual observer can nevertheless improve by measuring previously
+hidden surviving information.
+
+\subsection{Exact-feasibility normalization}
+\label{sec:fixednormalization}
+The following reduction makes the relation to preset experiments explicit.
+It is an elementary comparison argument, not a claim of historical priority.
+\begin{proposition}[Fixed-order normalization]
+\label{prop:fixednormalization}
+Suppose the origin support $S\subseteq\{0,1\}^m$ is finite, all coordinate
+resets are silent, perfect and always legal, and there are finitely many
+deterministic nondestructive ports with finite outputs. Retain the full
+record and any private information used by the controller; private randomness
+is independent of the origin. Let $\ell$ be a finite-valued origin label.
+There is no cost
+or read-budget constraint. Let $O$ invoke every port in a fixed order.
+For a repair permutation $\sigma$, write $z_\sigma(h)$ for the retained
+port-output record of the preset word
+\[
+ W_\sigma=O,R_{\sigma(1)},O,\ldots,R_{\sigma(m)},O.
+\]
+An exact, certainly restoring fixed-$\sigma$ policy exists for $\ell(H)$
+if and only if $\ell$ is constant on every fiber of $z_\sigma|_S$.
+Moreover, existence of some such fixed-order policy is equivalent to
+existence of a finite preset label-distinguishing word in this reset/port
+alphabet. Exact reporting includes almost surely finite termination.
+\end{proposition}
+\begin{proof}
+For sufficiency execute $W_\sigma$ and report its common fiber label;
+all coordinates have been reset. For necessity first consider a
+deterministic exact fixed-$\sigma$ controller. Between distinct resets
+every port answer is constant at the current state, and repeated resets
+are identities. If a coordinate is passed without its reset, restoration
+requires it to be zero at every supported origin on that history: no later
+coordinate action can change it. Inserting that reset acts identically
+on that branch. Reading all ports at each stage therefore supplies every
+answer that the controller could obtain there. Simulate its reads and
+next-reset or safe-pass choices from successive vectors in $z_\sigma(h)$;
+the resulting report is a function of that record. Equal records require
+equal labels. Complete unused resets after retaining the report.
+
+For an exact randomized controller, intersect its probability-one sets of
+successful private tapes over finite $S$ and fix a tape in the intersection.
+The deterministic argument applies. If the permutation was itself randomly
+selected before observing, this tape fixes one successful permutation,
+which suffices for the existence statement. Finally, any finite preset word is refined by
+some $W_\sigma$: delete repeated resets, list first reset occurrences,
+append never-used resets, and insert all ports at each stage. Original
+read outputs remain recoverable. Conversely $W_\sigma$ is itself preset.
+\end{proof}
+The inserted readings and completion repairs may raise cost or length.
+This is not an equality of optimal costs, a finite-budget risk result,
+or a positive-noise policy normalization. State-dependent permissions,
+consuming ports and hidden persistent types are outside its contract.
+
+\paragraph{Bayes-report consequence.}
+The deterministic record factorization in Proposition~\ref{prop:fixednormalization}
+also permits the saturated record to reproduce any terminal report of the
+restoring controller, even when that report is erroneous. Safe passes still
+act as identities on their compatible origins. Thus, for a fixed deterministic
+order and any prior, the canonical record has no larger minimum Bayes report
+risk. It need not have the same action cost; this does not normalize a
+noisy channel or preserve a read cap.
+
+The explicit comparison in Appendix~\ref{app:modelcomparison} shows
+that observational equivalence need not preserve the terminal health
+predicate. A diagnostic quotient alone is therefore not a
+restoration-cost-preserving reduction.

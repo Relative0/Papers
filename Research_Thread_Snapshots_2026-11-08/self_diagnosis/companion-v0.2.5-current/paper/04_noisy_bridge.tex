@@ -1,0 +1,393 @@
+\section{A noisy-readout bridge with certain restoration}
+\label{sec:noise}
+Keep the four origins, perfect repairs and ports
+$P=(1-a)(1-b)$, $Q=1-bc$ of Theorem~\ref{thm:witness}.
+Port $e\in\{P,Q\}$ returns its current bit XOR a fresh independent
+$\operatorname{Bernoulli}(p_e)$ flip, $0\le p_e<1/2$.
+Conditioned on the origin, full available past and selected port, this
+is the same common binary-symmetric channel (BSC); innovations and private policy coins are
+independent. Readings do not change state, consume a shared resource,
+or alter later permission. Channel polarity is known.
+
+The common-channel qualification is substantive. A state-dependent
+noise rate can carry information absent from the nominal bit
+(Section~\ref{sec:leakage}). The following fixed-order bound does not
+follow from a generic bound on error probability alone.
+
+\par\noindent\begin{minipage}{\linewidth}
+\tableheading{Deterministic-to-noisy contract bridge for the same four
+origins and immutable $L=a_0b_0$. Certain restoration is retained.}
+{tab:noise-contract}
+\small
+\begin{center}
+\begin{tabular}{>{\raggedright\arraybackslash}p{.26\linewidth}>{\raggedright\arraybackslash}p{.31\linewidth}>{\raggedright\arraybackslash}p{.31\linewidth}}
+\toprule
+Obligation & Deterministic ports & Common fresh positive-noise BSCs\\
+\midrule
+Origin reporting & Exact report feasible adaptively & Finite error specified;
+adaptive error tends to zero as read budgets increase.\\
+Final physical state & Always $000$ & Always $000$ with perfect repairs,
+including wrong decoded routes.\\
+Repair completion & Known healthy coordinates may be skipped &
+All three repairs required almost surely on termination.\\
+Fixed-order comparison & Exact reporting infeasible; Bayes floor $F_\pi$ &
+Unlimited-read infimum still $F_\pi$; a finite-cap optimum is a separate quantity.\\
+Risk criterion & Exactness or the stated Bayes loss &
+Finite-cap table optimizes Bayes error; maximum statewise error is reported
+separately, and Appendix~\ref{sec:confirmation} targets each origin.\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}\par\medskip
+\normalsize
+
+\subsection{A total block protocol}
+Choose positive odd integers $k_Q,k_P$:
+\begin{enumerate}
+\item Read initial $Q$ $k_Q$ times and take majority $\widehat q$.
+\item If $\widehat q=0$, execute $B$; if $\widehat q=1$, execute $A$.
+\item Read current $P$ $k_P$ times and take majority $\widehat p$.
+Retain report $\widehat L=1-\widehat p$.
+\item Execute each of the other two coordinate repairs once, then report.
+\end{enumerate}
+Every coordinate is reset exactly once on every readout record. Restoration
+is certain even on a wrong first-branch decision. This protocol deliberately
+does not use the deterministic policy's certainty-based skips.
+
+Write
+\[
+ B_k(p)=\sum_{j=(k+1)/2}^{k}\binom{k}{j}p^j(1-p)^{k-j},
+ \qquad \alpha=B_{k_Q}(p_Q),\quad\beta=B_{k_P}(p_P).
+\]
+\par\noindent\begin{minipage}{\linewidth}
+\tableheading{Noisy route truth values for the block policy. The current
+post-repair $P$ bit is shown before its readout noise; report is
+$1-\widehat p$ and every route is completed by all remaining repairs.}
+{tab:noisy-routes}
+\begin{center}
+\begin{tabular}{c c c c c}
+\toprule
+Origin & $L$ & $Q$ & $P$ after correct route & $P$ after wrong route\\
+\midrule
+$011$ & $0$ & $0$ & $1$ & $0$\\
+$100$ & $0$ & $1$ & $1$ & $0$\\
+$110$ & $1$ & $1$ & $0$ & $0$\\
+$111$ & $1$ & $0$ & $0$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}\par\medskip
+
+\begin{theorem}[Exact block risks]
+\label{thm:blocks}
+For the stated protocol,
+\[
+ r_{011}=r_{100}=\beta+\alpha(1-2\beta),\qquad
+ r_{110}=r_{111}=\beta.
+\]
+With $m_0=\pi_{011}+\pi_{100}$, its Bayes error is
+\[
+ R_\pi=\beta+m_0\alpha(1-2\beta).
+\]
+Uniform-prior error is $\beta+\alpha(1/2-\beta)$ and maximum
+statewise error is $\alpha+\beta-2\alpha\beta$.
+Its exact action cost is
+$c_A+c_B+c_C+k_Qd_Q+k_Pd_P$.
+\end{theorem}
+\begin{proof}
+For either label-zero origin, the correct route leaves $P=1$ and the
+wrong route $P=0$. Its report error is
+$(1-\alpha)\beta+\alpha(1-\beta)$.
+At either label-one origin, $P=0$ on both routes and error is $\beta$.
+Fresh conditional readout noise gives the same second-block error after
+every first-block record. Sum with prior weights; $\beta\le1/2$ makes
+label-zero origins the worst ones. Count actual port and repair invocations
+for cost. The repair completion proves restoration independently of decoding.
+\end{proof}
+
+Both error criteria tend to zero as both block lengths tend to infinity.
+For $p_P=p_Q=1/5$ and $k_Q=k_P=3$, $\alpha=\beta=13/125$ and
+\[
+ R_{\rm unif}=0.145184,\qquad
+ \max_h r_h=0.186368,\qquad C_{\rm unit}=9.
+\]
+These are achievable risks and a protocol cost, not global expected-cost
+optima. One read per stage instead gives Bayes error $0.26$.
+With equal block error $e$, $R_{\rm unif}=\tfrac32e-e^2<1/4$
+exactly when $e<(3-\sqrt5)/4$.
+
+\begin{theorem}[Noisy fixed-order infimum]
+\label{thm:noisyfloor}
+Under the same common fresh channels, the infimum Bayes error over
+fixed-order policies with arbitrary finite read budgets and certain
+restoration is $F_\pi$ from Theorem~\ref{thm:witness}.
+In particular it is $1/4$ for the uniform prior.
+\end{theorem}
+\begin{proof}
+An exact-port controller simulates a noisy policy using independent
+private flips with the true rates. It preserves actual chosen actions,
+order and restoration. It cannot have smaller error than the exact-port
+floor already proved. This is an information comparison even when the
+noisy controller itself does not know the rates.
+
+For the reverse inequality, take a finite saturated exact-port schedule
+of the better fixed order. Replace each requested port by an odd
+majority block and complete all repairs on every answer record.
+The true port bit stays constant within a block. There are finitely
+many oracle stages and $p_e<1/2$, so a union bound on majority errors
+makes its report risk converge to the exact schedule's risk.
+All wrongly decoded branches remain executable because every reset
+is legal. A pre-observation mixture of orders cannot beat their minimum.
+\end{proof}
+The all-history lower bound also covers statewise almost surely finite
+stopping. The infimum statement does not claim a zero-error finite policy
+or a general finite-attainment result.
+
+\subsection{Positive full support removes safe skips}
+\begin{proposition}[Restoration cost changes at positive noise]
+\label{prop:noskips}
+If $0<p_P,p_Q<1/2$ and all four origins have positive prior, every
+statewise almost surely finite, certainly restoring policy resets
+each coordinate at least once, almost surely at each origin.
+Hence expected repair cost is at least $c_A+c_B+c_C$.
+Exact finite origin-label reporting is impossible.
+\end{proposition}
+\begin{proof}
+The laws of every finite action/readout record under a common policy
+are mutually absolutely continuous across origins: each response symbol
+has positive likelihood, policy action probabilities are the same at
+a common history, and silent repairs supply no observed exclusion.
+Private policy coins are included as state-independent information.
+If a positive-probability terminal event omitted reset $j$, its finite
+terminal-time components have positive probability under an origin
+with $h_j=1$. Other resets never change $j$, so restoration would fail.
+Every coordinate is faulty at some supported origin. Countable terminal
+times extend the argument to almost surely finite stopping.
+
+Similarly, disjoint exact report events for two origin labels cannot
+have their required positive finite-time probabilities under mutually
+absolutely continuous finite-prefix laws.
+\end{proof}
+At zero noise, some exact diagnostics justify skipping healthy
+coordinates; the cost-four policy in Proposition~\ref{prop:detcost}
+uses that fact. Positive full-support noise plus \emph{certain}
+restoration prevents these skips. A small permitted restoration-failure
+probability or trusted repair feedback changes the task and can change
+the cost.
+
+\subsection{Exact finite-read dynamic programming}
+\label{sec:bellman}
+For uniform origins, common $p=1/5$, and a hard cap $N$ on individual
+readings, let $J$ be the executed-reset set, $\mu$ the posterior on origins,
+and $n$ the remaining read count. Current state at origin $h$ is
+$R_Jh$, obtained by zeroing coordinates in $J$. Let
+$R_{\rm stop}(\mu)=\min_{l\in\{0,1\}}\sum_h \mu(h)\ind\{L(h)\ne l\}$.
+The terminal report can be retained while all remaining repairs are
+performed. Therefore the exact finite recursion is
+\begin{align}
+ V(J,n,\mu)=\min\bigg\{&R_{\rm stop}(\mu),\
+ \min_{j\notin J}V(J\cup\{j\},n,\mu), \notag\\
+ &\min_{e\in\{P,Q\}}\sum_y
+       p(y\mid J,\mu,e)V(J,n-1,\mu^{e,y})\bigg\},
+ \label{eq:dp}
+\end{align}
+omitting the final minimum at $n=0$. For a fixed order only its next
+unused reset is allowed. This recursion minimizes report error under
+a read cap; it includes no diagnostic-price penalty.
+An empty reset minimum is $+\infty$. More explicitly, if
+$K_e(y\mid x)$ is the stipulated BSC probability for port $e$ at $x$,
+then
+\[
+ p(y\mid J,\mu,e)=\sum_h \mu(h)K_e(y\mid R_Jh),\qquad
+ \mu^{e,y}(h)=\frac{\mu(h)K_e(y\mid R_Jh)}{p(y\mid J,\mu,e)}.
+\]
+Zero-probability answer branches are omitted.
+
+Completeness follows by induction on $n+3-|J|$: the next useful
+operation is a report/completion, an unused reset, or a port invocation.
+Repeated silent resets can be removed. A private randomized mixture
+cannot improve scalar Bayes risk below its best deterministic member.
+All future distributions and origin loss depend on history through
+$(J,\mu)$, so no additional policy memory improves this value.
+A diagnostic constant on current support is a common-channel random
+coin and can be omitted. If reporting already attains the
+complete-current-state genie bound, future controlled garbling
+cannot improve it and the state can be pruned.
+
+\begin{samepage}
+\par\noindent\begin{minipage}{\linewidth}
+\tableheading{Exact Bayes-error optima at uniform prior over
+$\{011,100,110,111\}$ and common BSC rate $p=.2$.
+$N$ is a hard cap on individual diagnostic reads; restoration is certain.
+There is no price penalty or expected-cost optimization in this table.
+The $N=4$ value is not a maximum-statewise guarantee.}{tab:read-frontier}
+\begin{center}
+\begin{tabular}{r r r}
+\toprule
+Maximum reads $N$ & Adaptive Bayes optimum & Best fixed-order optimum\\
+\midrule
+$0$ & $0.500000$ & $0.500000$\\
+$1$ & $0.350000$ & $0.350000$\\
+$2$ & $0.260000$ & $0.350000$\\
+$3$ & $0.260000$ & $0.302000$\\
+$4$ & $0.183200$ & $0.302000$\\
+$5$ & $0.169760$ & $0.278960$\\
+$6$ & $0.145184$ & $0.278960$\\
+$7$ & $0.111392$ & $0.266672$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}\par\medskip
+\end{samepage}
+All six fixed orders agree in this particular symmetric instance,
+but were evaluated separately. A second implementation with normalized
+rational posteriors, no genie pruning and no constant-test pruning
+reproduced all eight adaptive and 48 fixed-order values.
+The recurrence justifies finite-cap optimality; the table does not
+extrapolate an optimum beyond $N=7$.
+
+An adaptive advantage over fixed orders at the \emph{same cap} appears
+already at $N=2$. The adaptive value first falls below the unrestricted
+fixed-order floor $1/4$ at $N=4$ among these caps. That certificate has
+state risks $(.2624,.2624,.104,.104)$: its average is below $1/4$ but its
+worst-state error is not. It uses $3.32$ readings in expectation and
+thus unit expected cost $6.32$ with all three repairs. These are
+properties of a particular risk-optimal certificate, not a proof of
+minimum expected cost. The cap-three certificate uses only two reads.
+The cap-seven certificate has Bayes error $.111392$, worst-state
+error $.140288$ and expected reads $5.82048$.
+
+Complete exported graphs at caps three, four and seven were independently
+forward-evaluated through physical reset/readout laws. The checks cover
+all 11, 21 and 55 graph nodes respectively, posterior consistency,
+node values, budgets and all healthy terminal states.
+No statewise-minimax optimum is inferred from a Bayes calculation.
+
+\subsection{Unknown common rates and calibrated bounds}
+Suppose fixed fresh common rates are unknown but
+$0\le p_e\le\bar p_e<1/2$, with known polarity. The majority decoder
+needs only the polarity, not exact rates. Couple flips using common
+uniform variables to see $B_k(p)$ is increasing. The risk formulas
+in Theorem~\ref{thm:blocks} are increasing in both $\alpha,\beta$
+on $[0,1/2]$, so replacing them by
+$B_{k_Q}(\bar p_Q),B_{k_P}(\bar p_P)$ gives a uniform upper bound.
+For $\bar p_e\le1/2-\gamma$, the usual exponential estimate
+$B_k(\bar p_e)\le e^{-2k\gamma^2}$ gives a sufficient block size;
+the exact binomial sum is preferable at small budgets.
+
+If rates are merely below $1/2$ with no positive known margin,
+convergence is pointwise in the actual rates and there is no uniform
+finite budget for achieving a Bayes target strictly below the prior-only
+Bayes error (here $1/2$ under the uniform label prior) over all such rates.
+For maximum statewise error the corresponding nontrivial target is below
+$1/2$, the error of a fair private guess without evidence.
+If a separate calibration procedure
+produces simultaneous bounds with failure probability at most $\delta$,
+and the declared episode law holds conditional on that calibration
+information, unconditional report error is at most $\delta$ plus the
+worst covered-model bound. Calibration samples and its conditioning
+and independence obligations are separate costs. A finite table cannot
+certify indefinite fresh repeatability or common garbling against
+arbitrary alternatives.
+
+\subsection{An arbitrarily small informative-noise violation}
+\label{sec:leakage}
+Keep the initial nominal $P=0$ at all four origins, but stipulate
+$\Prb(Y_P=1\mid L=0)=.20$ and
+$\Prb(Y_P=1\mid L=1)=.21$ for conditionally independent and identically
+distributed initial reads, with these two rates known to the decoder.
+Then a fixed-order controller can learn $L$ before repairs and restore
+afterwards. For every positive rate separation, the distinct Bernoulli
+laws yield error tending to zero. This is a change to the complete
+observation contract, not a counterexample to Theorem~\ref{thm:noisyfloor}.
+
+For $N$ reads, exact uniform-label Bayes risk is
+\[
+ \frac12\sum_{k=0}^N\binom{N}{k}
+ \min\{p_0^k(1-p_0)^{N-k},p_1^k(1-p_1)^{N-k}\}.
+\]
+Selected values are approximately
+\[
+\begin{array}{c|rrrrr}
+N&1&101&401&2001&5001\\ \hline
+R_N&.495000&.450362&.402041&.289768&.190544
+\end{array}
+\]
+These integer probability sums quantify a large finite-budget cost
+of a small leak. The qualitative infinite-budget floor is not robust
+to arbitrary hidden-state-dependent noise.
+If a persistent sensor type carries that dependence, it belongs in
+complete state; silently dropping it invalidates an erasure argument.
+
+\subsection{A restricted imperfect-reset corollary}
+\label{sec:perturb}
+Compare ideal and actual finite-state models on a common complete
+state space with the same immutable origin and action interface.
+At every matching origin, history and current state, suppose the
+complete transition/readout law of reset $j$ is within $\kappa_j$
+in total variation (TV) of the ideal silent point reset. In the simple silent model
+this says the ideal next state occurs with probability at least
+$1-\kappa_j$. Diagnostic laws agree with the common fresh BSC
+while coupled states agree. Compare the same syntactic finite policies,
+each invoking every reset exactly once.
+Both models have the identical initial joint law of origin and complete
+physical state, locally $X_0=H$, and the same terminal health predicate.
+All discrepancy bounds $\kappa_j$ and the additional $\eta_e$ below
+are in $[0,1]$.
+
+\begin{proposition}[Joint-success stability in the matched class]
+\label{prop:perturb}
+Let $d_R=1-\prod_{j=A,B,C}(1-\kappa_j)$.
+For the block adaptive protocol, actual probability of
+\emph{wrong origin label or not restored} is at most
+$R_\pi+d_R$; restoration failure alone is at most $d_R$.
+For every fixed-order policy in the matched class, actual joint failure
+is at least $F_\pi-d_R$.
+\end{proposition}
+\begin{proof}
+Couple origin and private randomness identically. While histories and
+states agree, chosen actions agree; couple diagnostics identically and
+maximally couple each reset. Conditional survival of agreement at that
+reset is at least $1-\kappa_j$.
+For precision, induct on the set $U$ of resets still unused while states
+and histories match. The empty set has survival bound one. If the
+history-dependent next reset is $j\in U$, its conditional match probability
+is at least $1-\kappa_j$, and the induction bound for the remaining
+set is $\prod_{i\in U\setminus\{j\}}(1-\kappa_i)$ on every matching
+successor history. Their product is $\prod_{i\in U}(1-\kappa_i)$,
+independent of the adaptive choice of $j$. Matching diagnostics do not
+reduce survival. This proves the asserted product bound.
+The entire terminal
+origin/report/physical-state law differs by at most $d_R$.
+The ideal adaptive joint bad event equals label error because ideal
+restoration is certain. Apply the coupling bound to that event.
+For a fixed order, actual joint failure dominates actual label error,
+which differs from the ideal label error by at most $d_R$; invoke
+Theorem~\ref{thm:noisyfloor}.
+\end{proof}
+At uniform prior, common $p=.2$, and three reads per block, strict
+separation follows if $d_R<.052408$. If each $\kappa_j=.01$,
+\[
+ d_R=.029701,\qquad
+ R_{\rm adapt}^{\rm joint}\le .174885
+ < .220299\le R_{\rm fixed}^{\rm joint}.
+\]
+The comparator may use any finite read cap but must satisfy the same
+each-reset-once and complete-kernel contract. The corollary does not
+cover arbitrary repeated imperfect repairs, hidden unmodeled damage,
+unmatched stopping rules or repair feedback. It certifies probabilistic
+joint success, not certain restoration. Nor is $d_R$ proved to be an
+unavoidable error floor.
+
+With additional per-read complete-kernel discrepancies
+$\eta_Q,\eta_P$, the corresponding mismatch bound becomes
+\[
+ d=1-\prod_{j=A,B,C}(1-\kappa_j)
+        (1-\eta_Q)^{k_Q}(1-\eta_P)^{k_P}.
+\]
+For a matched fixed cap $N$, analogous per-read factors must cover its
+own sequence. Observation-marginal fit alone does not bound hidden
+damage or changed executability. This is a specialization of the
+baseline's finite-horizon coupling principle \cite{baseline}, not a new
+general robustness theorem.
+

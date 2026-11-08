@@ -1,0 +1,117 @@
+\section{One statewise-error-constrained expected-read optimum}
+\label{sec:statewisecost}
+We change the objective once more, keeping hard cap four and the same
+physical contract. Allow arbitrary origin-independent root mixtures and
+terminal-report coins. Minimize \emph{uniform-prior expected reads}
+$\E_u T$, subject to $r_h\le1/4$ at \emph{every} origin, where $u_h=1/4$.
+The objective is neither worst-origin expected reads nor a per-origin
+expected-read budget. The error constraint is not prior-averaged error.
+At each fixed origin, risk averages over sensor innovations and private
+coins; it need not satisfy the bound separately for every root component
+or individual realized run.
+All three resets remain compulsory; unit total expected action cost is
+$3+\E_u T$. ``Statewise'' qualifies report error, not a physically validated
+safety guarantee.
+
+\begin{proposition}[Exact cap-four constrained cost point]
+\label{prop:statewisecost}
+For this specified problem,
+\[
+ \min\{\E_u T:r_h\le1/4\text{ for all }h\}=55/24,
+ \qquad \min\E_u(3+T)=127/24.
+\]
+This is one constrained cost point, not a complete frontier or an
+unrestricted-horizon optimum.
+\end{proposition}
+\begin{proof}[Feasible mixture and complete two-measure lower bound]
+Define three deterministic policies, each completing all unused resets.
+Policy $D$ buys one initial $Q$, routes zero to reset the second component
+and one to reset the first, then buys one current $P$ and reports $1-P$.
+Policy $C$ buys no readings and reports zero. Policy $E$ takes the same
+one-$Q$ route, then reads $P$ as follows: first answer one gives report
+zero immediately; first answer zero buys a second $P$; a second zero gives
+report one, whereas a second one buys the third $P$ and reports one exactly
+when that third answer is zero. Their risks and read means are
+\[
+\begin{array}{c|c|c}
+ \text{policy}&625r&\E_h T\text{ in origin order}\\\hline
+ D&(200,200,125,125)&(2,2,2,2)\\
+ C&(0,0,625,625)&(0,0,0,0)\\
+ E&(132,132,145,145)&(62/25,62/25,74/25,74/25).
+\end{array}
+\]
+Choose $D,C,E$ at the root with weights $7/16,1/24,25/48$.
+All four mixed risks equal $1/4$; mixed read means are
+\[
+ (13/6,13/6,29/12,29/12),\qquad \E_uT=55/24.
+\]
+Every branch respects cap four and ends at $000$. Thus the mixture is
+feasible. Its unequal per-origin means also show why the resource
+objective must be named.
+
+For a lower bound set
+\[
+ \beta=(35/8,95/24,15/8,95/24)\ge0,\qquad
+ \Theta=\inf_\varphi\{\E_uT+\textstyle\sum_h\beta_h r_h(\varphi)\}.
+\]
+For every policy satisfying the four risk constraints,
+\[
+ \E_uT\ge\Theta-\tfrac14\sum_h\beta_h.
+\]
+Compute $\Theta$ over the \emph{complete same physical class}, not just
+the three exhibited policies. Error penalties and read cost use different
+weights. With normalized posterior $\mu$ under the uniform origin law,
+put $\eta_h=\beta_h/u_h=4\beta_h$. The terminal loss is
+$\min_d\sum_{h:L(h)\ne d}\mu_h\eta_h$.
+The complete recursion is the minimum of that terminal loss, every legal
+next-reset continuation, and, for each port,
+\[
+ 1+\sum_{y=0}^1q_y W(J,n-1,\mu^y),
+\]
+where $q_y,\mu^y$ use the ordinary channel posterior update of
+Section~\ref{sec:minimax}, now started at $\mu=u$. Read cost is one
+under this measure; reset cost is omitted only because exactly three
+resets are compulsory and added afterward. Completion still satisfies
+all physical origins. Induction on $n+3-|J|$ proves completeness.
+Normalizing $\beta$ as a prior while retaining unit read cost would
+compute a different objective.
+
+Exact rational evaluation gives $\Theta=35/6$. Independent unnormalized
+likelihood implementations agree; complete exported policy readback
+checks the primal at every origin. Consequently
+\[
+ \E_uT\ge35/6-\tfrac14(35/8+95/24+15/8+95/24)=55/24,
+\]
+matching the exhibited feasible mixture exactly.
+\end{proof}
+
+The inherited cap-four Bayes frontier in Section~\ref{sec:charged}
+has minimum $69/32$ expected reads for the \emph{different}, weaker
+constraint $\sum_hu_h r_h\le1/4$. Under the present contract,
+requiring every origin to satisfy the bound costs an additional
+\[
+ 55/24-69/32=13/96
+\]
+uniform expected reads, with the same three-reset additive charge.
+This compares two guarantees; it is not a same-task improvement or a
+new derivation of the inherited frontier. The new policy need not preserve
+the old decisions or error vector.
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=.94\linewidth]{figures/statewise-guarantee-read-cost.png}
+\figureheading{Exact uniform expected reads under two different error guarantees
+at the same hard read cap four. Both require certain restoration and add
+three unit reset charges. The difference $13/96$ prices the stronger
+statewise report-error constraint in this stipulated model; it is not
+measured hardware saving or a same-task improvement.}{fig:statewisecost}
+\end{minipage}\par\medskip
+
+An initial feasible candidate used $39/16$ reads, with a proposed dual
+support value seven. The complete oracle refuted that support claim,
+returning $168/25$ for those candidate penalties. The corrected point
+above improves the feasible candidate by $7/48$ reads. Failed-candidate
+code and its explicit counterevaluation remain audit history, distinct
+from the passing final certificate. No full constrained frontier,
+worst-origin resource optimum, unknown-channel or imperfect-reset result,
+measured savings, human review or external novelty follows.

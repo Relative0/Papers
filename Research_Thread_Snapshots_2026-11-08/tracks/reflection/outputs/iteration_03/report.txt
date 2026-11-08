@@ -1,0 +1,459 @@
+TYPED SELF-PREDICTION UNDER DISCLOSURE AND MECHANISM CHANGE
+Final consolidated research report — iterations 1, 2 and 3
+4 November 2026 | Prepared for Brian
+
+FINAL RESULT
+
+Finite self-prediction is governed by an information and timing contract.
+Exact sealed prediction requires that permitted evidence determine the output.
+Public prediction additionally requires a common self-consistent response.
+Learning a mechanism does not remove a contradiction introduced by disclosure.
+
+Useful diagnosis can survive change between reading and action. The final
+result treats each probe as a read followed by a random mechanism transition.
+For prior fault probability and probe noise both 1/4, at most two probes,
+per-probe flip probability h in [0,1/2], disclosure probability lambda in [0,1],
+probe price c>=0, and no final action delay, the exact optimal total risk is
+
+ R* = 1/4 - max(0, 3(1-lambda)(1-2h)/32 - h/2 - 11c/8).          (F)
+
+The improving policy takes one probe and repeats only after an answer opposing
+the old nominal model. Taking just the first probe is immediately harmful when
+h>0, yet this contingent two-stage policy can help. Forced continuation can
+also harm: after a reassuring first reading at h=1/16, a second probe raises
+conditional error from 3/20 to 31/160 without any monetary charge.
+
+These statements coexist because an optional probe can be declined. Enlarging
+the optional policy set cannot lower its optimized performance. Formula (F)
+is proved for every parameter in its declared region, with an exhaustive finite
+policy certificate and exact CPU corroboration. It is not a grid-based conjecture.
+
+The mathematical ingredients are established Bayesian filtering, sequential
+decision theory, fixed-point constraints and finite games. No historical
+priority or subjective-awareness result is established. An equally informed
+compiled controller matches every policy below path by path. The work provides
+precise finite research examples and boundaries, not architectural superiority.
+
+
+1. TYPES AND THREE DISTINCT CONTRACTS
+
+The finite catalogue contains ZERO=(0,0), COPY=(0,1), NOT=(1,0), ONE=(1,1).
+A code c identifies a unary table f_c. Code identifiers, their represented
+functions, the physical mechanism and the stored model are separate objects.
+The evaluator, with singleton physical state omitted, has signature
+
+ Eval: Code x Input x Message -> Action,
+ Input=Action={0,1}, Message={sealed,public(0),public(1)},
+ Eval(c,x,sealed)=f_c(x), Eval(c,x,public(p))=f_c(p).
+
+The predictor cannot read the physical code for free. Its estimate is based
+on an explicitly supplied observation history. A probabilistic response law
+is not a point forecast. Finite rational probabilities need a declared random
+source; bounded fair-bit implementations permit only dyadic masses. All worked
+numerical examples in this final turn use dyadic sources.
+
+Contract I (iteration 1): mechanism fixed until action; exact deterministic
+prediction or a separately defined hidden-guess leakage game.
+
+Contract II (iteration 2): mechanism fixed during all probes; exactly one known
+independent flip follows stopping, regardless of how many probes were used.
+
+Contract III (this final turn): every executed probe reads the current mechanism
+and then exposes it to one independent transition. The second reading can
+therefore concern a different mechanism. Stopping immediately incurs no such
+transition. No final actuation delay or extra shock occurs in Formula (F).
+
+Results from one contract must not be transferred to another without a new
+proof. In particular, iteration 2's constant attenuation factor is not the
+correct answer for Contract III.
+
+
+2. INHERITED FIXED-MECHANISM RESULTS, WITH THEIR PROOFS
+
+For permitted information z, let H_z be the possible physical mechanisms.
+For a sealed action g_h, exact prediction exists iff g_h is constant on H_z.
+For a public disclosure d(p) with response F_h(d(p)), it exists iff
+
+ J(H_z)={p: F_h(d(p))=p for every h in H_z} is nonempty.
+
+Proof: one common predictor receives the same z throughout the cell and must
+select the same answer there. Correctness is precisely the displayed equality
+for every possible mechanism. Conversely, select a canonical valid answer in
+each cell. This is a finite lookup predictor. Randomization cannot restore
+certainty when no point in its support works for every possible mechanism.
+
+With fully observed code, the largest permitted family of response maps A->A
+is all maps with a fixed point: k^k-(k-1)^k maps for k labels. With hidden code
+there is no unique largest compatible family; the maximal families are the
+maps all fixing a specified p. ZERO and ONE individually have fixed points,
+but their hidden pair has no common one. Known NOT is perfectly predictable
+when sealed and impossible to predict exactly through the public-bit port.
+
+A separate randomized contract privately samples P~q and leaks only a message
+L through a known channel W(L|P). The responder sees q,L, not P or its seed,
+then acts irrevocably. Its sharp adversarial point-hit value is
+
+ V(W)=max_q sum_l min_a q(a)W(l|a).
+
+Proof: at each message, response randomization forms a convex combination of
+the joint masses q(a)W(l|a); choosing a least-mass label attains their minimum.
+For revealing P with probability lambda, V=(1-lambda)/k. This formula equals
+one minus a suitable minimized posterior generalized-gain vulnerability [S2];
+it is an established decision-theoretic specialization, not a novel general
+leakage theorem. It assumes an unrestricted response class and is not the
+value of every restricted COPY/NOT timing game.
+
+Lawvere's diagonal theorem requires a strong self-enumeration premise [S1].
+Our finite typed evaluator does not supply a surjection C->A^C. Reflective
+oracles answer specified probability-threshold questions for oracle machines,
+with randomization allowed at equality [S3]. None of our machines receives
+that oracle capability. Fixed points alone establish neither correct knowledge
+nor awareness. Exact law reporting is also different from asymptotic calibration
+of a sequence [S8].
+
+
+3. INHERITED SINGLE-LATE-SHOCK FRONTIER
+
+In Contract II restrict physical codes to c_0=COPY and c_1=NOT, set task input
+x=0, and write theta for the code's polarity. Prior Pr(theta_0=1)=1/4 expresses
+possible failure of an old nominal COPY model. A pure probe reads
+Y=theta_0 XOR N, N~Bernoulli(epsilon), without changing theta_0. At most two
+probes cost c each. After stopping, one D~Bernoulli(s) independently changes
+the mechanism to theta_1=theta_0 XOR D. With probability lambda the private
+point forecast P is revealed; hence A=theta_1 XOR (E P), E~Bernoulli(lambda).
+
+For a diagnostic policy T, set e_T=E[min(b_H,1-b_H)], n_T=E[N], where b_H is
+the posterior of theta_0. With a=|1-2s|, m=min(s,1-s), u0=s+(1-2s)/4,
+
+ R_T=(1-lambda)(m+a e_T)+lambda u0+c n_T.
+
+Proof: conditional current fault probability is u_H=s+(1-2s)b_H. Sealed MAP
+error is min(u_H,1-u_H)=m+a min(b_H,1-b_H); disclosed error is u_H independent
+of P. Purity and stopping-time-independent shock imply E[u_H]=u0.
+
+Thus diagnostic value is alpha times the pre-shock Bayes-error reduction minus
+its price, alpha=(1-lambda)|1-2s|. The exact two fixtures proved in iteration 2
+are improvements over optimal no-probe risk R0:
+
+ epsilon=1/4:  max(0,3 alpha/32-11c/8),
+ epsilon=1/16: max(0,3 alpha/16-c,111 alpha/512-41c/32).
+
+The first fixture has no immediate one-probe classification gain. The second
+has two positive cost breakpoints, 5 alpha/48 and 3 alpha/16. Full proofs and
+all 38 contingent policies are retained in iteration_02. At s=lambda=1/4 and
+c=1/64, partial-disclosure diagnosis has total risk185/512, below no-probe
+sealed risk3/8; optimized sealed diagnosis has risk179/512. No architecture
+advantage survives the equivalent compiled comparator.
+
+The known stochastic kernel is not an adversarial guarantee. Under free
+mechanism overwrite after all diagnosis, evidence loses its value. For the
+restricted COPY/NOT evaluator, the minimax hit values depend on adversary
+access: neither realized P nor E gives min(1/2,1-lambda); E only gives
+(1-lambda)/2; P only gives min(lambda,1-lambda); both gives0. The first value
+may need nondyadic randomization. These access-specific values and their
+proofs are in iteration_02; they must not be conflated with the unrestricted
+leakage game above.
+
+
+4. NEW MODEL: EACH PROBE CONSUMES A TRANSITION INTERVAL
+
+All theorem parameters below satisfy pi=epsilon=1/4, 0<=h<=1/2, 0<=lambda<=1,
+c>=0, and maximum probe count2. The old nominal code remains COPY. The
+initial actual code has fault probability pi. It is not directly observed.
+
+At a decision time the predictor knows its history and a current posterior b.
+It either stops or pays c for a probe. A probe performs these events in order:
+
+ (i) read Y=theta XOR N with fresh noise probability1/4;
+ (ii) during the probe's elapsed interval, an independent D~Bernoulli(h)
+      changes the mechanism to theta XOR D;
+ (iii) deliver the recorded Y at the end of the interval; choose stop/continue.
+
+The read itself is non-mutating. The complete probe operation is not a pure
+experiment on a fixed mechanism: it consumes time and includes transition
+exposure. There are no free waits, no interventions on theta, and no additional
+shock at stopping. The clock stops for this prediction task when the policy
+stops probing. Were action delayed further, that delay's kernel would have to
+be applied separately; Formula(F) does not include it.
+
+After stopping, sample P from the committed history-based rule; independently
+draw E~Bernoulli(lambda), disclose P iff E=1, execute the evaluator once, and
+score 1{P!=A}+cN. All policies use this same sequence, prior, ports and budget.
+Private randomization is allowed but cannot improve the Bayesian optimum.
+No physical code or latent flip is exposed to the predictor.
+
+Bayes update and prediction are different stages. Let B_y(b) be the posterior
+of the code at reading time after observing y. The posterior at the next
+decision time is
+
+ T_h(B_y(b))=h+(1-2h)B_y(b).
+
+Reusing a fixed-state likelihood product without this transition is wrong.
+The terminal point-risk function is
+
+ r_lambda(b)=(1-lambda)min(b,1-b)+lambda b.
+
+For lambda<1 the optimal point forecast is the MAP of current theta. The
+disclosed branch error is b for either P. Under random stopping, E[b] need
+not stay at its initial value: physical transitions, not evidence alone,
+change the variable being predicted. This is the exact point where the
+previous attenuation proof ceases to apply.
+
+
+5. NEW SHARP STOPPING THEOREM AND CONTINUUM CERTIFICATE
+
+After the first delivered reading, its probabilities and current posteriors are
+
+ Pr(Y1=0)=5/8, b0=1/10+4h/5;    Pr(Y1=1)=3/8, b1=1/2.
+
+Both are <=1/2. Stopping then has expected error1/4+h/2, independent of
+lambda. Thus a mandatory first probe worsens gross prediction for every h>0.
+
+Lemma: continuing after0 never lowers gross risk in the specified h-range.
+Proof: write b=b0. If b<=1/4, a second noisy reading cannot reverse the MAP
+decision. After its transition all optimal reports can still be0, so its
+expected risk is T_h(b), which exceeds b by h(1-2b)>=0. If b>=1/4, sealed
+continuation error is h+(1-2h)/4=1/4+h/2. Its gain relative to b0 is
+-3/20+3h/10<=0. Disclosure adds lambda times the nonnegative difference
+between expected current fault probability and sealed MAP error. It cannot
+improve that continuation comparison. Adding c>=0 preserves dominance.
+
+On branch1, b1=1/2. The second reading updates it to1/4 or3/4 with equal
+probability; the transition then moves these probabilities toward1/2.
+The second probe's conditional improvement is exactly
+
+ (1-lambda)(1/4-h/2)-c.
+
+Therefore any optimal depth-two tree either stops immediately, or probes once
+and, if useful, repeats only after1. Stopping after one probe is dominated by
+immediate stopping because its gross risk is1/4+h/2 and it costs c. Always
+probing twice is dominated by omitting the unnecessary continuation after0.
+These arguments exhaust all five stopping-tree shapes. Terminal randomization
+cannot improve the conditional minimum, and mixed contingent plans cannot
+beat the best pure plan. This proves the complete policy reduction.
+
+The adaptive tree has expected count11/8 and gross risk
+
+ R_A = 1/4+h/2 - (3/32)(1-lambda)(1-2h).
+
+Comparing R_A+11c/8 with immediate risk1/4 proves Formula(F). Its exact positive
+region is
+
+ c < [3(1-lambda)-(22-6lambda)h]/44.                            (B)
+
+At equality both policies and their mixtures tie. For zero price, benefit is
+possible precisely when h<3(1-lambda)/(22-6lambda). For sealed forecasts the
+critical rate is3/22; for lambda=1/4 it is9/82. At or above the boundary no
+legal diagnostic policy strictly improves the objective. This is a global
+optimality certificate on the full stated parameter region, not just a local
+continuation condition. Ties at zero price can admit redundant probes.
+
+The local second-probe threshold on branch1 is larger than the positive root
+threshold in(B), so the globally beneficial adaptive tree always has a
+beneficial continuation on that branch. Immediate-value probing declines the
+root test because its one-probe benefit is -h/2-c; it consequently misses the
+strictly positive region of(F). Nonmyopic value survives time-dependent change.
+
+
+6. EXACT EXAMPLES, STALE CORRECTION, AND MANDATORY HARM
+
+Set h=1/16, lambda=1/4 and c=1/128. Then
+
+ no-probe risk                  1/4;
+ mandatory-one gross risk       9/32;
+ adaptive gross risk            225/1024;
+ adaptive expected probe cost   11/1024;
+ adaptive total risk            59/256;
+ improvement including costs    5/256.
+
+The adaptive terminal current-state posteriors are
+ H=0 ->3/20; H=10 ->9/32; H=11 ->23/32.
+The old nominal point model forecasts0 on every history. The corrected policy
+forecasts1 on11. Its finite compiled implementation does exactly the same.
+For comparison, ignoring transition time would give fixed-mechanism beliefs
+1/10,1/4,3/4 at these transcripts, rather than the correct current values.
+The point decisions happen to agree here; the probability reports do not.
+Finite noisy evidence cannot certify the fault, since both codes retain
+positive probability. A zero fault prior cannot be repaired by conditioning.
+
+Mandatory continuation after H=0 is worse even at zero price. Current b=3/20;
+a second reading cannot reverse the MAP. Its elapsed transition changes the
+expected error to T_(1/16)(3/20)=31/160, an increase7/160. This holds for
+every lambda because the forecast remains0 on the continuation leaves.
+
+An unconditional example is h=1/4, lambda=0, c=0: the best policy forced to
+take two probes has error3/8, whereas immediate prediction has error1/4.
+The first posterior after0 is3/10 and after1 is1/2. Each branch's optimal
+second-probe expected terminal error is3/8, proving the forced-two value.
+
+These comparisons do not say that offering a free optional probe harms the
+optimized value. A policy allowed up to two probes includes the immediate
+stop policy, so R*<=1/4 always. The harm concerns compulsory continuation or
+a policy that continues on the wrong branch. With fixed resources and stopping
+freedom, optimally sealed prediction also weakly dominates partial disclosure:
+r_lambda(b)>=r_0(b) for each terminal current belief and every stopping rule.
+
+
+7. ACTION LAWS AND COMPILED EQUALITY
+
+At terminal current belief b and realized P, before E is known the exact action
+probability is Pr(A=1|H,P)=b+lambda P(1-2b). After E is observed it is b when
+sealed, and b or1-b when public according as P=0 or1. Thus on H=11 in the
+worked example, P=1 and the pre-disclosure action law assigns probability
+39/64 to action1. Exact computation of that law does not predict the sampled
+action with certainty. Any probability report uses a separate auditor field
+that the response mechanism does not read. A new reactive probability port
+would require a new evaluator contract.
+
+The explicit model updates its posterior, propagates T_h, and applies the
+proved threshold. The equivalent compiled controller selects the same mode
+from(h,lambda,c), then implements: probe; stop with0 after0; after1 probe again
+and output the second reading. A finite table of current posteriors reproduces
+the same law reports. Both implementations resolve mode ties toward immediate
+stopping and use the same terminal tie convention (including h=1/2).
+Couple all initial states, noise, transitions and reveal
+coins: tests, forecasts, actions, costs and losses agree on every path.
+No explicit-model architectural advantage remains. Storage, CPU cost, learning
+and transfer advantages were not measured and do not follow from equality.
+
+
+8. SOURCES, VERIFICATION, AND CLAIM LEDGER
+
+Primary antecedents are not endorsements of a novel self-awareness theorem.
+Decision-region determination [S4] supplies task-sensitive stopping with
+deterministic hypothesis-conditioned tests. Our finite noisy objective is
+expected error plus cost. Controlled sensing [S5] provides common observation,
+stopping and terminal decision rules, including costs and Markov observations;
+its hidden hypothesis is fixed, so observation memory must not be mistaken
+for our changing mechanism. Bayesian change diagnosis [S6] treats latent
+regime changes, posterior processes and optimal stopping, establishing close
+precedents for the inference machinery. R4 [S7] already uses known hazard
+propagation and explicit/compiled equivalence. The original self-diagnosis
+paper already supplies the full-support-noise warning. These ingredients are
+inherited or established, not new claims here.
+
+The final turn rechecked primary pages[S5,S6] on4 November2026. Earlier
+full-text retrieval hashes, reading scopes and citations remain in
+iteration_01/sources.json and iteration_02/sources.json. Only model/objective
+sections and pertinent results were closely compared; this is not an exhaustive
+historical priority review or a new proof of those authors' general theorems.
+
+The new script checks.py enumerates all38 deterministic common depth-two
+policies and64 atoms (initial code, two read noises, two elapsed transitions,
+reveal flag). Noise and flips belonging to unexecuted probes are summed out;
+they are never exposed or applied to the physical mechanism. Exact Fraction
+arithmetic verifies160 frontier parameter/cost cases, boundary ties and both
+worked examples. The full region is proved by dominance in section5. A fresh
+AI reviewer independently derives the result and checks the policy enumeration;
+its report and code are included. AI review is not external peer review.
+
+Inherited/proved in iteration1: exact common-fixed-point criterion, maximal
+families, sharp hidden-guess leakage game and law-forecast counterexamples.
+Established antecedents: diagonal arguments, generalized-gain decision theory,
+Bayesian filtering, decision-directed sensing, finite optimal stopping.
+Inherited/proved in iteration2: exact single-late-shock attenuation and two cost
+frontiers, corrected adversarial access table, compiled equivalence.
+New in this final turn: complete read-then-transition two-probe frontier(F),
+explicit hazard/disclosure/cost region(B), forced-continuation failures and
+nonmyopic benefit despite an immediately harmful first probe. These precise
+finite results are proved here; their historical novelty remains unestablished.
+Open limitations, not additional work authorized: other transition timing,
+unknown or asymmetric kernels, longer horizons, repair interventions, positive
+final actuation delay, matched implementation resources and external review.
+No result here establishes subjective awareness or a necessary named self-model.
+
+
+9. VIDEO EXPLANATION: "WHEN CHECKING YOURSELF TAKES TOO LONG"
+
+Suggested length7-8 minutes. This is a prepared explanation, not a produced or
+published video. Use a two-position COPY/NOT switch, a separate belief gauge,
+a sealed forecast envelope and a visible clock. Label the rates as stipulated
+model parameters throughout. Use exact examples rather than simulated human
+or robot claims.
+
+0:00-0:50 — Show a stale COPY label while the physical switch is hidden.
+Narration: "A model can be wrong about its own mechanism. Checking can help,
+but the mechanism may change while the answer is being delivered."
+
+0:50-1:50 — Show the sealed/public NOT example. A sealed forecast evaluates a
+known input. Publicly announcing a bit gives NOT a bit to reverse. Caption:
+"Different access rules, different prediction tasks." A stationary fixed point
+is not a test of awareness; do not draw a loop and call it consciousness.
+
+1:50-2:45 — Freeze the switch during probes, then show one late shock.
+Display iteration2's alpha=(1-lambda)|1-2s|. Say explicitly that the same shock
+chance applies regardless of how many tests were used. This picture is about
+one late shock only.
+
+2:45-4:00 — Change the clock: each probe reads, then a transition may occur
+before its result arrives. Show this order with arrows. The first reading at
+h=1/16 raises one-probe error from1/4 to9/32 because of elapsed exposure.
+This is a modeled hazard, not a claim that real diagnostics always cause faults.
+
+4:00-5:15 — Reveal the contingent policy: stop after0; after1 take one further
+reading. At lambda=1/4,c=1/128 it reaches total risk59/256. Explain that an
+initially unhelpful test can be valuable as the first stage of a plan.
+
+5:15-6:10 — Force the second probe after0. Error rises from3/20 to31/160.
+Place "mandatory" over this branch and "optional: decline" over the better
+one. Never say more available information necessarily worsens the optimum.
+
+6:10-7:00 — Put the explicit Bayesian controller beside a small lookup table.
+They select identical probes and forecasts. A correct model can be implemented
+in several forms; naming an internal box does not create performance.
+
+7:00-7:45 — Show the exact cost/hazard boundary and list its conditions:
+two probes, known symmetric transitions, read then transition, no final delay.
+End: "The useful question is what can be predicted, with which evidence, by
+what deadline, and at what cost." Qualify mathematical and AI-review status.
+
+
+10. DELIVERABLES AND COMPLETION
+
+All paths below are relative to the following absolute task directory:
+C:\Users\brian\Documents\Codex\2026-11-04\b-theory-reflection\outputs
+
+iteration_03/report.txt and report.html: this final consolidated report/video plan.
+iteration_03/checks.py and checks.json: new exact bounded computation.
+iteration_03/ai_review.txt, ai_review_checks.py, ai_review_checks.json: fresh review.
+iteration_03/summary.json: machine-readable verified-result and preservation summary.
+iteration_03/manifest.json: deliverable hashes.
+iteration_01/report.html, checks.json, sources.json: retained fixed-mechanism work.
+iteration_02/report.html, checks.json, sources.json: retained late-shock work.
+
+All21 files in prior output iterations were fingerprinted before this turn and
+checked again. Original inherited input hashes are also checked using the
+iteration1 inventory. No inherited report/source is overwritten. New scratch
+and review files live only in work/iteration_03. No Git command, publication,
+outside message, paid API, GPU, credential access or security change was used.
+
+The three authorized research iterations are complete. No further research
+iteration, new chat, or model run is required for this assignment. Publication
+priority and external mathematical review remain unestablished; further effort
+is best deferred until an actual manuscript or empirical use is chosen.
+
+
+PRIMARY REFERENCES (accessed 4 November 2026; earlier reading scopes retained)
+
+[S1] Lawvere, Diagonal Arguments and Cartesian Closed Categories (1969),
+especially original pp136-137.
+https://www.its.caltech.edu/~matilde/LawvereDiagonalArgCartesianClosedCats.pdf
+[S2] Alvim et al., Measuring Information Leakage using Generalized Gain Functions
+(CSF2012), Definition3.3.
+https://homepages.dcc.ufmg.br/~msalvim/publications/2012-CSF.pdf
+[S3] Fallenstein, Taylor and Christiano, Reflective Oracles (2015), section2.
+https://arxiv.org/html/1508.04145
+[S4] Javdani et al., Near Optimal Bayesian Active Learning for Decision Making
+(2014), section2.
+https://proceedings.mlr.press/v33/javdani14.pdf
+[S5] Nitinawarat and Veeravalli, Controlled Sensing for Sequential Multihypothesis
+Testing with Controlled Markovian Observations and Non-Uniform Control Cost,
+arXiv v2(2014), sections1,3,5.
+https://arxiv.org/html/1310.1844
+[S6] Dayanik, Goulding and Poor, Bayesian Sequential Change Diagnosis (2008),
+sections2-3, Mathematics of Operations Research33(2),475-496.
+https://arxiv.org/html/0710.4847
+[S7] B-Theory, When Does an Explicit Self-Model Help? (R4), sections3-4.
+https://www.b-theory.com/manuscripts-html/reflective-self-models/
+[S8] Foster and Vohra, Asymptotic Calibration (1998).
+https://deanfoster.net/research/calibration.pdf

@@ -1,0 +1,248 @@
+INDEPENDENT AI AUDIT -- NOISY ADMISSIBILITY, ITERATION 02
+4 November 2026, Asia/Bangkok
+Reviewer: separate AI agent; internal mathematical/computational review only.
+This is not external peer review or a publication-priority assessment.
+
+VERDICT
+
+The finite vector-risk LP and exact dual-pricing formulation are sound. I
+independently verified 42 saved primal/dual certificates, including the
+three- and four-sample comparisons, all knots of the six-segment risk curve,
+all knots of the seven-segment error/sample-cost curve, and the fixed-error
+comparisons. Verification used a separately written exact Fraction oracle
+over ALL 19 RF-legal (test,carrier) actions and a leaf-enumeration evaluator.
+No optimization module from frontier.py was imported. All assertions passed.
+
+The most important interpretation condition is that mode='gate' in the code
+checks immediate survival-conditional exclusion after action commitment.
+This is equivalent to the desired full remaining-risk condition for the
+specific allowance 1/50 and horizons at most four, by the structural proof
+below. It is not a general algorithm for history-conditional episode risk.
+
+1. DEFINITIONS AND FILTRATIONS
+
+Let eta be an observed decision history including previous chosen tests,
+carriers and answers, but BEFORE drawing the next action coin. D(eta) is
+the intersection of previously EXECUTED carriers. Past survival is G={h in
+D}. Under the fixed prior, b is the full posterior. Define
+
+ rho_pre(eta) = P(any first exclusion at the current or a later gate
+                  | eta,G),
+
+provided b(D)>0. The current gate must be included. Future private coins
+are averaged according to the declared policy. This is a pre-choice
+history-conditional risk-to-go.
+
+The stronger commitment version also conditions on the selected current
+action a=(e,C):
+
+ rho_commit(eta,a) = P(first exclusion now or later | eta,a,G).
+
+Require the cap at each positive-probability commitment history. This forbids
+an immediately high-tail gate being hidden behind a rare action coin. The
+weaker pre-choice version can permit that behavior. If a root policy index
+is already known and included in the conditioning filtration, the cap must
+hold component by component. For the special horizon<=4 class here, the
+certified mixtures consist of feasible components, so this distinction does
+not undermine the supplied HC-commit results.
+
+For a fixed hidden h already excluded, conditioning on G has probability
+zero. The survival-conditional statement gives that h no guarantee and
+does not repair the earlier failure. If D is empty, the conditioning event
+is impossible and rho should be marked undefined (or the policy stopped),
+not reported as a meaningful zero-risk guarantee. The unnormalized future
+first-failure probability remains well-defined as zero in that case.
+
+The total eventual-failure probability conditional on eta is
+
+ P(F_any | eta) = b(D^c) + b(D) rho_pre(eta).
+
+It includes failures already incurred, unlike rho_pre. A total conditional
+cap can become infeasible when observations reveal a past exclusion. This
+does not make every such contract impossible; state exactly when and at
+which terminal/nonterminal histories it is imposed.
+
+Same-model counterexample: screen q three times, execute r/xy only after
+111, then execute q/H and stop. The Bayesian episode failure is 1/250 and
+the worst-state episode failure is 1/125. After111 and either r answer,
+posterior past-failure mass is1/65. If the last q answer is zero, it becomes
+1/17, exceeding1/50. After r, the survival-conditional FUTURE first-failure
+risk is zero, since q/H excludes no state. This cleanly separates the two
+contracts using the supplied model.
+
+2. POST-COMMITMENT STATEWISE CONDITIONAL CAPS COLLAPSE
+
+Suppose the contract instead requires, for every surviving h and every
+positive-probability commitment history, remaining statewise failure at
+most delta<1. If h is not in the selected C, immediate exclusion has
+conditional probability one. Hence every selected carrier must contain
+every surviving h: D subset C. Starting at D=H, induction keeps D=H and
+C=H forever. With full-support noise, no state disappears statistically.
+Therefore r is unavailable and only q/H can run. The x,y target ambiguity
+persists; worst-state label error is at least1/2, even without a finite
+sample cap. This is a proved consequence of that particularly strong
+contract, not a failure of all history-conditional formulations.
+
+3. IMMEDIATE CAPS ARE NOT GENERALLY FULL RISK-TO-GO CAPS
+
+An immediate hazard bound alone can be spent repeatedly. To carry a true
+survival-conditional budget r through an action, with immediate hazard
+beta and child budgets r_y, the correct allocation is
+
+ beta+(1-beta) sum_y p_survival(y) r_y <= r.
+
+Here p_survival conditions on surviving the current carrier; if beta=1
+there are no surviving successors. A uniform history cap delta additionally
+requires r_y<=delta. Replanning a child with a fresh delta can violate the
+root allocation. An actual-policy all-history condition is not by itself
+a proof of time-consistent reoptimization of the original objective.
+
+For THIS model at delta=1/50, before the first exclusion all prior carriers
+are H and the only executable test is q. Through two q answers the smallest
+posterior state mass is1/34>1/50. Thus no proper carrier can first be selected
+within a three-sample HC-commit policy. The HC class is q-only.
+
+At horizon four, the first proper carrier can occur only at the final test.
+The only informative r opening allowed is xy after qqq=111, where the tail
+is1/65. Other proper q carriers at that last step are dominated by q/H,
+because they return identical information and leave no future gate whose
+conditioning can change. With no earlier exclusion, full remaining risk at
+every earlier history is an average of final committed tails, each at most
+1/50. Therefore immediate post-commit caps and full HC-commit risk-to-go
+coincide at horizons three and four for this allowance. This justifies the
+mode='gate' computations in the delivered comparison, but only in that scope.
+
+The opening-after111 policy's remaining conditional risks along the all-one
+screen prefixes are1/250,1/125,1/85,1/65, all below1/50. Stops and mixtures
+of feasible components preserve the cap in this special class.
+
+4. MAXIMAL-CARRIER REDUCTION HAS A CONDITIONAL LIMIT
+
+For unconditional Bayesian or per-state episode risk, replacing a carrier
+by a legal superset leaves observations and losses unchanged and can only
+reduce the union-failure event. Maximal legal carriers suffice there.
+
+For survival-conditional history caps, that argument fails in general:
+expanding an earlier carrier enlarges D and may raise a later conditional
+failure probability. In the SAME uniform diamond, set delta=1/2. Execute
+q on xy, then r on xy. Root remaining risk is1/2, and after either q answer
+surviving D=xy makes future risk zero. Expand the first carrier to H.
+After q=0, the committed r/xy tail is4/5>1/2, so the expanded policy fails
+the HC cap. This is a counterexample to a general conditional dominance
+claim. The special horizon<=4,delta=1/50 proof above is sufficient for the
+current computations; the code's gate oracle also enumerates all carriers.
+
+5. PPR COMPARISON
+
+With uniform prior, the raw PPR core is {h:4*l_h>alpha*sum_g l_g}, exactly as
+implemented. At alpha=1/50 every <=3-q history retains every state: even
+the smallest posterior1/130 after111 exceeds alpha/4=1/200. Therefore PPR
+legal completion permits only q/H through horizon four. Its first possible
+r opening is sample five after1111; the middle core then excludes endpoints.
+Consequently the q-only optimum is a SHARP PPR-class optimum for horizons
+three and four, not just a particular inefficient screening heuristic.
+
+6. LP, DUAL AND EXACT PRICING
+
+For a deterministic policy p define r_h(p),e_h(p),n_h(p). The specified
+minimax objective is max_h[e_h+c n_h], distinct from max_h e_h+c max_h n_h
+and from a prior-weighted objective. A mixture of finite policy trees gives
+linear state metrics. The epigraph LP with four r_h<=delta inequalities and
+four expected-loss<=z inequalities is exact for finite-horizon randomized
+episode policies.
+
+For w_h>=0, sum w_h=1, lambda_h>=0, an exact lower bound is
+
+ min_p sum_h {w_h[e_h(p)+c n_h(p)]+lambda_h r_h(p)}
+       -delta sum_h lambda_h.
+
+The code's scalar oracle computes the minimum over every finite tree using
+path likelihoods l_h and intersection D. A query contributes sample cost
+c sum_h w_h l_h and first-failure penalty sum_{h in D\C}lambda_h l_h;
+children multiply each l_h by the corresponding kernel. Stopping minimizes
+weighted terminal classification loss. This induction is valid even when
+some w_h or lambda_h are zero. Full likelihood weights, not beliefs
+renormalized onto D, remain in the loss terms.
+
+For minimum max_h n_h at four error caps eta and four risk caps delta,
+the analogous dual uses nonnegative error multipliers gamma_h and a simplex
+of sample-cost weights. Subtract eta sum gamma + delta sum lambda. Saved
+certificates satisfy exact equality of a feasible primal mixture and this
+global pricing lower bound. Floating-point SciPy proposals therefore do not
+determine the final validity claim; exact rational identities do.
+
+A scalar unconstrained pricing oracle needs no randomization. The minimax
+or constrained primal generally does. Do not reuse iteration1's two-policy
+support claim for this larger LP: four risk plus four loss constraints
+permit a basic optimum with support at most eight (or the number of active
+risk plus active loss inequalities). Bayes objective with four risk caps,
+or minimax with one Bayes risk cap, permits support at most five.
+
+An elementary randomization-necessity certificate is available here. A
+deterministic horizon-N tree has statewise risks/errors/sample expectations
+with denominator dividing5^N. For c=1/50, its minimax total loss therefore
+has denominator dividing50*5^N=2*5^(N+2). Any exact optimal value with a
+reduced denominator not dividing that number cannot be attained by a
+deterministic tree, including deterministic use of sensor noise as a
+randomizer. For example352229/780000 at N=3 has forbidden factors3 and13.
+This proves necessity for that optimum. Failure of this divisibility test
+would not prove randomization useless.
+
+7. INDEPENDENT COMPUTATIONAL AUDIT
+
+Inspected frontier.py and cost_curve.py. Independently evaluated saved
+policies by enumerating terminal leaves under each true state, keeping the
+full carrier intersection until each leaf. This differs from the production
+recursive absorbing vector evaluator. Checked every mixture weight,
+normalization, per-policy and aggregate state metric, objective and cap.
+
+Wrote an independent scalar pricing recursion inline (no imported
+frontier.py), using Fraction arithmetic and ALL19 legal actions. Its exact
+values matched all saved dual minimum_weighted_value entries checked.
+
+Files covered:
+  outputs/iteration_02/contract_comparison.json
+  outputs/iteration_02/fixed_error_costs.json
+  outputs/iteration_02/risk_curve_n3.json -- every knot
+  outputs/iteration_02/cost_curve_n3.json -- every knot
+
+Result:42 primal/dual certificates passed, with34 distinct pricing queries
+and8 cache hits. Runtime approximately7 seconds, CPU only. No files were
+written during the inline check. The six risk segments and seven cost
+segments have explicit dual lines; endpoint mixtures interpolate feasible
+policies and the common supporting line proves the full intervening affine
+segment, not merely the queried endpoints. The finite-horizon restriction
+is essential; no infinite-horizon optimality is established.
+
+8. PRIMARY ANTECEDENTS -- ACCESSED4 NOVEMBER2026
+
+Santana, Thiebaux and Williams, RAO* (AAAI2016), Section2 equations(10)-(17),
+especially Section2.3 contrasting whole-execution and every-belief caps.
+https://people.csail.mit.edu/psantana/data/files/articles/2016_AAAI_rao.pdf
+This is a direct planning antecedent. Its path-violation risk convention
+must be distinguished from the present survival-conditional residual risk.
+
+Fauss and Zoubir, A Linear Programming Approach to Sequential Hypothesis
+Testing (2015), primary manuscript, abstract and optimization framework.
+https://arxiv.org/pdf/1501.05870
+It develops LP/dual optimal stopping for simple-hypothesis sequential tests;
+the present finite RF instance is a specialized constrained decision model.
+
+Chow and Pavone, A Time Consistent Formulation of Risk Constrained Stochastic
+Optimal Control (2015), primary manuscript introduction and risk-to-go aim.
+https://arxiv.org/pdf/1503.07461
+It motivates carefully transporting risk budgets through subproblems.
+It does not license calling a freshly reset fixed cap time-consistent.
+
+No novelty claim follows from this targeted reading. Certificate exclusion
+still has no physical-safety meaning without an independently supplied
+hazard interpretation. Unknown or misspecified sensor quality was outside
+this audit.
+
+RECOMMENDED DISPOSITION
+
+Accept the exact finite episode frontiers and the special N<=4 HC/PPR
+comparison, with the explicit conditioning and scope qualifications above.
+For later horizons, replace immediate-gate caps by full risk-to-go constraints
+and audit maximal-carrier reductions anew. Continue in this research thread;
+the existing mathematical and certificate state is useful for iteration03.

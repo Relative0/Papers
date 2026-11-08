@@ -1,0 +1,724 @@
+CAUSAL DIAGNOSIS UNDER LOCAL REPAIR
+Iteration 03 of 03: repair-order equivalence, a minimal separation, and consolidation
+Prepared for Brian | 4 November 2026 | Asia/Bangkok
+Status: self-contained finite-model proofs, exact computational corroboration,
+and fresh internal AI review. External priority is not established.
+
+RESULT
+
+For three binary fault components and two overlapping SERIES-health ports,
+adaptive repair order cannot recover an origin label that all fixed orders fail
+to recover. This holds for every origin support and every finite-valued label,
+even when fixed-order policies adapt diagnostic times, diagnostic ports, safe
+skips and stopping to their observations. The proof identifies the precise
+projection of the origin that survives the first repair.
+
+Changing just the second port to PARALLEL health permits a separation. Both
+ports still depend essentially on two components, overlap on the middle one,
+and are monotone health functions. With four possible origins, a paid first
+diagnostic reveals whether A must precede B or B must precede A. Every fixed
+order loses an opposite-label distinction. The adaptive policy exactly reports
+the original joint-fault label and certainly restores all components.
+
+The witness is minimal in origin-support size (four) and binary-component count
+(three) within the specified silent-reset, deterministic-port class. These are
+analytical minimality results, not an inference from a finite search. We do not
+claim global minimality in port count, truth-table edit distance, or other models.
+
+Under a uniform prior and unit cost for each repair and each diagnostic:
+
+  Objective                                    Adaptive order     Fixed order
+  Certain restoration only                     3                  3
+  Certain restoration and exact origin label   4                  infeasible
+  Minimum origin-label error, ignoring cost    0                  1/4
+
+The second row compares identical obligations. Infeasibility is not a finite
+speed-up ratio. The difference 4-3 measures the additional reporting obligation,
+not an adaptivity gain between equal tasks. General positive-cost optima are
+proved below. No initial diagnostic is free or sunk in iteration 03.
+
+This report completes the third authorized iteration. It consolidates all three
+iterations without modifying earlier reports, checks, sources or the inherited
+paper. The video is a 114-second silent, captioned teaching aid; the proofs and
+source qualifications are in this report. Nothing here establishes consciousness,
+physical validity, or a general advantage of any architecture.
+
+
+1. COMMON SEMANTICS AND THE THREE-ITERATION DEVELOPMENT
+
+An origin H is the system state before the experiment. X_t is its complete
+physical state after t actions. T_t is the observer's retained transcript.
+An origin label ell(H) must be distinguished from a current-state property and
+from a prospective response after already-executed repairs. An origin-time
+counterfactual asks what a different intervention would have done at time zero;
+it does not ask what that intervention would do now.
+
+All persistent response variables must be in X when making a Markov sufficiency
+claim. Omitting an immutable fault-response type would invalidate a physical
+erasure argument. Perfect transcript retention is explicit; a reset never
+deletes the observer's notes. All reset actions below set specified fault bits
+to zero. None re-creates the original specimen or permits independent reruns
+from the unknown origin.
+
+Iteration 01 supplied a general erasure bound and a synthetic five-state example.
+Iteration 02 replaced compound interventions with two component-local resets and
+one limited diagnostic port, and separated physical loss, interface limitations
+and unknown counterfactual coupling. Iteration 03 asks whether repair-order
+adaptation first adds exact diagnostic power in a small modular extension.
+
+These models have different contracts. A formula from one is not silently
+applied to another. In particular, iteration 01's optional full-current-state
+assay is absent from iterations 02 and 03; iteration 02's one-use response-type
+example is distinct from its perfect-reset model.
+
+
+2. CONSOLIDATED RESULTS FROM ITERATIONS 01 AND 02
+
+2.1 General erasure certificate (iteration 01)
+
+For positive prior pi(h), let
+
+  m(t,x,l) = sum_{h:ell(h)=l} pi(h) Pr(T=t,X=x | H=h).
+  E_oracle = 1 - sum_{t,x} max_l m(t,x,l).
+
+If every future controlled response factors through complete current state X
+and retained history T, every continuation's Bayes label error is at least
+E_oracle. A genie that supplies X attains this error. Exact genie recovery is
+possible iff every positive-mass (t,x) fiber has a single origin label. Actual
+recovery can fail even when the genie error is zero, because available ports
+need not expose the surviving information.
+
+Proof principle: conditional on (t,x), future policy transcripts cannot depend
+further on H. Choosing a Bayes report after that garbling cannot exceed the
+success obtained from (t,x) itself. Equality zero has the stated fiber meaning.
+For deterministic models, two different labels reaching the same current state
+with the same retained history are permanently merged. Complete-state oracle
+error cannot decrease under subsequent physical garbling; actual observer error
+may decrease when a diagnostic reveals previously hidden current information.
+
+Iteration 01's five-state example used origins A,B,C, healthy G and failed D.
+Action u sends A to G/pass and B,C to D/fail; v sends B to G/pass and A,C to
+D/fail; a trusted replacement r sends all to G. G,D are absorbing under u,v.
+Initial label I is (1,1,0); the origin-time v-success label is (0,1,0).
+All origin pairs have some separating experiment, but no common core protocol
+learns I exactly. An optional current-state assay before erasure makes exact I
+possible. Under the report's uniform prior and costs u=.1, v=.2, r=1, assay=.5,
+optimal expected costs are 23/30 for restoration, 13/15 for restoration plus
+the v-counterfactual, and 14/15 for restoration plus exact I. These numbers
+belong to that synthetic model, not the local-reset witness below.
+
+2.2 Two local components and one port (iteration 02)
+
+State (a,w) has fault bits, health 00, silent resets A(a,w)=(0,w) and
+W(a,w)=(a,0), and nondestructive known Boolean port f. The starting support S
+is contained in one known initial f-output fiber. That initial reading is sunk
+in iteration 02's costs. Let q_A(h)=f(Ah), q_W(h)=f(Wh).
+
+An origin label is exactly reportable with certain restoration iff
+
+  ker(q_A restricted to S) subset ker(ell)
+      OR ker(q_W restricted to S) subset ker(ell).
+
+Before the first repair, all diagnostics are known constants. Between first
+and second distinct repairs, only one axis reading can be obtained. After both
+repairs the state is 00 for every origin. This is an all-horizon normal form.
+The condition is attained by repair, diagnostic, then any remaining needed
+repair. It is not merely pairwise distinguishability.
+
+For a fixed first repair j, let m_j(x,l) be origin-label mass reaching x.
+The full-current-state oracle and actual optimal errors are, respectively,
+
+  G_j = 1 - sum_x max_l m_j(x,l),
+  B_j = 1 - sum_z max_l sum_{x:f(x)=z} m_j(x,l).
+
+Equality holds iff the positive-mass states in each port-output fiber have a
+common Bayes-maximizing label; ties are retained. Axis injectivity suffices.
+The blind-port example f(a,w)=w, S={01,11}, has genie initial-a error 0 after W
+but actual optimal error 1/2. It illustrates inaccessible information still in
+the state, rather than physical erasure.
+
+For series health f=(1-a)(1-w) and failed origins S={10,01,11}, define
+I=a_0 and Q=whether A alone would have restored the original system:
+
+  Origin     I     Q      f(Ah)      f(Wh)
+    10       1     1        1          0
+    01       0     0        0          1
+    11       1     0        0          0
+
+I is attainable via W; Q via A. Their pair identifies all three origins and
+is not attainable by one protocol. Its sharp Bayes error is min(p10,p01,p11).
+Hence there is no single finest attainable origin partition refining every
+attainable target. This limits an extension of a static acquisition theorem;
+it does not contradict that theorem under its own assumptions. Removing the
+simultaneous-fault origin 11 removes this particular obstruction.
+
+Only three cost/error forms are needed for positive repair costs c_A,c_W and
+diagnostic cost d: D repairs both without testing; AT repairs A, tests and
+repairs W on failure; WT is symmetric. Their expected costs are
+
+  D = c_A+c_W,
+  AT = c_A+d+(1-p10)c_W,
+  WT = c_W+d+(1-p01)c_A.
+
+Their (I,Q) errors are respectively
+(min(p01,1-p01),min(p10,1-p10)), (min(p01,p11),0),
+and (0,min(p10,p11)). Thus restoration minimizes these three costs; exact I
+requires WT and exact Q requires AT. For uniform prior and c_A=1,c_W=2,d=1,
+the three costs are 3,10/3,11/3. Joint exact reporting is infeasible.
+The soft objective is
+
+  min {3+(lambda_I+lambda_Q)/3,
+       10/3+lambda_I/3, 11/3+lambda_Q/3}.
+
+For Bayes tolerances eps_I,eps_Q in [0,1/3], feasibility requires and suffices
+that eps_I+eps_Q >= 1/3. The optimal randomized cost is
+4-2 eps_I-eps_Q, with policy weights
+t_W=1-3 eps_I, t_A=1-3 eps_Q, t_D=3(eps_I+eps_Q)-1.
+These are Bayes constraints, not statewise worst-case constraints.
+
+2.3 Unknown coupling is a different limitation (iteration 02)
+
+A separate model retains two immutable potential-response bits U0,U1 in its
+complete state. A ready/spent flag permits at most one of two local experiments
+to expose its response; subsequent experiments cannot expose the other. A
+trusted replacement restores health while retaining the response bits.
+Model M+ assigns types 00,11 equally; M- assigns 01,10 equally. Every adaptive
+observable transcript has the same law under both models. After an actual
+experiment-0 failure U0=0, the alternative origin response U1 is 0 under M+
+and 1 under M-. The two-model identified set is {0,1}; its sharp interval
+bounds are [0,1]. Over all fair-marginal couplings
+
+  p00=p11=t/2, p01=p10=(1-t)/2,  0<=t<=1,
+
+the conditional alternative response is 1-t and every point of [0,1] occurs.
+This is cross-world coupling nonidentification. U1 has not physically vanished;
+a complete-state oracle sees it. The distinction between known-model access
+and unknown-model identification is essential. Same-unit coupling does not
+follow from intervention marginals alone; this general limitation predates
+these examples [S5].
+
+
+3. ITERATION 03 CONTRACT: COMPONENTS, PORTS, POLICIES AND COSTS
+
+Complete physical state is X=(a,b,c) in {0,1}^3, with 1=fault and 0=healthy.
+The origin H=X_0 has a known nonempty support S. Every supported origin has
+strictly positive prior. There are no unknown transition parameters, persistent
+response types, hidden modes, spontaneous changes or shared diagnostic budgets.
+
+The three repair actions are trusted, silent and component-local:
+
+  A(a,b,c)=(0,b,c); B(a,b,c)=(a,0,c); C(a,b,c)=(a,b,0).
+
+They commute and are idempotent. Every action is legal at every state. The two
+diagnostic actions return known deterministic functions of CURRENT X without
+changing X. They are the only observations; repairs return no free success bit.
+The controller retains its complete action/answer history. It must terminate,
+report ell(H) exactly, and leave X=000 for every supported origin. The target
+ell may take any finite number of values. Randomization cannot supply exact
+information absent from every deterministic protocol.
+
+An adaptive-order policy chooses the next repair from its observations. A
+fixed-order policy commits to one permutation of A,B,C BEFORE observations,
+but may adapt diagnostic times and port choices, stop when justified, and skip
+repairs it can omit while guaranteeing restoration. It may not return to a
+passed repair position. Choosing the permutation after reading a diagnostic
+is already order adaptation under this definition. A random fixed permutation
+must be selected independently of the unknown origin before observing it.
+
+Safe-skip normalization: if a fixed policy permanently passes an unrepaired
+component, all states compatible with that history must already have its bit
+zero. Otherwise that positive-probability origin can never be restored, since
+other resets do not change this bit. Inserting the skipped reset is therefore
+an identity on the current belief. Repeated resets are silent identities too.
+Thus for feasibility every fixed policy is dominated by a full permutation
+with both ports read at every stage. This normalization DOES NOT charge
+inserted calls when comparing costs; the actual cost solvers permit skipping.
+
+Nondestructive diagnostic saturation is an information upper bound, not a
+free observation rule. For feasibility, acquiring both outputs before the next
+repair can only help and takes finitely many paid actions. An actual optimal
+cost policy chooses and pays for each individual port invocation.
+
+Because useful diagnostics split a finite origin support and useful repairs
+strictly grow the set of reset components, all relevant decision histories
+have a finite normal form. Infinite repetitions of constants or idempotent
+resets cannot help. For randomized almost-sure exact policies, intersecting
+the probability-one successful random-tape sets over finitely many origins
+gives a deterministic tape successful on all of them. Thus the exactness
+existence results and exclusions cover randomization too.
+
+
+4. SERIES-PORT EQUIVALENCE THEOREM
+
+Here P=(1-a)(1-b) and Q=(1-b)(1-c). Each diagnostic is the health of two
+components connected in series. Both depend on b, so the ports overlap.
+Let O=(P,Q) and let D=S intersect {010,011,101,110,111}.
+Write pi_j for the projection deleting coordinate j of an origin.
+
+THEOREM 1. For any S and ell, the following are equivalent:
+  (i) An adaptive-order policy exactly reports ell and certainly restores X.
+ (ii) A fixed-order policy does so, with adaptive diagnostics allowed.
+(iii) For some j in {a,b,c}, ell is constant on every pi_j-fiber within D.
+
+An empty or label-constant D satisfies (iii). No initial reading is assumed
+known or free. The equivalence concerns feasibility, not equality of costs.
+
+Proof. The initial joint-output fibers on the entire eight-state cube are
+
+  O=11: {000}; O=10: {001}; O=01: {100};
+  O=00: {010,011,101,110,111}.
+
+Only D can impose a nontrivial origin-reporting constraint. Within D, every
+pre-repair diagnostic transcript is identical. Thus a deterministic winning
+policy makes a common first repair j there, unless the label is already known.
+After that repair, origins with equal pi_j have equal physical state and equal
+history. Future responses cannot distinguish them. Their labels must agree.
+This proves (i) implies (iii), using an all-horizon physical merge argument.
+
+For sufficiency, buy both initial diagnostics. On the three singleton fibers,
+the origin is known; follow any chosen repair order and retain the label.
+On D choose j satisfying (iii). A single canonical fixed order acquires the
+entire surviving projection:
+
+  First A: execute A, read P=1-b0; execute B, read Q=1-c0; execute C.
+  First B: execute B, read P=1-a0 and Q=1-c0; finish A then C.
+  First C: execute C, read Q=1-b0; execute B, read P=1-a0; execute A.
+
+Each displayed reading is explicitly performed. The recovered projection
+determines ell on D. The SAME global permutation works on all other initial
+fibers because their origins were already learned. Restoration is guaranteed.
+Thus (iii) implies (ii), and (ii) trivially implies (i). QED.
+
+Structural reason. There is only one initially ambiguous output group. Its
+first reset creates the only ordering choice that matters to feasibility, and
+a canonical fixed continuation exposes all information surviving that choice.
+Adding the third component and overlapping sensors alone therefore does not
+force an advantage from adaptive order. It may change optimal costs; Theorem 1
+does not settle their equality.
+
+
+5. ONE PORT CHANGE PERMITS A MINIMAL SEPARATION
+
+Keep P=(1-a)(1-b), but replace Q by Q_parallel=1-bc. Below Q denotes this
+parallel port. It says that at least one of b,c is healthy. Both ports remain
+monotone in health and depend essentially on both named components. Their
+overlap at b is genuine. The joint port is not a full-state port; even the
+initial supported origins are not distinguished by reading both.
+
+For a two-input Boolean health gate that is monotone and essentially depends
+on both inputs, AND and OR are the two possible gates. The change is therefore
+one gate within a meaningful restricted class. This is a specified relaxation,
+not a claim that it is the weakest relaxation of every conceivable assumption.
+
+Use four possible origins and the origin label L=a_0*b_0:
+
+  Origin    Interpretation                    L       P       Q
+   011      b,c initially faulty               0       0       0
+   100      a initially faulty                 0       0       1
+   110      a,b initially faulty               1       0       1
+   111      a,b,c initially faulty             1       0       0
+
+The support restriction is explicit prior model knowledge; no measurement of
+its actual member has occurred. It is used equally by both policy classes.
+No persistent type is omitted. State remains the three current fault bits.
+
+THEOREM 2. An adaptive policy exactly reports L and restores 000, while every
+fixed repair order fails exact reporting with certain restoration.
+
+Constructive adaptive protocol:
+  1. Buy Q on the original specimen.
+  2. If Q=0, the candidates are {011,111}. Execute B and buy P.
+     P=1 means origin 011; P=0 means 111. Execute C in either case,
+     and execute A exactly when P=0. Report L=1-P.
+  3. If Q=1, the candidates are {100,110}. Execute A and buy P.
+     P=1 means origin 100; P=0 means 110. Execute B exactly when P=0.
+     C is known healthy on this branch. Report L=1-P.
+
+The paid action trace for each origin is:
+
+  011: Q/0, B:011->001, P/1, C:001->000, report 0.
+  111: Q/0, B:111->101, P/0, C:101->100, A:100->000, report 1.
+  100: Q/1, A:100->000, P/1, report 0.
+  110: Q/1, A:110->010, P/0, B:010->000, report 1.
+
+No action returns the system to its original faults. Each path uses exactly
+two diagnostics and resets exactly the originally faulty components.
+
+All-fixed-orders exclusion, independent of test timing:
+  * If A precedes B, consider origins 011 and 111. Until either A or B is
+    executed, they have the same P,Q outputs, even if C has been reset. A
+    must occur first on that indistinguishable history; it cannot be safely
+    skipped because 111 needs it. A then maps the two origins to the same
+    physical state with the same history, despite opposite labels. Nothing
+    later can recover the lost distinction.
+  * If B precedes A, consider origins 100 and 110. They likewise have the
+    same outputs until A or B. C is already zero for both. B cannot be safely
+    skipped because 110 needs it. B merges them, again with opposite labels.
+
+Every permutation satisfies one of these two precedence choices. Arbitrarily
+many adaptively selected diagnostics cannot distinguish either pair before
+its destructive reset. Safe skips and randomization do not evade the argument.
+This proves exclusion of all fixed-order policies, not just six fixed action
+strings with predetermined diagnostics. QED.
+
+The six maximal fixed transcripts corroborate the proof:
+
+  Repair order       Opposite-label indistinguishable pair
+  ABC, ACB, CAB      011 and 111
+  BAC, BCA, CBA      100 and 110
+
+Buying Q before repairs preserves the branch, and appropriate later P readings
+distinguish the other pair. Thus for any positive prior the best fixed-order
+Bayes label error, with cost unrestricted and restoration certain, is
+
+  min{ min(p011,p111), min(p100,p110) }.
+
+For the uniform prior it is exactly 1/4 for each of the six orders. Adaptive
+order achieves zero. The initial diagnostic selects which opposite-label
+distinction to protect: one branch requires B before A; the other requires A
+before B. A single ordering cannot satisfy this cycle of requirements.
+
+
+6. ANALYTICAL MINIMALITY
+
+THEOREM 3 (four-origin lower bound). In the class of silent, trusted, always-
+legal component resets and deterministic nondestructive diagnostics, an exact
+label/restoration separation between adaptive order and every fixed order
+requires at least four possible origins, regardless of component count.
+
+Proof. In a winning decision tree with at most three origins, an informative
+diagnostic split has at most one child with a nonconstant label. Two such
+children would require at least two origins each. Follow the unique unresolved
+child at each split. The resulting unresolved spine supplies one sequence of
+repairs. Remove repeated resets and extend this sequence to a permutation of
+all components. A fixed-order policy executes the spine's diagnostics and
+repairs until its label is known, then finishes remaining repairs in that
+permutation. Branches leaving the spine have already learned the label; future
+repairs do not erase retained knowledge. All resets are legal and restoration
+is always available. The policy is therefore exact and certainly restoring.
+This contradicts a separation with at most three origins. QED.
+
+THEOREM 4 (three-binary-component lower bound). With at most two binary fault
+components and arbitrary deterministic nondestructive port bundles, no such
+exactness separation exists. Thus the witness attains both the component and
+origin-support lower bounds within this class.
+
+Proof. One component has no nontrivial repair order. For two let O(a,b) be the
+vector of all available port outputs, and saturate initial observations for
+feasibility. The A-first surviving axis is observable iff O(0,0)!=O(0,1);
+the B-first axis is observable iff O(0,0)!=O(1,0). A blind axis cannot resolve
+any label-mixed initial O-fiber. If one is blind, all solvable mixed fibers
+must use the other first repair, yielding one global order.
+
+If both axes are observable, each first repair exposes its surviving bit.
+A mixed fiber needing B before A must contain an opposite-label pair with
+the same b (differing only in a). A mixed fiber needing A before B must contain
+an opposite-label pair with the same a (differing only in b). Conflicting
+requirements would have to come from distinct, disjoint initial O-fibers:
+a single fiber requiring both orders has no winning adaptive policy. But a
+horizontal edge and a vertical edge of the two-bit square always intersect.
+Therefore distinct disjoint fibers cannot impose those conflicting orders.
+Choose a common working order and finish the resets after reporting. QED.
+
+Scope of minimality: three binary components and four supported origins are
+minimal within these reset and observation assumptions. Nonbinary components,
+consuming tests, noncommuting repairs, partial resets, hidden response types or
+other admissibility rules lie outside this statement. We have not classified
+all sensor families or proved a universal minimum number of ports.
+
+
+7. EXACT COST WITH A COMMON, FAIR CONTRACT
+
+Each invocation of A,B,C costs c_A,c_B,c_C>0, even when a component is healthy.
+Each P or Q invocation costs d_P,d_Q>0. There is no initial free measurement,
+free repair feedback, required redundant final probe, or reset to the origin.
+Both classes know the same support and prior, have the same ports, and must
+leave all three bits zero. A known-good component may be skipped at zero cost.
+
+THEOREM 5. In the four-origin series/parallel witness, for every positive prior
+and positive action costs the adaptive exact optimum is
+
+  C_exact = d_P+d_Q
+          + (p100+p110+p111)c_A
+          + (p011+p110+p111)c_B
+          + (p011+p111)c_C.
+
+Proof of lower bound. Every initially faulty component must be reset at least
+once, giving the three weighted repair terms. Every exact path also requires
+Q and P. Initial P is constant. Without first reading Q, an A or B reset
+immediately merges one of the opposite-label pairs in Theorem 2. A C reset
+instead leaves current candidates 010(label 0),100(label 0),110(label 1);
+origins 110 and 111 have harmlessly merged with the same label. Both current
+ports are constant: P=0,Q=1. A next loses 010 versus 110; B next loses 100
+versus 110; repeated C and diagnostics add nothing. Thus no exact policy can
+begin with any reset before Q.
+
+After the required Q, each branch still has both labels. On the Q=0 branch,
+the pair has identical b,c under every reset, so Q cannot distinguish it.
+On Q=1, c=0 for both candidates, so Q stays 1. Therefore P is required on
+every exact path as well. The constructive policy uses exactly those two
+diagnostics and exactly the faulty-component repairs, attaining the bound.
+Randomization cannot improve a per-path diagnostic or repair lower bound. QED.
+
+For uniform prior and unit costs, necessary mean repair count is
+(2+1+2+3)/4=2; hence C_exact=2+2=4. Every fixed-order exact optimization has an
+empty feasible set. Writing its infimum as +infinity is a mathematical
+convention, not a measured running time or a percentage improvement.
+
+Under the SAME uniform unit-cost contract, restoration alone has optimum 3
+for both classes. Resetting all three attains it. A deterministic policy using
+no diagnostics must reset all three, since each component is faulty in some
+supported origin. If a policy uses a first diagnostic, every origin incurs
+that invocation: the pre-diagnostic action history is common. The necessary
+mean repair count is already 2, so such a policy costs at least 3. This also
+lower-bounds randomized mixtures. Thus the 3-versus-4 comparison is a precise
+cost of the reporting obligation; the equal-task order comparison is exact
+feasibility versus infeasibility.
+
+
+8. PROOF, COMPUTATION AND ADVERSARIAL REVIEW
+
+The claims above have structural proofs covering arbitrary finite histories.
+Finite computations corroborate them. They do not extrapolate a tested horizon
+to all policies. The finite normal form follows from finite support splitting
+and monotone growth of the set of reset coordinates.
+
+Parent checker, code/exact_checks.py, standard-library Python with exact
+Fraction arithmetic for costs and Bayes errors:
+
+  * All 21,146 nonempty support/label-partition cases on the eight-state cube
+    were checked for the series ports. A recursive adaptive evaluator, all six
+    maximal fixed-order signatures, and the projection criterion agreed.
+    13,679 cases were attainable; all labels, not only binary labels, were used.
+  * A bounded search over all 256 ordered local Boolean port pairs exhausted
+    7,168 two-origin and 43,008 three-origin binary-label cases. It found an
+    auxiliary four-origin witness after 10,741 cases at that size. That first
+    witness has a degenerate second port; it is recorded for traceability and
+    superseded by the genuinely overlapping series/parallel witness. The
+    search did NOT classify every four-origin case or every port family.
+  * The final witness was checked separately against all six orders, including
+    its exact maximal-transcript collisions and uniform error 1/4.
+  * A single-port-action Bellman solver, charging every actual diagnostic,
+    verified the general exact-cost formula on 16 positive-prior/cost cases.
+    All six fixed orders were infeasible in every case. It also checked
+    uniform unit-cost restoration optimum 3 for both policy classes.
+    It allows order jumps; if a skipped bit remains faulty, the terminal
+    restoration test rejects that branch. No free observation is used here.
+
+Runtime was approximately 3.3 seconds on the supplied CPU. No GPU, stochastic
+simulation, external solver or paid API was needed.
+
+Fresh reviewer /root/adversarial_03 used separately written implementations,
+without importing the parent's checker. It confirmed 21,146 series cases
+(42,292 asserted equivalences) and solved 112 Bellman subproblems for the final
+witness. All six orders failed exactness and attained minimum error 1/4; the
+adaptive unit optimum was 4. Its full review supplies an independent audit of
+the skip normalization, minimality, cost lower bounds and randomization scope.
+It found no blocker under the stated contract. This is INTERNAL AI REVIEW,
+not human external peer review or evidence of publication priority.
+
+Earlier verification remains in its original files:
+  Iteration 01: exact finite checks and independent erasure/cost audit;
+    16 inherited artifacts preserved.
+  Iteration 02: 270 axis cases, 540 oracle equality cases, 48 hard-cost cases,
+    192 soft cases, 25 constrained-error grid cases, a closed paired-model
+    graph of 10 belief pairs and 52 edges, and 11 coupling values. The fresh
+    independent reviewer checked 1,316 finite cases plus the blind-port gap.
+    31 inherited artifacts were preserved at that iteration.
+
+This iteration does not rerun old scripts that would overwrite their reports.
+It records a before/after SHA-256 comparison of all inherited working/output
+files and the older inputs listed in the earlier manifest. See preservation.json.
+
+
+9. CLAIM LEDGER: INHERITED, ESTABLISHED, NEW HERE, AND OPEN
+
+“New here” means derived during this three-iteration development relative to
+the inspected inherited draft; it does not establish external novelty.
+
+ID   Claim                                           Provenance / status
+I1   Static noisy-support theorem and parity model   Inherited v0.1; not new.
+I2   Reset can give current certainty without origin Inherited acquisition
+                                                     manuscript, Section 7 [S1].
+I3   Cumulative/admissible acquisition recursion      Inherited; not replaced by
+                                                     the present reset proofs.
+E1   Adaptive state identification, homing/reset      Established literature
+     distinctions, and pairwise/common-test gap      [S2,S3,S6]; not discoveries.
+E2   Repair as experiment; persistence matters       Established [S4].
+E3   Marginals do not generally identify same-unit   Established [S5].
+     counterfactual coupling
+N1   Quantitative current-state oracle erasure bound Iteration 01 proof; standard
+                                                     decision principle specialized.
+N2   Five-state target/cost separation               Iteration 01 explicit model;
+                                                     compound repair/assay limits.
+N3   Two-bit single-port axis classification         Iteration 02 proof, all Boolean
+                                                     port cases corroborated.
+N4   No finest attainable origin partition in the   Iteration 02 example; dynamic
+     two-bit series model                           scope differs from I3.
+N5   Exact local-port oracle gap and cost frontier   Iteration 02 proofs/checks.
+N6   Transcript-equivalent one-use coupling models   Iteration 02 construction;
+                                                     instantiates established E3.
+N7   Three-bit overlapping series-port equivalence  Iteration 03 Theorem 1;
+                                                     all supports/labels proved.
+N8   One-gate series/parallel separation and all-    Iteration 03 Theorem 2;
+     fixed-orders exclusion                         adaptive diagnostics included.
+N9   Four-origin and three-binary-component minima  Iteration 03 Theorems 3-4;
+                                                     class-specific proofs.
+N10  Exact positive-cost adaptive optimum; fair     Iteration 03 Theorem 5 and
+     restore-only comparison; fixed Bayes floor     explicit sharp calculations.
+O1   External priority of N3/N7-N10                  Unestablished; source audit
+                                                     does not certify absence.
+O2   General classification of all port families    Open; bounded search is not
+                                                     an exhaustive theorem.
+O3   Series-port adaptive versus fixed cost equality Not settled by Theorem 1.
+O4   Robustness to noise, imperfect resets, dynamics Outside the current contract.
+O5   Physical instantiation and measured costs       Not supplied or validated.
+O6   Consciousness / general architecture advantage Not established; no such claim.
+
+
+10. PRIMARY SOURCES AND PRIORITY QUALIFICATIONS
+
+These are direct source URLs. The online reading date is 4 November 2026.
+The JSON source log records scope and failures. The comparisons are deliberately
+limited: familiar general principles are antecedents; a specialized combination
+and explicit table are not automatically a publishable novelty.
+
+[S1] Brian Theory. From Observable States to Acquirable Predictive Models.
+Revised technical report, 7 October 2026.
+https://www.b-theory.com/manuscripts-html/acquirable-predictive-models/
+Actual primary HTML read in all three iterations. Sections 3 and 7 distinguish
+static acquisition from alternating actions and current versus original state.
+Its own priority and external-review qualifications are retained. The present
+destructive-label results do not refute its fixed-state finest-partition result.
+
+[S2] Mihalis Yannakakis. Testing, Optimization, and Games. ATVA tutorial, 2006.
+https://www-verimag.imag.fr/EVENTS/2006/ATVA/ATVAtutorials/Yannakakis_ATVA2006_Tutorial.pdf
+Actual primary-author PDF read, especially slides 8-17 and 23-27. Initial-state
+testing, adaptive versus preset inputs and reliable reset distinctions are
+established. The fixed-order baseline HERE is stronger than a preset input
+sequence, because diagnostic choices remain adaptive. The tutorial's reset
+to an initial state is not granted to our one-specimen repair experiments.
+
+[S3] Uraz Cengiz Turker, Tonguc Unluyurt, Husnu Yenigun. Effective algorithms
+for constructing minimum cost adaptive distinguishing sequences. Information
+and Software Technology 74 (2016), 69-85. DOI:10.1016/j.infsof.2016.02.001.
+https://www.sciencedirect.com/science/article/pii/S0950584916300192
+Primary publisher abstract/introduction retrieved through indexed search;
+direct opening returned 403. It establishes a substantial minimum-cost adaptive
+distinguishing-sequence literature. Its full algorithms/proofs were not audited;
+no claim of algorithmic novelty or equivalence is based on an unread theorem.
+
+[S4] John S. Breese and David Heckerman. Decision-Theoretic Troubleshooting:
+A Framework for Repair and Experiment. MSR-TR-96-06, March/revised May 1996;
+also UAI 1996.
+https://www.microsoft.com/en-us/research/wp-content/uploads/1996/03/Decision-Theoretic-Troubleshooting-A-Framework-for-Repair-and-Experiment.pdf
+Actual primary PDF read. Repair, configuration experiments, persistence and
+cost-based troubleshooting are antecedents. Our exact little-model cost proof
+does not replace their framework. A later archive upload date must not be
+mistaken for the original 1996 publication date.
+
+[S5] Jin Tian and Judea Pearl. Probabilities of Causation: Bounds and
+Identification. UAI 2000, pp. 589-598; technical report R-271-UAI, June 2000.
+https://ftp.cs.ucla.edu/pub/stat_ser/R271-U.pdf
+Actual primary PDF read, definitions and introduction. The general difference
+between intervention probabilities and cross-world causal quantities, and
+bounding under limited assumptions, is established. The iteration 02 response
+coupling example is an explicit operational illustration, not discovery of
+nonidentification in general.
+
+[S6] Xiang Yin. Initial-state detectability of stochastic discrete-event
+systems with probabilistic sensor failures. Automatica 80 (2017), 127-134.
+DOI:10.1016/j.automatica.2017.02.032.
+https://xiangyin.sjtu.edu.cn/Paper/17AutomaticaIni.pdf
+Actual author-hosted PDF read; initial/current state estimation and joint
+origin/current bookkeeping are established antecedents. Its stochastic DES
+setting and complexity results differ from our controlled perfect-reset model;
+we do not transfer those results without matching assumptions.
+
+Inherited source limitations retained: the reflective-self-model manuscript
+was read from the original cached HTML, not successfully re-fetched live in
+iteration 01. Lee-Yannakakis 1994 and the 1996 survey remain priority leads;
+metadata or indexed passages are not a full-text theorem audit. Their access
+records remain in the earlier source logs, preserved byte-for-byte. No search
+in this task proves that the specialized series-port or minimal-witness result
+has never appeared elsewhere.
+
+
+11. VIDEO, REPRODUCTION, ARTIFACTS AND PRESERVATION
+
+The delivered repair-order-explainer.webm is 114 seconds, 1280x720, VP8/WebM,
+5 frames/second, silent with complete on-screen captions. Its nine scenes cover
+the origin/current distinction, earlier erasure and two-bit results, the
+series-port equivalence, the paid adaptive witness, all-fixed exclusion, costs
+and limitations. video-transcript.txt supplies the text and timings.
+
+The video is a teaching aid, not an additional proof or physical demonstration.
+It omits the full general formula, normal-form details, the coupling example,
+general-cost algebra and source-access audit. Read this report for those.
+The independent checks do not validate a physical system. Local rendering used
+Pillow/OpenCV; no paid generation or voice service was called. All 570 encoded
+frames were decoded successfully at the expected dimensions; slide images
+were inspected for legibility and clipping. See checks/video-check.json.
+
+Working artifacts under iteration_03:
+  report.txt                            this consolidated report
+  code/exact_checks.py                   parent exact checker and bounded search
+  code/make_video.py                     offline video source
+  checks/exact-results.json              parent computation results
+  checks/video-check.json                video decode and metadata verification
+  checks/preservation.json               final inherited-file SHA-256 comparison
+  sources/inherited-before.json          baseline paths, sizes and hashes
+  sources/source-log.json                source access and claim scope
+  review/review.txt                      fresh adversarial AI review
+  review/independent_checks.py           independent series theorem checker
+  review/independent_results.json        independent series/search results
+  review/relaxation_check.py              independent witness/cost checker
+  review/relaxation_results.json          all orders and exact Bellman results
+  video-transcript.txt                   complete caption transcript and limits
+  READ-ME.txt                            reproduction and delivery notes
+
+Readable copies and the final ZIP are in outputs/iteration_03. The ZIP includes
+all three research-iteration folders, the final video and its transcript. Earlier
+reports and source logs are copied as exact bytes, never rewritten. A delivery
+manifest hashes the final outputs; preservation.json verifies inherited files.
+The old v0.1 paper and original review remain at their original locations; they
+are referenced by the inherited-input manifests rather than republished here.
+
+Reproduce only the new mathematical checks:
+  python -B <workspace>/iteration_03/code/exact_checks.py
+  python -B <workspace>/iteration_03/review/independent_checks.py
+  python -B <workspace>/iteration_03/review/relaxation_check.py
+
+The scripts require Python's standard library. The optional video builder also
+uses the already-available Pillow, NumPy and OpenCV packages plus Windows Segoe
+UI fonts; the delivered video does not require regenerating it. Portable
+mathematical checking does not depend on those media packages. Earlier check
+scripts can be inspected in the bundle; running them writes their own results,
+so preserve a copy first if exact historical result bytes matter.
+
+No Git commands of any kind, publication, outside messages, paid API calls,
+GPU work, credential access or security changes were used. Local files are
+the deliverable; no external service was mutated.
+
+
+12. REMAINING GAPS AND STOPPING DECISION
+
+The assigned finite-model question is resolved: series/series yields a proved
+equivalence, while a single series-to-parallel gate change yields a minimal
+separation with an exact fair cost contract. The three iterations are now
+consolidated and their mathematical claims, computational scope and inherited
+antecedents are explicitly separated.
+
+Publication readiness still requires a focused primary-literature priority
+audit of the specialized theorems and external expert review. Physical claims
+would additionally require a concrete system whose ports and repairs satisfy
+the contract, with measured costs and faults. General noisy/partial-repair
+extensions, broader port classification and series-port cost equivalence are
+open research directions, not prerequisites to completing this request.
+
+Recommendation: stop after iteration 03. No fourth iteration or further model
+run is required. Defer literature/editorial work until a publication decision,
+or physical modeling until a concrete application is supplied. Those would
+be new scopes needing their own authorization; the present result is complete.
+
+END OF ITERATION 03 OF 03.

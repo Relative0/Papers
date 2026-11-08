@@ -1,0 +1,461 @@
+ITERATION 02: INDEPENDENT AI REVIEW PACKAGE
+The final audit below supersedes earlier draft findings. AI review is not peer review.
+
+
+
+INDEPENDENT AI FINAL AUDIT — ITERATION 02
+Date: 4 November 2026
+Scope: latest outputs/iteration_02/report.txt, checks.py and checks.json.
+This is AI review, not external peer review or publication-priority certification.
+
+VERDICT
+
+No remaining substantive mathematical or numerical blocker found in the reviewed
+version. U1 and U2 are correct under their stated finite, closed-query model.
+The classification, table bounds, retirement-based witness routing and matched
+communication comparison are appropriately qualified. The two concrete issues
+reported during review were corrected before the final validation below.
+
+CORRECTIONS CONFIRMED
+
+1. Example A's independent-offset witness has acquisition times (0,3), receipts
+   (2,3), and therefore delays (2,0), not (2,2). The report now gives (2,0).
+   Both meet D=2, so the original counterexample and its counts were unaffected.
+
+2. The first checker scanned every record separately for each module and scanned
+   every module at each time. That overhead did not match linear interval/event
+   setup. The latest clock_domains groups interval bounds in one pass; construct
+   computes completion/lifetime bounds in one pass and uses start/end events.
+   The report now separately charges explicit domains, bag names and ordinary
+   tuple/index/bit costs. The factor-predicate bound remains O((1+H+m)V).
+
+MATHEMATICAL AUDIT
+
+The sign convention and clock domains are correct. With tau=h-d, the horizon
+gives h-H<=d<=h and the receipt contract gives h-r<=d<=h-r+D. Intersecting these
+for every record of the same module is essential. The solver uses exactly one
+offset variable per module and retains it through gaps between its factors.
+
+Omega, Sigma and Theta have the right nesting. Sigma is joint offset consistency
+with every true-time report intersection nonempty, with no initial or transition
+restriction. It can be decided by the same solver using full I and transition
+cap n. Sigma-empty has quantifiers FOR ALL offsets, THERE EXISTS a conflicting
+slice; the report correctly avoids asserting one common conflicting reference
+time. Sigma-nonempty/Theta-empty includes initial-state incompatibility as well
+as transition incompatibility. Theta-nonempty is existential explanation, not
+clock identification or robustness to all clock choices.
+
+U1 is necessary by Hamming-distance triangle inequality and sufficient by
+shortest flip paths padded with stays. Equal stamps require equal full states.
+The every-d-in-K conclusion depends on full-state reports, one module, free
+initial/final states and absence of other body constraints; these hypotheses
+are stated. The result would not automatically survive a total flip budget,
+partial state observations, additional modules or a restricted initial state.
+
+For U2, every report's candidate times span at most 2*kappa and fit its completion
+bag. ell=max(1,2*kappa) also covers transitions when kappa=0. Body variables and
+clock variables each have contiguous bag occurrence intervals. Clock lifetime
+endpoints must count toward a, as stated. The selector uses a chosen shared d_j;
+it is not a disjunction permitting new independent times at each record.
+
+The recurrence keeps a joint separator relation. Running intersection justifies
+forgetting; multiplying separate coordinate projections would not. The induction
+and witness backtracking are sound. Bag/separator cardinality bounds V and W
+follow directly from their body and clock variable counts. The theorem's dense
+Boolean storage bounds are distinct from Python sets/tuples and from the cost
+of storing backpointers, and the report makes that distinction. The expansion in
+H is pseudo-polynomial when H is given in binary. No practical claim for large
+n, kappa or overlapping clock lifetimes follows from these bounds.
+
+CERTIFICATE AUDIT
+
+The supplied negative trace is valid: recomputing each full projection reproduces
+its true tuples, and the final zero-variable table is empty. A deliberately
+altered first-layer table was rejected. Verification checks equality, including
+omitted/false entries, rather than accepting arbitrary underapproximations.
+Direct positive validation checks the original shared-clock reports and dynamics.
+
+Nonblocking reusable-tool improvement: verify_certificate currently uses assert
+for supplied table equality/schema, and does not require exactly H+1 layers or
+check the informational t/bag fields. A valid early empty prefix can therefore
+be accepted without the advertised full final-layer trace. This is still sound
+as an UNSAT argument because an empty prefix has no completion; it is a format
+strictness issue, not a false-UNSAT counterexample. For a hardened public verifier,
+use explicit rejection, enforce the advertised schema/layer count, and specify
+whether early-empty-prefix certificates are allowed. With Python -O, the current
+routine still recomputes actual prefix feasibility, but skips validation of the
+provided table contents. No hardened-verifier claim is needed for this artifact.
+
+WIRE AND DEADLINE AUDIT
+
+For a publicly ordered separator, its dense truth table contains exactly the
+product of variable domain sizes, hence P_t=g+N^b_t*product_j |K_j|. There are H
+forward adjacent-bag messages, including empty tables. sum P_t and H(g+W) are
+valid inference upper bounds under the stated placement; they are not total
+input-distribution costs. The separate unbatched ingest formula charges each
+record's payload/header at each physical hop. Public scope, schedule, domain and
+route metadata are explicit assumptions. The sequential deadline formula is a
+conservative upper bound only with the declared per-link bandwidth, delivery and
+local-compute bounds; the report correctly separates acquisition D from solver
+transport delta and excludes unstated shared-channel guarantees.
+
+The reverse witness phase is valid: a selected outgoing separator tuple indexes
+the saved bag witness, which determines the preceding separator tuple. Its clock
+encoding uses ceil(log2 |K_j|) bits under public domain order. For root collection,
+E_t=B_t minus S_t is exactly the set whose last bag is t. Running intersection
+therefore makes the E_t disjoint and exhaustive. Each non-root chunk travels
+H-t hops, giving the stated additional sum (H-t)[g+L(E_t)]. The root's E_H needs
+no upload. This is an upper bound with unbatched chunks, not an optimal protocol
+or a witness-latency theorem. A root-verifiable UNSAT proof also needs routed
+tables and factor data; that cost is not hidden inside the decision bit.
+
+The concrete one-link comparison is arithmetically and semantically matched:
+raw 8+2+2=12 bits requires 4 wire rounds at 3 bits/round; the exact local summary
+8+1=9 bits requires 3. Adding one compute round gives 5 versus 4. Among the 16
+ordered state pairs, 12 have Hamming distance <=1 and 4 do not. A central control
+scheme with the same local-summary rights also costs 9 bits and 4 total rounds.
+The closed input/query, fixed public metadata, source ownership, single decision
+output and no-free-silence assumptions are all material and explicitly stated.
+
+NUMERICAL AND CODE VALIDATION
+
+Loaded the latest checks.py with runpy.run_path(..., run_name='audit'), so its
+output writer did not execute. Re-ran examples(), exhaustive(), metric_checks(),
+scaling() and wire_check(). Canonicalized the computed object through JSON and
+confirmed exact equality with the latest saved checks.json.
+
+Reproduced 512 + 1,728 + 1,024 + 193 = 3,457 frontier/brute comparisons,
+824 metric comparisons and 16 wire cases: 4,297 comparison cases total, plus
+the four constructive scaling checks and examples. The new lifted partial-state
+MIND M4 parity test also passes: one shared clock/stamp is UNSAT, while a distinct
+uncertain clock for the last context admits a one-flip history.
+
+Scaling tuples (p,H,enumerated bag assignments,inference wire bits) reproduced:
+  (1,6,596,164), (4,24,2516,692), (16,96,10196,2804),
+  (64,384,40916,11252).
+All have a=1, maximum bag cardinality 192 and separator cardinality 48.
+The 3^p full-offset counts do not establish an empirical speed ratio against an
+existential search that might stop early; the report correctly limits the claim.
+
+Separately ran 400 deterministic seeded small instances using an independent
+oracle that enumerates offsets directly in [-k,k], checks the original receipt
+and horizon inequalities, intersects allowed full-state sets at true times, and
+propagates reachable states for each complete offset assignment. It does not use
+the checker's clock-domain intersection or frontier decomposition. Parameters
+included n in {1,2}, H=0..4, k=0..2, D=0..4, up to five reports and three modules,
+arbitrary allowed-state subsets, arbitrary initial subsets and cap=0..n. Some
+receipt times were deliberately perturbed beyond the generating contract.
+
+All 400 agreed for both Theta feasibility and relaxed Sigma feasibility; 317
+had nonempty Omega, 195 nonempty Sigma and 124 nonempty Theta. Returned witnesses
+were checked directly, and every constructed retirement partition and V/W bound
+was checked. These are bounded seeded checks, not exhaustive coverage or a
+replacement for the proofs. Earlier independent enumeration also reproduced
+Example A's 0 shared/18 relaxed pairs and Example B's 36 pairs, 18 per direction.
+
+LITERATURE / CLAIM LIMITS
+
+The existing primary-source positioning remains appropriate:
+Dechter-Meiri-Pearl's temporal constraint networks supply the global-consistency
+antecedent, not a simple-temporal polynomial algorithm for arbitrary selectors:
+https://ftp.cs.ucla.edu/pub/stat_ser/r113-L-reprint.pdf
+DPOP supplies elimination, separator tables and width-sensitive message size:
+https://www.eecis.udel.edu/~decker/courses/886f06/pubs/DPOP.pdf
+Cairo-Rizzi's execution strategies concern controllability across realizations,
+unlike this retrospective existential feasibility problem:
+https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.TIME.2017.8
+The earlier literature_review.txt records reading depth and further antecedents.
+No novelty, biological, consciousness or architectural-superiority claim is
+established by these finite results.
+
+SCOPE AND NEXT STEP
+
+This final audit wrote only this review file. It did not run the output-writing
+main program, modify iteration_01 or inherited files, use Git, or begin iteration
+3. No additional mathematical repair is required by this review. Incorporate
+this audit into the existing iteration-02 handoff and stop at that boundary.
+Strict certificate-format hardening can be deferred until external/untrusted
+certificate ingestion is actually intended; it belongs with the same checker
+context and does not warrant a new research phase now.
+
+
+============================================================================
+
+INDEPENDENT AI THEOREM / EXAMPLE AUDIT - ITERATION 02
+Date: 4 November 2026, Asia/Bangkok
+Scope: precise claims supplied by parent agent; not yet final report/code QA.
+This is AI review, not peer review.
+
+VERDICT
+The proposed offset domains, path decomposition, exact elimination criterion,
+single-module full-state criterion, and two principal examples are correct under
+the stated finite retrospective model. One minor asymptotic edge correction:
+write O((1+H+m) times bag-bound) predicate evaluations, to cover H=m=0. Bit-level
+cost should additionally charge tuple/bitset indexing and predicate evaluation.
+
+OFFSET DOMAIN
+With tau=h-d, horizon 0<=tau<=H implies h-H<=d<=h. Receipt delay
+0<=r-tau<=D implies h-r<=d<=h-r+D. Thus the module-wide domain is precisely
+the intersection of these integer intervals for ALL records and [-kappa,kappa].
+Empty domain is immediate timing infeasibility. No record may be independently
+assigned a different d under this contract.
+
+PATH DECOMPOSITION
+Let ell=max(1,2*kappa). Each report's candidate acquisition set has min l,
+max u and width u-l<=2*kappa. Evaluate its selector factor at u. At layer t,
+bag B_t contains X_max(0,t-ell),...,X_t and all d_j whose first and last report
+evaluation layers a_j,b_j satisfy a_j<=t<=b_j.
+
+Every selector's body candidates lie in its evaluation bag: l>=u-2*kappa>=u-ell.
+Its offset is also in that bag by definition. Every transition is in B_t for
+t>=1 because ell>=1. The initial-set constraint is in B_0. Body variable X_s
+occurs in contiguous bags s,...,min(H,s+ell); clock d_j occurs in contiguous
+bags a_j,...,b_j. Hence running intersection holds.
+
+If a is the maximum number of active clocks INCLUDING bag endpoints, a bag has
+at most ell+1 full n-bit body states and a clocks. With each clock domain at most
+2*kappa+1, the number of bag assignments is at most
+  2^(n*(ell+1)) * (2*kappa+1)^a.
+Two adjacent bags share at most ell body states and at most a clocks, giving
+separator cardinality at most
+  2^(n*ell) * (2*kappa+1)^a.
+Horizon clipping or narrower clock domains reduces these products. The estimate
+may be loose; it is still valid. Empty clock domains should be rejected before
+forming minima/maxima or bags.
+
+Join local factors with the incoming separator table and existentially project
+onto the outgoing separator. An induction over bags proves that the outgoing
+table contains exactly the assignments extendible into the processed prefix.
+The connected-occurrence property ensures all constraints involving an eliminated
+variable have been handled. Therefore a nonempty final relation is equivalent
+to one globally consistent offset assignment and trajectory. Retain witness
+choices for variables forgotten at each projection; a forgotten offset is
+reconstructed once and is shared by all its records.
+
+For a verifiable UNSAT trace, equality of each claimed output table with the
+computed projection must be checked. Merely checking inclusion or soundness of
+listed allowed tuples would not exclude an omitted valid tuple and would allow
+a false final empty table. A complete dense trace is a bounded-width certificate,
+not automatically polynomial-sized in an unrestricted instance.
+
+SINGLE-MODULE FULL-STATE CRITERION
+Assume a free initial state, no further body restrictions, Hamming distance at
+most one per step, and full-state reports sorted by local stamp h. For any
+common d, true-time gaps equal local-stamp gaps. Necessity follows because each
+step changes at most one bit, so successive report states must satisfy
+  Hamming(y_i,y_(i+1)) <= h_(i+1)-h_i.
+For sufficiency, choose any allowed d; connect successive states by flipping
+each differing bit once and insert no-change steps to fill the gap. Extend
+constantly before the first and after the last report. Duplicate stamps force
+equal reported states. This constructs a full trajectory and proves that, if
+the distance tests pass, EVERY allowed offset has a witness. An empty report
+set is separately trivial. Added initial restrictions/other-module reports can
+break this special criterion and must remain explicitly excluded.
+
+INDEPENDENT EXACT CPU CHECKS
+A separate brute-force script, executed only in the review workspace, checked
+all body trajectories and permitted offsets for the supplied examples.
+
+Counterexample: n=2,H=3,kappa=1,D=2, one module with records
+  (h=1,state=00,r=2), (h=2,state=11,r=3).
+Shared-offset solution count is 0. All three d values preserve a one-step gap,
+while Hamming(00,11)=2. Splitting the two records into independent-clock modules
+admits 18 offset/trajectory pairs. Witness d=(+1,-1) gives acquisition times
+0,3 and trajectory 00,01,11,11. Both receipt delays satisfy D=2.
+
+Ambiguity example: n=2,H=4,kappa=1,D=2. Modules P and Q each have h=2,r=3,
+with states 00 and 11 respectively. Exact zero offsets are inconsistent.
+Only offset pairs (+1,-1) and (-1,+1) are feasible. Each has 18 trajectories,
+for 36 offset/trajectory pairs total. Analytically, there are 3 choices for the
+unconstrained preceding neighboring state, 2 orders for the two required flips,
+and 3 choices for the final neighboring state: 3*2*3=18 for each offset pair.
+
+Exact machine-readable results: example_audit.json in this directory.
+No inherited or iteration-01 files were written; no Git commands were used.
+
+COMMUNICATION SCOPE
+The proposed sum of g plus separator-domain-product is a correct dense-bitset
+wire cost if neighboring bags occupy neighboring physical processors and each
+table entry is one Boolean bit. Record relocation and factor-distribution costs
+must be included. If the output is a root decision, downward witness traffic is
+not required; if a witness is requested, reconstruction routing must be charged.
+Centralized orchestration with identical local aggregation rights can execute
+exactly the same table protocol, so a generic architecture advantage does not
+follow. A report's acquisition uncertainty bound is distinct from a solver's
+message-delivery or completion deadline.
+
+
+============================================================================
+
+INDEPENDENT AI LITERATURE AND MODEL REVIEW - ITERATION 02
+Access date: 4 November 2026, Asia/Bangkok
+Reviewer: delegated AI subagent. This is not external peer review.
+
+ASSESSMENT
+
+A finite CSP with one shared integer offset per module and bounded-rate body
+transitions is an appropriate retrospective feasibility model. A bounded-frontier
+algorithm is a useful explicit specialization of classical variable elimination,
+not a new general inference algorithm. Its useful parameter is the number of
+offsets simultaneously alive across the chosen elimination order, together with
+the number of retained body coordinates/slices. The number of total modules can
+be much larger without enlarging that frontier. This potential gain needs the
+exact lifecycle and factor-scope definitions described below.
+
+PRIMARY SOURCES INSPECTED
+
+1. Dechter, R., Meiri, I., Pearl, J. (1991), Temporal constraint networks,
+Artificial Intelligence 49, 61-95.
+Readable author-hosted full primary reprint:
+https://ftp.cs.ucla.edu/pub/stat_ser/r113-L-reprint.pdf
+DOI: https://doi.org/10.1016/0004-3702(91)90006-6
+Alternate author-hosted scan: https://ics.uci.edu/~dechter/publications/r10.pdf
+The UCLA reprint has searchable full text; the UCI scan did not expose text.
+
+Sections 2 and 3 were inspected closely. Section 2, printed pp.64-67, defines
+temporal variables and unary/binary allowed interval sets; consistency is the
+existence of one tuple satisfying all constraints. Section 3 distinguishes the
+simple temporal problem (STP), with one convex interval on each difference of
+time-points. Theorem 3.1, printed p.69, gives the no-negative-cycle criterion for
+STP consistency; Theorem 3.3 and Corollaries 3.4-3.5 concern its shortest-path
+closure and feasible domains. The general temporal problem allows disjunction.
+
+Relevance: shared timestamp relations are naturally constraints, not independent
+error bars. For two reports of one constant-offset module,
+tau_r - tau_s = h_r - h_s exactly. Bounds on individual tau values alone lose
+this equality. However, the combined discrete body-state/offset system is not
+automatically an STP. Conditional selection of a body slice by an integer offset
+is a nonconvex/disjunctive finite-domain factor. Do not import the STP polynomial
+negative-cycle theorem to the whole model.
+
+2. Petcu, A., Faltings, B. (2005), A Scalable Method for Multiagent Constraint
+Optimization, IJCAI 2005, pp.266-271 (DPOP).
+Full primary proceedings paper, university-hosted copy:
+https://www.eecis.udel.edu/~decker/courses/886f06/pubs/DPOP.pdf
+
+Sections 3-5 and relevant cost discussion in section 7 were inspected. DPOP
+uses upward UTIL tables and downward VALUE selection on a pseudotree. Section 5,
+Theorem 1, relates largest table dimension to induced width. The paper explicitly
+separates a linear number of messages from message SIZE, which can be exponential.
+Section 7 tracks number of messages, synchronous cycles, and maximum message
+size; the paper's cycle measure is not a physical bandwidth/serialization model.
+The abstract explicitly says the optimization algorithm applies to satisfaction.
+
+Relevance: retain shared clock variables as table dimensions until all their
+relevant factors have been combined, then eliminate them by existential
+projection. A Boolean feasibility table is the satisfaction analogue of these
+value tables. Its dense bit count is the PRODUCT of domain sizes on the separator.
+Linear message count never means linear transmitted bits. A known decomposition,
+input/factor placement, routes, table encoding, delivery schedule and output
+locations must be charged or declared public for a physical comparison. The
+prospective bounded-frontier specialization is structurally classical DPOP /
+bucket elimination reasoning, with a new application-specific parameter bound.
+
+3. Cairo, M., Rizzi, R. (2017), Dynamic Controllability Made Simple, TIME 2017,
+LIPIcs 90, Article 8.
+Primary conference landing page:
+https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.TIME.2017.8
+Full primary PDF:
+https://drops.dagstuhl.de/storage/00lipics/lipics-vol090-time2017/LIPIcs.TIME.2017.8/LIPIcs.TIME.2017.8.pdf
+
+Section 2, printed page 8:5, defines situations (durations for contingent links),
+execution strategies, viability and dynamicity. A viable strategy satisfies
+constraints in each allowed situation, while dynamicity restricts decisions to
+past observations. Theorem 12, printed p.8:13, is their characterization by rule
+closures; this was inspected to verify scope, not imported into our model.
+
+Relevance: our question asks whether there EXISTS one clock-offset assignment
+and one past body trajectory consistent with the records. This is retrospective
+existential consistency. It neither chooses future actions nor guarantees their
+success for every possible duration/offset. Calling it dynamic controllability
+would change the quantifiers. Even weak controllability quantifies over all
+contingent situations, so it is not merely existential consistency.
+
+4. Morris, P., Muscettola, N., Vidal, T. (2001), Dynamic Control Of Plans With
+Temporal Uncertainty, IJCAI 2001, pp.494-502.
+Primary paper text accessed through this scholarly repository copy:
+https://citeseerx.ist.psu.edu/document?doi=7d1db9107ac6341f887fcc17d84f74dfb3da90a2&repid=rep1&type=pdf
+Introduction and background inspected. It already separates consistency from
+strong, weak and dynamic controllability for uncertain durations chosen by
+nature. Use Cairo-Rizzi as the cleaner full-text formal definition reference;
+there is no need to build a second controllability algorithm into this iteration.
+
+STRUCTURAL THEOREM CHECKLIST
+
+A. Convention and admissibility. Fix tau_r = h_r - d_module(r), with a single
+d_j in an integer domain D_j subset [-kappa,kappa]. Intersect a module's domain
+with every record's horizon and receipt-delay restrictions. A domain becoming
+empty is an immediate timing-contract certificate, not evidence of bodily
+inconsistency. A record outside [0,H] cannot simply be dropped.
+
+B. Shared-offset equality. For a module's reports, differences of acquisition
+times are exactly their differences of local timestamps. Independent retiming
+is a relaxation of the real CSP. Its UNSAT answer is sound for the real system,
+but its SAT answer is only a necessary condition and may be spurious.
+
+C. Offset lifetime. Keep d_j from the first factor that uses it until the LAST
+such factor has been processed, including long gaps between records. A measure
+counting only overlapping individual timestamp windows is insufficient. Once
+eliminated, preserve the resulting joint relation over the surviving frontier.
+Separate unary projections discard correlations, as iteration 1 demonstrated.
+
+D. Transient width. If the algorithm introduces many new offsets at one time
+layer, a count of offsets that cross completed time cuts can understate the
+temporary work table. Either define a as maximum live count at every operation,
+including introductions and factors before forgetting, or process each module's
+same-time factors sequentially and prove the stronger bound. Similarly, kappa=0
+still needs both previous and new body slices while evaluating a transition,
+although the stored frontier after a step can contain only the current slice.
+
+E. Body window. A report evaluated when its latest possible acquisition time is
+reached can reference a window of width at most 2*kappa+1. Use an exact named
+scope, including clipping at 0 and H and potentially smaller D_j domains. The
+retained slices must also cover the predecessor needed for the next transition.
+The proof should show that every forgotten variable occurs in no unprocessed
+factor. That property is the real correctness argument.
+
+F. Initial set and body transition. Include all initial-set factors. An
+arbitrary joint initial set needs a scope covering the initial body coordinates;
+there is no free independence. At-most-one-flip means Hamming(x_t,x_(t+1))<=1,
+not a prescribed flip and not one flip for each bit independently. If there is
+also a total flip budget over the horizon, it needs an additional accumulator
+state or factor, which changes the frontier bound.
+
+G. Quantifier labels. UNSAT of the full CSP means every globally allowed offset
+assignment and trajectory fails. A witness is only possible consistency. If
+zero offsets are impossible and nonzero offsets work, the data establish timing
+ambiguity, not that clocks actually caused the discrepancy. To label an
+unavoidable SAME-TIME contradiction, stronger quantifier care is needed: every
+offset assignment may fail on a different time slice, or solely due to dynamics.
+Global UNSAT does not by itself identify one universally inconsistent instant.
+
+H. Certificates. A SAT certificate lists one d_j per module and the entire body
+trajectory, checked against all records and transitions. An UNSAT proof can be
+a complete elimination trace whose final factor is empty. A checker must
+recompute equality of projected tables, not merely check that the claimed
+empty table is a subset of the true table: malicious underapproximation can
+create false UNSAT. Trace length and verification cost may themselves be
+exponential in the parameter; do not call it a short certificate without a bound.
+
+I. Wire versus local computation. Separator tables are functions/relations,
+not independent marginals. A protocol that sends them can be orchestrated by
+a central controller too. Both comparators need identical local encoding rights,
+ports, input location, capacity, deadline and root. If a new clock variable or
+future report schedule is learned from messages, its metadata is not free.
+
+PRIORITY BOUNDARY
+
+The original contribution cannot be that temporal uncertainty is a CSP or that
+exact inference is exponential in separator width: both are established. A
+defensible derived result is an explicit offset-lifetime/window path decomposition
+with a proved size bound and exact counterexamples in the MIND application.
+Whether that particular parameterization has publication novelty remains open;
+this focused source check is not an exhaustive novelty investigation.
+
+RECOMMENDED FINAL-ITERATION DIRECTION
+
+After the theorem and counterexamples are verified, test a narrow observability
+question: which extra timestamp anchor or body diagnostic eliminates the coupled
+timing/state ambiguity under a fixed communication deadline? That would connect
+retrospective feasibility to an actionable diagnostic rather than re-derive
+general-purpose elimination once more.

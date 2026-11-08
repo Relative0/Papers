@@ -1,0 +1,47 @@
+INDEPENDENT AI REVIEW — ITERATION 03
+This is an AI consistency review, not peer review. It independently enumerates the declared example and audits assumptions; it does not establish research novelty.
+
+VERDICT
+Accept the finite identification theorem and eight-history numerical result under the explicit serial port/RPC contract below. The example shows an adaptive advantage over a fixed test set, not an intrinsic distributed-computing advantage. Main corrections needed are scope and physical-access qualifications, not arithmetic.
+
+EXACT INDEPENDENT CHECK
+check_instance.py uses only Python's standard library and imports no parent implementation. It constructs all eight histories, checks every successive four-bit Hamming distance <= 1, checks both stamped P/Q readings and receipt delays, checks the historical target, examines all 16 subsets of A/B/C/D, compares pair cover with direct transcript-cell constancy, and independently computes adaptive minimax query depth.
+Result: 16 differently labeled unordered history pairs; only ABC and ABCD identify; fixed optimum 3 RPCs = 21 bits and 24 rounds. Adaptive optimum 2 RPCs = 14 bits and 16 rounds. Optimal depth conditional on first port A/B/C/D is 2/3/3/3. The reset creates X8=0000 in all eight cases. Results are in independent_results.json.
+
+LOWER BOUNDS WITHOUT TRUSTING THE PROGRAM
+Write histories as (a,u,v), f=u when a=0 and f=v when a=1.
+- Omitting A leaves (0,0,1) and (1,0,1) indistinguishable, although f differs.
+- Omitting B leaves (0,0,0) and (0,1,0) indistinguishable, although f differs.
+- Omitting C leaves (1,0,0) and (1,0,1) indistinguishable, although f differs.
+D is constant and cannot repair any pair. Thus every fixed identifying set contains A,B,C. Each one-query policy chooses a fixed first port; none alone identifies, so worst-case adaptive depth is at least two. A then B if a=0, otherwise C, attains two. Positive fixed RPC cost/duration gives the claimed resource lower bounds.
+
+THEOREM AUDIT
+For finite nonempty W, deterministic fixed target f, and noninvasive deterministic ports q, a fixed set S identifies iff its outcome vector is constant-label on every cell. Equivalently, for every w,w' with f(w)!=f(w'), some q in S has q(w)!=q(w'). Necessity follows from indistinguishable transcripts; sufficiency assigns the unique target label in each cell. This is set cover on cross-label unordered pairs (a target-specific test-cover formulation). Costs are additive only under the explicitly stated accounting model; deadline feasibility can add a second resource constraint.
+For adaptive zero-error identification, a state (V,b,t) is successful when all histories in nonempty V have one label; otherwise it is feasible iff some available test fits the remaining resources and every nonempty answer branch is feasible after conditioning V and subtracting its resource use. For finite tests with strictly positive durations/costs, recursion terminates. Induction gives soundness and completeness by considering the first action of any successful policy. A certificate needs every reachable branch and terminal label, not merely a favorable witness path.
+This minimal state description is exact only if current version space and resources determine future port availability and effects. Time-window ports, consumed archives, routing state, release times, or history-dependent permissions require corresponding state. If outcomes change with wall-clock query time, use q_t on full histories and retain time. If queries change the body, the model is an action/observation problem rather than fixed noninvasive tests. If packet length depends on answers, subtract branch-specific length. Parallel communication requires explicit scheduling/contention instead of summing durations.
+
+PHYSICAL AND INFORMATION ASSUMPTIONS TO STATE
+1. These eight histories are a declared known-template restriction. They are not all feasible histories in iteration 02; the two selected base paths are only witnesses from its 36 histories. A result on this template must not be advertised as identifying the entire earlier instance.
+2. Query time starts after physical time 8. The body is stipulated to stay 0000 for every later query sample. Fresh D samples the then-current body; it does not return U0 or V0.
+3. U0 and V0 archives physically preexist at separate leaves. Their acquisition/storage is a common sunk pre-query resource, explicitly excluded from the incremental optimization. Their historical content cannot be obtained by an ordinary current-body sample.
+4. A has the local clock and already-available trusted reference needed to read the constant offset sign. If establishing that reference requires a new synchronization exchange, account for its communication and duration. Public knowledge of the template is not public knowledge of a, u, or v.
+5. All packet bits traverse the shared half-duplex bus. Each RPC pays request 4 bits, response 3 bits, and one leaf-processing round. Receiver identification is included in the port ID. Root computation/output accounting must be stated, as must absence of propagation/queue costs beyond the model. One outstanding RPC gives 8 rounds each.
+6. The result is for the restricted port/RPC interface. No silent-response code, timing code, unsolicited leaf broadcast, joint multiplexer port, new interleaf communication protocol, or free remote raw access is available. Enlarge the protocol library and the optimum may change.
+7. Root and leaves receive identical summary/encoding rights in both centralized and distributed comparisons. A central coordinator can run the same two-query policy, so the adaptive saving is not evidence that decentralization is intrinsically more efficient.
+
+CLOCK-ONLY IMPOSSIBILITY
+Take histories (0,0,0) and (0,1,0). Their offsets, all clock observations, and every fresh post-reset body observation agree, while their fixed historical targets are 0 and 1. Any adaptive policy restricted to these observations sees the same answers, makes the same subsequent choices, and has the same transcript on both; it cannot output the correct target in both. Complete clock learning therefore need not identify the historical task. This is an information impossibility under the specified ports, not a claim that clock evidence is never useful: A is precisely the useful first query when archive access is also permitted.
+
+PRIMARY LITERATURE AND NOVELTY LIMIT
+Golovin, Krause, Ray (2010), Near-Optimal Bayesian Active Learning with Noisy Observations.
+Primary author PDF: https://www.cs.cmu.edu/~dgolovin/papers/nips10.pdf
+Primary proceedings PDF: https://papers.nips.cc/paper_files/paper/2010/file/1e6e0a04d20f50967c64dac2d639a577-Paper.pdf
+Section 3 defines Equivalence Class Determination (ECD): hypotheses are partitioned and a terminating version space must lie in one class. A fixed f induces exactly such a partition. Their EC2 approach cuts edges between different classes; their approximation theorem concerns Bayesian expected cost. Neither that objective nor its approximation guarantee supplies this report's worst-case wire/deadline optimum. The exact finite certificate here is elementary and independently justified.
+
+Javdani et al. (2014), Near Optimal Bayesian Active Learning for Decision Making, AISTATS / PMLR 33, 430–438.
+Primary publisher page: https://proceedings.mlr.press/v33/javdani14.html
+Primary publisher PDF: https://proceedings.mlr.press/v33/javdani14.pdf
+Decision Region Determination permits overlapping regions: the surviving hypotheses must fit within some acceptable decision region. ECD is the disjoint-region special case. Since this report prescribes a single fixed target value for every history, ECD is the direct prior framework; no need to suggest that a new general decision-identification framework has been invented. The report's protocol-specific integration and bounded example are its own constructed application.
+
+LIMITS
+No scalable solver claim follows from explicit finite W or exponential version-space DP. No random-error tradeoff, noisy port inference, probabilistic expected-cost guarantee, dynamic body control theorem, or optimality over arbitrary distributed protocols was established. Existential consistency of one history, identification across every surviving history, and ability to force a future state remain separate questions.

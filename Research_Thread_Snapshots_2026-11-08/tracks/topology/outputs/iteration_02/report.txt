@@ -1,0 +1,552 @@
+TWO-BIT THINNING: LOCAL INCIDENCE, COLLAPSE AND ACQUISITION
+Iteration 02 of 03 | 4 November 2026
+Status: proofs and explicit counterexamples below; exact bounded checks passed.
+Independent AI mathematical review completed. External priority and peer review
+are not established. Iteration 01 and inherited files were preserved.
+
+RESULT
+
+For simultaneous two-bit thinning at height at most two, a useful sufficient
+condition is: NO TRIANGLE LOSES ALL THREE EDGES. Under this condition, relative
+acyclicity over the integers or F2 is equivalent to a rooted-forest condition
+and to an actual simplicial collapse. Equal-sign columns do not invalidate
+this collapse theorem.
+
+The stronger claim that the integral boundary must be ordinary oriented graph
+incidence is false. Its exact additional condition is signed-cycle balance
+among the two-entry columns. An explicit eight-state thinning satisfies the
+local condition but has a determinant-2 minor. Thus automatic reorientation
+and total unimodularity fail. The full example has torsion-free homology:
+a determinant-2 minor alone does not prove torsion in the relative group.
+
+A positive four-state family cannot be represented by any one-bit thinning.
+Its simultaneous refinement collapses, but only one order of sequential test
+execution is legal. A four-chain example isolates the greater-height issue:
+a tetrahedron kills an incidence cycle, so the forest condition ceases to be
+necessary. A precise higher-dimensional sufficient condition survives.
+
+1. BASELINE, NOTATION AND CLAIM BOUNDARIES
+
+The actual thinning manuscript [B1], Sections 7–8, already proves a seven-state
+two-bit, homology-neutral noncollapse example and a one-bit cone–whisker
+construction at greater height. Its Proposition 7.1 already characterizes
+direct height-two collapse by a unique perfect matching in the relative support
+graph. These results are antecedents, not contributions of this iteration.
+The present local restriction excludes its seven-state counterexample's
+three-entry column. The new examples below serve different purposes.
+
+Let P be a finite poset. Height counts strict inequalities, so height<=2 means
+chains contain at most three vertices. Fix alpha=(b1,b2):P->{0,1}^2 and define
+
+  x <=_Q y iff x <=_P y and alpha(x) <= alpha(y) coordinatewise.
+
+Set K=Delta(P), L=Delta(Q). The carrier is unchanged. Let E be the deleted
+edges and T the deleted triangles. Every vertex is retained. In height<=2,
+the entire relative chain complex over Z is
+
+  0 -> Z^T --B--> Z^E -> 0,
+
+so H2=ker B, H1=coker B and H0=0. Orient every simplex by the poset order.
+For x<y<z,
+
+  boundary[x,y,z] = [y,z] - [x,z] + [x,y].                 (1)
+
+All incidence statements below use this actual simplex basis, permitting
+row/column permutations and sign reversals, but not arbitrary row combinations.
+Row combinations would erase the free-face meaning needed for collapse.
+
+This is fixed-carrier thinning, not carrier splitting. For a splitting
+observation, [B2, Theorem 7.2] first supplies the split completion and the
+coordinate-forgetting map. Applying the present theorem to that completion
+requires its height/local deletion hypotheses to be checked separately.
+
+2. COMPLETE LOCAL CLASSIFICATION FOR TWO BITS
+
+Proposition 1. The 64 ordered triples of two-bit labels give exactly these
+deleted-edge supports on a three-chain:
+
+  deleted support    nonzero relative coefficients    number of triples
+  none                           none                         16
+  {xy}                           +1                            9
+  {yz}                           +1                            9
+  {xy,xz}                        +1,-1                        11
+  {xz,yz}                        -1,+1                        11
+  {xy,yz}                        +1,+1                         2
+  {xy,xz,yz}                     +1,-1,+1                      6
+
+The two equal-sign cases are precisely (10,01,10) and (01,10,01).
+The six three-deletion cases are
+
+  (01,10,00), (10,01,00), (11,01,00),
+  (11,01,10), (11,10,00), (11,10,01).
+
+Proof. A comparison uv is deleted iff some coordinate descends from u to v.
+If xy and yz survive then both coordinates are nondecreasing along the whole
+chain, so xz survives. This excludes the singleton support {xz}. Testing the
+four labels at each of the three positions gives the displayed exhaustive
+classification; the check enumerates all 64 triples. Coefficients are (1).
+For the same-sign case, alpha(x)<=alpha(z), while alpha(x) is not <=alpha(y)
+and alpha(y) is not <=alpha(z); in the Boolean square this forces the two
+alternations listed above. QED.
+
+Call the condition excluding the six three-deletion triples (C).
+It says every deleted triangle has one or two deleted edges. The following
+statements distinguish three uses of the word incidence:
+
+  * B is reduced SIGNED graph incidence exactly when (C) holds.
+  * B is ordinary oriented incidence in the inherited simplex orientations
+    exactly when (C) holds and the two alternating triples also never occur.
+  * After coherent reorientation of deleted edges, ordinary oriented incidence
+    additionally permits alternating triples, subject to the global balance
+    criterion in Section 3.
+
+The first necessity follows because a graph edge has at most two incident
+vertices. A three-entry column cannot become graph incidence by permutations
+or sign changes. These are exact representation criteria, not necessary
+conditions asserted for every possible simplicial collapse.
+
+3. GLOBAL SIGNS: WHAT THE LOCAL CONDITION DOES AND DOES NOT IMPLY
+
+For every deleted edge e create a graph vertex. A two-entry column tau with
+rows e,f becomes a graph edge joining e to f with sign
+
+  sigma(tau) = - B[e,tau] B[f,tau].                       (2)
+
+Opposite incidences give sigma=+1; equal incidences give sigma=-1. A singleton
+column joins its row vertex to a formal root. One root per coarse component
+may be used; using one common formal root gives the same computations and
+is the convention in the verification script. Each graph component contains
+at most one formal root. Let G denote this underlying rooted multigraph and
+G_int the graph made only from the two-entry columns, with their signs.
+Isolated deleted-edge vertices are retained in these graphs.
+
+The root incidence missing from a singleton column can be chosen freely.
+Consequently singleton columns impose no condition on row switching.
+
+Proposition 2 (exact reorientation criterion).
+Under (C), B can be reoriented into ordinary reduced graph incidence iff every
+cycle of G_int has sign product +1. This is the usual balance condition.
+It is also equivalent to B being totally unimodular.
+
+Proof. Choose row signs epsilon_e in {+1,-1}. The two entries in a column
+become opposite precisely when
+
+  epsilon_f = sigma(tau) epsilon_e.                      (3)
+
+Multiplying around a cycle proves necessity. Conversely choose one sign in
+each component and propagate along a spanning tree. Positive products on all
+cycles make the remaining equations consistent. After this switching choose
+each missing root coefficient opposite its surviving singleton coefficient.
+The resulting ordinary incidence matrix is totally unimodular, and reversing
+row or column signs preserves that property.
+
+If a cycle is unbalanced, select its rows and columns. Switch all but one of
+its cycle edges positive along a path. The remaining edge has equal rather
+than opposite incidences. The cycle submatrix then has determinant +2 or -2
+(eliminate along the path, leaving a final entry +2 or -2). Hence B is not
+totally unimodular. QED.
+
+This is standard signed-graph algebra [P1,P2], specialized to the deletion
+patterns. The specialization and explicit Boolean witness are the research
+increment here; switching theory itself is not a novelty claim.
+
+For completeness, this algebra also gives the integral groups without assuming
+balance. Let b be the number of rootless balanced components of G, u the
+number of rootless unbalanced components, m=|T| and r=|E|. Then
+
+  H1(K,L;Z) = Z^b direct-sum (Z/2)^u,
+  H2(K,L;Z) = Z^(m-r+b).                                 (4)
+
+Proof. In the cokernel, a two-entry column identifies the two row generators
+up to its sign. Spanning-tree relations therefore leave one generator per
+rootless component. Balanced cycles impose no further relation; an unbalanced
+cycle imposes 2g=0. A singleton column sets a generator to zero, killing the
+entire rooted component. This proves H1. The kernel is a subgroup of a free
+abelian group and is free; its rank is m minus rank B = m-r+b. QED.
+
+Over F2, signs disappear. If beta is the cycle rank of the underlying G,
+
+  dim H1(K,L;F2)=b+u,   dim H2(K,L;F2)=beta=m-r+b+u.       (5)
+
+Thus absence of rootless unbalanced components is precisely the condition
+for the integral groups to be torsion-free and for these homology dimensions
+to be independent of field characteristic. It is weaker than global balance:
+unbalanced components anchored to a root have no cokernel torsion.
+Whether a ROOTLESS unbalanced component is realizable under this particular
+two-bit, height-two restriction is left as the focused next question; (4)
+does not claim that all abstract signed graphs are realizable by such labels.
+
+4. THE COLLAPSE THEOREM DOES NOT NEED GLOBAL BALANCE
+
+Theorem 3 (no fully deleted triangle, height at most two).
+For the declared thinning satisfying (C), the following are equivalent:
+
+  (a) H_*(K,L;F2)=0;
+  (b) H_*(K,L;Z)=0;
+  (c) H_*(K,L;F)=0 for every field F;
+  (d) G is a forest and every component contains its formal root;
+  (e) K collapses to L by deleted edge–triangle pairs;
+  (f) L->K is a homotopy equivalence.
+
+In the neutral nonempty case B is square with determinant +1 or -1.
+
+Proof. Modulo two, B is the ordinary rooted incidence matrix. Equations (5),
+or elementary spanning-tree elimination, show (a) iff (d): both cycles and
+rootless components must be absent. Each nontrivial rooted tree has a nonroot
+leaf e, corresponding to a deleted edge incident with exactly one remaining
+deleted triangle tau. No retained triangle contains a deleted edge, since L
+is a subcomplex; no higher simplex exists. Therefore e is a free face of tau.
+Collapse that pair and prune the leaf and its incident graph edge. Repetition
+exhausts all relative cells, proving (d)=>(e).
+
+A collapse gives a homotopy equivalence and zero integral relative homology,
+so (e)=>(f)=>(b). An integral isomorphism B has determinant +/-1 and reduces
+to an isomorphism over every field, proving (b)=>(c)=>(a). The empty relative
+complex is included. QED.
+
+This strictly broadens the one-bit regime as a class of thinning operations:
+Section 5 gives a qualifying operation no one-bit label can reproduce.
+It does not extend the source's unrestricted two-bit theorem, which is false.
+It recognizes a restricted class using a new local hypothesis.
+
+Do not replace (c) by acyclicity over one unspecified odd-characteristic field
+without an additional argument. Signed incidence can hide Z/2 in its cokernel.
+Balance, or the weaker absence of rootless unbalanced components, restores the
+single-field version. Realizability of that torsion issue in this Boolean class
+is unresolved here. No such caveat is needed for the F2/integral equivalence
+actually proved above.
+
+5. A GENUINELY TWO-BIT POSITIVE FAMILY AND ITS SHARP INTERNAL FAILURE CASES
+
+Let r>=1, s>=0 and define the complete three-level poset
+
+  P = {a} < {b} < {c_1,...,c_r,d_1,...,d_s},
+
+with the top elements incomparable. Assign labels
+
+  alpha(a)=10, alpha(b)=01, alpha(c_i)=10, alpha(d_j)=11.
+
+The deleted edges are ab and bc_i. Deleted triangles abc_i have column +ab+bc_i;
+triangles abd_j have column +ab. All other edges survive. Reorienting the rows
+bc_i makes every two-entry column opposite-sign incidence. The graph consists
+of r edges from ab to bc_i and s parallel edges from the root to ab. Therefore
+
+  H1(K,L;Z) = Z if s=0, and 0 if s>0;
+  H2(K,L;Z) = Z^(max(s-1,0)).                            (6)
+
+The refinement collapses exactly when s=1. In that case collapse each
+bc_i/abc_i, then ab/abd_1. All coefficients are integral units.
+
+The family is not one-bit thinning in disguise. Deleting ab with a Boolean
+label would require b(a)=1,b(b)=0; deleting bc_i would require b(b)=1,b(c_i)=0.
+These requirements contradict one another. Both bits are essential.
+
+The smallest displayed member has r=s=1, four vertices a,b,c,d. With rows
+(ab,bc) and columns (abc,abd),
+
+  B = [ 1  1 ] , det B = -1.
+      [ 1  0 ]
+
+Its first column is exactly the same-sign pattern that a naive extension of
+the original one-bit incidence argument would reject. It is harmless after
+coherent reorientation, and the explicit collapse works.
+
+The parameter s supplies failure witnesses without reusing the source's
+seven-state example: at s=0 the graph is a rootless tree, with H1=Z; at s=2,
+the parallel root attachments give a cycle and H2=Z. Condition (C) supplies
+the criterion; it does not by itself assert neutrality. These formulas and
+collapse classifications were checked for 1<=r<=5 and 0<=s<=3.
+
+6. GLOBAL BALANCE REALLY IS AN EXTRA CONDITION: EIGHT-STATE WITNESS
+
+Use vertices 0,...,7, with P the transitive closure of these covers:
+
+  02,03,04, 12,13,14, 25,36,37,45,46,47.
+
+Here ij means i<j. Give the vertices the two-bit labels
+
+  vertex   0   1   2   3   4   5   6   7
+  label   01  10  11  10  00  00  10  01.
+
+There are three levels {0,1}, {2,3,4}, {5,6,7}; height is two. Direct
+construction yields nine deleted edges and eleven deleted triangles, each
+with at most two deleted edges. In cyclic row order
+
+  04,05,25,15,14,17,37,03,06
+
+select columns
+
+  045,025,125,145,147,137,037,036,046.
+
+The resulting 9-by-9 integral minor is
+
+   1  0  0  0  0  0  0  0  1
+  -1 -1  0  0  0  0  0  0  0
+   0  1  1  0  0  0  0  0  0
+   0  0 -1 -1  0  0  0  0  0
+   0  0  0  1  1  0  0  0  0
+   0  0  0  0 -1 -1  0  0  0
+   0  0  0  0  0  1  1  0  0
+   0  0  0  0  0  0  1  1  0
+   0  0  0  0  0  0  0 -1 -1
+
+Its determinant is +2. Every column on this cycle has opposite signs except
+037, whose incidences at 03 and 37 are both +1. Multiplying equations (3)
+around it would require epsilon_04=-epsilon_04. Thus no row switching makes
+the whole boundary ordinary oriented incidence; total unimodularity fails.
+
+The two remaining columns are 047 (singleton row04) and 146 (singleton row14).
+They anchor the graph. The full 9-by-11 matrix is surjective over Z: propagate
+the unit singleton relation along a spanning tree. Consequently the full
+relative groups are H1=0 and H2=Z^2. This is a sign-balance obstruction,
+NOT a relative-torsion example and NOT a neutral noncollapse example.
+
+The covers, labels, all deleted cells, full matrices and determinant calculation
+are recorded in checks.json. No claim that eight vertices are minimal is made.
+An exhaustive check through five vertices found no unbalanced qualifying
+profile; six and seven vertices were not exhausted in this iteration.
+
+7. GREATER HEIGHT: A PRECISE FAILURE AND TWO VALID EXTENSIONS
+
+Take the four-chain 0<1<2<3 and alpha=(00,01,00,00); the second bit is the only
+active coordinate. Write deleted edges as 12,13 and deleted triangles as
+012,013,123. The tetrahedron 0123 is also deleted. Then
+
+  d2 = [ 1  0  1 ] ,    d3 = [ -1 ].
+       [ 0  1 -1 ]           [  1 ]
+                             [  1 ]
+
+The d2 incidence graph is a triangle on root,12,13. It is not a forest.
+Nevertheless ker d2 is generated by (-1,1,1), exactly im d3, and d3 is
+injective. All relative integral groups vanish. More strongly, the pair
+collapses by
+
+  123/0123, then 12/012, then 13/013.
+
+Each displayed lower face is free when removed. Thus the forest criterion
+is not necessary at height three, even for one active bit and ordinary
+oriented incidence. Merely computing d2 and ignoring d3 gives the wrong
+answer. This four-state calculation isolates the mechanism directly, without
+reannouncing the source's arbitrary-type cone–whisker construction.
+
+Proposition 4 (relative dimension, not ambient dimension).
+At arbitrary height, if (C) holds and NO TETRAHEDRON IS DELETED, all conclusions
+of Theorem 3 hold.
+
+Proof. A deleted higher simplex contains a deleted comparison, and that
+comparison can be extended to four vertices inside its chain. It would then
+contain a deleted tetrahedron. Thus no deleted cell has dimension>=3.
+The relative chain complex still has only B. No retained higher simplex can
+contain a deleted edge or triangle. The leaf-pruning proof applies unchanged.
+QED.
+
+This condition allows arbitrary retained higher-dimensional parts. A checked
+height-three example takes the five-state common-bottom construction in the
+checks (labels 00,10,01,10,01 with two middle and two top states), and attaches
+a new all-00 chain 0<5<6<7 only at its bottom vertex0. Its deleted cells remain
+two free edge–triangle pairs, while the added tetrahedron is retained.
+
+Proposition 5 (one-way all-height extension).
+Under (C), if G is a rooted forest, K collapses to L at any height.
+
+Proof. A rooted-forest boundary B is injective. Since d2 d3=0, d3=0.
+But a deleted tetrahedron contains a deleted edge and hence at least two
+distinct deleted triangular faces. Its relative boundary is a nonzero column
+with coefficients +/-1, contradicting d3=0. Therefore no tetrahedron is
+deleted, and Proposition 4 applies. QED.
+
+The four-chain shows why the converse cannot be added. These extensions use
+the actual relative chain complex and no assumptions about unrelated higher
+topology or the separate four-cycle interaction project.
+
+8. TEST ACQUISITION: THREE DIFFERENT CONTRACTS
+
+In the four-state fan from Section 5, the coordinate truth tables, in order
+(a,b,c,d), are
+
+  b1 = 1,0,1,1;   b2 = 0,1,0,1.
+
+Simultaneous refinement compares P directly with P_(b1,b2). It is legal under
+the homotopy-equivalence rule because the displayed B collapses.
+
+Cumulative structural execution compares P with P_bi, then P_bi with
+P_(b1,b2), preserving the whole structural carrier. Executing b1 first deletes
+ab and both triangles, giving relative matrix [1 1] and H2=Z: this first
+step is illegal. Executing b2 first deletes bc/abc, a legal free collapse.
+Then b1 deletes ab/abd, another legal free collapse. Simultaneous legality
+therefore does not authorize an arbitrary execution order. This is distinct
+from the source's previously known cumulative diamond failure.
+
+Local noiseless acquisition first checks the test on the current induced
+support P|S and then conditions on its answer. With b2 first, answer0 leaves
+{a,c}, on which b1 is constant; answer1 leaves {b,d}, on which b1 is ascending
+and legal. These branches must not be replaced by the full-carrier cumulative
+calculation. The source acquisition contract [B3] explicitly makes this
+pre-answer/post-answer distinction.
+
+For a uniform prior and the target c(a)=c(c)=0,c(b)=1,c(d)=2, using only these
+two physical tests at unit cost, the optimal one-query success is 3/4 and the
+two-query success is 1. Exact target acquisition takes expected 3/2 queries:
+b2 is the only useful legal first test, and b1 is needed only on its answer1
+branch, of probability1/2. An exact support dynamic program verifies these
+values. Identity recovery is impossible because a and c have equal full
+signatures; the measured target is explicitly the three-class label.
+
+Sufficient annotations for finite-budget value:
+
+For deterministic local sensing, the supplied state/test truth table, aligned
+prior and target loss, executable test set, costs, remaining budget, background
+order and exact current support suffice. With cumulative refinement, the
+current thinned order or executed-coordinate history must also be retained:
+it is not generally recoverable from the posterior alone. Noisy tests require
+their likelihoods and posterior weights as well. A block test requires its own
+availability, cost and update contract. There is no permission to replace a
+physical test by a computed Boolean formula at the same sensing cost.
+
+An equivalent sufficient representation is the complete reachable transcript
+decision graph with branch probabilities, terminal conditional loss vectors,
+available test transitions and their costs. Backward optimization computes
+the value. This is ordinary finite decision theory, and the inherited
+cumulative-order paper already uses the relevant structural history. Neither
+the Bellman recurrence nor renaming that full graph is a new result.
+
+What cannot be discarded without further assumptions:
+
+  Target alignment and masses: on four equiprobable bit-pair states, observing
+  the first bit predicts that bit perfectly but predicts the independent
+  second bit with error1/2. Fiber labels/masses, rather than topology alone,
+  supply the difference. For identity recovery with a nonuniform prior the
+  optimal fiber contribution is its largest state mass, not simply1/n.
+
+  Executable tests and costs: iteration01's identical-final-topology pair has
+  expected exact costs2 and9/4. The topology's open predicates do not encode
+  which ones cost one executable query. Costs can also be varied with every
+  topological object unchanged.
+
+  Legality state and timing: the fan's reversed execution order is illegal,
+  while the permitted order is legal; answer supports change the next gate.
+  Collapsing all these states to the simultaneous endpoint loses that fact.
+
+These necessities concern the semantic information up to decision equivalence,
+not literal test-name strings or a claim that the entire raw table is always
+minimal. A sufficient compressed annotation theorem remains open. Iteration01's
+homology failures are unchanged by the present structural recognition theorem.
+
+9. EXACT COMPUTATION AND SKEPTICAL AUDIT
+
+Run: python outputs/iteration_02/exact_checks.py
+The standard-library script writes only its adjacent checks.json. The final
+run completed in approximately four seconds and passed every assertion.
+
+Exhaustive enumeration covers every naturally labelled height<=2 poset through
+five vertices and every two-bit assignment. Every finite poset has a linear
+extension, so these bounds cover all isomorphism types, with duplication.
+
+  n   posets   profiles   satisfying(C)   F2-neutral and collapsible
+  1        1          4               4                 4
+  2        2         32              32                25
+  3        7        448             442               256
+  4       39      9,984           9,628             4,174
+  5      330    337,920         316,086           103,458
+
+For each qualifying profile the checker independently compares binary matrix
+rank, the graph forest criterion and deleted-cell free-face pruning. All
+qualifying profiles in this bound were sign-balanced; that observation is not
+extrapolated, and the explicit eight-state witness disproves extrapolation.
+
+Additional checks cover all64 triangle words; twenty fan parameter pairs;
+the fan's legal order and exact target costs; both displayed small positive
+examples; the full eight-state matrix and rational determinant+2; the four-chain
+integer identity d2 d3=0 and every step of its actual simplicial collapse; and
+the retained-tetrahedron positive extension. Integer determinants/ranks use
+exact Fraction arithmetic; mod-two ranks use bit-vector elimination.
+
+The general integral conclusions are proved, not inferred from mod-two ranks.
+The signed cokernel formula provides the full eight-state homology result;
+its determinant-2 minor is not mistaken for a Smith invariant of the full matrix.
+
+The independent AI reviewer discovered the eight-state obstruction, supplied
+the fan family, and audited the collapse proof and greater-height statements.
+The main script reconstructs these witnesses from their covers and labels.
+This is AI review, not peer review. The reviewer's exploratory randomized search
+for a rootless unbalanced realization is not used as evidence of impossibility;
+no completeness claim is attached to it. The authoritative finite bounds are
+the exhaustive table and explicit examples above.
+
+All new writes are confined to work/iteration_02 and outputs/iteration_02.
+No Git command, external publication/message, GPU, paid API, credentials or
+security change was used in this iteration. The original sources and prior
+iteration were not edited.
+
+10. SOURCE POSITION AND ONE FINAL-ITERATION QUESTION
+
+Established antecedents include signed-graph switching and rank [P1,P2],
+higher-dimensional rooted forests and determinant weights [P3], and the
+gradient/collapse correspondence [P4]. The source thinning manuscript already
+supplies the general two-layer matching criterion. The results here are a
+specific Boolean deletion-pattern classification and its consequences,
+with explicit new-to-this-investigation examples and a greater-height boundary.
+A targeted search did not establish publication novelty.
+
+The principal contribution candidate is: condition(C) restores F2/integral
+collapse recognition beyond one-bit realizability, while ordinary incidence
+and coefficient independence require separately stated sign conditions.
+The fan family demonstrates this distinction operationally; the eight-state
+minor prevents an unjustified simplification of the sign condition.
+
+Focused question for iteration03:
+Can a ROOTLESS unbalanced signed-incidence component occur in a height-two,
+two-bit thinning satisfying(C)? Either construct and exactly verify one, or
+prove that the Boolean-square and poset constraints force every unbalanced
+component to contain a singleton/root column. This settles whether condition(C)
+alone already forces torsion-free, field-independent homology in this Boolean
+class, and whether its apparent Z/2 option in (4) is actually realizable.
+
+Continue in this thread: the local pattern table, explicit sign obstruction
+and proof conventions are directly reusable. Use a capable mathematical
+reasoning tier; exact model cost comparison has not been performed. No further
+work is required for iteration02, and no third research iteration is begun
+until the coordinator provides its next substantive prompt.
+
+PRIMARY SOURCES AND ACCESS NOTES
+
+All online sources accessed 4 November 2026. sources.json records exact URLs,
+hashes and local snapshots. The three B-Theory manuscript hashes match their
+iteration01 versions. Source snapshots are supplied in source_snapshots.zip.
+The website and arXiv HTML can show rendering dates; version identifiers and
+manuscript dates, rather than renderer dates, identify the works below.
+
+[B1] Brian Theory, Binary Order Thinning of Finite Posets: Homology,
+Collapses, and Sharp Limits, 27 September 2026; Sections3–4,7–8.
+https://www.b-theory.com/manuscripts-html/binary-order-thinning/
+
+[B2] Brian Theory, Successive Concept Differentiation as Observation
+Refinement, v0.5, 29 September 2026; Theorem7.2.
+https://www.b-theory.com/manuscripts-html/observation-refinement/
+
+[B3] Brian Theory, From Observable States to Acquirable Predictive Models,
+revised 7 October 2026; Sections2–4, operational assumptions.
+https://www.b-theory.com/manuscripts-html/acquirable-predictive-models/
+
+[P1] Thomas Zaslavsky, Signed graphs, Discrete Applied Mathematics4 (1982),
+47–74; Sections8A–8B. Original primary paper inspected via web text.
+https://doi.org/10.1016/0166-218X(82)90033-6
+https://davinci.fmph.uniba.sk/~matok1/diplomovka/sources/Zaslavsky-former.pdf
+The author's bibliography lists errata in other sections; the arguments
+needed here are proved directly above.
+
+[P2] Thomas Zaslavsky, Matrices in the Theory of Signed Simple Graphs,
+arXiv:1303.3083v1 (2013), SectionsIII–IV, especially IV.B–IV.C.
+Author's treatment of switching, reorientation and characteristic-dependent
+incidence rank; used to check conventions and attribution.
+https://arxiv.org/html/1303.3083
+
+[P3] Olivier Bernardi and Caroline J. Klivans, Directed rooted forests in
+higher dimension, arXiv:1512.07757v4 (2016), Sections3 and5.
+Primary precedent for integral homological weights and fitting orientations.
+https://arxiv.org/html/1512.07757v4
+
+[P4] Ivan Contreras and Andrew R. Tawfeek, On discrete gradient vector
+fields and Laplacians of simplicial complexes, arXiv:2105.05388v2 (2022),
+Theorem4.2 and Lemma4.4. The general collapse/gradient mechanism is prior art.
+https://arxiv.org/html/2105.05388v2

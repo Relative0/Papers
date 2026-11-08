@@ -1,0 +1,604 @@
+NOISY ADMISSIBILITY -- ITERATION 02 OF 03
+Sharp finite minimax frontiers and conditional risk contracts
+4 November 2026, Asia/Bangkok
+
+RESULT
+
+The same four-state, known-noise RF model has a sharp six-piece minimax
+risk/loss frontier at horizon three, and a sharp seven-piece error/sample
+frontier at per-state certificate-risk allowance 0.02. All breakpoints,
+policies, mixture weights and dual lower bounds are rational. A separate
+standard-library verifier and an independent AI audit both checked 42 saved
+primal/dual certificates. This is internal mathematical verification, not
+external peer review or a publication-priority assessment.
+
+At sample price 0.02 and allowance 0.02, optimal minimax loss is:
+
+  Contract                                      Horizon 3    Horizon 4
+  Bayesian episode certificate risk             0.383467     0.374351
+  Per-state episode certificate risk            0.451576     0.399353
+  Survival-conditional committed risk-to-go      0.529579     0.419699
+  PPR confidence-sequence legal completion       0.529579     0.527397
+
+Here minimax loss is max_h(error_h + 0.02*E_h[samples]), with the maximum
+taken AFTER forming each state's loss. This differs from max error plus
+0.02 times max expected samples, and from the Bayes objective in iteration 1.
+
+To isolate an actual sensing-cost penalty, impose error_h<=0.4 for every h
+and minimize max_h E_h[samples], with at most four observations. Per-state
+episode risk 0.02 permits 295163/139600=2.114348 expected samples in the
+worst state. Adding the conditional contract requires 1459/560=2.605357.
+The exact extra cost is 239907/488600=0.491009 samples. PPR completion cannot
+reach the error target at this horizon. Thus an increase in sample demand
+has been measured at a common error target, rather than inferred from an
+increase in the composite loss.
+
+Iteration 02 is complete. This report does not perform iteration 03.
+
+
+1. FIXED MODEL AND WHAT FAILURE MEANS
+
+Retain H=(a,x,y,z), the diamond order a<x,y<z, uniform prior pi_h=1/4,
+nominal tests q=0110 and r=1100, and target ell=(0,1,2,0). Every observation
+is the nominal bit through a fresh independent known BSC with error 1/5.
+The hidden state is fixed. Tests have no physical or cumulative structural
+effect. Each costs c=1/50 unless a different cost objective is stated.
+
+An executed test carries a declared nonempty C subset H satisfying RF:
+the pre-answer order-complex inclusion after Boolean thinning is a homotopy
+equivalence. Its maximal carriers are H for q, and ax, xy, yz for r. These
+come from the B-Theory acquisition manuscript's local RF criterion [B1].
+There are 19 legal (test,carrier) pairs in total, including nonmaximal ones.
+
+F means that some executed carrier excluded the actual h. It is a static
+certificate-coverage failure, not a physical accident. Let D be the
+intersection of every earlier carrier. The full posterior b is retained
+over H; exclusion is neither an observed failure nor a reason to renormalize
+the controller's actual belief. In particular, previously excluded states
+still contribute to diagnosis loss and sample cost.
+
+For a policy P define statewise vectors
+
+  r_h(P)=P_h(F),
+  e_h(P)=P_h(wrong target report),
+  n_h(P)=E_h[number of tests].
+
+Policies share one rule under all h, may stop early, and may use independent
+private randomization. The horizon bounds the number of physical tests.
+All costs, constraints and optima below concern this supplied model only.
+
+
+2. THREE RISK CONTRACTS, WITH THE CONDITIONING MADE EXPLICIT
+
+Bayesian episode: sum_h pi_h r_h<=delta.
+Per-state episode: r_h<=delta for every h.
+
+For the third contract, use the full observed history eta immediately
+before a test, and its previous-carrier intersection D. Define G={h in D},
+the event that no earlier carrier has excluded the truth. For the ACTUAL
+planned continuation, its remaining first-failure probability is
+
+  rho(eta)=P_pi(a first exclusion at this or a later gate | eta,G).
+
+This conditional probability is defined only when b(D)>0. It concerns
+surviving hypotheses; it says nothing new about a state already excluded.
+The unconditional probability of eventual failure given the same history is
+
+  b(D^c)+b(D)*rho(eta).
+
+The first term must never be erased. A concrete example uses q three times,
+then r/xy after 111, then q/H and stops. Its Bayesian episode failure is
+1/250 and worst-state failure is 1/125. After the r observation, posterior
+past-failure mass is 1/65; if the last q returns zero, it rises to 1/17>.02.
+Future first-failure risk after r remains zero, since q/H excludes nobody.
+A total-history cap would reject this path, whereas a survival-conditioned
+future cap need not. The total cap is well-defined and stronger on such a
+history; it is not universally impossible.
+
+If b(D)=0, survival-conditioned rho is
+undefined and no surviving state remains to protect. Record failure
+probability one there, and stop or follow an explicitly specified fallback;
+do not report that the original risk has returned to zero.
+
+Two timings of rho are different:
+
+  HC-pre: cap rho before drawing a fresh test-selection coin, averaging that
+  coin and all future randomness.
+
+  HC-commit: also cap the ENTIRE remaining first-failure probability after
+  the selected test and carrier have been revealed, BEFORE executing them.
+  The current gate is included. Every selected action of positive
+  probability must meet this cap. This is the quantitative conditional
+  contract used in this report, at delta=0.02.
+
+The saved HC mixtures are stronger than a hidden-seed interpretation: each
+component meets HC-commit even when its root policy seed is known. A public
+history formulation can instead use fresh behavioral coins and average
+unrevealed future coins, but must declare that filtration. Episode-optimal
+mixtures are not automatically conditionally feasible after their seed or
+selected action becomes known.
+
+For example, before one gate a coin can choose r/xy with probability 1/25
+and stop otherwise. From the uniform prior the root remaining risk is
+(1/25)(1/2)=0.02. After r/xy is selected its risk is 1/2. This satisfies
+HC-pre at the root but violates HC-commit. Excluding the current gate from
+the definition would make even a terminal hazardous certificate look
+harmless: there would be no future gate left to fail.
+
+For a committed carrier C, write beta=b(D\C)/b(D), D'=D intersect C.
+If beta<1, and p_surv(y) is the observation law conditional on h in D',
+the correct recursion is
+
+  rho = beta + (1-beta)*sum_y p_surv(y)*rho_y.
+
+At a randomized pre-decision node average the committed action values.
+A remaining budget u therefore requires this expression<=u, with the
+selected continuation budgets respected; a uniform HC cap also imposes
+rho_y<=delta. Merely checking beta<=delta at each gate is insufficient in
+general. Replanning with a fresh delta at every history is not authorized
+by this recursion. No general time-consistency theorem is claimed here.
+
+The distinction between global execution risk and caps at every belief
+already appears in RAO* [P1, Section 2.3, equations (16)-(17)]. Its safe
+belief recursion is also a direct antecedent. Our particular conditioning
+uses a static, unobserved certificate-failure event. Risk-budget state
+augmentation and time-consistency have substantial prior treatment [P3].
+
+PROVED NEGATIVE RESULT: STATEWISE HC-COMMIT BECOMES ZERO-EXCLUSION.
+If the cap rho_h<=delta<1 is required after commitment for every surviving
+state h, then C must contain D: for h in D\C the current exclusion has
+conditional probability one. Inductively D stays H, so only full-carrier
+tests execute. Thus this interpretation restores the frozen q-only library.
+It cannot express the intended small-risk relaxation. Bayesian
+survival-conditioning is nontrivial; it must not be mislabeled as this
+stronger statewise conditional guarantee.
+
+HC-commit and a per-state episode cap are not ordered in general. Their
+ordering in the displayed small-horizon table follows from the special
+structural argument in Section 6, not from a universal implication.
+
+
+3. AN EXACT FINITE LP FOR RISK, ERROR AND COST
+
+Let T_N be ALL deterministic policies of horizon at most N, including
+carrier choices and every terminal target report. It is finite. Each
+randomized finite policy is a distribution over deterministic trees: fix
+its independent random tape. Conversely a root mixture implements any
+such distribution. Therefore the exact attainable vector set is
+
+  conv{(r(P),e(P),n(P)):P in T_N}.
+
+This is a complete finite LP description of the three-criterion upper
+frontier; it does not rely on grid discretization. For any risk cap delta
+and error cap eta, the minimum worst-state sampling cost is
+
+  minimize t over p_P>=0, sum_P p_P=1,
+  sum_P p_P r_h(P)<=delta,  all h,
+  sum_P p_P e_h(P)<=eta,    all h,
+  sum_P p_P n_h(P)<=t,      all h.                 (LP-cost)
+
+The supported composite-loss slice is
+
+  minimize z over the same mixture weights,
+  sum_P p_P r_h(P)<=delta,  all h,
+  sum_P p_P [e_h(P)+c*n_h(P)]<=z, all h.           (LP-loss)
+
+For Bayesian episode risk, replace the four risk rows by their prior
+average. For Bayesian loss, use its prior average as the linear objective.
+All three variants are solved separately; changing risk does not silently
+change the objective.
+
+DUAL CERTIFICATE. For w_h>=0, sum_h w_h=1, lambda_h>=0, every feasible
+per-state policy satisfies
+
+  max_h(e_h+c*n_h)
+    >= min_{P in T_N} sum_h [w_h(e_h(P)+c*n_h(P))+lambda_h r_h(P)]
+       -delta*sum_h lambda_h.                    (LB-loss)
+
+For LP-cost use additional gamma_h>=0 and
+
+  max_h n_h
+    >= min_P sum_h [w_h n_h(P)+gamma_h e_h(P)+lambda_h r_h(P)]
+       -eta*sum_h gamma_h-delta*sum_h lambda_h.   (LB-cost)
+
+Proof: weighted average<=statewise maximum. Add nonnegative multipliers
+times constraint violations, then minimize over all deterministic trees;
+mixtures cannot fall below that scalar minimum. A feasible mixture equaling
+the bound is globally optimal. Finite LP duality also ensures existence of
+appropriate certificates. At the zero-cost endpoint, a direct lower bound
+zero and a no-test mixture certify the result.
+
+These methods have established antecedents. Fauss and Zoubir [P2, Section 4,
+Theorems 4.1-4.2] derive a sequential-testing LP via a Lagrangian stopping
+problem. Here the finite trees have extra RF carriers and absorbing
+certificate risk. LP duality, scalarization and optimal stopping themselves
+are not contributions of this report.
+
+EXACT SCALAR DYNAMIC PROGRAMME.
+At a history let l_h be its observation likelihood under h (without the
+policy's state-independent action factors), and D the prior intersection.
+For terminal-error weights u_h, sample weights v_h and failure penalties
+lambda_h, the scalar value with n tests left is the minimum of:
+
+  stop: min_label sum_h u_h*l_h*1{ell(h)!=label};
+
+  test e on legal C:
+    sum_h v_h*l_h + sum_{h in D\C} lambda_h*l_h
+    + sum_y V_{n-1}((l_h*K_e(y|h))_h,D intersect C).
+
+Use l_h=1,D=H initially. In LB-loss, u=w and v=c*w; in LB-cost,
+u=gamma and v=w. Induction proves the scalar minimum over every tree.
+The risk term charges only first exclusion, whereas all states still
+contribute to costs and errors. The implementation never treats survival
+as an observed fact.
+
+SciPy proposes a small restricted-master mixture and dual multipliers.
+Exact rational linear algebra reconstructs them; Fraction arithmetic solves
+the scalar DP and verifies every constraint and equality. A distinct
+standard-library verifier uses integer likelihood numerators, all 19 legal
+carriers, and independent leaf evaluation. It does not import the optimizer.
+No floating optimum is accepted as a theorem without a matching exact bound.
+
+For episode objectives, enlarging a carrier to a legal superset can only
+reduce union failure and changes neither observations nor costs. Thus the
+four maximal actions suffice in the optimization oracle; the independent
+all-carrier verifier confirms its result. This reduction does NOT generally
+hold for survival-conditioned constraints: enlarging D can change the
+subsequent conditional risk adversely. Section 6 supplies the special
+small-horizon proof used for those calculations.
+
+
+4. THE SHARP THREE-SAMPLE PER-STATE FRONTIER
+
+Fix c=1/50, N=3 and define
+
+  V(delta)=min_{P:r_h<=delta all h} max_h(e_h+c*n_h).
+
+The following is its exact value for EVERY delta in [0,1], including
+randomized policies. Endpoint expressions agree.
+
+  Interval for delta                  V(delta)
+  [0,296/8925]                        25817/48750 -(20281/5200)*delta
+  [296/8925,16/425]                    983/1875 -(187/50)*delta
+  [16/425,4/85]                       2603/6375 -(33/50)*delta
+  [4/85,1517/10200]                   2549/6375 -(12/25)*delta
+  [1517/10200,14/75]                  29828/80625 -(12/43)*delta
+  [14/75,1]                           596/1875
+
+The breakpoints are approximately 0, .0331653, .0376471, .0470588,
+.1487255, .1866667, 1. Beyond 14/75 the unrestricted optimal loss is already
+attained. This does not mean every unrestricted optimal policy has that
+small risk: carrier choices can distribute the same information policy's
+certificate failures very differently across states.
+
+Every segment has a fixed rational dual certificate giving its displayed
+affine lower bound. At each endpoint the JSON file supplies an exactly
+feasible mixture attaining it. Mixing the endpoint policies gives the
+interpolated risk cap and a loss no greater than the line; the dual gives
+the reverse inequality. This proves the ENTIRE interval, not only sampled
+points or a numerical interpolation. File: risk_curve_n3.json.
+
+Example at delta=1/50:
+
+  V=352229/780000=0.4515756410,
+  r=(1/50,1/50,1/50,1/50),
+  e=(398/975,16067/39000,16067/39000,398/975),
+  n=(33829/15600,30889/15600,30889/15600,33829/15600).
+
+All four state losses equal V. One exact dual witness is
+
+  w=(19/195,88/195,88/195,0),
+  lambda=(17302/4875,593/78000,8651/39000,593/4875).
+
+The scalar DP minimum is 25817/48750. Subtracting (1/50)*sum(lambda)
+gives V exactly. An asymmetric dual can certify a symmetric primal.
+The six-component attaining mixture, including all branch decisions and
+carriers, is written readably in policies.txt and machine-readably in
+contract_comparison.json. The components are deterministic policy trees,
+vertices of the full policy-mixture simplex. No claim is made that each
+projected performance vector is an exposed vertex. An optimal mixture need
+not be deterministic.
+
+
+5. A SHARP ERROR/SAMPLE FRONTIER AND NECESSARY RANDOMIZATION
+
+Fix N=3 and per-state episode risk delta=1/50. Let
+
+  T(eta)=min max_h n_h subject to r_h<=1/50 and e_h<=eta for all h.
+
+T is infeasible for eta<463/1125=0.4115556. For eta>=2/3, T=0, attained
+by reporting each of the three labels with probability 1/3 and taking no
+samples. Between these endpoints its exact values are:
+
+  Interval for eta                    T(eta)
+  [463/1125,3474/8375]                 46453/1200 -(355/4)*eta
+  [3474/8375,1717/4125]                15187/1200 -(415/16)*eta
+  [1717/4125,11059/25875]              20309/2880 -(2395/192)*eta
+  [11059/25875,493/1125]               86213/13500 -(131/12)*eta
+  [493/1125,47/90]                    7639/1260 -(285/28)*eta
+  [47/90,119/225]                     319/60 -(35/4)*eta
+  [119/225,2/3]                       10/3 -5*eta
+
+Again these are proved whole segments by feasible endpoint mixtures and
+matching LB-cost duals. File: cost_curve_n3.json. For example,
+T(.45)=7471/5040=1.4823413 and T(.5)=2453/2520=0.9734127.
+The sample price 0.02 is not used in T; its objective counts samples.
+
+Why private randomization is genuinely needed:
+
+For any deterministic N-test tree, every r_h,e_h,n_h has denominator
+dividing 5^N. Pad stopped paths with unused independent noise solely to
+evaluate probabilities on a common depth-N sample space. The maximum of
+e_h+n_h/50 consequently has reduced denominator dividing 50*5^N. Thus a
+certified optimal value with another prime in its denominator cannot be
+attained by ANY deterministic policy, including policies that use sensor
+noise to randomize their reports. At N=3, both 25817/48750 (risk zero) and
+352229/780000 (risk .02) fail that denominator test. Randomization is strictly
+necessary for those minimax optima.
+
+There is also a direct separation at delta=.02. Any first deterministic
+r opening by the third test excludes at least one state on a prefix of
+length at most two, which has statewise probability at least (1/5)^2=.04.
+Hence a deterministic policy meeting the .02 per-state cap cannot execute
+r. Its q-only transcripts cannot distinguish x and y, so e_x+e_y>=1 and
+its minimax loss is at least .5. The certified randomized optimum is below
+.5. This proof does not rely on a numerical optimizer.
+
+Randomization is useless for the FIXED scalar Lagrangian oracle: a mixture's
+scalar value cannot beat its best component. It can be useless for a
+particular constrained Bayes problem too: iteration 1's deterministic policy
+attains Bayes loss 713/2500 at Bayesian risk .02. It is not useless in general.
+
+Nor does iteration 1's two-policy support bound survive unchanged. With four
+risk rows and four loss-epigraph rows, a basic optimal LP-loss mixture needs
+at most eight deterministic trees (and can use fewer). A Bayes objective
+with four risk rows needs at most five. The returned main minimax mixture
+uses six. These are upper bounds, not claims that those support sizes are
+minimal in every instance.
+
+
+6. CONDITIONAL RISK AND PPR: EXACT SMALL-HORIZON COMPARISON
+
+Fix delta=.02. Before a FIRST exclusion, D=H. If no first exclusion has
+yet been allowed, only q on H can have run. With at most two q answers,
+the smallest posterior mass of any state is 1/34>.02. Therefore HC-commit
+forbids every proper carrier through the third execution. This holds after
+any action coin or root seed is revealed. Its whole remaining-risk cap can
+only be stricter than the current exclusion probability.
+
+Consequently the N=3 HC-commit class is q-only. Its exact minimax optimum
+is 25817/48750. At N=4, the only informative newly permitted action is
+r/xy after qqq=111; its committed exclusion probability is 1/65<.02.
+Carriers ax and yz for r have tail 1/2 under every q-only posterior. Other
+proper q carriers can be allowed on a final step, but expanding that final
+carrier to H preserves its information and reduces risk.
+
+This proves a special reduction: for N<=4 the informative first exclusion
+can occur only at the final gate. Checking its immediate cap then suffices
+for the WHOLE remaining-risk cap at every earlier history, by conditional
+expectation. No repeated risk expenditure is hidden. Under a or z, the
+r gate is reached with probability (1/5)^3=1/125=.008; thus the additional
+per-state episode .02 constraint is redundant for the informative HC
+policies here. The solver nevertheless keeps it and checks full carrier
+choices. Every returned HC component was checked at every conditional node
+using the complete future-failure event, including its current gate.
+
+Why this does not generalize automatically: on the uniform diamond at
+allowance 1/2, first use q/xy, then r/xy. Its committed root risk is 1/2
+and later surviving risk is zero. Expanding the first carrier to H leaves
+D=H; after q=0, r/xy has conditional exclusion .8 and violates the cap.
+Legal carrier enlargement is therefore not a general HC dominance rule.
+
+For the PPR class, the statistical core is the established construction
+
+  A_t={h:b_t(h)>alpha*pi_h}, alpha=.02,
+
+and each selected legal carrier must contain A_t. [P4, Proposition 2.1]
+supplies simultaneous statewise coverage, so arbitrarily many compatible
+openings share this single alpha. We optimize over ALL policies allowed by
+this core rule, including adaptive stopping and random reporting; this is
+not comparison to one arbitrary greedy implementation.
+
+Through three q answers, the smallest posterior state mass is 1/130>.005
+=alpha*pi_h. Thus the PPR core remains all H before every test in horizons
+N<=4, and its acquisition class is q-only. Its first possible r opening
+occurs on a fifth test, after four ones. Statistical time-uniform validity
+does not imply finite-cost optimality.
+
+At N=3 PPR matches HC exactly, since both classes are q-only. At N=4,
+PPR's optimum 77/146=.5273973 is strictly worse than HC's
+84989/202500=.4196988. This is a certified conservatism gap of .1076985.
+It does not compare the methods outside this model or claim that every
+confidence sequence must have the same gap.
+
+
+7. QUANTIFYING THE PRICE OF STRONGER GUARANTEES
+
+Keep the objective fixed when comparing risk contracts. Exact results at
+delta=c=1/50 are:
+
+  Objective   Risk contract       N   Exact optimized loss       Decimal
+  Bayes       Bayes episode       3   713/2500                   .2852000
+  Bayes       Per-state episode   3   26161/80000                .3270125
+  Minimax     Bayes episode       3   719/1875                   .3834667
+  Minimax     Per-state episode   3   352229/780000              .4515756
+  Minimax     HC-commit           3   25817/48750                .5295795
+  Minimax     PPR completion      3   25817/48750                .5295795
+  Minimax     Bayes episode       4   37903/101250               .3743506
+  Minimax     Per-state episode   4   2587807/6480000            .3993529
+  Minimax     HC-commit           4   84989/202500               .4196988
+  Minimax     PPR completion      4   77/146                     .5273973
+
+Strengthening Bayesian to per-state episode risk increases the N=3 Bayes
+objective by .0418125. Holding the minimax objective fixed, the corresponding
+increase is .0681090. At N=4 it is .0250023; HC adds a further .0203458.
+These are increases in optimized loss, not automatically extra sample counts.
+Policies can also stop sooner and tolerate more error.
+
+LP-cost measures the separate sample penalty at a common target error:
+
+  Uniform error cap .4; per-state risk .02; N=4
+  Contract             Minimum max expected samples   Status
+  Per-state episode    295163/139600 = 2.1143481        exact optimum
+  + HC-commit          1459/560 = 2.6053571             exact optimum
+  PPR completion       infeasible                     minimum error 2077/4125
+
+The exact HC increment is 239907/488600=.4910090 samples, or .00982018
+in sensing-price units at price .02. At N=3 the .4 error target is already
+infeasible under per-state episode risk: its exact minimum error is
+463/1125>.4. One additional allowed observation therefore changes feasibility
+for the episode and HC contracts; four still do not suffice for PPR.
+
+All statewise vectors and complete attaining policies are in the JSON
+certificates. policies.txt gives the ten composite-loss solutions in compact
+branch notation. frontiers.png plots the two complete N=3 exact slices.
+
+
+8. GENERAL HISTORY-CONDITIONAL FINITE LP (NOT A NEW SOLVER CLAIM)
+
+The N<=4 reduction is unnecessary in principle. Let x_eta be the policy's
+realization weight for an action-observation history, excluding observation
+likelihoods. At each node sum_a x_eta,a=x_eta, and for each observation y,
+x_eta,a,y=x_eta,a. Root weight is one; terminal report choices are actions.
+Let l_eta,h be the known observation likelihood and D_eta its carrier
+intersection. These are fixed coefficients for each finite tree history.
+
+Statewise episode risk is a linear sum over first-exclusion gate edges:
+
+  r_h = sum_(eta,a) x_eta,a*l_eta,h*1{h in D_eta\C_a}.
+
+Terminal errors and expected sample counts are linear sums too. For an
+HC-pre constraint at eta, sum all descendant first-exclusion contributions
+weighted by pi_h; this is the JOINT probability of reaching eta alive and
+subsequently failing. Bound it by
+
+  delta*x_eta*sum_{h in D_eta} pi_h*l_eta,h.
+
+For HC-commit, use the descendant subtree of the selected edge INCLUDING
+that edge, and replace x_eta on the right by x_eta,a. The conditional
+inequality has been multiplied by its survival/reach probability, so it is
+linear. If that probability is zero, the constraint is vacuous for that
+unreachable/already-failed condition and is not advertised as a new safety
+guarantee. Past failure remains in the global risk rows.
+
+This finite realization LP characterizes public-history behavioral
+randomization. A stronger seed-aware filtration can instead constrain every
+known component. They should not be equated without a proof. The reported
+HC N<=4 optima attain the lower bound for the larger behaviorally randomized
+class while each component also meets the stronger seed-aware contract.
+
+The equation specifies an exact extension, but a full general HC realization
+LP has NOT been implemented or benchmarked here. Numerical HC claims stop
+at the proved four-sample reduction. In particular, the optimizer's internal
+mode name 'gate' is not a claim that immediate-tail checks solve general
+history-conditional risk-to-go planning.
+
+
+9. VERIFICATION, PROVENANCE AND LIMITS
+
+Reproduction from the iteration_02 directory:
+
+  python run_research.py
+  python cost_curve.py
+  python verify_certificates.py
+
+Optimization uses Python 3.10, SciPy 1.15.3 and SymPy 1.14.0 already present
+on this machine. The final verifier uses ONLY the Python standard library.
+It reconstructs every primal vector by leaf enumeration, computes exact
+scalar minima over all 19 legal actions, checks risk/error constraints and
+primal=dual identities, and checks segment endpoints and slopes. The main
+research runner takes about 18 seconds; the verifier takes about 4 seconds.
+
+Result: 42 exact certificates passed, including all frontier knots,
+contract comparisons, cost solutions and infeasibility certificates.
+The full future conditional risk was checked at 59 HC policy nodes.
+An independent AI reviewer used separately written exact code and also
+matched all 42 certificates. Its audit is included as independent_ai_audit.txt.
+Independent AI review is not external peer review.
+
+Two development issues were caught before acceptance: naive rationalization
+of floating multipliers could fail the simplex identity, and the zero-sample
+endpoint has a degenerate nonnegative epigraph bound. Exact active-equation
+reconstruction and an explicit zero-sample certificate resolved them. The
+final verifier reports no failed assertions; no unverified numerical value
+is used in the results above.
+
+Hashes of the five iteration_01 deliverables listed in its existing
+manifest still match exactly; preservation_check.json records this. No
+iteration_01 or inherited source file was modified. No Git command was
+used in this iteration. No publication, external messaging, paid API, GPU,
+credential access or security change was performed.
+
+Boundaries:
+* Sharp numerical claims cover the declared finite model and horizons 3/4.
+  The complete LP formulation extends further, but no larger-horizon
+  optimum or infinite-horizon value is claimed.
+* The full three-criterion attainable set is characterized exactly by the
+  finite LP. The computed complete slices are V_3(delta;c=.02) and
+  T_3(eta;delta=.02), with additional certified N=4 points. An exhaustive
+  two-parameter surface has not been tabulated.
+* Sensor laws are known and correctly specified. Misspecification and
+  unknown sensor quality belong to the separate research track.
+* State changes, cumulative order thinning and consumed test permissions
+  would require additional state and new proofs.
+* Certificate coverage remains distinct from physical safety or a
+  guarantee on all possible hidden subcarriers.
+
+Contribution assessment: the finite exact RF frontiers, rational policies,
+conditional-contract reductions and randomization certificates are the
+substantive outputs. Chance constraints, sequential testing LPs, Lagrangian
+duals and PPR confidence sequences are established antecedents. Priority
+for the specialized synthesis is unresolved; the targeted reading is not
+a systematic novelty investigation.
+
+
+10. PRIMARY SOURCES -- ALL ACCESSED/REUSED 4 NOVEMBER 2026
+
+[B1] Brian Theory. From Observable States to Acquirable Predictive Models.
+Revised 7 October 2026. Section 2, Lemma 1 defines the local RF criterion.
+Previously accessed in iteration 01; relevant model reused here.
+https://www.b-theory.com/manuscripts-html/acquirable-predictive-models/
+
+[P1] Pedro Santana, Sylvie Thiebaux, Brian Williams (2016).
+RAO*: An Algorithm for Chance-Constrained POMDP's.
+Primary PDF read: Section 2, especially equations (10)-(17), and Section 3.
+https://people.csail.mit.edu/psantana/data/files/articles/2016_AAAI_rao.pdf
+https://doi.org/10.1609/aaai.v30i1.10423
+
+[P2] Michael Fauss, Abdelhak M. Zoubir (2015).
+A Linear Programming Approach to Sequential Hypothesis Testing.
+Primary PDF read: Section 4, Theorems 4.1-4.2 and discussion.
+https://arxiv.org/pdf/1501.05870
+https://arxiv.org/abs/1501.05870
+
+[P3] Yin-Lam Chow, Marco Pavone (2015).
+A Time Consistent Formulation of Risk Constrained Stochastic Optimal Control.
+Primary PDF read: risk-to-go augmentation and Theorems II.4-II.5, III.3.
+Its dynamic risk framework is an antecedent, not an automatic equivalence
+with the certificate HC contract defined here.
+https://arxiv.org/pdf/1503.07461
+https://arxiv.org/abs/1503.07461
+
+[P4] Ian Waudby-Smith, Aaditya Ramdas (2020).
+Confidence sequences for sampling without replacement.
+Primary PDF read: Section 2.1, general prior/posterior-ratio Proposition 2.1.
+https://papers.nips.cc/paper_files/paper/2020/file/e96c7de8f6390b1e6c71556e4e0a4959-Paper.pdf
+
+
+11. FOCUSED FINAL-ITERATION QUESTION
+
+Can a complete, auditable HC-commit realization LP at the first genuinely
+multi-opening horizon (start with N=5 or N=6, with a strict CPU bound)
+quantify how much cost is due to the stronger conditional contract versus
+the particular PPR confidence sequence? Use all legal carriers, prove the
+filtration and first-failure constraints, retain exact primal/dual checks,
+and test whether a tailored time-uniform gate attains an HC or episode
+frontier point. A negative result or a bounded partial frontier is useful;
+do not substitute immediate gate caps for remaining episode risk.
+
+Continue in this chat: the definitions, rational certificates and conditional
+pitfalls are active shared state. GPT-6-Astra with high reasoning is a known
+available model suitable for the remaining proof work; lower-cost ordering
+among available models was not verified. No new permission is required for
+bounded local research within the existing scope. Stop here for coordinator
+selection of iteration 03.

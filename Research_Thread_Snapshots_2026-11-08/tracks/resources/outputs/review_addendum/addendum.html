@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Substantive review addendum — resource-limited self-models</title>
+<style>
+body{margin:0;background:#f3f5f5;color:#182c38;font:17px/1.65 system-ui,Segoe UI,sans-serif}
+main{max-width:920px;margin:auto;padding:2.5rem clamp(1.2rem,4vw,3rem);background:white}
+h1{font-size:2rem;line-height:1.2;margin:.6rem 0}h2{font-size:1.25rem;color:#00635e;margin:2rem 0 .8rem}
+p{white-space:pre-line;overflow-wrap:anywhere}.meta{color:#536570;font-size:.9rem}
+a{color:#00635e;text-underline-offset:3px}nav{display:flex;gap:1.2rem;flex-wrap:wrap;margin:1.5rem 0}
+.scroll{overflow-x:auto;background:#eef5f4;padding:1rem}pre{font:13px/1.7 Consolas,monospace;margin:0}
+@media print{body{background:white}main{max-width:none;padding:0}nav{display:none}h2{break-after:avoid}p{orphans:3;widows:3}pre{font-size:10px}}
+</style></head><body><main>
+<div class="meta">Resource-limited self-models · 8 November 2026 · Review addendum</div>
+<h1>Allocation and robustness: two clarifications</h1>
+<nav aria-label="Related files"><a href="../iteration_03/report.html">Original report</a><a href="addendum.txt">Plain text</a><a href="check_addendum.py">Reproducible checker</a><a href="check-results.json">Exact results</a></nav>
+<p>The substantive review found no error in the central risk formulas,
+identifiability argument, or conditional memory bounds. Two additions sharpen
+their interpretation. This note preserves the original three-iteration package
+and records the review findings; it does not claim a new research iteration.</p><h2>1. A Fixed-Baseline Curve Is Not A Joint Allocation Frontier</h2><p>Section 5 of the report fixes n=3 baseline repeats per local entry and varies
+r audit repeats per interaction group. Its optimality claim is conditional on
+that allocation. Allowing n to change can improve several costs simultaneously:</p><div class="scroll"><pre>                                       Report row        Alternative
+Baseline repeats n                          3                 5
+Audit repeats r                            13                 7
+Total scalar samples (6n+2r)                44                44
+Final response Hamming error          7.166785%         4.972800%
+Per-interaction diagnosis error      10.954682%         8.740143%
+Full-mechanism failure               48.979649%        34.676326%
+Peak joint-interface states              1,024               640
+Data register bits                         10                10
+Separate clock bits                         6                 6
+Dense ROM upper cost, bytes            117,805            73,645</pre></div><p>These values use the report&#x27;s exact risk formulas. For positive odd n,r under
+the same blocked schedule, the joint prediction-and-diagnosis interface needs
+  S=max(32*(n+3)/2, 128*(r+3)/2)
+peak states: the two terms are the last baseline block and last audit block
+residual-function widths. The packed counter attains both bounds. With
+B=ceil(log2 S) and T=6n+2r, the same dense encoding costs
+  ceil((128+B+2TSB+40S+5T)/8) bytes.
+The alternative ROM cost is calculated from this encoding, not measured from
+a newly generated ROM. Fewer states here do not save a whole register bit.</p><p>This comparison does not prove that (n,r)=(5,7) is globally optimal. It shows
+why the existing table should be described as a fixed-baseline risk/resource
+curve rather than a jointly optimized allocation frontier. The original report
+already limits its claim; this example makes the consequence concrete.</p><h2>2. The Hidden-Interaction Family Has Exact Robust Risk 13.7%</h2><p>Section 7 adds a bit delta that flips only component 1 at final context 010.
+It changes no training or audit observation. The learner assuming delta=0 has
+10.4% final Hamming risk when delta=0 and 17% when delta=1, at n=r=3.</p><p>Let e_s be the majority error from s fresh BSC(1/5) observations, as defined in
+the report. Over the enlarged family, with delta unknown, the exact randomized
+minimax normalized Hamming risk under the fixed experiment is
+  R*=(8e_n+3e_r+1/2)/12.
+At n=r=3, e_n=e_r=13/125 and R*=137/1000=13.7%.</p><p>Proof. The four equally likely final contexts have twelve equally weighted
+response positions. Eight use baseline theta2/3 entries, with error e_n each.
+Three use audited alpha entries, with error e_r each. The remaining position,
+F1(010), is unidentifiable. Under a uniform prior on the original eight bits
+and delta, that target is a fair bit independent of all permitted evidence,
+giving posterior error 1/2. Summing these coordinate Bayes risks gives the
+lower bound. Use the original majority predictions elsewhere and an independent
+fair guess at F1(010). This attains that risk for every fixed mechanism and
+either delta, establishing the matching minimax upper bound.</p><p>Thus 17% is the misspecified learner&#x27;s adverse-case error, not the enlarged
+family&#x27;s minimax risk. Robustness trades the nominal learner&#x27;s 10.4% in-family
+performance for a uniform 13.7% guarantee. The earlier 1/24 unavoidable
+contribution remains correct; it is the limit as both sample counts grow.</p><p>This result assumes a fresh unbiased random bit when the affected response is
+queried. That entropy source is an additional resource, not supplied by the
+original deterministic ROM or hidden in a register. The theorem concerns final
+Hamming loss, not a jointly optimized diagnosis or full-mechanism loss. It also
+assumes the location and form of the possible extra interaction are specified;
+it is not robustness against arbitrary unseen interactions.</p><h2>3. Scope And Verification</h2><p>The final global contexts are unseen, but every response parameter used by the
+nominal predictor is measured somewhere in training or auditing. Transfer relies
+on the supplied cross-context equality constraints. The experiment does not
+discover or independently validate those constraints. The contribution remains
+an exact finite benchmark with matched compiled implementations, not evidence
+of an intrinsic self-model advantage or a claim of publication priority.</p><p>The companion check_addendum.py uses exact arithmetic to verify the allocation
+comparison and all time-cut widths for its two schedules. It decodes the saved
+ROM and propagates observation probabilities under all 256 original mechanisms,
+then evaluates both delta values and the randomized rule. It checks the
+137/1000 result, the original 13/125 and 17/100 risks, and the original manifest.
+Results and preservation hashes accompany this note. No new external literature
+claim is introduced; sources and prior-work qualifications remain in the report.</p><p>Original report: ../iteration_03/report.html (or report.txt).
+Replication from the research workspace, Python 3.10+ standard library:
+  python outputs/review_addendum/check_addendum.py
+The checker prints results and does not write files. The delivered check-results
+file records the packaging run. No Git commands or external writes were used.</p><p>The short addendum is complete. Read it with the original report before external
+use; broader research can wait for a specific application or substantive critique.</p></main></body></html>

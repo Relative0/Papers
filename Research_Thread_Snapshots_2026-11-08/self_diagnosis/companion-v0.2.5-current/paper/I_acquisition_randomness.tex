@@ -1,0 +1,128 @@
+\section{Terminal coins cannot replace acquisition randomness}
+\label{sec:acquisitioncoins}
+Section~\ref{sec:terminalreport} freezes only one acquisition experiment.
+We now allow \emph{every deterministic acquisition strategy}, including
+arbitrary sensor-answer-dependent ports, resets and stopping, while
+allowing any privately randomized full-record terminal report.
+``Deterministic acquisition'' means that the next acquisition action is a
+deterministic function of the complete observed history. Sensor noise may
+drive it; independent private coins may not. Presampling a terminal seed
+is allowed only when it has no effect on acquisition. A root lottery over
+trees would change this restricted class. All physical assumptions,
+unpriced private terminal coins and certain-restoration obligations of
+Section~\ref{sec:minimax} remain, with hard read cap four.
+
+\begin{proposition}[Acquisition randomization is necessary for exact optimality]
+\label{prop:acquisitioncoins}
+Let $D_4$ be the minimum maximum-origin error in this restricted class.
+Then
+\[
+ \frac{6353}{30625}<D_4\le\frac{38}{175}.
+\]
+Thus some private randomness affecting acquisition is necessary to attain
+the full adaptive cap-four optimum. The exact value $D_4$, uniqueness of
+an optimal full-class policy, and a required time or location of its
+private draws are not determined here.
+\end{proposition}
+\begin{proof}[Positive-prior restriction and exact cell certificate]
+Use the strictly positive least-favourable prior
+$\lambda=(32,32,17,17)/98$ and write $v=6353/30625$.
+Every policy satisfies $\max_h r_h\ge\lambda\cdot r\ge v$.
+Equality of maximum risk with $v$ forces every origin risk to equal $v$,
+and weighted error to equal the complete Bayes-support minimum.
+At every reached history such a policy must choose a Bayes-optimal
+acquisition action and a Bayes-optimal terminal report: a strictly worse
+choice has positive weighted regret. Fresh full-support noise and positive
+prior make every permitted finite answer history positive. A randomized
+terminal report can vary only at a posterior label tie.
+
+Here is the complete finite computation used to audit \emph{all} minimizing
+actions, rather than one tie-broken optimal DAG. Let $J$ be the reset set,
+$n$ the remaining cap, and $k=4-n$. Start with $w=(32,32,17,17)$.
+Multiply $w_h$ by four when a read answer agrees with its current true bit
+at $h$, and by one otherwise; let $w^{e,y}$ denote that update.
+The likelihood of this history at $h$ is $w_h/(w_h^{\rm initial}5^k)$.
+The integer-scaled support recurrence is
+\begin{align*}
+ C(J,n,w)=\min\bigg\{&5^n\min(w_{011}+w_{100},w_{110}+w_{111}),\\
+ &\min_{j\notin J}C(J\cup\{j\},n,w),\quad
+ \min_{e\in\{P,Q\}}\sum_{y=0}^1C(J,n-1,w^{e,y})\bigg\}.
+\end{align*}
+Omit unavailable terms at zero cap or full reset set. Stopping completes
+all unused resets. Induction on $n+3-|J|$ proves completeness; no constant
+read, reset/read/stop tie or alternative repair order is pruned.
+The exact root value is $12706$, giving $12706/(98\cdot625)=v$.
+
+The recurrence evaluates 1240 raw states. Traversing every minimizing
+action and both outcomes of every minimizing read gives 177 raw
+root-optimal states and 138 optimal stop states. Dividing weights by their
+common factor gives 156 and 117 distinct normalized states, respectively;
+the independent reconstruction agrees on all action menus after this
+projection. Four optimal stop states are tied. Each has $n=0$, reset set
+containing the first component, and raw weights $(2048,128,1088,1088)$.
+Thus each such full terminal record has physical likelihood vector
+$(64,4,64,64)/625$. Increasing its probability of reporting one changes
+the risk vector in direction
+\[
+ d=(64,4,-64,-64)/625.
+\]
+The special direction is asserted only for these root-optimal tied stops;
+other, nonoptimal histories can have different posterior ties.
+
+For each fixed optimal deterministic acquisition tree, set all its tied
+reports initially to zero, with risk numerator vector $b$. If it has $m$
+tied terminal histories, arbitrary reporting kernels give exactly
+$(b+t(64,4,-64,-64))/625$, $0\le t\le m$, since their independent
+report probabilities may sum to any number in $[0,m]$.
+Compute the set of such cells recursively: stops give a point or tie
+segment; resets copy the child set; a read adds one chosen child cell from
+each observed-answer branch. Take a \emph{set union} over acquisition
+alternatives, never their convex hull. Distinct full histories may select
+different continuation cells even when their sufficient-state tuples
+coincide; caching the full set imposes no common choice at merged histories.
+Induction gives both coverage of every permitted tree and a physical tree
+witness for every produced cell.
+
+The exact root union has eight cells. Removing point cells that are
+segment endpoints leaves the following complete set, in numerator units
+with denominator 625:
+\begin{align*}
+ S_1&=(96,96,145,241)+t(64,4,-64,-64),&0\le t\le1,\\
+ S_2&=(100,160,129,129)+t(64,4,-64,-64),&0\le t\le1,\\
+ B_*&=(96,96,193,193),&&\\
+ C_*&=(100,160,177,81).&&
+\end{align*}
+This is the attainable \emph{Bayes-optimal face} in the restricted class,
+not its entire risk set. On $S_1$, equality of the first two coordinates
+forces $t=0$, when the last two differ. On $S_2$ it forces $t=1$, giving
+$(164,164,65,65)$, whose two pairs differ. Neither singleton is diagonal.
+Hence the union contains no equalizer $(v,v,v,v)$, excluding attainment
+of $v$ with deterministic acquisition and arbitrary terminal coins.
+
+After deleting repeated identity resets there are finitely many capped
+acquisition trees. For each, terminal reporting kernels form a compact
+finite product of intervals with affine risk image. Their finite union
+is compact, so maximum risk attains its minimum there. Nonattainment of
+$v$ therefore gives $D_4>v$, without a claimed numerical gap. The closed
+terminal-only policy of Section~\ref{sec:terminalreport} gives the upper
+bound $38/175$.
+\end{proof}
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=\linewidth]{figures/optimal-reporting-segments.png}
+\figureheading{The two nontrivial reporting segments in the exact restricted
+Bayes-optimal subset. Each curve is an origin's error; coincident curves
+overlap. The two singleton vectors are listed in the proof. No segment
+has all four curves at the full minimax value. This is not the entire
+restricted-class risk set and does not compute $D_4$.}{fig:reportsegments}
+\end{minipage}\par\medskip
+
+The no-private-coins $1/625$ grid alone cannot prove this proposition:
+terminal coins break that grid, and optimal tied stops really occur.
+The supplied exact set audit and two independent physical reconstructions
+are essential. Neither this strict separation nor its finite certificate
+asserts that near-optimal or other useful policies must randomize
+acquisition, that the A/B root mixture is unique, or that the result holds
+for other channel/reset/port contracts. No general new randomization
+principle, historical novelty or hardware benefit is claimed.

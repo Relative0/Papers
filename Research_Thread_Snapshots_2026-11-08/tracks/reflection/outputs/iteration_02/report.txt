@@ -1,0 +1,570 @@
+DIAGNOSIS AFTER A STALE MODEL, BEFORE A LATE MECHANISM CHANGE
+Typed self-prediction — iteration 2 of 3
+4 November 2026 | Brian's B-Theory research programme
+
+RESULT
+
+Useful diagnosis can survive a mechanism change after the last probe. In the
+finite model below, its value is attenuated by exactly
+
+    alpha = (1-lambda)|1-2s|,
+
+where s is the probability of a late polarity flip and lambda is the probability
+that the sampled point forecast is disclosed to the responding controller.
+This equality applies to every legal diagnostic policy in the specified model.
+
+For a stale nominal COPY mechanism, prior fault probability 1/4, probe noise
+1/4, at most two probes, and cost c per probe, the exact improvement in total
+Bayes risk over the optimal no-probe policy is
+
+    G = max(0, 3 alpha/32 - 11c/8).
+
+One probe alone gives zero improvement in classification accuracy. A policy
+that probes once and repeats only after an answer contradicting the nominal
+model does improve accuracy. It is optimal exactly below c=3 alpha/44 (ties
+at equality). Thus a greedy one-probe value rule misses a useful diagnosis.
+
+With probe noise 1/16, the exact frontier has three regimes:
+
+    G = max(0, 3 alpha/16-c, 111 alpha/512-41c/32).
+
+These are complete analytic frontiers, not fitted curves or just a Bellman
+recurrence. Five stopping-tree shapes give a finite certificate; exhaustive
+enumeration of all 38 deterministic common policies corroborates the result.
+
+The failure boundaries matter. Diagnosis has zero point-prediction value at
+s=1/2 or lambda=1; an adversary allowed to overwrite the mechanism freely after
+all probes also eliminates its value. A known certain flip s=1 preserves
+information: the correct predictor inverts its estimate. A stochastic shock
+rate is not an adversarial change budget.
+
+An equivalent compiled controller achieves exactly the same probe choices,
+forecasts, action laws, and pathwise losses. The demonstrated advantage is
+correct use of evidence and a supplied transition model; no architectural
+advantage for an explicitly named self-model remains under that comparator.
+
+Status: proved within the finite contract and checked by a fresh independent AI
+review. Not external peer review, formal verification, or a publication-priority
+claim. Theorems use established Bayesian decision and filtering tools. The
+candidate contribution is the specific disclosure/shock/diagnosis comparison
+and its exact certificates. Iteration_01 is preserved byte for byte.
+
+
+1. TYPED CATALOGUE, LEGAL PROBES, AND THE ACTUAL CLOCK
+
+We retain iteration 1's four unary codes and evaluator, then restrict the actual
+mechanism to COPY and NOT. Write c_0=COPY and c_1=NOT. The physical controller
+state type is S={*}, task and output types are X=A={0,1}, and message type is
+M={sealed,public(0),public(1)}. The evaluator is
+
+    Eval(c_theta,*,x,sealed)     = (*, x XOR theta),
+    Eval(c_theta,*,x,public(p))  = (*, p XOR theta).
+
+The predicted task uses x=0. A code identifier, its represented table, the
+unknown physical code, and the predictor's model are distinct objects. The
+predictor has no direct code-reading port. It sees only legal probe results.
+Reflection here concerns a designated part of its own mechanism; it is not a
+claim to represent every detail of the predictor's implementation.
+
+The old stored model is c_hat=COPY. Before diagnosis, a possible fault leaves
+theta_0=1 with prior probability pi=1/4. This prior is known to the informed
+comparator; it does not grant knowledge of the realized fault. The stale
+baseline continues to predict from the old code without incorporating evidence.
+
+The legal diagnostic library has one repeatable noisy probe e. It reads the
+sealed output at x=0 through a separate observation channel:
+
+    Y_i=theta_0 XOR N_i,    N_i independent Bernoulli(epsilon).
+
+The probe does not execute an actuator command, change theta_0, or alter the
+singleton physical state. It costs c>=0 in units of prediction-error loss.
+At most two probes are legal. Legality depends on the counter n<2, not on an
+unobserved code or on posterior confidence. There is no implicit topological
+RF permission, free target observation, reset, or hidden diagnostic channel.
+
+The order of events is:
+
+  1. Initialize the unknown theta_0 and the stale stored model.
+  2. Apply one common history-based policy: stop, or probe if n<2. Each answer
+     concerns the same theta_0. Record the entire transcript H.
+  3. Commit a forecast distribution q_H. The policy cannot use theta_0 directly.
+  4. One late shock D~Bernoulli(s), independent of theta_0, all probe noise,
+     stopping decisions and private coins, sets theta_1=theta_0 XOR D.
+  5. Draw the private point forecast P~q_H and an independent reveal flag
+     E~Bernoulli(lambda). If E=0 the controller receives sealed; if E=1 it
+     receives public(P). No action revision follows disclosure.
+  6. Execute the specified evaluator once; it emits action A. Open P and score
+     loss 1{P!=A}+cN, where N is the number of probes actually taken.
+
+Step 4 happens once after stopping, even if the policy takes no probe. Its rate
+does not increase with probe count or elapsed time. This is a substantive model
+assumption. The action stage makes no further mechanism transition. The separate
+adversarial variants in section 7 replace step 4 and explicitly alter what is
+visible when that change is chosen.
+
+Both sealed (lambda=0) and partially disclosed comparators receive the same
+prior, probe channel, budget, prices, known s, and model catalogue. Each optimizes
+over all common policies, including randomized ones. The disclosure interface
+itself is the experimental variable. Costs and gross error are both reported.
+
+
+2. THE EXACT ATTENUATION THEOREM
+
+For any finite pure-probe policy T, let b_H=Pr(theta_0=1|H), and let
+
+    e_T=E[min(b_H,1-b_H)],   n_T=E[N],
+    a=|1-2s|,   m=min(s,1-s),   u_0=s+(1-2s)pi.
+
+Theorem 1. After optimizing the terminal point forecast, the risk of T is
+
+    R_T(s,lambda,c) = (1-lambda)(m+a e_T) + lambda u_0 + c n_T.     (1)
+
+For no probes, e_0=min(pi,1-pi), so its risk is
+
+    R_0=(1-lambda)min(u_0,1-u_0)+lambda u_0.
+
+The exact improvement from T is
+
+    R_0-R_T = alpha(e_0-e_T)-c n_T,   alpha=(1-lambda)a.             (2)
+
+Proof. Conditional on H, the late mechanism probability is
+u_H=s+(1-2s)b_H. In the sealed branch A=theta_1, so an optimal point forecast
+has conditional error min(u_H,1-u_H). In the revealed branch A=P XOR theta_1,
+so P!=A iff theta_1=1, independently of P. That branch's conditional error is
+u_H. The sealed branch therefore determines the optimal forecast whenever
+lambda<1. Its MAP choice estimates theta_0 for s<1/2 and reverses that estimate
+for s>1/2; at s=1/2 every choice ties. Algebra gives
+
+    min(s+(1-2s)b,1-s-(1-2s)b) = m+a min(b,1-b).
+
+Because tests are pure and the shock is independent of the stopping policy,
+E[b_H]=pi and E[u_H]=u_0. Averaging the two branches proves (1). Subtract the
+no-probe expression to obtain (2). Private randomization cannot improve the
+terminal minimum: its error is affine in q_H. Randomized stopping policies
+are mixtures of finite deterministic contingent plans, so their risk cannot
+beat the best deterministic plan. End proof.
+
+This proof gives an exact reduction for any finite pure diagnostic experiment
+in this binary symmetric-shock model, not only the two-probe examples. It is
+an elementary special case of Bayesian prediction through a known channel.
+The factor |1-2s| is the usual binary channel contraction; no new general
+contraction principle is claimed.
+
+An immediate upper bound is that no diagnostic can improve gross point risk
+by more than alpha e_0, even with perfect observation of theta_0. The remaining
+error floor is (1-lambda)m+lambda u_0. At s=1/2, theta_1 is fair independently
+of the entire probe history. At lambda=1, point success is governed solely by
+theta_1=0. In either case every positive-cost probe is strictly wasteful for
+this score. Correct estimates of theta_0 may still be useful for other tasks.
+
+
+3. A SHARP NONMYOPIC FRONTIER: EPSILON=PI=1/4
+
+After one probe,
+
+    Pr(Y_1=0)=5/8,   b_0=1/10;
+    Pr(Y_1=1)=3/8,   b_1=1/2.
+
+Thus its expected MAP error is (5/8)(1/10)+(3/8)(1/2)=1/4, exactly the prior
+error. The test conveys information, but it has zero one-step classification
+value. On branch 0, another probe cannot move the posterior above 1/2, and
+its expected classification improvement remains zero. On branch 1, another
+probe reduces conditional error from 1/2 to 1/4.
+
+Let T_A probe once and repeat iff Y_1=1. Its terminal transcripts and posterior
+probabilities are 0 -> 1/10, 10 -> 1/4, 11 -> 3/4. It has
+
+    e_A=1/4-(3/8)(1/4)=5/32,    n_A=1+3/8=11/8.
+
+Theorem 2 (complete frontier). For pi=epsilon=1/4,
+
+    R*=R_0-max(0,3 alpha/32-11c/8).                               (3)
+
+For alpha>0, T_A is optimal when c<3 alpha/44; no probing is optimal when
+c>3 alpha/44. At equality these policies and their mixtures tie. At zero cost,
+additional probes with no decision gain can also tie; no uniqueness is claimed.
+
+Proof and exact certificate. A depth-at-most-two binary test tree has exactly
+five stopping shapes once terminal predictions have been optimized:
+
+    stopping shape                  e_T        n_T
+    no probe                         1/4        0
+    one probe                        1/4        1
+    repeat only after 0               1/4        13/8
+    repeat only after 1               5/32       11/8
+    always take two                  5/32       2
+
+The first shape dominates the second and third for c>=0. The fourth dominates
+the fifth. Equation (2) leaves exactly the two affine alternatives in (3).
+Their intersection is c=3 alpha/44. This proves optimality for the continuum
+of s, lambda, and c, not merely the sampled check grid. End proof.
+
+For 0<=s<=1/2, R_0=1/4+s/2 regardless of lambda. The diagnostic region can
+equivalently be written
+
+    c < (3/44)(1-lambda)(1-2s).
+
+For c>0 and lambda<1 this means
+s < (1-44c/[3(1-lambda)])/2, provided the right side is positive. At and
+beyond the boundary no admissible diagnosis has positive net value. The
+no-shock limit, fair-flip limit, full-disclosure limit, and cost threshold all
+follow without changing the policy class.
+
+The conditional value of the second probe on branch 1 is alpha/4. The root
+threshold is smaller because reaching that branch requires paying for the
+first probe. A greedy policy that prices only the first probe's immediate
+classification gain always declines it for c>0 and misses the positive region.
+
+
+4. A SECOND CERTIFIED FRONTIER WITH THREE COST REGIMES
+
+Keep pi=1/4 but make each probe more reliable: epsilon=1/16. Now
+Pr(Y_1=1)=9/32, b_1=5/6, and b_0=1/46. The same five shapes have
+
+    stopping shape                  e_T        n_T
+    no probe                         1/4        0
+    one probe                        1/16       1
+    repeat only after 0               1/16       55/32
+    repeat only after 1               17/512     41/32
+    always take two                  17/512     2
+
+The second probe after 1 reduces conditional error by 1/6-1/16=5/48;
+its unconditional reduction is (9/32)(5/48)=15/512. The terminal posterior
+on 11 is 75/76; on 10 it is 1/4. Repeating after 0 cannot change the MAP
+decision and contributes zero classification gain.
+
+Theorem 3. The exact optimum is
+
+    R*=R_0-max(0,3 alpha/16-c,111 alpha/512-41c/32).               (4)
+
+For alpha>0, the optimal regimes are
+
+    0 <= c < 5 alpha/48       adaptive second probe after 1;
+    5 alpha/48 < c < 3 alpha/16   exactly one probe;
+    c > 3 alpha/16           no probe.
+
+Adjacent policies tie at the two boundaries. The proof is the same five-shape
+enumeration followed by dominance and exact intersections of the three
+remaining lines. In particular, (adaptive gain)-(one-probe gain) equals
+15 alpha/512-9c/32, which vanishes at 5 alpha/48. Figures in frontier.png
+and frontier.svg display these exact normalized envelopes for alpha>0.
+
+The two fixtures show why merely displaying a Bellman equation would be
+insufficient: the solved policies differ qualitatively, and an immediate-value
+rule succeeds on part of one fixture while failing throughout the useful region
+of the other. Both remain tiny instances of established sequential decisions.
+
+
+5. STALE-MODEL CORRECTION AND THE FAIR COMPARISON WITH SEALING
+
+Take the nonmyopic fixture with s=1/4, lambda=1/4, c=1/64. Its alpha=3/8 and
+optimal diagnostic threshold is 9/352, above c. Exact risks are
+
+    policy/interface                      gross error   probe cost   total risk
+    stale P=0, sealed, no probes           3/8           0            3/8
+    informed no-probe, sealed or partial   3/8           0            3/8
+    adaptive correction, lambda=1/4        87/256        11/512       185/512
+    adaptive correction, sealed            21/64         11/512       179/512
+
+Thus partial-disclosure diagnosis improves over merely sealing a stale forecast
+by 7/512, including the price of every probe. Fully optimized sealed diagnosis
+does better still. The lower cost of the adaptive policy is real: a second
+probe is charged only on the branch where it can matter. All policies have
+the same maximum budget of two probes; choosing to spend less is permitted.
+
+The substantive correction has two steps. Evidence updates the old mechanism
+belief; the known shock then transports that belief to the time of action:
+
+    transcript       b_H=Pr(theta_0=1|H)     u_H=Pr(theta_1=1|H)     P
+    0                 1/10                   3/10                   0
+    10                1/4                    3/8                    0
+    11                3/4                    5/8                    1
+
+Two contradictory readings do not establish a fault with certainty. They
+raise its pre-shock probability to 3/4, and the late flip lowers the action-time
+probability to 5/8. Persisting with the stale code keeps P=0 on transcript 11;
+using the corrected action-time model changes the actual decision to P=1.
+
+Replacing the old point code by a new certain point code is also inadequate
+for probability reporting. On transcript 11 in the sealed branch, the correct
+action probability is 5/8, not 3/4 or 1. Relative to the correct probability,
+the conditional excess Brier risks of reporting 0, 3/4, and 1 are respectively
+25/64, 1/64, and 9/64. These follow directly from squared loss and concern the
+same conditional event; they are not an uncontrolled cross-policy calibration
+claim. The sample prediction may agree with a probability-improper point model
+even while its confidence report is wrong.
+
+Because epsilon>0 gives every finite transcript positive likelihood under both
+codes, exact support never becomes a singleton. A prior that assigns the fault
+zero probability cannot recover it by ordinary Bayesian conditioning. The
+comparison therefore supplies a positive fault prior to every informed policy.
+Diagnosis here means better conditional predictions and decisions, not a
+zero-error declaration that the old mechanism was wrong.
+
+For any fixed diagnostic stopping rule, its optimized partial-disclosure risk
+exceeds its sealed risk by
+
+    lambda E[u_H-min(u_H,1-u_H)] >= 0.
+
+Minimizing over the same policy set proves R*_partial>=R*_sealed. Hence there
+is no advantage for partial disclosure over fully optimized sealing in THIS
+catalogue. Diagnosis can beat sealing without learning, but cannot reverse
+that matched optimum. The zero-probe baseline happens to be independent of
+lambda for s<=1/2 because it chooses P=0; for that value the evaluator emits
+theta_1 in either branch. This feature is stated, not treated as a universal
+property of public forecasts.
+
+
+6. PREDICTING AN ACTION SAMPLE VERSUS ITS LAW
+
+The optimized score above is a point-hit score: P is a proposed action label.
+The probabilities b_H and u_H are model quantities; neither is automatically
+the response law after a public message.
+
+Given H and the realized P, before the reveal flag is observed the exact action
+law is
+
+    Pr(A=1|H,P) = u_H + lambda P(1-2u_H).
+
+After E is observed, it is u_H if E=0, u_H if E=1 and P=0, and 1-u_H if E=1
+and P=1. For example, on H=11, P=1 and s=lambda=1/4, the pre-flag action
+probability is 9/16. Its conditional sealed probability is 5/8 and its revealed
+probability is 3/8. Averaging those branches gives 9/16 as required.
+
+A probability report to an auditor through a separate, nonreactive field can
+state these laws exactly under the known model, although the realized action
+remains uncertain. Publishing a probability to an additional controller port
+would define a new response rule; no fixed-point guarantee for that contract
+is supplied here. At s=1/2, an exact law report of 1/2 coexists with zero
+diagnostic improvement in point accuracy. The distinction is operational.
+
+
+7. ADVERSARIAL CHANGES: A DIFFERENT SHARP FAILURE BOUNDARY
+
+Replace the known stochastic shock by a free overwrite of theta_1 in {0,1}
+after probing. The adversary knows the transcript H and committed q_H, and
+may choose a separate worst-case overwrite at each transcript. It is not
+limited by a stochastic rate s. Revealing additional random quantities before
+this choice changes the game. These are four separate timing contracts.
+
+Theorem 4. With unrestricted rational randomization for the point forecast,
+the minimax point-hit values are
+
+    adversary's extra access at overwrite       optimal hit value
+    neither realized P nor E                     min(1/2,1-lambda)
+    E only                                      (1-lambda)/2
+    P only                                      min(lambda,1-lambda)
+    both P and E                                0.
+
+Diagnostics have zero value in all four contracts. Positive-cost tests strictly
+reduce optimal utility. Proof of this last claim: after each possible transcript
+the feasible overwritten mechanisms and the remaining game are identical, with
+the same values below. Conditioning q on an obsolete transcript cannot improve
+that value. The corresponding constant no-probe strategy attains it.
+
+For the first row, let q0=Pr(P=0). Success under theta_1=0 and theta_1=1 is
+respectively lambda+(1-lambda)q0 and (1-lambda)(1-q0). Their lower envelope
+is maximized at their intersection q0=(1-2lambda)/(2(1-lambda)) for
+lambda<=1/2, giving 1/2; for lambda>=1/2 it is maximized at q0=0, giving
+1-lambda. For lambda=1 the latter rule avoids the undefined intersection.
+
+If E is visible, the adversary forces zero success on the revealed branch by
+choosing theta_1=1 and minimizes success on the sealed branch by choosing the
+less likely action. Uniform P gives (1-lambda)/2 and is optimal. If P alone
+is visible, P=0 can be defeated always, while P=1 leaves the adversary the
+choice between success lambda and 1-lambda. Choosing P=1 proves the third
+row. If both are visible, choose theta_1=1-P for E=0 and theta_1=1 for E=1;
+both force a miss. End proof.
+
+At lambda=1/4 these values are 1/2, 3/8, 1/4, and 0. A fresh reviewer caught
+an initial conflation of these timing rules: the value (1-lambda)/2 requires
+visibility of E or a stronger response class, and visibility of P alone does
+not force zero under our evaluator. The corrected table is used throughout.
+
+Finite randomness qualification. The first row's optimal q0 can be non-dyadic.
+With exactly B available fair bits, restrict q0 to {j/2^B}. For lambda<=1/2,
+the value becomes
+
+    1/2-(1-lambda) distance(q0*, {j/2^B}).
+
+At lambda=1/4 it is 1/2-1/(4*2^B). For lambda>=1/2, deterministic P=1 attains
+1-lambda. The other rows require at most one fair bit. The main stochastic
+frontiers use deterministic predictor policies and need no such randomization;
+their dyadic numerical examples can be implemented with bounded fair-bit
+sources for initial fault, probe noise, shock, and disclosure. A rational
+stochastic transition is a separate declared implementation convention, not
+an oracle capability.
+
+
+8. PURE PROBES, ACTUATION, AND THE LIMIT OF THIS MODEL
+
+The proofs require that all readings refer to theta_0 and the same independent
+shock kernel follows any stopping time. Calling a probe an action without
+specifying its state effect would break that condition.
+
+For a minimal counterexample, suppose a perfectly reliable executed test
+returns the old polarity y=theta, then deterministically toggles the mechanism.
+With no later shock, forecasting the new sealed action as y is wrong on every
+path; the correct update forecasts 1-y. With two such tests, the second reading
+concerns the toggled mechanism, so treating their answers as repeated samples
+from one fixed theta is invalid. The state transition is part of the evidence
+model. No reset can be assumed for free.
+
+Likewise, if each extra probe consumes time during which a new shock may happen,
+the single alpha in (2) no longer factors out. Extra evidence can become stale
+while being acquired. Our solved examples isolate a single late uncertainty
+event to prove a clean frontier; they do not establish that long diagnosis is
+beneficial under an accumulating physical hazard. This is the main next limit
+to address, rather than extending the current two-probe table arbitrarily.
+
+
+9. COMPILED EQUALITY AND ACTUAL VERIFICATION
+
+For either adaptive fixture, with s<1/2 the full Bayesian controller is exactly
+the following compiled finite policy:
+
+    probe once;
+    if Y1=0: stop and forecast 0;
+    if Y1=1: probe again; forecast 1 iff Y2=1.
+
+For s>1/2, complement the final forecast. The policy mode itself (no probe,
+one probe, adaptive) is selected by the same proved cost thresholds. A finite
+lookup table of the reachable transcripts also returns the exact b_H, u_H,
+and action-law reports. The compiled system needs no named self-model variable.
+Both implementations receive the same inputs and select the same messages,
+so coupling their initial fault, probe noise, shock, and disclosure coins
+makes every action, cost, and loss identical on every path. This proves more
+than equality of averages. It does not equate CPU instructions, storage bytes,
+learning cost, or transfer performance, which were not measured.
+
+The standard-library script checks.py enumerates all 38 common deterministic
+policies (two terminal labels and recursive probe choices to depth two), and
+all 32 atoms (theta_0,N1,N2,D,E) for each policy. Unused probe noise is summed
+out, never observed by the policy. Exact rational coefficients give each risk
+as a polynomial in s, lambda, and c. The results file includes all policies,
+coefficients, and the five-shape certificates for both probe fidelities.
+
+The parent check passed 680 frontier parameter/cost cases, including boundary
+ties and both sides of s=1/2; 32 explicit-versus-compiled transcript cases;
+and 36 adversarial visibility/parameter cases. Direct atom enumeration at
+interior parameter values also checks the polynomial representation. The fresh
+AI reviewer independently enumerated all 38 policies over 688 cases and proved
+the main coefficients and adversarial corrections. The continuum guarantee
+comes from the analytic dominance proofs, not from either finite grid.
+
+Reproduce from this directory with: python checks.py
+The recorded parent run took less than one second on the available CPU.
+No external packages are needed for the checks. The optional plot uses
+matplotlib only. ai_review.txt, ai_review_checks.py and ai_review_checks.json
+preserve the independent AI review; its code prints its results. This is
+internal AI scrutiny rather than external peer review or formal certification.
+
+
+10. CLOSE PRIMARY LITERATURE AND NOVELTY STATUS
+
+Javdani et al. (2014) [S1, section 2] define decision-region determination with
+deterministic test outcomes conditional on a hypothesis and stopping once the
+remaining hypotheses fit in a suitable decision region. This is a direct
+antecedent for task-directed diagnosis. Our noisy tests do not eliminate either
+code at finite time; we instead minimize expected terminal error plus test
+cost. One can augment hypotheses with bounded noise realizations, but their
+zero-error stopping objective remains different. No new general decision-region
+principle or approximation guarantee is inferred from our fixtures.
+
+Nitinawarat, Atia and Veeravalli [S2, model and sequential-testing sections]
+study common causal sensing, stopping, and decision rules under an unknown
+hypothesis. Their asymptotic comparisons already establish why prior outcomes
+and sensing policy can matter. Nitinawarat and Veeravalli [S3, sections 1, 3, 5]
+extend that setting to controlled Markov observations and unequal sensing costs.
+The hidden hypothesis there stays fixed; observation memory is not itself a
+changing true hypothesis. Our late mechanism transition therefore needs its
+own prediction step, while cost-sensitive inference and stopping are established.
+No asymptotic optimality theorem is imported into this two-probe horizon.
+
+Dayanik, Goulding and Poor [S4, sections 2-3] jointly treat detecting a hidden
+change and identifying its new regime, with delay, false-alarm and decision
+costs. Their posterior formulation and optimal stopping reduction are close
+antecedents for revisable diagnosis under changing mechanisms. Our model has
+a known single late transition opportunity and no observation after it; it
+predicts an impending action rather than detecting an unknown change time.
+Their framework is substantially broader in sequential change diagnosis. Our
+small closed-form disclosure frontier does not replace those results.
+
+B-Theory's R4 manuscript [S5, sections 3-4] already propagates a known shock
+hazard after feedback and exhibits equality of explicit, compiled, and external
+trackers. The present work preserves that null and adds a charged adaptive
+diagnostic decision before a late shock plus a forecast-disclosure intervention.
+Simply performing Bayesian hazard propagation is not the candidate contribution.
+The existing self-diagnosis paper already covers finite noisy-support limits;
+this report uses that boundary rather than claiming it again.
+
+Status ledger:
+
+  * Theorem 1: proved exact binary specialization; Bayesian/channel antecedents.
+  * Theorems 2-3: proved complete analytic frontiers for two fully specified
+    finite fixtures, with exhaustive rational corroboration. Publication priority
+    for these precise fixtures was not established or claimed.
+  * Theorem 4: proved elementary finite-game timing classification; not a new
+    general minimax or leakage theorem.
+  * Compiled equality: pathwise proof plus checks; explicit-model architectural
+    superiority is absent under the comparator and interfaces used here.
+  * Candidate research increment: a reproducible separation between useful
+    correction, nonmyopic diagnosis, disclosure loss, stochastic staleness, and
+    adversarial erasure of diagnostic value. All wider claims remain open.
+
+All five cited primary texts were successfully retrieved with URLs, access date,
+byte counts and hashes in sources.json. Close reading focused on the model,
+objective and relevant theorem statements specified above. The entire long
+existence/asymptotic proofs were not independently re-proved. No GPU, paid API,
+credential access, Git operation, publication, or outside message was used.
+New files are confined to this task's iteration_02 work/output folders.
+
+
+11. THE FOCUSED QUESTION FOR ITERATION 3
+
+Recommended final question: replace the one late, count-independent shock by a
+known per-probe transition kernel, so that gathering a second reading can make
+the first obsolete. Can an exact finite frontier characterize when continuing
+diagnosis is worse than stopping, and when a nonmyopic diagnostic policy still
+beats a greedy rule after charging for time and disclosure?
+
+Keep the same two physical codes, observation channel, common-policy requirement,
+and compiled comparator. Specify whether each transition is before or after the
+probe and whether a final actuation delay adds another transition. Prove a
+sharp two- or three-probe result or produce a certified counterexample; do not
+claim that offering an optional probe lowers the optimized value, since a
+policy can decline it. The meaningful comparison is mandatory continuation,
+greedy continuation, or the marginal value of the optional second probe.
+
+This chat is the appropriate place because the next result depends on the
+current timing and posterior definitions. A strong mathematical reasoning model
+at high effort is suitable; current pricing has not been measured, so a least-
+cost model ranking is unverified. Iteration 2 is complete; wait for the
+coordinator's final-iteration choice before beginning that work.
+
+
+SOURCES — accessed 4 November 2026 (Asia/Bangkok)
+
+[S1] Javdani, Chen, Karbasi, Krause, Bagnell and Srinivasa (2014), Near Optimal
+Bayesian Active Learning for Decision Making, PMLR 33, 430-438.
+https://proceedings.mlr.press/v33/javdani14.pdf
+https://proceedings.mlr.press/v33/javdani14.html
+
+[S2] Nitinawarat, Atia and Veeravalli, Controlled Sensing for Multihypothesis
+Testing, arXiv:1205.0858; IEEE Transactions on Automatic Control (2013).
+https://arxiv.org/html/1205.0858
+
+[S3] Nitinawarat and Veeravalli, Controlled Sensing for Sequential Multihypothesis
+Testing with Controlled Markovian Observations and Non-Uniform Control Cost,
+arXiv:1310.1844. Version metadata is preserved in the retrieved HTML.
+https://arxiv.org/html/1310.1844
+
+[S4] Dayanik, Goulding and Poor (2008), Bayesian Sequential Change Diagnosis,
+Mathematics of Operations Research 33(2), 475-496. DOI 10.1287/moor.1070.0307.
+https://arxiv.org/html/0710.4847
+https://pubsonline.informs.org/doi/10.1287/moor.1070.0307
+
+[S5] B-Theory, When Does an Explicit Self-Model Help? Calibration and Control
+under Internal Change in a Finite-State Pilot, source 14 October 2026,
+site reading copy 1.
+https://www.b-theory.com/manuscripts-html/reflective-self-models/

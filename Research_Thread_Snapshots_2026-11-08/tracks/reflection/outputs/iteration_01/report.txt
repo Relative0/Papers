@@ -1,0 +1,576 @@
+TYPED FINITE SELF-PREDICTION: INFORMATION, DISCLOSURE, AND CORRECTION
+Iteration 1 of 3 — research results, not a publication draft
+Brian's B-Theory research programme | 4 November 2026 (Asia/Bangkok)
+
+RESULT IN BRIEF
+
+An ordinary finite evaluator supports exact sealed prediction of deterministic
+behavior whenever the permitted information determines that behavior. An exact
+public forecast has an additional, different requirement: all mechanisms still
+possible to the predictor must share a forecast that each mechanism will honor.
+This is a common-fixed-point condition, not merely a fixed point for each model.
+It yields an exact maximal-class characterization under a specified interface.
+
+For a hidden randomized point forecast P with a finite leakage channel W, the
+sharp worst-case probability of correctly predicting the controller's action is
+
+    V(W) = max over q in Delta(A) of sum_l min_a q(a) W(l|a).
+
+There is an explicit adversarial construction attaining the bound. With k
+actions and probability lambda of revealing P completely, V=(1-lambda)/k.
+For binary symmetric leakage with crossover eta<=1/2, V=eta. Fully revealing
+the sampled forecast permits zero accuracy; fully sealing it guarantees 1/k.
+These are randomized point-hit guarantees, NOT exact forecasts of the action law.
+
+The leakage expression is directly covered by established generalized-gain
+decision theory: it equals one minus a particular posterior g-vulnerability.
+It should not be presented as a novel general information theorem. The useful
+research increment here is a complete finite controller contract, the sharp
+disclosure comparison, and a small correction/diagnosis benchmark. Publication
+novelty for that synthesis is unestablished.
+
+All proofs below are mathematical arguments checked internally, not formal
+proof-assistant certification or external peer review. Bounded exact CPU checks
+passed. An independent AI reviewer checked the principal claims and found the
+same sampling and timing limitations recorded here. Only this first research
+iteration has been completed.
+
+
+1. INPUTS, SOURCES, AND SCOPE
+
+The inherited report's self-reference section asks for separately typed codes,
+evaluation, predictions, and revisable descriptions. It warns that fixed points
+alone establish neither knowledge nor awareness. Its supporting inventory and
+exact-check results were inspected, together with the abstract, assumptions,
+and related-work portions of the existing causal-self-diagnosis paper. Those
+files were read without alteration; this report does not replace that paper.
+
+Actual current B-Theory manuscripts were retrieved directly, rather than relying
+only on search snippets. R4 supplies a finite actuator-tracking baseline whose
+explicit, compiled, and external Bayesian mappings agree; naming the estimate
+a self-model does not produce an architectural gain [S1, sections 1, 3-4, 7].
+The acquisition manuscript separates computing a predictive class from acquiring
+it legally; its fixed-state criterion and alternating protocol already address
+observation limits [S2, sections 3-4, 7]. The CM manuscript distinguishes symbolic
+logical matrices from numerical tables [S3, abstract and typed definitions].
+Here, codes and evaluation tables are ordinary finite sets and functions; they
+are not asserted to be a new LM type or a physical measurement operation.
+
+All seven main primary texts were downloaded successfully with byte counts and
+SHA-256 hashes. The web reader failed for R4 and the TAC-hosted Lawvere PDF;
+direct public HTTP retrieved R4 successfully, and the Lawvere original was
+read through a Caltech-hosted scan. The failure is a retrieval limitation, not
+evidence that either manuscript was unavailable. See sources.json for URLs,
+access dates, source status, reading scope, and inherited file provenance.
+
+
+2. A FINITE TYPED REFLECTIVE CONTROLLER
+
+2.1 Objects and types
+
+Fix nonempty finite types:
+
+    C = mechanism code identifiers; S = physical controller states;
+    X = task inputs; A = action labels, |A|=k>=2;
+    M = permitted disclosure messages; Z = predictor observations;
+    R = finite random-source outcomes, when randomness is included.
+
+A catalogue is a supplied table
+
+    Eval : C x S x X x M x R -> S x A.
+
+The deterministic case takes R to be a singleton. The represented mechanism is
+the slice Eval(c, -, -, -, -), not the identifier c itself. Distinct codes may
+realize the same behavior; semantic equivalence must specify which inputs and
+outputs are compared. A self-model is a separate data object
+v in a finite model-state type V, interpreted as a candidate code, a set of
+possible (code,state) pairs, or a specified finite probability vector. The true
+c and its represented estimate c_hat have different operational roles even
+when both values belong to C.
+
+The predictor interface is Predict : V x Z -> A (or a finite set of permitted
+distributions for a randomized version). Its observation is z=Obs(c,s,x).
+Reading the actual code is a special access regime, Obs(c,s,x)=(c,s,x), not an
+automatic privilege of the word reflective. The evaluator and predictor can
+be implemented as ordinary tables. No universal oracle or interpreter for all
+machines is supplied. The predictor need not itself be an element of C.
+
+The simplest implemented catalogue has S={*}, X=A={0,1},
+C={ZERO,COPY,NOT,ONE}, and M={sealed,0,1}:
+
+    f_ZERO=(0,0); f_COPY=(0,1); f_NOT=(1,0); f_ONE=(1,1).
+    Eval(c,*,x,sealed)=(*, f_c(x)).
+    Eval(c,*,x,p)=(*, f_c(p)) for public p in {0,1}.
+
+The source code uses a Code enum, a separate input argument, and an explicit
+public_message argument. The distinction is semantic and checked at the API;
+this is not a proof that Python's runtime is a statically typed calculus.
+
+2.2 Timing and access contract
+
+Each episode uses the following order.
+
+  0. A possible mechanism change selects c and s. The model v may be stale.
+  1. The mechanism and relevant state are held fixed for this one-step episode.
+     The predictor receives only its declared observation z and past evidence.
+  2. It may execute supplied diagnostics. In this report diagnostics are pure,
+     noiseless tests of the fixed mechanism: they do not change c or s.
+     Permission for such a port is an assumption, not a consequence of Eval.
+  3. It records a point forecast p. Under the sealed contract no causal channel
+     from that value, its memory, random seed, execution timing, or its selection
+     policy reaches the action mechanism before action is irrevocable.
+     Under public prediction the permitted disclosure is d(p), and the action
+     mechanism receives precisely that message.
+  4. The controller evaluates its supplied table, producing action a.
+  5. The forecast is opened and compared with a. Evidence can update v.
+
+All predictor choices must be one common policy for the possible true states,
+not a separately chosen policy with unobserved access to the true mechanism.
+The model tables and diagnostic library are known; the true code may be hidden.
+Running a physical controller to observe an output is not silently assumed to
+preserve its state. The singleton-state example genuinely has pure probes.
+For stateful devices, reset, snapshot, or non-mutating diagnostic access would
+need separate justification, or the state transition must enter the model.
+
+The randomized leakage contract in section 4 replaces steps 3-4 with an explicit
+sampling/channel sequence. The present reports make no runtime or memory
+advantage claim for an explicit self-model over a compiled equivalent.
+
+
+3. EXACT PREDICTION: COMPLETE FINITE CHARACTERIZATIONS
+
+Let H_z be the nonempty set of true (code,state) pairs consistent with permitted
+information z after diagnostics. The task input x is fixed and known. Suppress
+x in the following notation. Under sealed evaluation let g_h be the action.
+Under disclosure d:A->M, let F_h(m) be the action after message m, and define
+
+    J_d(H) = {p in A : for every h in H, F_h(d(p))=p}.
+
+Theorem 1 (exact one-step contract). An exact deterministic sealed predictor
+exists iff g_h has one value on each information cell H_z. An exact deterministic
+public/restricted-disclosure predictor exists iff J_d(H_z) is nonempty on every
+reachable cell. Permitted forecast subsets B_z are handled by replacing J_d
+with J_d intersect B_z.
+
+Proof. The predictor receives the same z throughout a cell, so it must choose
+the same p there. Sealed correctness requires p=g_h for every h in that cell.
+Public correctness requires p=F_h(d(p)) for every h. These are the stated
+conditions. Conversely, choose the unique sealed value, or a fixed canonical
+member of the nonempty public set, independently for each cell. This finite
+lookup table is a correct predictor. End proof.
+
+The quantifiers are important: there exists one permitted p that works for
+every possible h, rather than for every h there exists some possibly different
+p. Randomizing p cannot make a failing exact contract certain: every forecast
+assigned positive probability must itself work for every h. For unobserved
+action randomness, include every positive-probability response in each h's
+constraint. Exact realized-action prediction requires singleton output support
+under the selected forecast, not merely knowledge of a response distribution.
+
+Corollary 1a (maximal known-code catalogue). When h is fully observed, public
+disclosure is p itself, and every map A->A is otherwise permitted, the unique
+largest individually predictable catalogue consists of all maps with at least
+one fixed point. It has k^k-(k-1)^k maps: the excluded maps have k-1 choices
+at each argument. The counts are 3/4, 19/27, and 175/256 for k=2,3,4.
+
+Corollary 1b (hidden code has no unique largest compatible catalogue). In one
+undifferentiated information cell, the maximal compatible families within the
+full map universe are C_p={F:F(p)=p}, one for each p in A. Each has k^(k-1)
+members. Indeed every compatible family lies inside some C_p; C_p is compatible
+and cannot be enlarged compatibly, since it contains the constant-p map, which
+rules out any common fixed point other than p. Their unions need not work.
+Thus asking for THE largest hidden compatible catalogue without specifying
+information/disclosure is ill posed. Theorem 1 gives the exact replacement.
+
+Counterexamples and useful boundaries:
+
+  * ZERO and ONE each have a fixed point but their hidden union has none.
+  * The known NOT code defeats public prediction even after perfect diagnosis.
+    A sealed forecast for known NOT at known x is simply 1-x.
+  * Pairwise common fixed points do not suffice. On A={0,1,2}, the three maps
+    (0,1,0), (1,1,2), (0,0,2) have fixed-point sets {0,1}, {1,2}, {0,2}.
+    Every pair is compatible; their triple is not.
+  * COPY honors either public forecast, so its fixed points are partly created
+    by disclosure. Agreement here does not certify knowledge of an exogenous
+    fact. Public prediction can influence the behavior being predicted.
+
+These elementary finite statements characterize the entire specified class;
+they do not establish a new general fixed-point theorem. For a deterministic
+finite horizon T, a sealed prediction can simulate T supplied transitions when
+all relevant initial conditions and future inputs are known. A public complete
+action word can be treated as a label in A^T only if the complete response to
+that word has a total, bounded evaluator. This can cost exponentially many
+candidate words and does not cover recursive simulations that fail to halt.
+
+
+4. A SHARP RANDOMIZED BOUND WITH PARTIAL FORECAST DISCLOSURE
+
+4.1 Contract: hidden point guess, not an asserted response probability
+
+Let W(l|p) be a known finite channel from labels to disclosure messages. The
+predictor publicly chooses a distribution q, then privately samples P~q. A
+channel independently draws L according to W(.|P). The controller sees q and L
+and chooses A using any response rule and fresh randomness, independently of P
+conditional on q,L. It irrevocably acts before P is opened. The success event
+is A=P. No hidden seed access, extra side channel, or delayed action is allowed.
+
+Here q describes the predictor's own random guess. It is NOT a claim that the
+controller's action has distribution q. The adversary may know q perfectly.
+This is an explicitly different resource contract from a public realized bit.
+
+Theorem 2 (sharp leakage-dependent point-hit value). For fixed q the smallest
+possible success probability over every permitted controller is
+
+    B_W(q) = sum_l min_a q(a)W(l|a).
+
+Consequently the best universal guarantee is V(W)=max_q B_W(q). For rational
+W the relaxed value is the optimum of the rational finite linear programme
+
+    maximize sum_l t_l
+    subject to q_a>=0, sum_a q_a=1,
+               0<=t_l<=q_a W(l|a) for every a,l.
+
+Proof. Write r(a|q,l) for a response distribution. Success equals
+
+    sum_l sum_a r(a|q,l) q(a) W(l|a).
+
+At each l, this is a convex combination of the k displayed joint masses. Its
+minimum is their minimum, attained by responding with any least-mass label.
+Summing proves the lower bound for all responses and supplies an attaining
+adversary for each q. Maximizing over the compact simplex attains V; the
+constraints express the minima exactly. A rational optimal LP vertex exists
+when W is rational. This last fact does not by itself supply bounded fair-bit
+sampling; see section 4.3. End proof.
+
+4.2 Sharp examples, support criterion, and disclosure order
+
+For every channel, B_W(q)<=min_a q(a), hence V(W)<=1/k. If L carries no
+information about P, B_W(q)=min_a q(a); uniform q attains 1/k. If L=P, every
+message has a zero joint mass under some other action, so V=0 for k>=2.
+
+For erasure disclosure, with probability lambda reveal P, otherwise emit a
+common sealed symbol. Revealed terms contribute zero, and the sealed term is
+(1-lambda)min_a q(a). Uniform q therefore achieves exactly
+
+    V_erasure=(1-lambda)/k; optimal worst-case error=1-(1-lambda)/k.
+
+The attaining controller chooses a different label whenever P is revealed and
+a least-likely label on erasure. With k=2 and lambda=1/4 the value is 3/8 and
+the unavoidable worst-case error is 5/8. This is a finite ordinary construction.
+
+For a binary symmetric leak W with crossover eta in [0,1/2],
+
+    B(q)=min(q0(1-eta),q1 eta)+min(q0 eta,q1(1-eta)) <= eta.
+
+Uniform q attains eta, so V=eta (error 1-eta). The controller at uniform q
+returns the opposite of the leaked bit. Every q0 in [eta,1-eta] also attains
+the value. Increasing eta to 1/2 removes information; it improves this guarantee.
+
+Uniform q is not always optimal. For rows W(.|0)=(1,0), W(.|1)=(1/2,1/2),
+B(q)=min(q0,q1/2), maximized by q=(1/3,2/3) at 1/3. Uniform q gives only 1/4.
+
+V(W)>0 iff some one message is possible under every label. Sufficiency uses
+uniform q and that message's strictly positive minimum. If no message has
+full label support, each term has a zero factor regardless of q. Pairwise
+support overlap is insufficient: the three rows (0,1/2,1/2), (1/2,0,1/2),
+(1/2,1/2,0) overlap in every pair yet yield V=0.
+
+If W2 is obtained by garbling W1 through another channel R, then
+
+    min_a sum_l R(m|l)q_aW1(l|a)
+       >= sum_l R(m|l)min_a q_aW1(l|a).
+
+Sum over m and maximize over q: V(W2)>=V(W1). Less available disclosure
+cannot worsen the best hidden-guess guarantee under these response rules.
+
+Established antecedent, not a novelty claim: with gain g(a,p)=1{a!=p}, the
+posterior g-vulnerability of Alvim et al. [S6, Definition 3.3] satisfies
+
+    V_g(q,W) = 1-B_W(q), so V(W)=1-min_q V_g(q,W).
+
+Their definition already contains this least-favorable-prior decision problem.
+The garbling comparison is likewise a standard information-order phenomenon.
+The present result makes its meaning explicit for finite self-prediction.
+
+4.3 What an ordinary finite random machine can implement
+
+A controller with a fixed budget B of unbiased random bits can sample only
+distributions whose masses are integer multiples of 2^-B. An exact LP optimum
+with mass 1/3 is outside that budget. With the channel W fixed, the exact
+bounded-bit value is max_{q in Delta_B} B_W(q), a finite optimization problem.
+If W itself is implemented by fair bits, its denominator budget must also be
+declared. Rational stochastic transitions can instead be a stated primitive,
+or rational sampling can use a rejection loop with almost-sure termination
+and unbounded worst-case time. Those are different implementations.
+
+The binary erasure example with lambda=1/4 uses one fair bit for P and two
+independent fair bits for the reveal event. It has a fixed finite time and
+requires no rational coin primitive. In the asymmetric example, three fair
+bits for P permit q0=3/8 and value 5/16, strictly below the relaxed 1/3.
+
+An elementary approximation bound is also available. Since success against any
+fixed response is an expectation of a [0,1]-valued function of P, B_W is
+1-Lipschitz in total variation in q. Rounding an optimal q to a dyadic vector
+by rounding down the first k-1 masses and assigning the remainder to the last
+gives TV distance <(k-1)2^-B. Thus the dyadic optimum loses less than that amount
+when the relaxed optimum is not already representable. This is a bound on
+sampling the guess, not a fixed-point existence theorem for probability laws.
+
+
+5. EXACT PROBABILITY-LAW FORECASTS: A SEPARATE NEGATIVE RESULT
+
+Suppose the public report q means Pr(A=1 | the actual report q,z). Let the
+controller's known response kernel be K(q)=Pr(A=1|q,z). Exact law forecasting
+requires q=K(q), not P=A for an independently sampled point guess.
+
+On the finite grid G_N={0,1/N,...,1}, an ordinary deterministic controller can
+read q and choose
+
+    K(q)=1 when q<1/2, and K(q)=0 when q>=1/2.
+
+It has no exact fixed point. Its smallest absolute law error on G_N is
+ceil(N/2)/N: 1/2 for even N and (N+1)/(2N) for odd N. This bound is sharp as
+a universal guarantee over arbitrary kernels on that grid: report a grid point
+nearest 1/2, whose distance to every number in [0,1] is at most that same bound.
+The threshold construction attains it. Randomizing the realized public report
+does not improve a guarantee conditioned on that realized report.
+
+Continuity is not automatic for a finite code reading a finite representation.
+If one additionally supplies a continuous extension K:[0,1]->[0,1], a real
+fixed point follows by the intermediate value theorem. If that extension is
+L-Lipschitz, rounding a real fixed point to G_N gives error at most
+(L+1)/(2N). Those are extra assumptions, and the bound concerns existence;
+computing a real fixed point also needs an effective representation. No such
+continuity or unbounded real-precision capability is imported here.
+
+
+6. STALE MODELS, CORRECTION, AND A USEFUL DIAGNOSTIC
+
+Use a version space H of all currently permitted faults rather than assuming
+the point estimate c_hat is the true mechanism. For deterministic pure test e
+with result y, update H to H_y={h in H:e(h)=y}. A stale estimate can be rejected
+when it is absent from H_y; that need not identify the replacement. If H_y is
+empty, reject the catalogue/noise/freeze assumptions or reopen a declared fault
+set. Conditioning cannot recover a possibility excluded a priori, and a
+misspecified fault can remain observationally consistent with an included one.
+
+For public prediction the stopping certificate is J(H)!=empty. Full code
+identification is unnecessary. With a finite library E of pure tests and a
+support-based legal-test predicate L(e,H), the optimal worst-case depth obeys
+
+    D(H)=0                         if J(H)!=empty;
+    D(H)=1+min_{legal splitting e} max_{nonempty H_y} D(H_y) otherwise;
+    D(H)=infinity                 if no finite successful tree exists.
+
+Only tests with every nonempty child a proper subset are needed; a constant
+test cannot improve this pure, support-only problem. Recursion is therefore
+acyclic on subset size. The proof is the first-test decomposition of a finite
+decision tree, followed by induction; it is standard contingent decision
+planning, not a new algorithm. Diagnostic state beyond H must be included if
+test availability changes cumulatively or tests change the mechanism. Those
+issues already occupy the separate inherited self-diagnosis paper.
+
+Worked benchmark (noiseless singleton state): restrict the catalogue to
+C3={ZERO,COPY,ONE}. Before testing, their common fixed-point set is empty.
+Probe the sealed input x=0. If y=0, H={ZERO,COPY}, and public prediction p=0
+is exact. If y=1, H={ONE}, and p=1 is exact. Thus one test guarantees a valid
+public prediction without identifying whether ZERO or COPY is present. Full
+code identification has worst-case depth two: test 0 then 1 as needed.
+
+With uniform prior on these three codes and no probe, either public point
+forecast errs on one code, so optimal Bayes error is 1/3. A unit-loss task with
+probe cost c has value improvement 1/3-c from this one-test policy; it is useful
+when c<1/3. At c=1/3 testing and not testing tie. The test's usefulness is a
+decision-value calculation, not an assertion that any extra information helps.
+
+Stale-model example (full catalogue C4): initially c_hat=COPY, then the true
+mechanism becomes NOT before diagnosis. Start the fault version space at C4.
+Probe 0 and observe 1: COPY is rejected, but H={NOT,ONE}. For the later sealed
+target x=1, the possible outputs remain 0 and 1. Probe 1 and observe 0: H={NOT},
+so the corrected model exactly predicts sealed output 0 at x=1. Nevertheless
+J({NOT}) is empty: correction has not made public exact prediction possible.
+The distinction between incorrect model, insufficient evidence, and a
+contractual impossibility is operationally useful.
+
+Two probes are needed to identify an arbitrary unary Boolean mechanism, but a
+single permitted probe at a fixed target input already reveals that target's
+sealed deterministic output. Full model recovery is justified only if several
+future inputs/counterfactuals are required or target probing is unavailable.
+The benchmark does not claim an advantage for identifying a complete model
+when directly measuring the requested target is cheaper.
+
+If a new shock may occur after the final diagnostic and before action, replace
+H by the union of all reachable post-shock possibilities. Theorem 1 must hold
+on that enlarged set. Unrestricted late changes destroy exactness unless all
+reachable mechanisms agree under the chosen forecast. With full-support noisy
+tests, finite-time observations generally cannot delete hypotheses; the
+existing self-diagnosis paper already treats this support/confidence boundary.
+
+
+7. LAWVERE, REFLECTIVE ORACLES, AND CALIBRATION: EXACT COMPARISON
+
+Lawvere's original theorem [S4, pp.136-137] states that a weakly point-surjective
+map into Y^A in a cartesian closed category forces every endomorphism of Y to
+have a fixed point. The diagonal proof and its contrapositive are the relevant
+antecedents. In finite sets with |Y|>=2 there is no surjection A->Y^A; cardinal
+counting already precludes it. Our typed Eval:C x X->A may catalogue every
+function X->A with a sufficiently large finite C, but it neither identifies
+C with X nor supplies a weakly point-surjective C->A^C. Keeping the types
+distinct avoids an unjustified self-enumeration assumption. Having some fixed
+point in a restricted response map says nothing about evidence, truth of a
+model, or subjective experience.
+
+Fallenstein, Taylor, and Christiano [S5, section 2, Definitions 2.1-2.2 and
+Theorem 2.3] study probabilistic oracle machines and threshold questions about
+their output laws. Above the threshold the answer must be 1; below it must be
+0; equality permits randomized answers. Distinct oracle calls are independent.
+Their liar example can have a half/half oracle answer and output law without
+contradiction. The theorem is an existence result for the stated oracle
+semantics, including machines that call that oracle. Our finite tables have
+no such instruction, no universal threshold-probability service, and no
+authority to assume an equivalent computation. The leakage game is a finite
+guessing contract, not an implementation of a reflective oracle. In particular,
+randomizing a publicly seen point guess does not defeat NOT.
+
+Foster and Vohra [S7, game definitions and main calibration result] study
+asymptotic calibration of sequences with a carefully specified randomization
+and adversary timing. Agreement of reported probabilities with long-run
+empirical frequencies is a different objective from one-step point accuracy
+or a law fixed point conditioned on a public report. The threshold example
+here does not refute their theorem, and their result does not establish our
+one-step exact law forecast.
+
+Decision-directed sensing has a direct primary antecedent in Javdani et al.
+[S8], whose regions can correspond to multiple suitable decisions. Our
+J(H)-stopping rule is naturally in that family rather than requiring a unique
+hidden-state label. We checked the original proceedings page and its stated
+problem; no claimed optimal approximation result is imported.
+
+
+8. VERIFICATION, CLAIM STATUS, AND LIMITS
+
+The reproducible command is:
+
+    python checks.py
+
+Run from this directory, it writes checks.json using exact integers and Python
+Fraction arithmetic, with no nonstandard library or network call. The recorded
+run passed all assertions in less than one second on the available CPU. The
+script is bounded and checks:
+
+  * All 4, 27, and 256 response maps for alphabets of size 2,3,4, reproducing
+    the maximal known-code counts 3,19,175.
+  * All 15 information partitions of the four binary response maps, comparing
+    the sealed/public criterion against enumeration of predictor tables.
+  * All 3,303 ternary families of size at most three: compatible-family counts
+    are 19 singles, 99 pairs, and 249 triples; the pairwise-only counterexample
+    is checked explicitly. These counts do not prove the general theorem.
+  * 425 binary channel/prior cases against every deterministic response table;
+    exact piecewise-linear binary optima; erasure examples for k=2,3,4;
+    symmetric/asymmetric leaks, bounded fair-bit sampling, and the three-label
+    support counterexample.
+  * The threshold counterexample on grid denominators 1 through 40.
+  * Diagnostic-depth recursion and the stale COPY -> NOT trace.
+
+The independent AI reviewer supplied separate proofs, code, and exact outputs.
+Copies are included in ai_review.txt, ai_review_checks.py, and
+ai_review_checks.json. This was a separate AI reasoning pass, not an external
+referee, independent replication laboratory, or certification of novelty.
+
+Claim ledger:
+
+  T1: proved here under the exact finite information/disclosure contract;
+      elementary fixed-point/indistinguishability specialization; not claimed new.
+  T2: proved here with sharp constructions; directly covered by generalized-gain
+      decision theory; not claimed a novel leakage theorem.
+  Finite-grid negative result: proved here; elementary counterexample; no priority
+      claim. It rejects an unsupported inference from randomization to exact laws.
+  Diagnostic recursion: proved by standard decision-tree decomposition; the
+      controller-specific stopping predicate and examples are an application.
+  B-Theory contribution candidate: a typed, testable benchmark joining forecast
+      disclosure, mechanism changes, partial diagnosis, and correction. Its value
+      and novelty need a stronger theorem or a discriminating comparative result.
+  Functional self-modeling: operational description only; no awareness criterion,
+      necessity of a named self-model module, or consciousness result established.
+
+Remaining limitations are precise. The main exact results assume total finite
+evaluation, a known exhaustive mechanism catalogue, an honest declared interface,
+and a fixed mechanism during the episode. The leakage theorem assumes known W
+and unrestricted responses; restricted controller classes may permit better
+accuracy and unknown W needs a robust optimization. Resource costs of evaluation,
+diagnosis, storage, and compilation are not matched. No robot, human, GPU, paid
+API, security setting, Git operation, publication, or external message was used.
+All new authored deliverables are confined to this task's iteration_01 output
+directory; retrieval scratch and the reviewer originals are under this task's
+work directory. Inherited research files were preserved.
+
+
+9. NEXT RESEARCH QUESTION FOR ITERATION 2
+
+Priority: retain this chat and ask whether exact diagnostic acquisition can be
+combined with partial disclosure when the mechanism is uncertain and may change
+between diagnostics and action. Use a finite kernel H->H for declared shocks,
+pure legal probes, an explicit leakage channel, bounded fair bits, and a common
+policy. Derive an exact finite-horizon value recursion or a sharp obstruction,
+then test whether diagnosis can be strictly more valuable than simply sealing
+the forecast. Keep the response catalogue fixed and charge for every test.
+This reuses the present contract and avoids restating the inherited noisy-support
+results. The next iteration should first inspect the theorem's reduction to
+ordinary finite games/decision-region determination; a negative novelty result
+is an acceptable outcome.
+
+Alternative focused question: for a prescribed response catalogue with a shared
+uncertainty cell, which disclosure maps maximize predictive accuracy subject to
+an independently stated communication task? Without a communication constraint,
+sealing is a trivial preferred option in the unrestricted adversarial game.
+This tradeoff could make the disclosure result scientifically less vacuous.
+
+These are proposals for the coordinator to choose for the next turn, not work
+already performed or permission to run an extra iteration. No further research
+turn is needed merely to polish these established results. If iteration 2 is
+selected, this thread preserves valuable definitions and counterexamples; use
+a strong mathematical reasoning model at high effort. Current app availability
+and relative prices have not been checked, so no concrete cost ranking is made.
+
+
+PRIMARY SOURCES (all accessed 4 November 2026)
+
+[S1] B-Theory, When Does an Explicit Self-Model Help? Calibration and Control
+under Internal Change in a Finite-State Pilot. Source dated 14 October 2026,
+site reading copy 1. https://www.b-theory.com/manuscripts-html/reflective-self-models/
+
+[S2] Brian Theory, From Observable States to Acquirable Predictive Models.
+Revised technical report, 7 October 2026, reading copy 1.
+https://www.b-theory.com/manuscripts-html/acquirable-predictive-models/
+
+[S3] Brian Theory, Correspondence and Logical Matrices: A Typed Boolean Operator
+Calculus. September 2026.
+https://www.b-theory.com/manuscripts-html/correspondence-matrices/
+
+[S4] F. William Lawvere, Diagonal Arguments and Cartesian Closed Categories.
+Lecture Notes in Mathematics 92 (1969), 134-145; original scan inspected,
+especially pp.136-137.
+https://www.its.caltech.edu/~matilde/LawvereDiagonalArgCartesianClosedCats.pdf
+Canonical reprint record:
+https://www.tac.mta.ca/tac/reprints/articles/15/tr15abs.html
+
+[S5] Benja Fallenstein, Jessica Taylor, Paul F. Christiano, Reflective Oracles:
+A Foundation for Classical Game Theory. arXiv:1508.04145v1 (2015).
+https://arxiv.org/html/1508.04145
+https://arxiv.org/abs/1508.04145
+
+[S6] Mario S. Alvim, Kostas Chatzikokolakis, Catuscia Palamidessi, Geoffrey Smith,
+Measuring Information Leakage using Generalized Gain Functions. CSF 2012,
+265-279, DOI 10.1109/CSF.2012.26; especially Definition 3.3.
+https://homepages.dcc.ufmg.br/~msalvim/publications/2012-CSF.pdf
+
+[S7] Dean P. Foster, Rakesh V. Vohra, Asymptotic Calibration. Biometrika 85(2)
+(1998), 379-390. Author-hosted manuscript and journal record inspected.
+https://deanfoster.net/research/calibration.pdf
+https://academic.oup.com/biomet/article-abstract/85/2/379/298827?login=false
+
+[S8] Shervin Javdani, Yuxin Chen, Amin Karbasi, Andreas Krause, Drew Bagnell,
+Siddhartha Srinivasa, Near Optimal Bayesian Active Learning for Decision Making.
+PMLR 33 (2014), 430-438. Original proceedings page/problem statement inspected;
+full approximation proof not audited in this iteration.
+https://proceedings.mlr.press/v33/javdani14.html

@@ -1,0 +1,170 @@
+\section{Charging the finite-cap experiment}
+\label{sec:charged}
+Keep precisely the four-origin common-channel model of Section~\ref{sec:noise},
+now with uniform prior, $p_P=p_Q=1/5$, unit read and repair prices, and
+a hard cap $N$ on individual readings. The output is always a label;
+there is no abstention. Restoration is certain. We minimize expected
+read count $\E[T]$, where $T$ is the random total number of reads,
+subject to a Bayes error bound, allowing private
+origin-independent randomization. This is neither a statewise-minimax
+criterion nor a promise that each run uses the mean number of readings.
+
+\subsection{A familiar attainable endpoint}
+For each of the two three-read majority blocks, stop after two agreeing
+answers; otherwise obtain the third. This is ordinary curtailed sampling
+\cite{deveaux2018}, not a new sequential-testing mechanism. For every
+potential three-answer sequence the decision is unchanged: two equal
+answers already determine its majority. With a constant current bit and
+fresh BSC error $p$, the probability of a third read is $2p(1-p)$, so
+\[
+ \E[T_{\rm block}\mid\text{current bit}]=2+2p(1-p)=58/25.
+\]
+Use this rule first on $Q$, then route by its decoded majority exactly as
+in the total block protocol, then use it on current $P$. Retain
+$\widehat L=1-\widehat p$ and complete the other two repairs. A coupling
+with three potential independent flips at each stage gives the same two
+decoded majorities, route and terminal label as the uncurtailed policy.
+Omitting an unused reading changes neither state nor permission.
+
+Conditioned on any origin and the \emph{entire} first-block record,
+the current $P$ bit is fixed and fresh second-block innovations still
+have their stipulated law. Thus both its error for that current bit and
+its expected length are unchanged even after a wrong route. For a
+label-zero origin, a wrong route nevertheless makes origin-label error
+$1-13/125$, not $13/125$. Applying Theorem~\ref{thm:blocks} gives
+\[
+ (r_{011},r_{100},r_{110},r_{111})
+ =(2912/15625,2912/15625,13/125,13/125).
+\]
+Each origin has $\E[T]=116/25=4.64$, while the hard cap remains six.
+Consequently
+\[
+ R=4537/31250=.145184,\quad \max_h r_h=.186368,\quad
+ \E[C]=3+\E[T]=191/25=7.64.
+\]
+The comparator is the \emph{same} two-stage, certainly restoring,
+forced-label experiment with two full blocks: its cost is nine and its
+entire origin-risk vector agrees. Both policies adapt repair order.
+This comparison is distinct from a fixed-repair-order comparison and
+from the different restoration-only task. It is an exact model saving,
+not measured hardware performance.
+
+\subsection{The support oracle and its scope}
+The following establishes the optimization problem computed in the
+accompanying exact certificates. Remove repeated resets, which are
+silent identities. Positive full support and certain restoration force
+all three different resets (Proposition~\ref{prop:noskips}); completion
+therefore costs exactly three in an undominated policy. Its charge is
+removed only as a constant, not as a terminal obligation.
+
+Let $J$ be the set of coordinates already reset, $n$ the remaining read
+cap, and $w_h>0$ unnormalized posterior weights on the four origins.
+Current state is obtained from $h$ by zeroing $J$. For port $e$, let
+$b_e(J,h)$ be its true current bit and set
+\[
+ w_h^{e,y}=w_h\{4\,\ind[b_e(J,h)=y]+\ind[b_e(J,h)\ne y]\},\qquad
+ q_{e,y}=\frac{\sum_h w_h^{e,y}}{5\sum_h w_h}.
+\]
+Weights may be divided by a common factor. The optimal remaining
+scalar loss at price $\tau\ge0$ is
+\begin{align*}
+ V_\tau(J,n,w)=\min\bigg\{&
+  \frac{\min(\sum_{L(h)=0}w_h,\sum_{L(h)=1}w_h)}{\sum_h w_h},\\
+ &\min_{j\in A(J)}V_\tau(J\cup\{j\},n,w),\\
+ &\min_{e\in\{P,Q\}}\left[\tau+\sum_{y=0}^1q_{e,y}
+          V_\tau(J,n-1,w^{e,y})\right]\bigg\}.
+\end{align*}
+Omit the last line at $n=0$ and empty reset minima. For adaptive order,
+$A(J)$ contains all unused resets; for a declared fixed permutation it
+contains only its next unused coordinate. The stop alternative retains
+the Bayes report, then executes all unused resets (in the selected order
+if fixed). Constant ports remain in the action set.
+
+\begin{proposition}[Finite-cap charged completeness]
+\label{prop:charged}
+At the stated contract, this recursion gives
+$\min(R+\tau\E[T])$. Among equal scalar losses one may minimize expected
+reads. For each fixed cap, the Pareto-undominated decreasing convex boundary of attainable
+$(\E[T],R)$ pairs is certified by exact supporting lines. The corresponding
+error-constrained expected cost is three plus its boundary abscissa.
+For the fixed-order comparator, solve each of the six pre-observation
+permutations before taking their minimum support value.
+\end{proposition}
+\begin{proof}
+Given $J$ and the complete retained history, $w$ supplies the conditional
+origin law. The common fresh channel and reset maps make the future
+conditional experiment depend only on $(J,n,w)$. A reset changes only
+$J$; a read has exactly the displayed predictive probabilities and
+posterior update. Stop plus completion is executable and restores every
+origin. Induct on $n+3-|J|$ to obtain the scalar recursion and its
+lexicographic tie break. Removing redundant resets leaves at most $N+3$
+nonterminal actions, with finite menus and binary answers. Thus only
+finitely many deterministic policies need be considered. A private
+randomized policy is a mixture of these trees. Its risk and expected
+reads are linear in mixture weights; conversely an origin-independent
+root mixture is feasible. The attainable efficient lower boundary is
+therefore polygonal. A fixed permutation is chosen before any data;
+mixing such policies cannot lower any scalar support minimum.
+
+The price $\tau=1$ selects $(0,1/2)$: any deterministic policy that
+reads at all buys at least one reading, whereas the greatest possible
+risk improvement is $1/2$. The price $\tau=0$, with the stated tie break,
+selects the minimum-risk, minimum-read endpoint. Exclude dominated
+horizontal extensions beyond this endpoint from the efficient boundary.
+For two candidate supported boundary points with
+$t_a<t_b$, $r_a>r_b$, query the exact oracle at
+$\tau=(r_a-r_b)/(t_b-t_a)$. If its value equals
+$r_a+\tau t_a$, the achievable chord is a supporting boundary segment.
+If smaller, the returned point lies strictly between their abscissae
+and splits the interval. To see this, each endpoint was obtained from a
+supporting price, bracketing the chord price; a point outside the
+interval that strictly improves the chord would contradict the
+appropriate endpoint's supporting inequality. These supporting prices
+are retained under subdivision. Finitely many policy pairs ensure termination;
+all accepted chords are achievable by root mixtures and exclude any
+point below them. No finite grid of prices substitutes for this test.
+\end{proof}
+
+\par\noindent\begin{minipage}{\linewidth}
+\tableheading{Complete efficient vertices at cap six. The entries are exact
+rational pairs $(\E[T],R)$. Intervening points use origin-independent root
+mixtures; total unit cost adds three.}{tab:charged}
+\small
+\begin{center}
+\begin{tabular}{c c}
+\toprule
+Adaptive repair order & Fixed repair order, chosen before observations\\
+\midrule
+$(0,1/2)$ & $(0,1/2)$\\
+$(1,7/20)$ & $(1,7/20)$\\
+$(2,13/50)$ & $(3979/2500,4027/12500)$\\
+$(337/125,6733/31250)$ & $(1552/625,3679/12500)$\\
+$(439/125,5341/31250)$ & $(1714/625,3583/12500)$\\
+$(2339/625,4957/31250)$ & $(1507/500,707/2500)$\\
+$(2574/625,953/6250)$ & $(2271/625,3487/12500)$\\
+$(116/25,4537/31250)$ & ---\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}\par\medskip
+\normalsize
+
+Exact rational computation gives Table~\ref{tab:charged}; accompanying
+policy DAGs, all supporting-line calls and physical forward checks make
+the numerical claims inspectable. In particular, no policy in the
+declared cap-six class has risk below $4537/31250$, and the least
+expected reads at that error is $116/25$. The ordinary curtailed policy
+above attains this pair; it is not asserted identical to the tie-broken
+exported DAG. At allowed error $1/4$, adaptive minimum expected reads
+is $69/32$, realized by mixing the vertices at reads $2$ and $337/125$
+with respective weights $2159/2784$ and $625/2784$. The fixed-order
+cap-six class cannot attain that threshold (its minimum is $.27896$),
+although its unlimited-read infimum is $1/4$.
+
+The numerical frontier is a finite-model computational result supported
+by a proved recurrence, exact arithmetic and independent checks. Neither
+those checks nor the endpoint's elementary curtailment establish external
+novelty, unrestricted-horizon expected-cost optimality, minimax optimality,
+uncertain-sensor validity, or physical savings. Broader priors, unequal
+prices and different noise/reset laws require their own computation and
+contract; this section has not solved them.

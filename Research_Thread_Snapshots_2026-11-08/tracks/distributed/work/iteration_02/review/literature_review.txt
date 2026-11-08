@@ -1,0 +1,172 @@
+INDEPENDENT AI LITERATURE AND MODEL REVIEW - ITERATION 02
+Access date: 4 November 2026, Asia/Bangkok
+Reviewer: delegated AI subagent. This is not external peer review.
+
+ASSESSMENT
+
+A finite CSP with one shared integer offset per module and bounded-rate body
+transitions is an appropriate retrospective feasibility model. A bounded-frontier
+algorithm is a useful explicit specialization of classical variable elimination,
+not a new general inference algorithm. Its useful parameter is the number of
+offsets simultaneously alive across the chosen elimination order, together with
+the number of retained body coordinates/slices. The number of total modules can
+be much larger without enlarging that frontier. This potential gain needs the
+exact lifecycle and factor-scope definitions described below.
+
+PRIMARY SOURCES INSPECTED
+
+1. Dechter, R., Meiri, I., Pearl, J. (1991), Temporal constraint networks,
+Artificial Intelligence 49, 61-95.
+Readable author-hosted full primary reprint:
+https://ftp.cs.ucla.edu/pub/stat_ser/r113-L-reprint.pdf
+DOI: https://doi.org/10.1016/0004-3702(91)90006-6
+Alternate author-hosted scan: https://ics.uci.edu/~dechter/publications/r10.pdf
+The UCLA reprint has searchable full text; the UCI scan did not expose text.
+
+Sections 2 and 3 were inspected closely. Section 2, printed pp.64-67, defines
+temporal variables and unary/binary allowed interval sets; consistency is the
+existence of one tuple satisfying all constraints. Section 3 distinguishes the
+simple temporal problem (STP), with one convex interval on each difference of
+time-points. Theorem 3.1, printed p.69, gives the no-negative-cycle criterion for
+STP consistency; Theorem 3.3 and Corollaries 3.4-3.5 concern its shortest-path
+closure and feasible domains. The general temporal problem allows disjunction.
+
+Relevance: shared timestamp relations are naturally constraints, not independent
+error bars. For two reports of one constant-offset module,
+tau_r - tau_s = h_r - h_s exactly. Bounds on individual tau values alone lose
+this equality. However, the combined discrete body-state/offset system is not
+automatically an STP. Conditional selection of a body slice by an integer offset
+is a nonconvex/disjunctive finite-domain factor. Do not import the STP polynomial
+negative-cycle theorem to the whole model.
+
+2. Petcu, A., Faltings, B. (2005), A Scalable Method for Multiagent Constraint
+Optimization, IJCAI 2005, pp.266-271 (DPOP).
+Full primary proceedings paper, university-hosted copy:
+https://www.eecis.udel.edu/~decker/courses/886f06/pubs/DPOP.pdf
+
+Sections 3-5 and relevant cost discussion in section 7 were inspected. DPOP
+uses upward UTIL tables and downward VALUE selection on a pseudotree. Section 5,
+Theorem 1, relates largest table dimension to induced width. The paper explicitly
+separates a linear number of messages from message SIZE, which can be exponential.
+Section 7 tracks number of messages, synchronous cycles, and maximum message
+size; the paper's cycle measure is not a physical bandwidth/serialization model.
+The abstract explicitly says the optimization algorithm applies to satisfaction.
+
+Relevance: retain shared clock variables as table dimensions until all their
+relevant factors have been combined, then eliminate them by existential
+projection. A Boolean feasibility table is the satisfaction analogue of these
+value tables. Its dense bit count is the PRODUCT of domain sizes on the separator.
+Linear message count never means linear transmitted bits. A known decomposition,
+input/factor placement, routes, table encoding, delivery schedule and output
+locations must be charged or declared public for a physical comparison. The
+prospective bounded-frontier specialization is structurally classical DPOP /
+bucket elimination reasoning, with a new application-specific parameter bound.
+
+3. Cairo, M., Rizzi, R. (2017), Dynamic Controllability Made Simple, TIME 2017,
+LIPIcs 90, Article 8.
+Primary conference landing page:
+https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.TIME.2017.8
+Full primary PDF:
+https://drops.dagstuhl.de/storage/00lipics/lipics-vol090-time2017/LIPIcs.TIME.2017.8/LIPIcs.TIME.2017.8.pdf
+
+Section 2, printed page 8:5, defines situations (durations for contingent links),
+execution strategies, viability and dynamicity. A viable strategy satisfies
+constraints in each allowed situation, while dynamicity restricts decisions to
+past observations. Theorem 12, printed p.8:13, is their characterization by rule
+closures; this was inspected to verify scope, not imported into our model.
+
+Relevance: our question asks whether there EXISTS one clock-offset assignment
+and one past body trajectory consistent with the records. This is retrospective
+existential consistency. It neither chooses future actions nor guarantees their
+success for every possible duration/offset. Calling it dynamic controllability
+would change the quantifiers. Even weak controllability quantifies over all
+contingent situations, so it is not merely existential consistency.
+
+4. Morris, P., Muscettola, N., Vidal, T. (2001), Dynamic Control Of Plans With
+Temporal Uncertainty, IJCAI 2001, pp.494-502.
+Primary paper text accessed through this scholarly repository copy:
+https://citeseerx.ist.psu.edu/document?doi=7d1db9107ac6341f887fcc17d84f74dfb3da90a2&repid=rep1&type=pdf
+Introduction and background inspected. It already separates consistency from
+strong, weak and dynamic controllability for uncertain durations chosen by
+nature. Use Cairo-Rizzi as the cleaner full-text formal definition reference;
+there is no need to build a second controllability algorithm into this iteration.
+
+STRUCTURAL THEOREM CHECKLIST
+
+A. Convention and admissibility. Fix tau_r = h_r - d_module(r), with a single
+d_j in an integer domain D_j subset [-kappa,kappa]. Intersect a module's domain
+with every record's horizon and receipt-delay restrictions. A domain becoming
+empty is an immediate timing-contract certificate, not evidence of bodily
+inconsistency. A record outside [0,H] cannot simply be dropped.
+
+B. Shared-offset equality. For a module's reports, differences of acquisition
+times are exactly their differences of local timestamps. Independent retiming
+is a relaxation of the real CSP. Its UNSAT answer is sound for the real system,
+but its SAT answer is only a necessary condition and may be spurious.
+
+C. Offset lifetime. Keep d_j from the first factor that uses it until the LAST
+such factor has been processed, including long gaps between records. A measure
+counting only overlapping individual timestamp windows is insufficient. Once
+eliminated, preserve the resulting joint relation over the surviving frontier.
+Separate unary projections discard correlations, as iteration 1 demonstrated.
+
+D. Transient width. If the algorithm introduces many new offsets at one time
+layer, a count of offsets that cross completed time cuts can understate the
+temporary work table. Either define a as maximum live count at every operation,
+including introductions and factors before forgetting, or process each module's
+same-time factors sequentially and prove the stronger bound. Similarly, kappa=0
+still needs both previous and new body slices while evaluating a transition,
+although the stored frontier after a step can contain only the current slice.
+
+E. Body window. A report evaluated when its latest possible acquisition time is
+reached can reference a window of width at most 2*kappa+1. Use an exact named
+scope, including clipping at 0 and H and potentially smaller D_j domains. The
+retained slices must also cover the predecessor needed for the next transition.
+The proof should show that every forgotten variable occurs in no unprocessed
+factor. That property is the real correctness argument.
+
+F. Initial set and body transition. Include all initial-set factors. An
+arbitrary joint initial set needs a scope covering the initial body coordinates;
+there is no free independence. At-most-one-flip means Hamming(x_t,x_(t+1))<=1,
+not a prescribed flip and not one flip for each bit independently. If there is
+also a total flip budget over the horizon, it needs an additional accumulator
+state or factor, which changes the frontier bound.
+
+G. Quantifier labels. UNSAT of the full CSP means every globally allowed offset
+assignment and trajectory fails. A witness is only possible consistency. If
+zero offsets are impossible and nonzero offsets work, the data establish timing
+ambiguity, not that clocks actually caused the discrepancy. To label an
+unavoidable SAME-TIME contradiction, stronger quantifier care is needed: every
+offset assignment may fail on a different time slice, or solely due to dynamics.
+Global UNSAT does not by itself identify one universally inconsistent instant.
+
+H. Certificates. A SAT certificate lists one d_j per module and the entire body
+trajectory, checked against all records and transitions. An UNSAT proof can be
+a complete elimination trace whose final factor is empty. A checker must
+recompute equality of projected tables, not merely check that the claimed
+empty table is a subset of the true table: malicious underapproximation can
+create false UNSAT. Trace length and verification cost may themselves be
+exponential in the parameter; do not call it a short certificate without a bound.
+
+I. Wire versus local computation. Separator tables are functions/relations,
+not independent marginals. A protocol that sends them can be orchestrated by
+a central controller too. Both comparators need identical local encoding rights,
+ports, input location, capacity, deadline and root. If a new clock variable or
+future report schedule is learned from messages, its metadata is not free.
+
+PRIORITY BOUNDARY
+
+The original contribution cannot be that temporal uncertainty is a CSP or that
+exact inference is exponential in separator width: both are established. A
+defensible derived result is an explicit offset-lifetime/window path decomposition
+with a proved size bound and exact counterexamples in the MIND application.
+Whether that particular parameterization has publication novelty remains open;
+this focused source check is not an exhaustive novelty investigation.
+
+RECOMMENDED FINAL-ITERATION DIRECTION
+
+After the theorem and counterexamples are verified, test a narrow observability
+question: which extra timestamp anchor or body diagnostic eliminates the coupled
+timing/state ambiguity under a fixed communication deadline? That would connect
+retrospective feasibility to an actionable diagnostic rather than re-derive
+general-purpose elimination once more.

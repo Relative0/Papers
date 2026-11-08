@@ -1,0 +1,99 @@
+INDEPENDENT AI LITERATURE REVIEW - ITERATION 01
+Research date: 4 November 2026 (Asia/Bangkok)
+Reviewer: delegated AI subagent; this is not external peer review.
+Scope: primary antecedents and failure modes for temporal distributed constraint models.
+
+VERDICT
+The proposed finite spacetime model is sound as a useful specialization. Its cycle theorem, forward feasibility algorithm, tree messages, and the warning about combining observations acquired at different times all have established antecedents. The defensible contribution is the precise B-Theory experiment and communication contract, explicit separation of same-time UNSAT from transition-induced UNSAT, and reproducible finite counterexamples. No priority claim is justified by this review.
+
+1. SIGNED GRAPH BALANCE IS THE EXACT CYCLE ANTECEDENT
+Harary, F. (1953-1954), On the notion of balance of a signed graph, Michigan Mathematical Journal 2(2), 143-146. DOI: https://doi.org/10.1307/mmj/1028989917
+Original primary landing: https://projecteuclid.org/journals/michigan-mathematical-journal/volume-2/issue-2/On-the-notion-of-balance-of-a-signed-graph/10.1307/mmj/1028989917.full
+Access outcome: original landing and direct PDF returned an anti-bot iframe, so the original theorem wording was NOT inspected. Do not claim otherwise.
+Primary author restatement inspected: Harary (1958), On the number of bi-colored graphs, Pacific Journal of Mathematics 8(4), 743-755; section 6, printed p.754 (13th PDF page).
+URL: https://msp.org/pjm/1958/8-4/pjm-v8-n4-p11-p.pdf
+This section defines signed-graph balance by positivity of every cycle and restates the bipartition characterization, attributing it to original reference [5]. Its definition plus characterization directly give the proposed XOR theorem: assign edge sign (-1)^b; vertex classes are the two Boolean values. Thus x_u XOR x_v=b is satisfiable iff all cycle sums vanish. A BFS/spanning-tree proof is an implementation of this classical result. One free Boolean choice per connected component gives exactly 2^c solutions, unless an anchored constant vertex fixes the corresponding component.
+Short optional quote from 1958 paper: "a signed graph is balanced if all its cycles are positive". Keep all direct quotations from this source below 25 words.
+
+2. TEMPORAL SENSOR FUSION AND SIMULTANEITY ERRORS ALREADY APPEAR IN SHEAF LITERATURE
+Robinson, M., Sheaves are the canonical data structure for sensor integration, arXiv:1603.01446.
+URL inspected: https://arxiv.org/html/1603.01446
+Locators: section 2.1 lists time-stamped aircraft, radio bearings, and satellite data. Section 5.2, paragraph immediately following Theorem 29 and before Example 30, explicitly discusses inconsistent image mosaics when a simultaneous-acquisition assumption fails. Example 30 then explains why adding sensors does not repair an omitted temporal variable.
+Short optional quote: "without bringing time into the model of mosaic-forming, problems still can arise."
+Implication: temporal extension of sheaf consistency is a prior-art application, not a novel mathematical bridge. Robinson's real-valued sensor integration and cohomology framework is not identical to the proposed binary delay/bit-budget contract. This reviewer did not find in it the exact fair bandwidth comparison being constructed here; absence in one paper is not a novelty search result.
+
+3. ACYCLIC JOIN STRUCTURE AND EXACT TREE MESSAGES ARE CLASSICAL
+Beeri, C., Fagin, R., Maier, D., Yannakakis, M. (1983), On the Desirability of Acyclic Database Schemes, JACM 30(3), 479-513.
+DOI: https://doi.org/10.1145/2402.322389
+Primary full text inspected: https://s3.us.cloud-object-storage.appdomain.cloud/res-files/500-jacm83a.pdf
+Locators: Conditions 3.7-3.10; Theorem 3.4, printed p.488, repeated with proof on p.492. Equivalence includes acyclic hypergraph, all pairwise-consistent database families globally consistent, join tree, and running intersection. Section 3 explicitly motivates sending projections and performing semijoins to save distributed communication.
+Warning: their global consistency means every local relation is exactly a projection of a common relation, stronger than merely having a nonempty natural join. A cyclic schema may happen to have a satisfiable instance; acyclicity is a universal guarantee, not a necessary condition for individual SAT. Acyclicity of a spatial cover alone says nothing about the time-unrolled graph after adding transition relations. Pairwise agreement must include the actual restrictions/relations, not just overlapping scope names.
+
+4. DISTRIBUTED CSP ALGORITHMS DO NOT GIVE FREE LATENCY ADVANTAGES
+Yokoo, M., Durfee, E.H., Ishida, T., Kuwabara, K. (1998), The Distributed Constraint Satisfaction Problem: Formalization and Algorithms, IEEE TKDE 10(5), 673-685.
+Primary full text: https://jmvidal.cse.sc.edu/library/yokoo98a.pdf
+Locators: section 2.2 assumes reliable finite-delay messages and per-pair FIFO ordering, explicitly leaving physical-network implementation outside scope. Section 3.1 already gives the gather-to-leader centralized baseline. Section 6.1 footnotes 13-15 note omitted communication and termination-detection cost and warn that message overhead can erase cycle-count gains.
+Implication: cite this for formalism and complete asynchronous CSP search, not for a bandwidth-matched speed theorem. An exact comparison here must fix input ownership, physical topology, routing, per-link and aggregate bandwidth, headers/identifiers/timestamps, output location, whether the output is a decision or witness, and termination announcements. A coordinator co-located with a module versus an extra external coordinator changes the number of transmitted input bits. That is a topology/placement change, not an architectural result.
+
+5. SNAPSHOT SAFETY AND HARD DEADLINES
+Chandy, K.M., Lamport, L. (1985), Distributed Snapshots: Determining Global States of Distributed Systems.
+Primary full text: https://lamport.azurewebsites.net/pubs/chandy.pdf
+Locator: Theorem 1, section 4, printed p.72. The recorded state need not have appeared as an actual physical-time slice; it appears in a permitted permutation of the computation, with reachability relations to initial/final states. This cannot be imported as a claim of simultaneous body-state observations. Lamport (1978), https://lamport.azurewebsites.net/pubs/time-clocks.pdf, supplies happened-before/logical ordering; equal logical timestamps do not certify physical simultaneity.
+
+Additional reviewer reasoning: closing epoch t by wall time t+D needs a bound from report generation to delivery at the deciding party, known expected report membership, reliable delivery, and a common epoch interpretation. A per-hop propagation bound alone excludes queueing, serialization, forwarding, and blocked computation and is insufficient. If reports can be optional, absent means unknown unless an explicit completion record arrives. Before closure, UNSAT is sound for a fixed model because adding constraints cannot restore satisfiability, while SAT is provisional. Revision/retraction breaks this monotonicity and needs a versioned query contract.
+
+6. OTHER MODEL CHECKS
+- Known deterministic temporal increments are an information assumption. If learned from the same noisy/delayed modules, their error/availability must be charged and they cannot be treated as public truth without justification.
+- Timestamped SAT establishes consistency with some declared trajectory, not truth of reports or existence of one physically realized self-model.
+- If transitions are deterministic bit flips, transporting all reports to a reference time is exact. For general transitions, the state set must include all variables required for a Markov transition; otherwise forward feasible-set DP may incorrectly accept histories.
+- Distinguish a relation describing allowed assignments from a chosen assignment. Full assignment sheaf gluing is automatic for matching chosen sections; nonexistence of a selection from allowed supports is a different problem.
+- A witness trajectory requires reconstruction/backpointers and potentially more communication than one decision bit. Time/communication claims for decision must not silently promise a distributed witness.
+
+SUGGESTED FOLLOW-UP
+Study one uncertainty extension rather than another restatement of parity: interval/unknown timestamps or uncertain actuator transitions under a hard communication deadline. Ask whether uncertainty permits exact certificates of same-time contradiction, and separate unavoidable information latency from solver overhead. Keep all conclusions conditional on the specified model.
+
+
+============================================================================
+
+INDEPENDENT AI MATHEMATICAL / ACCOUNTING AUDIT
+Iteration 01 QA, 4 November 2026, Asia/Bangkok
+Reviewer: delegated AI subagent; not external peer review.
+
+Inputs inspected completely:
+  outputs/iteration_01/report.txt
+  outputs/iteration_01/checks.py
+Also inspected sources.json for provenance and retrieval-limit consistency.
+No deliverables were edited and checks.py's __main__ was NOT executed.
+
+VERDICT
+No substantive mathematical or accounting error found in the declared finite model. T1 and T2 are correct under their stated assumptions. The path comparison charges the same links and packet format, correctly separates transmission volume from deadline, and admits an equally capable centrally orchestrated reduction. The source/priority claims are appropriately bounded.
+
+SMALL COMPLETENESS CLARIFICATION RECOMMENDED
+Section 6 should explicitly include INITIAL-SET constraint scopes in the bag coverage requirement, alongside report and transition scopes. It currently says every report/transition scope is contained, then says every constraint is assigned to a containing bag, which implicitly includes I. Explicit wording removes a possible omission when I couples several initial body variables.
+
+Also define the locally combined relation as a subset of the full bag domain D^(B_i), with unconstrained coordinates free. If it is read literally as a natural join over only factor scopes, an unconstrained separator coordinate might not occur in that relation, making projection onto the separator formally undefined. This is a standard implicit convention in cluster algorithms and does not change the intended algorithm or bounds.
+
+PROOF / CONTRACT CHECKS
+T1: The induction is exact if X is the declared full state and each R_t is a relation on X x X. Backpointers recover a full valid prefix, not just individually feasible endpoints. The code's unused states parameter does not invalidate tested calls; its caller is responsible for the stated domain and horizon-length preconditions. The sparse-list complexity is correct after charging observation construction.
+
+T2: Necessity and spanning-tree sufficiency are correct. Complement choices give 2^c only without additional initial/global constraints, as explicitly stated. The BFS returns a fundamental-cycle certificate, including for parallel edges or a self-loop. Temporal edges in a certificate do not prove same-time contradiction; the report correctly distinguishes this. Known deterministic increments are a genuine assumption and are not silently inferred from the reports.
+
+Examples A-C: The listed witnesses, slice counts, and stale-versus-dynamic distinction are correct. In particular, O_1 in Example C is {001,011,100,110} and is disjoint from the persistence-compatible O_0={000,111}. M4's static odd cycle remains impossible. Example D correctly identifies loss of boundary correlations. Example E is a genuine indistinguishability argument for an unresolved third input.
+
+Tree communication: K-1 upward tables suffice for a decision at the root. A downward chosen separator tuple suffices for a distributed witness because child interiors overlap only through parent bag variables under running intersection. The upper bound includes the status bit and header in both directions; empty separators have one Boolean-table entry. Discovery, input relocation, longer routes, and local work are explicitly outside the free contract. The latency bound is conservative under the stated reserved directed-link capacities, bounded local work, and store-and-forward delivery model. It should not be reinterpreted under a shared aggregate bandwidth cap.
+
+Path comparison: Raw packets cross exactly i links from processor i, totaling n(n-1)/2 packet-hops. Suffix reduction crosses each edge once. Both schedules finish in n-1 rounds; the raw pipeline preserves this despite having more total transmissions because different links operate concurrently. The lower bound uses the fixed-schedule charged-packet model and the influence of the furthest input. Nine bits per packet includes eight protocol-header bits; these are overhead, not new task information. The central-with-local-encoding and star counterchecks correctly prevent an architecture-superiority inference.
+
+Closure and clocks: End-to-end D explicitly includes serialization, routing and queueing. Known expected membership and common authoritative epochs make H+D closure well-defined. Adding hard constraints preserves an existing UNSAT certificate, while SAT is provisional before closure. Missing reports and changed versions are treated separately. Logical clocks and Chandy-Lamport consistent cuts are not misrepresented as physical simultaneity.
+
+SOURCE / PRIORITY CHECKS
+The report correctly treats signed-graph balance, finite-state filtering, tree messages and temporal sensor fusion as antecedents. It distinguishes a single satisfying tuple from stronger universal-relation and probability-marginal requirements. Harary's original access failure and use of his 1958 primary restatement are transparent. Kask's listed coauthors match the actual r92.pdf draft inspected, avoiding substitution of a related later article.
+
+INDEPENDENT EXTRA EXACT CPU CHECKS
+Executed functions by runpy.run_path(..., run_name='audit'), so no __main__ output writer ran.
+  - 1,024 two-state, one-step DP cases: every initial subset, both observation subsets, and every transition relation. Witness existence and terminal feasible sets agreed with independent exhaustive trajectories.
+  - 84 additional parity cases on one and two vertices, including self-loops and oppositely oriented parallel edges. Witness existence and 2^c counts agreed with exhaustive assignments; every returned certificate had odd label XOR.
+All passed. No random simulation, GPU, network mutation, or output overwrite occurred.
+
+NEXT ACTION
+Make the two section-6 wording clarifications, then finalize iteration 1. No further audit run is warranted unless implementation or substantive claims change. Keep the chosen iteration-2 proof question in this area chat because its assumptions and exact checker are directly reusable.

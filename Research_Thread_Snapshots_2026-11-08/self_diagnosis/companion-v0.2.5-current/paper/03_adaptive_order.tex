@@ -1,0 +1,257 @@
+\section{When adapting repair order adds exact diagnostic power}
+\label{sec:three}
+Current state is $(a,b,c)\in\{0,1\}^3$; repairs $A,B,C$ reset their own
+coordinates. Unlike Section~\ref{sec:two}, no initial diagnostic is free.
+Every port invocation costs its stated price. For feasibility one may
+consider both ports saturated between useful repairs, but this is only
+an information upper bound, not a cost convention.
+
+A fixed policy that safely passes an unrepaired coordinate knows that
+coordinate is zero throughout its current support; otherwise restoration
+would fail at an origin where it is one. Inserting its reset is therefore
+an identity on that support. Thus for \emph{feasibility} fixed policies
+are dominated by a full permutation with both ports read at every stage.
+This is the exact-feasibility normalization of
+Proposition~\ref{prop:fixednormalization}; it neither charges inserted
+identity actions in cost comparisons nor preserves a noisy risk budget. Repeated resets are also silent identities.
+
+\subsection{Overlapping series ports give feasibility equivalence}
+Let $P=(1-a)(1-b)$ and $Q=(1-b)(1-c)$, and let $O=(P,Q)$.
+Its initial full-cube fibers are
+\[
+ O^{-1}(11)=\{000\},\quad O^{-1}(10)=\{001\},\quad
+ O^{-1}(01)=\{100\},\quad
+ O^{-1}(00)=\{010,011,101,110,111\}.
+\]
+For support $S$ write $D=S\cap O^{-1}(00)$ and let $\operatorname{pr}_j$ delete
+coordinate $j$ of an origin. The projection notation is distinct from the prior $\pi$.
+
+\begin{theorem}[Series/series order equivalence]
+\label{thm:series}
+For every $S$ and finite label $\ell$, the following are equivalent:
+\begin{enumerate}
+\item An order-adaptive policy exactly reports $\ell$ and certainly restores.
+\item A fixed-order policy does so, with adaptive diagnostics allowed.
+\item For some $j\in\{a,b,c\}$, $\ell$ is constant on the
+$\operatorname{pr}_j$ fibers within $D$.
+\end{enumerate}
+A label-constant or empty $D$ satisfies the third condition.
+\end{theorem}
+\begin{proof}
+On $D$ every diagnostic before a first useful repair is the same.
+A deterministic winning policy therefore chooses one common first repair
+$j$ there. Equal $\operatorname{pr}_j$ origins then have identical complete current
+state and retained record. Proposition~\ref{prop:erasure} requires equal
+labels, proving necessity; the finite-origin random-tape argument covers
+randomized exact policies.
+
+For sufficiency, buy both initial diagnostics. The other three fibers
+are singleton and identify the origin immediately. On $D$, choose
+a qualifying $j$ and one of the following fixed schedules:
+\par\noindent\begin{minipage}{\linewidth}
+\tableheading{Series/series feasibility schedules after the paid initial
+port observations. All displayed reads are actually invoked; the table is
+not a free-observation cost convention.}{tab:series-schedules}
+\begin{center}
+\begin{tabular}{c l}
+\toprule
+First repair & Paid observations and continuation\\
+\midrule
+$A$ & $A$, read $P=1-b_0$; $B$, read $Q=1-c_0$; $C$.\\
+$B$ & $B$, read $P=1-a_0$ and $Q=1-c_0$; $A$, $C$.\\
+$C$ & $C$, read $Q=1-b_0$; $B$, read $P=1-a_0$; $A$.\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}\par\medskip
+Each schedule exposes its surviving projection and restores. The same
+permutation is harmless on the initial singleton fibers because the
+origin label is already retained. This proves a common fixed-order
+implementation. The reverse implication is immediate.
+\end{proof}
+The result concerns exact feasibility, not equality of optimal costs.
+There is only one initially ambiguous output group, so incompatible
+ordering requirements cannot arise across different ambiguous groups.
+
+\subsection{One series-to-parallel change}
+Keep $P=(1-a)(1-b)$ but replace $Q$ by parallel health $1-bc$.
+Both ports still depend essentially on two overlapping components and
+are monotone in health. Among monotone two-input Boolean functions that
+essentially depend on both inputs, AND and OR are the two gates.
+This is one specified relaxation, not a universal weakest relaxation.
+
+Use origins and immutable target $L=a_0b_0$:
+\par\noindent\begin{minipage}{\linewidth}
+\tableheading{Four-origin series/parallel witness, with perfect silent
+repairs and deterministic paid ports. Each initial $Q$ group contains both
+original labels; initial $P$ is constant.}{tab:witness}
+\begin{center}
+\begin{tabular}{c c c c}
+\toprule
+Origin & $L$ & Initial $P$ & Initial $Q$\\
+\midrule
+$011$ & $0$ & $0$ & $0$\\
+$100$ & $0$ & $0$ & $1$\\
+$110$ & $1$ & $0$ & $1$\\
+$111$ & $1$ & $0$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}\par\medskip
+
+\begin{center}
+\begin{minipage}{.96\linewidth}
+\refstepcounter{figure}\label{fig:repair-policy}
+\small\textbf{Figure~\thefigure. Exact adaptive protocol for
+Table~\ref{tab:witness}.} Each read is paid. The report concerns the
+immutable origin; completion concerns the current state.
+\begin{center}
+\setlength{\fboxsep}{5pt}
+\begin{tabular}{c@{\qquad}c}
+\multicolumn{2}{c}{\fbox{Read initial $Q$}}\\[3pt]
+$Q=0\ \swarrow$ & $\searrow\ Q=1$\\[3pt]
+\fbox{\shortstack{$\{011,111\}$\\Reset $B$, then read $P$}}&
+\fbox{\shortstack{$\{100,110\}$\\Reset $A$, then read $P$}}\\[5pt]
+$P=1$: retain $L=0$; reset $C$ &
+$P=1$: retain $L=0$; stop\\
+$P=0$: retain $L=1$; reset $C,A$ &
+$P=0$: retain $L=1$; reset $B$\\[5pt]
+\multicolumn{2}{c}{Final state $000$ in every case.}
+\end{tabular}
+\end{center}
+By contrast, $A$ before $B$ loses the pair $011,111$;
+$B$ before $A$ loses $100,110$. A single fixed permutation cannot protect
+both pairs. Under noisy decoding, this selective completion is replaced
+by executing \emph{all three} resets; see Table~\ref{tab:noise-contract}.
+\end{minipage}
+\end{center}
+
+\begin{theorem}[Exact adaptive separation]
+\label{thm:witness}
+An adaptive-order policy exactly reports $L$ and restores $000$.
+No fixed-order policy does so. The optimal Bayes error over fixed orders,
+ignoring action prices, is
+\[
+ F_\pi=\min\{\min(\pi_{011},\pi_{111}),
+                 \min(\pi_{100},\pi_{110})\}.
+ \label{eq:floor}
+\]
+\end{theorem}
+\begin{proof}
+Buy initial $Q$. If $Q=0$, reset $B$ and buy $P$; $P=1$ identifies
+$011$, while $P=0$ identifies $111$. Reset $C$ in either case and
+$A$ only in the latter. If $Q=1$, reset $A$ and buy $P$;
+$P=1$ identifies $100$, while $P=0$ identifies $110$. Reset $B$
+only in the latter. Retain $L=1-P$. This restores every origin and
+uses exactly the originally faulty repairs.
+
+For any order with $A$ before $B$, origins $011,111$ have identical
+port records until either $A$ or $B$, even if $C$ has occurred.
+The $A$ position cannot safely be passed while $111$ remains possible.
+Executing $A$ merges this opposite-label pair. For $B$ before $A$,
+the same argument applies to $100,110$. These cases exhaust all
+permutations, and random pre-observation order selection only mixes
+their risks. They yield the two lower bounds in the displayed formula.
+Reading both ports before and after every reset distinguishes all other
+origin classes in each order, so each pair bound is sharp.
+\end{proof}
+
+In particular all six fixed orders have error $1/4$ under a uniform prior.
+The comparator permits adaptive diagnostic times. Nevertheless,
+Proposition~\ref{prop:fixednormalization} makes this an
+adaptive-versus-preset separation inside the specified reset model.
+The displayed adaptive policy identifies all four supported origins,
+so it also solves full initial-state identification on $S$. This does
+not claim identification of every state in the physical cube.
+
+\subsection{Class-specific minimality}
+\begin{theorem}[Origin and binary-component minima]
+\label{thm:minimal}
+In the class of silent perfect always-legal coordinate resets and arbitrary
+finite deterministic nondestructive port bundles, an exact adaptive-order
+versus all-fixed-order label/restoration separation requires at least four
+possible origins and at least three binary components.
+The preceding witness attains both bounds.
+\end{theorem}
+The origin-count spine argument is a general deterministic
+decision-tree observation; the binary-component argument uses the
+local-reset square geometry. These are scoped minima, not claims of
+historical firstness or a minimum whole-machine state count.
+\begin{proof}
+With at most three origins, any informative diagnostic split has at most
+one label-mixed child: two mixed children would each require two origins.
+In a winning tree follow the unique unresolved child at each split.
+Its unresolved spine supplies one sequence of repairs. Delete repeated
+resets and extend the sequence to a permutation of all coordinates.
+A fixed-order controller follows its diagnostics and repairs until the
+label is learned, then completes that permutation. Branches leaving the
+spine already know their label, and all resets remain legal. Thus a
+winning adaptive tree supplies a winning fixed order.
+
+For one binary component there is no ordering choice. For two, let
+$O(a,b)$ be the vector of all port outputs and saturate the initial
+observation for feasibility. The $A$-first surviving axis is observable
+exactly when $O(0,0)\ne O(0,1)$; the $B$-first axis exactly when
+$O(0,0)\ne O(1,0)$. A blind axis cannot resolve a label-mixed initial
+$O$ fiber. If one axis is blind, every solvable mixed fiber uses the
+other first repair, giving a global order.
+
+If both axes are observable, a first repair reveals its surviving bit.
+A fiber that needs $B$ before $A$ contains an opposite-label pair with
+the same $b$; a fiber that needs $A$ before $B$ contains an opposite-label
+pair with the same $a$. A single fiber requiring both orders cannot be
+won adaptively, since no pre-repair diagnostic splits it.
+Conflicting requirements must therefore come from disjoint initial
+$O$ fibers. But a horizontal and a vertical edge of the two-bit square always intersect:
+an edge fixing $a=a_*$ and one fixing $b=b_*$ share $(a_*,b_*)$.
+Thus such disjoint fibers cannot impose them.
+One common order works. These arguments apply to a deterministic
+successful tape of any exact randomized policy.
+\end{proof}
+No minimum port count, truth-table edit distance, nonbinary result,
+or noisy minimality theorem is asserted. Hidden response types,
+consuming tests, partial resets, noncommuting repairs and changing
+admissibility lie outside this theorem.
+
+\subsection{Exact deterministic costs under the same obligations}
+\label{sec:detcost}
+\begin{proposition}[Adaptive exact cost in the four-origin witness]
+\label{prop:detcost}
+For all positive priors and action costs, the minimum adaptive expected
+cost for exact $L$ and certain restoration is
+\begin{align}
+ C_{\rm exact}={}&d_P+d_Q+
+  (\pi_{100}+\pi_{110}+\pi_{111})c_A \notag\\
+ &+(\pi_{011}+\pi_{110}+\pi_{111})c_B
+  +(\pi_{011}+\pi_{111})c_C.
+\end{align}
+\end{proposition}
+\begin{proof}
+Every originally faulty coordinate needs its own reset, giving the
+three weighted terms. Every exact path also needs $Q$ and $P$.
+Initial $P$ is constant. Before $Q$, a first $A$ or $B$ irreversibly
+merges one opposite-label pair. A first $C$ leaves current candidates
+$010$ with label zero, $100$ with label zero, and $110$ with label one;
+the two latter-origin label-one possibilities have harmlessly merged.
+Both ports are then constant, $P=0,Q=1$. A subsequent $A$ loses
+$010$ versus $110$, while $B$ loses $100$ versus $110$.
+Thus an exact policy cannot begin a reset before $Q$.
+After $Q$, both branches still have both labels; $Q$ gives equal
+outputs on both candidates after every common later reset history,
+so $P$ is necessary.
+The constructive policy of Theorem~\ref{thm:witness} buys each once
+and resets exactly the faulty components, attaining every lower bound.
+Randomization cannot improve per-path obligations.
+\end{proof}
+At uniform prior and unit prices the mean necessary repair count is two,
+so the exact diagnostic/restoration value is four. Restoration alone
+has value three for both classes: reset all three without observing.
+Any deterministic policy that first diagnoses charges every origin
+at least one reading plus mean necessary repair count two, hence costs
+at least three. A no-reading policy must reset all three. Mixtures do
+not lower the scalar optimum.
+
+The difference four versus three is the cost of a different reporting
+obligation. The equal-task order comparison is feasibility versus
+infeasibility; it is not a finite speed-up ratio.
+

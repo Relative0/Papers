@@ -1,0 +1,336 @@
+PAID CALIBRATION: CONTRACT AND PRIOR-ART DECISION
+6 November 2026 | Pre-experiment research specification, version 1
+
+DECISION
+
+Proceed to a narrowly scoped theoretical feasibility investigation if further
+research is commissioned. Do not start an experiment campaign or manuscript yet.
+The confidence-interval wrapper is established methodology. A worthwhile new
+result would characterize the information and cost actually needed to certify
+a risk/coverage/cost target using ALL paid observations, with a matching lower
+bound or a sharp impossibility/separation. No historical-firstness claim is
+established by this search.
+
+The strongest literature correction since the preceding audit is that active,
+budgeted, anytime-valid calibration is already explicitly studied. Also, the
+original sensor interface buys primary observations: a calibration comparison
+must not hide those observations from one competitor or treat them as free.
+
+1. INHERITED RESULT AND WHAT IS NEW IN THE CONTRACT
+
+Source: b-theory-sensors/outputs/iteration_03/report.txt, sections 1-4.
+This audit's preceding evidence inventory records its byte hash and provenance.
+
+Inherited: actuator polarity theta is a fresh fair bit per episode and fixed
+within it. Primary modes are H,R,U with initial probabilities (.4,.4,.2).
+H has fresh .1 error; R reverses before that error; U returns a fair bit.
+A trusted physical-zero test C costs .02. After C, one mode refresh uses
+Pr(L1=m|L0=l)=.75*1{l=m}+.25*pi(m). Routine P observes theta through L1 and
+costs .01. L1 then remains fixed. Reference readings are Qi=theta XOR Fi,
+each costs .08. Their error law, independent of theta, primary modes/noise and
+policy coins, is
+
+             F=00      01       10       11
+probability   .6+t     .2-t     .2-t      t
+
+Only t is unknown, with one fixed t in Theta=[0,.04] shared across episodes.
+Across episodes all latent states and errors are fresh independent draws at
+that same t. Marginal reference accuracy, polarity, primary laws and transition
+law are supplied model assumptions. This project does not learn or validate
+them. In particular, it cannot certify the absence of arbitrary dependence,
+drift or hidden state-dependent readout effects.
+
+Deployment stays exactly as before: mandatory C then refresh then P; at most
+two optional references in sequence; report d=0/1 or abstain; no truth or mode
+labels; private randomization permitted. Wrong report means d differs from
+theta. No physical repair or damaging observation is included in this contract.
+
+Existing no-learning optimum, at accepted error <=.1 in every current mode:
+maximum common coverage 11/16; reference count b0(gamma)=(57/22)*gamma;
+total expected sensing charge .03+.08*b0. It is worst-current-mode cost.
+Known-t oracle count is ((2.6-8t)/(1.2-6t))*gamma, feasible to gamma=.75.
+These are inherited theorems; neither is a new paid-learning result.
+
+NEW CALIBRATION STAGE:
+Choose a fixed integer n before collecting data. Each of n calibration episodes
+uses the same complete episode law, buys C,P,Q1,Q2 and exposes the entire record
+Zi=(Ci,Pi,Q1i,Q2i). Each costs .19. No ground-truth theta, mode or error labels
+are supplied. No persistent actuator state connects training to deployment.
+The learner can retain all paid records. Deployment policy pi_Z is frozen after
+training and used for M fresh episodes; those episodes do not update the law.
+M is a declared positive horizon. No stopping-time training in version 1.
+
+Primary scope: all measurable learners of the raw record, with explicitly
+declared private randomness if used. Implemented rational coins can be used in
+a later executable study; mathematical optimum versus supremum must be stated.
+No cost lower bound on ROM, energy or storage is implied by the sensing charge.
+
+Why .19 rather than .16? The original interface makes C and P compulsory.
+A dedicated references-only commissioning port would be a different, potentially
+useful contract. If introduced later, charge .16 plus its commissioning cost and
+compare every learner under that same access. Version 1 does not assume it.
+
+2. GUARANTEE AND OBJECTIVE — FIXED BEFORE OPTIMIZATION
+
+For a frozen deployment policy pi and actual t define
+ C_m(t;pi)=Pr(accept | L1=m),
+ E_m(t;pi)=Pr(accept and d!=theta | L1=m),
+ N_m(t;pi)=E[number of bought references | L1=m].
+All are population quantities on a fresh deployment episode, conditional on
+the learned policy. They average over theta, old mode, readings and policy coins.
+
+Predeclare 0<gamma<.75, 0<delta<.5 and 0<=b<=2. The certificate target is
+for EVERY actual t in Theta:
+
+ Pr_training,learner_coins[ for ALL m in {H,R,U}:
+    C_m(t;pi_Z)>=gamma,
+    E_m(t;pi_Z)<=.1*C_m(t;pi_Z),
+    N_m(t;pi_Z)<=b ] >= 1-delta.                 (PC1)
+
+The same good-training event must establish all three properties for all modes.
+Since gamma>0, accepted-risk division is defined on that event. This is
+high-probability population reliability conditional on training. It does not
+promise that the finite realized M-episode error fraction is <=.1. Such a claim
+needs another sampling bound and, for modes, a way to audit hidden groups.
+Uniform over t means inf_t Pr_t(good)>=1-delta, not one shared random dataset
+on which all different physical laws are simultaneously realized.
+
+First theoretical object: n*(gamma,b,delta), the smallest fixed n for which
+some full-record learner satisfies PC1 (infinity if none). Characterize the
+frontier in n and b rather than pick a convenient sample count.
+Certified total expected sensing charge ON THE GOOD EVENT is at most
+ .19*n + M*(.03+.08*b).                        (PC2)
+This is a bound on conditional episode means, not a hard realized sample bill.
+Bad-training policies can still buy at most two references. One unconditional
+bound is .19*n+M*(.03+.08*((1-delta)*b+2*delta)), because b<=2.
+Treat calibration failure and abstention effects explicitly. Adding delta to
+the .1 conditional accepted-error percentage is generally invalid.
+
+This choice avoids disguising a failure lottery as sensing efficiency: cost,
+risk and coverage are certified together. Also report unconditional expected
+cost if later computed, but do not substitute it for PC1/PC2 after seeing results.
+
+Economic comparison at gamma<=11/16: no-learning policy has n=0 and b=b0(gamma)
+with certainty. Certified improvement requires b<b0 and
+ M > .19*n / (.08*(b0-b)).                     (PC3)
+This arithmetic is an accounting identity, not a new theorem. Comparing PC2
+uses a 1-delta certificate versus a certain baseline; label that difference.
+Use the unconditional bound instead if unconditional cost is the advertised claim.
+For gamma>11/16 no-learning is infeasible; that is a feasibility comparison,
+not a finite saving over an existing feasible policy.
+
+The known-t optimum is an oracle deployment benchmark: on any successful PC1
+event, b cannot be below the oracle minimum at that t. Do not automatically
+use it as an unconditional lower bound on a class allowed to fail with probability
+delta. Use the actual oracle information and the same confidence/cost criteria.
+
+3. STANDARD BASELINE AND THE IMPORTANT INFORMATION DISTINCTION
+
+Di=1{Q1i!=Q2i} is Bernoulli with mean q(t)=.4-2t. Thus
+S=sum Di is Bin(n,q(t)); use a standard exact binomial confidence interval for
+q, transform it to t, intersect with [0,.04], and choose a policy valid for
+every law in that interval. If the intersection is empty use the original
+robust fallback (or a predeclared bounded policy for an infeasible target).
+Prove validity on nonempty confidence sets and record fallback behavior.
+This is a baseline application of established inference, not a novelty claim.
+
+For REFERENCES ONLY, the four observed pair probabilities are
+(.3+t,.2-t,.2-t,.3+t); conditional on disagreement status the orientation is
+fair and carries no extra t-information. Disagreement is therefore a sufficient
+statistic for that reduced experiment. This factorization is an elementary
+deduction from the inherited model, not a proposed research contribution.
+
+It is NOT a proof of sufficiency for the full paid record (C,P,Q1,Q2).
+Those primary observations provide additional modeled information about theta;
+their joint relation with reference answers may contain additional information
+about t. Version 1 must assess the full likelihood, not assert extra information
+exists or assert its absence without calculation. Discarding C,P defines a
+restricted comparator. A Bernoulli sample lower bound for that comparator cannot
+be reported as a lower bound for every full-record learner.
+
+Even the interval-to-policy step is not yet supplied by the old theorem:
+old results solve [0,T] and singleton {t}; transformed data produce [l,u].
+Derive the arbitrary-interval decision frontier, then check whether it is an
+elementary modification or a substantive result. Endpoint constraints follow
+for each fixed finite policy from affine dependence on t; selection among
+policies still requires a valid confidence-set construction. Never reuse the
+[0,T] constants unchanged for [l,u].
+
+4. DETAILED PRIMARY-LITERATURE COMPARISON
+
+Reading status: substantive theorem/model sections inspected where specified;
+no external correctness certification. Summaries below identify overlap and
+scope, not a claim that the entire papers are equivalent to this contract.
+
+A. Bates et al., Distribution-Free, Risk-Controlling Prediction Sets (2021).
+https://arxiv.org/html/2101.02703
+Read: definition, UCB-calibration Theorem 1 and assumptions, Remarks 1-3.
+Nested predictors, monotone risk, iid calibration and pointwise risk UCBs yield
+high-probability risk control for a selected parameter. This supplies the basic
+wrapper idea. PC1 instead learns a law from unlabeled sensor records and has
+mode-specific ratio constraints and an acquisition objective. No new generic
+UCB-calibration principle is warranted.
+
+B. Angelopoulos et al., Learn then Test (2021 preprint).
+https://arxiv.org/html/2110.01052
+Read: Theorem 1; sections 2.1-2.4 and 3.2.
+Finite-sample hypothesis tests and familywise error control certify data-selected
+rules; section 2.4 covers multiple risks, and 3.2 explicitly treats error
+conditional on predicting using the accepted subsample and binomial tails.
+Thus selective-error control and simultaneous criteria already have a direct
+antecedent. Its labeled evaluation differs from PC1's latent theta/mode record;
+applying its testing logic through a model is an application, not a new method.
+
+C. Xu, Karampatziakis and Mineiro, Active, anytime-valid risk controlling
+prediction sets, NeurIPS 2024.
+https://arxiv.org/html/2406.10490
+Read: Theorems 1-2, section 2.1, Propositions 4-5, Corollary 1 and limitations.
+Already combines sequential risk certification with actively purchased labels,
+expected labeling-budget constraints and variance-reducing risk predictors.
+The optimization concerns a lower bound on betting-process growth, with stated
+positivity/existence assumptions, rather than PC1's exact finite commissioning
+plus deployment bill. Its requested labels evaluate risk directly; ours remain
+unobserved. “Paid adaptive anytime calibration” is not a defensible novelty title.
+
+D. Howard et al., Time-uniform, nonparametric, nonasymptotic confidence sequences,
+Annals of Statistics 2021.
+https://arxiv.org/html/1810.08240
+Read: scope and beta-binomial Propositions 7-8 with derivation context.
+Supplies time-uniform inference for bounded/Bernoulli-type observations; the
+paper itself records earlier iid Bernoulli mixture antecedents. Optional-stopping
+validity for disagreement samples is established machinery. Fixed n is chosen
+for version 1 to avoid adding stopping-rule issues before the cost frontier is
+understood. A later sequential extension must compare against these methods.
+
+E. Jaffe et al., Unsupervised Ensemble Learning with Dependent Classifiers,
+AISTATS 2016.
+https://proceedings.mlr.press/v51/jaffe16.pdf
+Read: dependent latent-class model, equations 5-7, identifiability discussion,
+problem formulation and score assumptions, pages 3-5.
+Already studies estimating reliability and dependencies without truth labels
+under structured latent dependence. It does not justify arbitrary two-sensor
+identification. PC1 deliberately supplies marginal accuracies/orientation and
+leaves one dependence parameter; its proposed increment is a finite certified
+cost frontier, not unsupervised dependence learning in general.
+
+F. Kaufmann, Cappe and Garivier, On the Complexity of Best-Arm Identification
+in Multi-Armed Bandit Models, JMLR 2016.
+https://www.jmlr.org/papers/volume17/kaufman16a/kaufman16a.pdf
+Read: Lemma 1, its hypothesis and Appendix A.1 argument.
+The change-of-measure inequality relates expected observations times KL to
+distinguishability of an output event, including stopping times. This is the
+standard lower-bound mechanism to import. New work must identify which sensor
+laws REQUIRE incompatible certified decisions and match that information bound;
+writing a KL denominator alone adds little. Full-record laws require full-record
+KL; the disagreement-only Bernoulli KL generally cannot replace it.
+
+G. Hultberg, Zachariah and Ribeiro, Anytime-Valid Conformal Risk Control,
+February 2026 preprint, v1.
+https://arxiv.org/html/2602.04364v1
+Read: formulation, main-result/derivation passages and beta/risk-quantile setup.
+Further constrains novelty: cumulative calibration, high-probability conditional
+risk and tightness are active existing topics. It uses bounded monotone losses
+and quantile arguments, not PC1's particular commissioning interface. Treat
+preprint claims as stated results, not peer-review certification or a completed
+independent proof review.
+
+H. Khosravi and Huo, Conformal Selective Acting: Anytime-Valid Risk Control for
+RLVR-Trained LLMs (2026 preprint).
+https://arxiv.org/html/2605.20270
+Read: scope, deployment contract and theorem/assumption organization; NOT a full
+proof audit. This is a close recent lead on selective anytime certification,
+power and utility. Its verifier-based deployment differs from PC1's lack of
+truth labels. It reinforces that a generic selective-anytime claim is crowded;
+do not claim it proves or excludes our finite latent-sensor frontier.
+
+I. Cieslak and Czyzewski, The Price of Choice in Selective Prediction,
+21 October 2026 preprint.
+https://arxiv.org/abs/2610.29067
+Read: primary abstract only. Studies auditing/refuting existence of a feasible
+rule in a menu and menu-dependent sample complexity. Direction of testing and
+label assumptions differ, but sample-cost claims must distinguish certification
+from refutation. Full theorem comparison remains needed if menu-complexity
+becomes the proposed contribution.
+
+Additional access limitation: a search located Risk-Controlling Predictive Sets
+for Time-Series Events Under Selective Observation with Finite-Sample Guarantees,
+Axioms 2026, https://www.mdpi.com/2075-1680/15/9/706 . Primary retrieval returned
+HTTP 429. This is a lead, not a read or support for a technical conclusion.
+The scope of this search is targeted; it does not exhaust forward citations,
+all 2026 manuscripts or paywalled diagnostic-calibration literature. No detailed
+claim relies on an inaccessible paper or a secondary generated synopsis.
+
+5. WHAT WOULD ACTUALLY ADD — RANKED, WITH CLAIM STATUS
+
+Highest value: a sharp finite-sample certification frontier n*(gamma,b,delta)
+for the full paid observation law, with upper and lower bounds that agree in
+rate and explain relevant constants/regimes. This joins an existing solved
+decision contract to the actual price of learning its unknown law. It is a
+candidate contribution, not a theorem currently proved or historically cleared.
+
+Particularly useful subsidiary questions:
+1. Does retaining primary readings reduce commissioning sample requirements
+   over disagreement-only calibration? Prove sufficiency or a strict separation;
+   if there is no gain, prove why. Match .19 per episode for both competitors.
+2. What happens as requested coverage approaches the known-law ceiling .75?
+   Positive confidence-set width may impose a loss; determine whether that is
+   fundamental for all learners or only interval wrappers. A wrapper's failure
+   is not an impossibility theorem. Quantify any required coverage slack.
+3. At which deployment horizons can certification repay its training charge,
+   and when is no calibration optimal? Derive this from the frontier; a plotted
+   break-even curve alone is routine decision accounting.
+
+Secondary value: an exact arbitrary-[l,u] frontier with an analytic certificate.
+Likely a technical extension of sensor I3. Escalate to a standalone contribution
+only if the optimal policy or lower-bound structure changes substantively.
+
+Low novelty by itself: binomial interval; union bound over three modes; interval
+robustification; adding calibration cost to deployment cost; estimating t from
+disagreement; applying confidence sequences; rebranding risk control as self-
+awareness. These can be necessary ingredients without being new contributions.
+
+Do not enlarge version 1 to unknown marginals/orientation, changing t, persistent
+theta, repair failures, arbitrary query ordering or structure discovery. Each
+changes identifiability or available information. Those extensions should follow
+a useful result or negative verdict for this precise contract.
+
+6. THEORY-FIRST GO/NO-GO PACKAGE — NO EXPERIMENTS STARTED
+
+T1. Write the exact 16-outcome raw calibration likelihood p_t(C,P,Q1,Q2) from
+the inherited model. Compare its t-information with the disagreement projection.
+Check whether a smaller sufficient statistic exists; label the proof scope.
+
+T2. Derive the [l,u] deployment frontier and characterize sets of laws sharing
+a (gamma,b)-feasible policy. Establish the standard confidence-set upper bound.
+
+T3. Find incompatible output requirements for two/packed nearby laws. Apply
+established change-of-measure tools to the full likelihood. If every law shares
+a suitable policy, a testing lower bound is inappropriate. Distinguish fixed-n
+and stopping-time bounds rather than switching between their complexities.
+
+T4. Compare bound to construction; analyze PC3 and coverage slack. If only an
+elementary wrapper survives, recommend an addendum, with no experiment campaign
+or standalone paper. If a sharp obstruction/separation survives, commission
+bounded exact checking and an independent proof review next.
+
+Prospective experiments only after those gates: exact finite sums/certificates
+to check a stated theorem, then simulations only where they answer an additional
+question. No sample count, runtime improvement, optimal stopping rule or empirical
+gain is claimed here. No original solver, simulation or hardware run was made.
+
+FAIR COMPARATOR REGISTER:
+no training (certainty baseline); oracle-known t (information benchmark);
+disagreement-only exact-binomial confidence sets at .19/sample; full-record
+confidence region; direct model-based policy tests rather than intervals where
+valid; compiled implementation using identical evidence. Labeled LTT/active-RCPS
+are methodological antecedents, not directly feasible competitors until a truth-
+label acquisition interface and charge are explicitly provided.
+
+NEXT DECISION
+
+The recommended next work is T1-T3 together: the full likelihood, interval decision
+geometry and a plausible matching lower bound. Keep it in this chat because the
+contract and evidence carry forward. gpt-6.1-sol at high reasoning effort is a
+reasonable starting model; use frontier mathematical review only for an unresolved
+proof. No model switch, experiment or manuscript is authorized by this recommendation.
+Stop if the result is only a routine wrapper; that is a useful research decision.

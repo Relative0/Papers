@@ -1,0 +1,111 @@
+\section{Prospective validation and what it would establish}
+\label{sec:validation}
+No physical experiment or device calibration was performed for this
+manuscript. The motor simulation in v0.3 and the coordinate-reset model
+here implement different contracts. Existing simulated motion or
+thermal results do not validate the repair ports, transition law,
+or the exact repeated-read interface assumed above.
+
+\subsection{A credible first implementation}
+A software fault-injection benchmark can expose three process-local
+fault bits, the specified series/parallel diagnostic endpoints, and
+silent local reset endpoints. A separate scorer retains the immutable
+origin and checks terminal health; the controller receives only its
+allowed action/read transcript. Fresh readout flips can be produced
+by an explicitly independent generator. This is an engineered
+benchmark, not evidence of a naturally occurring topological safety
+constraint or of hardware matching the model.
+
+Before outcome trials, test transition locality and silence, transcript
+retention, polarity and freshness, restoration scoring, and absence
+of timing or metadata side channels. The benchmark must not grant
+a policy access to the scorer's truth or the ability to recreate its
+unknown origin midway through an episode. Independent commissioned
+episodes may start from known origins for blinded evaluation; that
+experimental ability is not an extra action available within a policy.
+
+Freeze the observation interface and policies before confirmation.
+Score original-label error, final health, their joint failure, actual
+read counts and actual repair counts separately. A pure performance
+score would conceal whether original-cause knowledge survived.
+Empirical trials of a few fixed policies do not establish an all-policy
+lower bound; that conclusion comes from the structural theorem.
+Likewise a programmed Bernoulli generator tests a declared interface,
+not whether uncontrolled sensor noise satisfies common garbling.
+
+A hardware study additionally needs a concrete device, independent
+calibration, complete response-state variables, settling and thermal
+envelopes, fault setup, reset and restoration verification, resource
+accounting, engineering limits, and an explicit mismatch model.
+No numerical operating limits for such a device are supplied here.
+
+\subsection{A distinct four-origin confirmation design}
+\label{sec:confirmation}
+For illustration, freeze the six-read block protocol of
+Theorem~\ref{thm:blocks} at $p=.2$ and perfect repairs.
+Its two label-zero origins have error $.186368$ and its two
+label-one origins $.104$. The proposed claim is \emph{each origin's
+error is below $1/4$}, with simultaneous one-sided confidence at
+least $.95$.
+
+Take $n$ independent Bernoulli episodes in each origin cell. Use
+Bonferroni level $1/80$ per cell and accept a cell only when its
+error count $k$ satisfies
+\[
+ \Prb\{\operatorname{Bin}(n,1/4)\le k\}\le 1/80.
+\]
+The binomial lower tail decreases as the null error rate increases,
+so the test controls each null $\{p\ge1/4\}$. Bonferroni supplies
+familywise level $1/20$. In these displayed exact rational cases
+the accepted tail is strictly below $1/80$.
+\par\noindent\begin{minipage}{\linewidth}
+\tableheading{Prospective, model-dependent four-cell confirmation for
+the six-read block protocol at $p=.2$ with perfect repairs. Each origin
+error is tested against $1/4$; per-cell level is $1/80$. The displayed
+joint power assumes independent cells, not observed experimental data.}
+{tab:confirmation}
+\begin{center}
+\begin{tabular}{r r r r}
+\toprule
+Episodes per origin & Accept errors at most & Four-cell pass power & Episodes total\\
+\midrule
+$400$ & $80$ & $.607362$ & $1600$\\
+$600$ & $126$ & $.876810$ & $2400$\\
+$800$ & $172$ & $.964090$ & $3200$\\
+$1000$ & $219$ & $.991773$ & $4000$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}\par\medskip
+Cutoffs and powers were evaluated by exact rational binomial sums.
+For the displayed power, the two rates above are stipulated and
+the four cells are independent, giving
+\[
+ \Prb\{\operatorname{Bin}(n,.186368)\le k\}^{2}
+ \Prb\{\operatorname{Bin}(n,.104)\le k\}^{2}.
+\]
+Cross-cell independence is needed for this power product, not for
+Bonferroni coverage. Each cell still requires its own binomial
+sampling model; repeated errors within a device or session may
+change the independent sampling unit. Optional stopping needs
+a different confidence contract.
+
+At $800$ per origin the planned six-read/three-reset policy uses
+$28{,}800$ actions, excluding setup, calibration and controls.
+No minimum-sample claim, budget authorization or actual observations
+are implied. This is not the earlier motor study's twelve-rate
+criterion or its cutoff of 24 errors at 400 per cell.
+Readout-model calibration and restoration validation remain separate
+from report-error confirmation.
+
+\subsection{Useful failures of the model}
+A measured reset that changes other coordinates, emits a success hint,
+or leaves a persistent mode changes the information problem.
+A port's stable rate difference between nominally identical states
+can destroy the fixed-order floor. Shared offsets or preparation
+errors can prevent repetition from amplifying information.
+Such outcomes would be useful model findings, not failed attempts
+to confirm the same theorem. Any revised result should state its
+complete kernel, target, policy class and task loss before rerunning
+an optimization.
+

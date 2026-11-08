@@ -1,0 +1,287 @@
+INDEPENDENT ITERATION 03 REVIEW
+Reviewer: fresh /root/iteration03_review agent. Date: 2026-11-04.
+Scope: no optimizer imports; no changes to earlier artifacts; no Git or external writes.
+
+VERDICT
+
+The five supplied N=5 rational certificates pass independent exact verification.
+The complete HC-commit optimum is 267963/640625 at alpha=c=1/50.
+The maximal-carrier subclass has exactly the same optimum at this point.
+The specified original-prior PPR-core class and its HC intersection both have
+optimum 291433/640625. The statewise episode-only class has optimum
+3766683/10250000. The HC and PPR duals have zero risk multipliers, so their
+values remain optimal if the additional per-state episode-risk cap is removed.
+
+Crucially, a fresh exhaustive exact risk-to-go computation proves that in this
+specific diamond/BSC model, every immediate-cap-feasible policy through N=5
+or N=6 already satisfies the actual remaining-first-failure HC-commit contract.
+There is therefore no immediate-cap counterexample at either requested horizon.
+This is a finite-model theorem, not a general replacement of HC by local caps.
+
+MODEL AND FILTRATION
+
+H=(a,x,y,z), target labels=(0,1,2,0), uniform prior, fixed nominal queries
+q=(0,1,1,0), r=(1,1,0,0), fresh BSC(1/5) observations. The controller retains
+the full posterior, including hypotheses already outside prior carriers.
+D is the intersection of declared carriers. Survival h in D is an event
+used in the safety contract; it is not an extra observation available to the
+controller. Observations continue under the full BSC law after exclusion.
+
+The public history consists of selected actions and observed outcomes. An
+action is selected using fresh behavioral randomization independent of h
+given this history. HC-commit conditions after the action is selected but
+before it is executed, and includes exclusion by that very action. The
+failure event is first loss of certificate coverage, not physical harm.
+
+I independently used the explicit legal-mask lists:
+ q: 1,2,3,4,5,6,7,8,9,11,13,15;
+ r: 1,2,3,4,6,8,12.
+These are all 19 nonempty RF-legal actions. Maximal actions are q/15,
+r/3, r/6, r/12. The verifier does not import the optimizer's RF predicate.
+
+REALIZATION-LP COMPLETENESS AUDIT
+
+For every full action/observation history eta, let l_eta,h be its absolute
+observation likelihood under h, excluding policy randomization. Let z_eta be
+the product of action-selection probabilities along the history. Introduce
+x_eta,a=z_eta*p(a|eta), including stop/label actions. Use z_root=1,
+sum_a x_eta,a=z_eta, and z_(eta,a,y)=x_eta,a separately for each observation y.
+There is no observation likelihood in these flow equations and the two child
+weights must not be summed to the parent. The likelihoods enter row coefficients.
+
+Every behavioral policy supplies such nonnegative flows. Conversely, any
+feasible nonnegative flow defines p(a|eta)=x_eta,a/z_eta at positive-weight
+histories; at zero-weight histories choose any action. Flow conservation
+ensures all descendants of a zero-weight edge also have zero weight. Thus
+the realization variables are complete for finite behavioral policies.
+
+Reach probability under h at a selected edge is x_eta,a*l_eta,h. At a
+positive-weight committed edge with D_eta nonempty, the probability of any
+current-or-future first exclusion conditional on history, selected action,
+and h in D_eta equals
+
+ [sum over test edges (v,b) in the selected-edge subtree, including itself,
+    x_v,b * sum_{h in D_v minus C_b} pi_h*l_v,h]
+ / [x_eta,a * sum_{h in D_eta} pi_h*l_eta,h].
+
+The first-failure terms are disjoint for each h. D_v is the intersection of
+ALL prior declared carriers, so it removes already-failed states automatically.
+Multiplying the denominator yields precisely the proposed linear HC row.
+The current edge must be included; leaving it out changes the contract.
+The same first-failure coefficients give root statewise risk. Error and sample
+cost must sum over all h, including h outside D. At alpha<1 with positive
+BSC likelihoods, immediate-cap pruning precludes a nonempty D becoming empty.
+
+A direct dual for Ax=b flows, C_h*x-t<=0 losses, R_h*x<=delta optional
+state risks, and G_e*x<=0 HC rows is: w,lambda,mu>=0, sum(w)=1,
+A^T v <= sum_h w_h C_h + sum_h lambda_h R_h + sum_e mu_e G_e.
+Its lower bound is b^T v - delta*sum(lambda). Exact primal equality with
+this bound and all exact residual signs would certify the realization LP.
+The supplied alternative scalar-DP certificates are also sufficient here,
+because the exact equivalence theorem below identifies the complete HC class.
+
+EXACT IMMEDIATE-CAP EQUIVALENCE AT N<=6
+
+I wrote independent_search.py with Fraction arithmetic and integer likelihood
+numerators. Let L_h be the product of 4/1 BSC numerator factors at a reachable
+history. Its common denominator 5^depth cancels from conditional risk. Define
+S(L,D)=sum_{h in D} L_h. An action (e,C) is immediate-feasible iff
+50*S(L,D minus C)<=S(L,D). Let L^(e,y)_h=L_h*(4 if query_e(h)=y else 1).
+
+For n remaining samples, define the unnormalized maximum first-failure mass
+
+ M(L,D,0)=0,
+ M(L,D,n)=max(0, max over immediate-feasible legal (e,C) of
+   S(L,D minus C) + (M(L^(e,0),D intersect C,n-1)
+                    +M(L^(e,1),D intersect C,n-1))/5).
+
+This recurrence is exact: stop contributes zero; current failures contribute
+the first term; surviving states contribute only on the two next observation
+branches. Each branch can choose an independent continuation. The objective
+is linear in any randomized choice, so a deterministic maximizer suffices.
+The state (L,D,n) is sufficient for this safety maximization; merging equal
+states loses no available continuation or history-dependent advantage.
+
+I enumerated all states reachable from L=(1,1,1,1), D=15 through every
+immediate-feasible action and both observations. At every state, M/S bounds
+the future failure risk of EVERY immediate-feasible continuation, and thus
+also every particular committed action. The exact maxima are:
+
+ horizon  depth   reachable states   largest remaining risk
+ 5        0       1                  1/125
+ 5        1       2                  1/125
+ 5        2       3                  1/85
+ 5        3       4                  1/65
+ 5        4       17                 1/257
+
+ 6        0       1                  37/3125
+ 6        1       2                  37/3125
+ 6        2       3                  29/2125
+ 6        3       4                  1/65
+ 6        4       17                 1/85
+ 6        5       27                 1/65
+
+All are below 1/50. Conversely, remaining-risk HC always implies its own
+nonnegative current-exclusion component is at most alpha. Hence at these
+horizons the two feasible policy classes coincide exactly.
+
+This also handles revelation of the root random seed at these horizons.
+Any behavioral policy decomposes into deterministic contingent plans using
+only its supported immediate-feasible actions. Every such deterministic plan
+is HC-feasible by this universal theorem. Thus the stronger per-seed condition
+does not change the class here. In general, a public-history realization LP
+does not impose safety conditional on every initially hidden root seed.
+
+N=5 DOES ALLOW TWO DISTINCT FIRST-EXCLUSION INCREMENTS
+
+Before the fourth sample, no proper carrier is immediate-feasible: after at
+most two q/H observations the smallest state posterior is at least 1/34.
+After q/H outcomes 111, select q/{a,x,y}; this excludes z. If that fourth
+outcome is 1, select r/{x,y}; this newly excludes a. Stop on all other branches.
+At the fourth commit, the total remaining first-failure probability is
+1/130 + 1/650 = 3/325. At the fifth commit, the new exclusion risk is 1/513.
+Both are below 1/50. N=4 cannot have two such increments because its first
+possible proper carrier is already at the final execution.
+
+MAXIMAL-CARRIER EXPANSION IS NOT HC-CLOSED AT ALPHA=1/50
+
+Run q/H three times. Stop unless the outcomes are 111. At 111 select q/{x,y};
+if its observation is 0, select r/{x,y}, then stop. Stop on the other branch.
+The first three q commits on the relevant prefix have remaining risks
+1/250, 1/125, 1/85. The fourth commit has risk 1/65; its fifth commit has risk0.
+Thus the whole policy is HC-feasible, including conditional on its fixed seed.
+
+Expand only the fourth carrier from {x,y} to H while retaining query q and
+its continuations. After observation0, D remains H and the posterior mass
+outside {x,y} is 1/17. The committed r/{x,y} action now violates alpha=1/50.
+So nodewise carrier enlargement is not a sound HC dominance argument, even
+at this exact alpha and horizon. This is a feasibility-closure counterexample,
+not by itself an optimal-value separation. At the requested minimax price,
+the exact full and maximal-class certificates prove there is NO value gap.
+
+INDEPENDENT RATIONAL CERTIFICATE CHECKS
+
+independent_verify.py is a fresh standard-library implementation. It uses
+explicit RF masks, integer 4/1 likelihood updates, exact Fraction arithmetic,
+and imports no optimizer or prior verifier. It enumerates each supplied
+policy's leaves to recompute statewise failure, terminal error, and expected
+sample count. It recomputes each tested node's suffix first-failure probability
+under each live hypothesis, rather than substituting an immediate cap.
+It checks all PPR-core containments, legal carriers, horizons, labels, mixture
+weights, aggregate metrics, and primal objectives. Separately, it solves each
+certificate's exact weighted scalar dynamic program over the entire applicable
+finite policy class and matches the asserted dual minimum and lower bound.
+
+Results from outputs/iteration_03/certificates.json:
+
+ class      exact objective       pricing states  components  commits  max HC
+ gate       267963/640625          54              3           42       1/65
+ gate_max   267963/640625          30              3           42       1/65
+ ppr        291433/640625          33              3           39       1/257
+ ppr_hc     291433/640625          33              3           39       1/257
+ free       3766683/10250000       827             6           102      1/2
+
+All exact primal-dual equalities pass. The episode-only support has32 committed
+nodes violating HC, illustrating why its episode guarantee is insufficient.
+The HC/PPR mixtures have zero HC violations even conditional on component seed.
+All optional state-risk constraints pass. Full HC mixture state risk is1/125
+for every h; maximal mixture has risk1/125 at a,z and0 at x,y. These distinct
+risks do not affect the equal minimax loss because all HC risk multipliers are0.
+
+PPR is defined here by A_t={h: b_t(h)>alpha*pi_h}, with the original uniform
+prior and full posterior; any selected RF carrier must contain A_t. The strict
+comparison is implemented as4*L_h>alpha*sum L. It is not a survival-renormalized
+posterior threshold. At N=5 PPR permits no proper carrier before the fifth
+sample, so its max component HC risk1/257 is directly consistent with the
+remaining-risk contract. PPR's general simultaneous statewise coverage theorem
+alone does not imply a conditional risk-to-go bound at every committed history.
+
+REPRODUCIBILITY AND LIMITS
+
+Executed successfully:
+ python work/iteration_03/independent_search.py
+ python work/iteration_03/independent_verify.py
+
+Machine-readable exact results are independent_search_results.json and
+independent_verification_results.json in this same work directory. No paid API,
+GPU, Git operation, credential access, or prior artifact mutation occurred.
+This review independently certifies the scalar-DP/primal mixture route; the
+parent's separately constructed complete realization LP is additional evidence,
+not an input required by these independent certificate checks. No claim is made
+about immediate-cap equivalence beyond N=6, general maximal-carrier optimality,
+unknown noise, altered filtrations, or a general PPR-to-HC implication.
+
+FOLLOW-UP AUDIT: COMPLETE REALIZATION IMPLEMENTATION
+
+I inspected outputs/iteration_03/realization_lp.py and realization_results.json.
+The implementation matches the formulation audited above. Each action receives
+a unique variable ID; subtree dictionary unions therefore cannot overwrite
+another edge's first-failure term. The current coefficient is bad/4, and the
+same variable receives the subtraction alpha*live/4 for its committed row.
+Every descendant first-failure coefficient is retained. Child flow rows each
+subtract the parent action weight, without observation probabilities. Test
+cost and terminal error use full-hypothesis likelihoods. The statewise risk
+coefficients use D minus C. The 19-action RF enumeration, necessary beta
+pruning, and strict original-prior PPR comparison are correct.
+
+The complete N=5 tree has599 variables including its epigraph variable,
+171 history nodes/flow rows, and85 committed-action HC rows. Its floating
+objective0.4182837073170732 agrees with267963/640625. Removing only the full
+HC rows produces the same value, consistent with my exact equivalence proof.
+The maximal subclass has263 variables and the same objective. PPR intersect
+HC has263 variables and value0.45491980487804884, agreeing with291433/640625.
+The reported numerical residuals are at machine precision. These numerical
+results corroborate, but do not replace, the independently checked rational
+primal/dual certificates.
+
+FOLLOW-UP AUDIT: TAILORED TIME-UNIFORM GATE
+
+A valid bespoke confidence-set/HC gate is possible here. Execute only q/H
+for the first three samples, allowing early stopping. At the fourth executed
+gate, contract the ACTUAL carrier intersection to{x,y} exactly when the first
+three outcomes were111: select q/{x,y} or r/{x,y}. On every other branch keep
+D=H forever. After the contraction, every future RF-legal carrier must contain
+{x,y}. Subsequent arbitrary stopping/query choices satisfying these rules
+cannot cause another first exclusion.
+
+For h=a,z, the sole possible exclusion event is the first three q outcomes111
+and execution of the fourth gate; its probability is at most(1/5)^3=1/125.
+For h=x,y it is impossible. Thus the retained intersection is a time-uniform
+confidence set with statewise coverage at least124/125, stronger than98%.
+Its committed remaining-risk bounds along the sole contraction prefix are
+1/250,1/125,1/85,1/65; all future bounds are0. Early stopping only decreases
+these bounds. The policy class is HC-safe for an unbounded continuation horizon.
+
+This statement requires the selected fourth carrier really to be{x,y} when
+contracting D. Shrinking a separate displayed confidence core while selecting
+q/H leaves actual D=H and does not justify later zero risk; the expansion
+counterexample above demonstrates that distinction.
+
+I independently enumerated the maximal-optimum support's test nodes. Its only
+proper carrier is r/{x,y} at the fourth gate after111, and that branch then
+stops. All other tested carriers are q/H. Therefore its exact optimum is
+attained inside this bespoke anytime-confidence-set plus HC gate. The positive
+PPR gap is a penalty of the specified original-prior PPR construction, not a
+universal penalty of every valid confidence-sequence/anytime gate.
+
+FOLLOW-UP CORRECTION TO AN EARLIER REPORT
+
+The inherited iteration01 intersection example is incorrect. For q=0110,
+q/{a,x,z} (mask11) is RF-legal, but q/{x,y,z} (mask14) is NOT RF-legal:
+the sole endpoint z has query value0 while the included middle states have1.
+Thus these two sets cannot witness failure of intersection closure.
+
+I exhaustively checked every same-query pair from the19 explicit legal masks.
+Whenever their intersection is nonempty, that intersection is legal for the
+same query. Hence both q's and r's legal-carrier families in THIS diamond are
+closed under nonempty intersection. Empty intersections remain outside the
+nonempty-carrier domain. No general intersection-closure claim follows.
+The valid nonheredity example q/H legal but q/{x,z} illegal is unaffected.
+All numerical action sets already excluded mask14, so no certificate or
+computed value changes. Earlier files remain untouched; the consolidated
+report should explicitly withdraw the invalid intersection example.
+
+Additional independent check executed successfully:
+ python work/iteration_03/independent_extras.py
+This checks nonempty intersections, maximal-optimum gate membership, and
+directly recomputes both the two-increment and carrier-expansion witnesses.

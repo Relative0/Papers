@@ -1,0 +1,622 @@
+CAUSAL SELF-DIAGNOSIS AFTER STATE-CHANGING INTERVENTIONS
+Iteration 01 of 03: irreversible erasure, three diagnostic targets, and exact costs
+Prepared for Brian | 4 November 2026 | Asia/Bangkok
+Status: research-development report; proved finite-model results, exact CPU checks,
+and independent internal AI review. Not external peer review or a priority claim.
+
+RESULT
+
+A diagnostic intervention can make the current actuator state exactly known while
+making its initial state permanently unknowable. Moreover, knowing whether an
+alternative repair WOULD HAVE WORKED BEFORE the diagnostic is different from
+knowing whether that repair WILL WORK NOW. The distinction requires a time index.
+
+This report proves an exact oracle-recovery criterion and a permanent Bayes-error
+lower bound. A five-state controlled machine then shows that pairwise separation
+of all initially possible origins is insufficient for initial actuator diagnosis:
+the first useful action destroys a different distinction on each choice. All
+actions are permitted; no topology, noise gate, or sensor-reliability mechanism is
+responsible. The example is neither the inherited parity model nor a new version
+of its cumulative-order recursion.
+
+With the stated uniform prior and action costs, the exact optimum expected costs
+for three objectives are strictly ordered:
+
+  Certain restoration                                      23/30 = 0.766666...
+  Restoration + exact origin-time alternative-repair answer 13/15 = 0.866666...
+  Restoration + exact initial actuator diagnosis            14/15 = 0.933333...
+
+The cost of preserving the initial diagnosis is therefore 1/6 above the cheapest
+restoration policy in this example. A cheaper assay can instead improve repair
+cost itself. These are synthetic finite-model conclusions, not physical data.
+
+Skeptical finding: resets, homing versus distinguishing experiments, diagnostic
+repair, and information loss already have substantial antecedents. In particular,
+B-Theory's acquisition manuscript already separates current certainty from origin
+knowledge [B2]. The defensible increment over v0.1 is the explicit irreversible
+experiment contract, quantitative erasure certificate, origin-time repair target,
+and analytically solved cost frontier. No new general automata algorithm or broad
+causal-identification theorem is claimed.
+
+
+1. INHERITED MATERIAL AND THE PRECISE EXTENSION
+
+Read-only inputs included the original B-Theory research review HTML, its source
+inventory and mathematical checks, all five v0.1 paper sections, its bibliography,
+and its final causal review. The inherited paper is titled Causal Self-Diagnosis
+with Noisy Tests: Identifiability, Admissibility, and Decision Value, version 0.1,
+dated 3 November 2026. All those files were preserved.
+
+The most relevant inherited results are:
+
+* Static full-support diagnostics preserve exact origin support; suitable repeated
+  observations can still identify labels statistically.
+* A parity example separates compensation, attribution, repair, and transfer.
+* A physical reset can establish a current coordinate while losing its origin.
+* Section 03 explicitly says physical interventions require transitions and
+  possibly an origin/current joint belief; its nondestructive information-value
+  formula does not isolate a state-changing experiment's value.
+
+Those statements are antecedents, not new results of this iteration. We replace
+the static diagnostic kernel with a controlled transition/observation kernel and
+derive consequences that the static separation theorem cannot supply.
+
+R4's actual manuscript was read from the inherited cached HTML, with its manifest
+hash checked [B1]. Its clean residual and matched-information equivalence remain
+relevant controls; it does not supply this erasing-intervention example. A live
+attempt to fetch its HTML and PDF through the web reader failed. That failure is
+recorded rather than presented as a successful fresh retrieval.
+
+B-Theory's acquisition report was read online, especially Section 7 [B2]. It
+already studies query/action alternation and warns that a reset can supply a
+current predictive class without identifying the initial state. Its target and
+support planner are therefore close internal antecedents. We do not claim the
+generic current/origin distinction as an innovation.
+
+
+2. CONTROLLED MODEL, TIMING, AND THREE DIFFERENT TARGETS
+
+Let H be a finite origin set with positive prior pi(h). Let X be the finite,
+complete physical state, and x_0 = iota(h). The controller does not observe h or
+x_t for free. At step t it chooses e using its retained history T_t; a known
+joint kernel generates the received answer and the next physical state:
+
+  (Y_t, X_{t+1}) ~ K_e(y,x' | X_t).
+
+This joint kernel specifies timing unambiguously. An answer may report a
+post-intervention property even though e was chosen on the pre-intervention
+history. A deterministic experiment is the special case
+
+  Y_t = O_e(X_t),             X_{t+1} = F_e(X_t).
+
+Here O_e can encode the observed result of the entire operation; notation alone
+does not require that a physical sensor sampled before its state change.
+
+All persistent variables affecting future behavior belong in X: environmental
+conditions, repair susceptibility, depleted resources, and immutable mechanism
+types when relevant. The future depends on the origin only through current X
+and the retained controller history. Hidden origin dependence outside X violates
+this model and invalidates an apparent merger of current states.
+
+The complete record includes chosen actions, received answers, and any controller
+memory needed to determine future actions. Behavioral randomization uses fresh
+coins independent of the origin. Alternatively, include retained private random
+information in T. Randomization is never a new channel from the origin.
+
+Let a:X->{0,1} report whether the ACTUATOR is faulty; let g:X->{0,1} report
+whether the WHOLE SYSTEM is functioning. They need not be complements. We score
+three targets separately:
+
+  I(h)       = a(iota(h))                 initial actuator fault
+  C_t        = a(X_t)                     current actuator fault
+  Q_r^0(h)   = g(F_r(iota(h)))             success of repair r at origin time
+
+Q_r^0 is a same-origin alternative-action outcome in a supplied deterministic
+structural model. After an actual prefix, the prospective current success is
+instead Q_r^t = g(F_r(X_t)). The superscripts distinguish the two questions.
+
+Known stochastic kernels alone do not generally specify a same-unit,
+cross-world response coupling. For stochastic repair one may instead ask for its
+conditional success probability, or supply exogenous response variables and an
+explicit coupling. Nothing below infers individual counterfactual outcomes from
+population intervention marginals. Section 8 states this limitation precisely.
+
+The appropriate sufficient belief for origin/current questions is
+
+  b_t(h,x) = P(H=h, X_t=x | T_t),
+
+with update, after action e and observed y,
+
+  b_{t+1}(h,x') = [sum_x b_t(h,x) K_e(y,x'|x)]
+                  / [sum_{h,x,x'} b_t(h,x) K_e(y,x'|x)].
+
+Current-state marginals suffice for some prospective control objectives. They
+do not generally suffice for I or Q_r^0. The role of origin/end-state relations
+in state estimation is already explicit in prior literature [P3].
+
+
+3. THEOREM: EXACT ORACLE RECOVERY AND PERMANENT ERASURE
+
+Fix a finite diagnostic prefix, possibly history dependent, and let (T,X) be its
+retained record and current state. Assume the complete-current-state Markov
+contract from Section 2. For an arbitrary origin label ell:H->L define
+
+  m(t,x,l) = sum_{h:ell(h)=l} pi(h) P(T=t,X=x | H=h),
+  E_ell    = 1 - sum_{t,x} max_l m(t,x,l).                 (1)
+
+Theorem 1.
+(a) Every continuation through the specified interface, including adaptive
+    state-changing actions and independent private randomization, has Bayes
+    zero-one error for ell(H) at least E_ell.
+(b) This bound is attained if an oracle supplies X at the end of the prefix.
+(c) Thus ell is exactly recoverable WITH THAT ORACLE iff, for every positive-mass
+    (t,x), all origins with P(T=t,X=x|h)>0 have a common ell label.
+
+For a deterministic prefix, let tau(h) and f(h) be its transcript and final
+state. The criterion is exactly
+
+  tau(h)=tau(h') and f(h)=f(h')  ==>  ell(h)=ell(h').       (2)
+
+Equivalently, ell factors through the map h -> (tau(h),f(h)). A transcript alone
+can already carry the lost coordinate; a noninjective state transition by itself
+does not prove erasure. The state change AND the emitted record must be checked.
+
+Proof.
+Give the controller the extra information (T,X). Conditional on this information,
+the controlled future can be generated without H, using only the current-state
+kernels, the controller's record, and independent randomness. Any future report
+is therefore a randomized garbling of (T,X). At a particular (t,x), no reporting
+distribution obtains correct mass greater than max_l m(t,x,l). Summing over
+(t,x) gives (a). An oracle report choosing a maximizing l at each (t,x) attains
+the bound, proving (b). The maximum equals the total mass precisely when that
+cell has at most one positive-mass label, giving (c) and (2). QED.
+
+This is a finite Bayes/data-processing argument, not a priority claim. Its useful
+role here is an exact certificate that no later diagnostic can repair an earlier
+loss of origin information. It applies equally to I and to a specified Q_r^0.
+
+Corollary 1: irreversible label erasure.
+If two positive-mass origins of different labels produce the same transcript and
+the same complete current state, their distinction cannot be recovered by later
+physical experiments through this interface. Under deterministic merging, their
+posterior likelihood ratio remains unchanged on their common subsequent paths.
+The bound persists even if the controller waits indefinitely or later receives
+the full current state. For equal mass on just this pair, error is at least 1/2.
+
+Corollary 2: oracle risk cannot be repaired by physical processing.
+Along a controlled experiment, the Bayes error of the hypothetical observer of
+(full retained history, complete current state) cannot decrease in expectation.
+Indeed the next such pair is a garbling of the previous one, so the same proof
+applies. The real controller's error CAN decrease when an experiment reveals
+previously hidden current information. This is why information acquisition and
+physical information destruction must be accounted for separately.
+
+Important boundary: E_ell=0 is NOT sufficient for an executable actual diagnostic.
+For example, let X={0,1}; every actual action self-loops and emits the same answer,
+and ell(x)=x. The empty-prefix oracle has zero error, but the real controller
+learns nothing. Equation (2) is an exact oracle criterion and a necessary actual
+criterion. Actual attainability additionally requires accessible observations or
+an appropriate distinguishing experiment. In the worked model below, the answer
+itself reveals the post-state, so the lower bounds there are attained.
+
+Small stochastic illustration, separate from the deterministic example:
+an origin bit is fair; one experiment emits that bit through known error 1/5
+and then sets the physical state to a common G. Equation (1) gives E=1/5.
+Repeating ordinary observations at G cannot amplify the original reading. This
+is a consumed-information experiment, unlike repeatable fixed-state sensing.
+
+
+4. FIVE STATES: PAIRWISE SEPARABLE ORIGINS, UNRECOVERABLE INITIAL ACTUATOR
+
+The complete physical states are X={A,B,C,G,D}; initial support is {A,B,C}.
+
+  state   interpretation                             a(x)   g(x)
+  A       actuator fault of type A, normal world        1      0
+  B       actuator fault of type B, normal world        1      0
+  C       normal actuator, failed world fixture        0      0
+  G       functioning standardized system               0      1
+  D       failed standardized actuator, normal world    1      0
+
+All origins have the same initially observed system-failure status. The self/world
+assignment is stipulated by the physical model. It is not recovered by naming a
+partition. Operations u and v are compound destructive bench interventions: they
+can change both the actuator and fixture, remove the original assembly's traces,
+and leave the standardized post-state shown below. They are NOT asserted to be
+actuator-only modular repairs. This is a deliberately small mathematical witness,
+not a claimed model of a particular robot or diagnostic tool.
+
+All actions are globally allowed. A table entry is (received answer, next state):
+
+  pre-state     u                v                r               optional s
+  A             (pass,G)         (fail,D)         (pass,G)        (A,A)
+  B             (fail,D)         (pass,G)         (pass,G)        (B,B)
+  C             (fail,D)         (fail,D)         (pass,G)        (C,C)
+  G             (pass,G)         (pass,G)         (pass,G)        (G,G)
+  D             (fail,D)         (fail,D)         (pass,G)        (D,D)
+
+Core library: {u,v,r}. Optional extension: s reads the COMPLETE CURRENT state
+without changing it, for a stated price. It never reads the historical origin
+directly. After an ambiguous failure at D it reports D, not the removed part.
+No separate body-state sensor or sensor-reliability variable is introduced.
+
+Take r as a universal restoration operation. The alternative origin-time repair
+question is about v, so
+
+  I(A), I(B), I(C)           = 1, 1, 0,
+  Q_v^0(A),Q_v^0(B),Q_v^0(C) = 0, 1, 0.
+
+Theorem 2: task separation in the core library.
+(i) Every pair of initially possible origins is distinguished by some experiment:
+    u separates A/B and A/C; v separates B/C.
+(ii) No core-library policy exactly identifies I on every origin, even with
+    arbitrarily many actions, adaptive choices, or independent randomization.
+(iii) After any first core action, the current actuator state is exactly known.
+(iv) v exactly determines Q_v^0; u does not. Thus exact current-state knowledge,
+    initial actuator identification, and origin-time repair prediction differ.
+
+Proof.
+Part (i) follows by comparing the first two output columns. For (ii), first u
+merges B and C into the same fail/D cell, although their I labels differ. First v
+merges A and C into fail/D; first r merges all three into pass/G. Corollary 1
+blocks every deterministic first choice. Stopping immediately cannot identify a
+nonconstant I. For a randomized first choice, each positive-probability action
+has a positive-prior error obstruction; averaging cannot give zero error. Later
+randomization cannot restore a lost distinction. For (iii), pass implies G and
+fail implies D. For (iv), pass under v means origin B; its fail branch {A,C}
+has common Q_v^0=0. The fail branch under u is {B,C}, where Q_v^0 differs. QED.
+
+The entire state machine need not be reduced: C and D are behaviorally equivalent
+in the core library. The claim is pairwise separation of INITIAL origins, not of
+every pair in X. This qualification matters when comparing with automata results.
+
+With a uniform origin prior, the minimum errors from the first answer (also the
+oracle floors, because the answer determines the next physical state) are:
+
+  first action   initial I    current actuator   origin-time Q_v^0   full origin
+  u                 1/3              0                 1/3             1/3
+  v                 1/3              0                  0              1/3
+  r                 1/3              0                 1/3             2/3
+  s                  0              0                  0               0
+
+The s row applies to the optional library and reads the current origin state
+before destruction. It does not contradict the core-library impossibility.
+
+After u/fail, current X=D is exactly known, so the PRESENT prospective success
+of v is known to be zero. The ORIGIN counterfactual remains one at B and zero
+at C. Running v now and observing failure cannot tell which alternative outcome
+would have occurred before u. This is the specific counterfactual separation.
+
+General positive priors give core Bayes initial-I error floors:
+
+  after u: min(p_B,p_C);  after v: min(p_A,p_C);
+  after r or immediate stopping: min(p_A+p_B,p_C).
+
+Their minimum is min(p_A,p_B,p_C)>0. These bounds are attained by the appropriate
+first action and a Bayes report. Thus the obstruction is quantitative, not just
+an absence of a zero-error policy. Repetition supplies no new origin evidence.
+
+Under the uniform prior, randomized MINIMAX initial-I error is also exactly 1/3.
+Every deterministic procedure errs at at least one of A,B,C, so the sum of their
+errors is at least one for any mixture. For attainment choose u or v with equal
+probability; report I=1 after pass, and after fail report I=1 with probability
+1/3 (otherwise zero). All three statewise errors then equal 1/3. This minimax
+witness is separate from the cost-optimal restoration policy below.
+
+
+5. THEOREM: EXACT COST OF RESTORATION AND PRESERVED DIAGNOSIS
+
+Each operation is charged on every use, in abstract common cost units:
+
+  c(u)=a,  c(v)=b,  c(r)=R,  c(s)=kappa;
+  0<a,b<R, kappa>0, p_A,p_B,p_C>0, sum p_i=1.
+
+For this section admissible terminal policies must reach G at every origin with
+probability one. There is no terminal failure penalty replacing this constraint.
+Let
+
+  C_clair = p_A a + p_B b + p_C R.
+
+Theorem 3: over all finite or almost-surely terminating policies,
+
+  V_restore = min{R, a+(1-p_A)R, b+(1-p_B)R, kappa+C_clair},        (3)
+  V_exact-I = kappa+C_clair,                                      (4)
+  V_exact-Q = min{b+(1-p_B)R, kappa+C_clair}.                       (5)
+
+Here V_exact-I requires both certain restoration and an exact report of I;
+V_exact-Q requires restoration and an exact report of Q_v^0. Exact I and exact
+Q together also cost kappa+C_clair in this example.
+
+Proof, including the all-horizon optimality argument.
+After a first u or v, a pass branch is G and optimally stops. On the fail branch
+the system is D; u and v self-loop there and s merely reads D. Only r restores.
+All other post-failure operations have positive cost and no useful information
+or restoration effect, so remove them. First r restores directly. First s
+identifies the origin; the cheapest restoration is u at A, v at B, and r at C,
+giving C_clair after the assay. Repeated assays before intervention add no
+information and have positive cost. These cases exhaust nondominated policies.
+
+For exact I, every destructive first action loses a positive-mass I distinction,
+so s must occur first almost surely; this proves (4). For exact Q_v^0, v is an
+additional permissible first action because its failure branch is Q-homogeneous;
+u and r erase Q, giving (5). Randomization forms mixtures of these cases and
+cannot beat their minimum expected scalar cost. The dominance argument removes
+all unhelpful loops, so the proof is not restricted to the enumeration horizon.
+QED.
+
+Worked numbers: p_i=1/3, a=1/10, b=1/5, R=1, kappa=1/2.
+Then C_clair=13/30. The concrete policies and prices are:
+
+  u; if fail use r, then stop:
+    1/10 + (2/3)*1 = 23/30. Final I-error 1/3, Q-error 1/3.
+
+  v; if fail use r, then stop:
+    1/5 + (2/3)*1 = 13/15. Final I-error 1/3, Q-error 0.
+
+  s; then choose u at A, v at B, r at C:
+    1/2 + (1/3)*(1/10+1/5+1) = 14/15. Both errors 0.
+
+The first policy is cheapest for restoration alone. The second pays an additional
+1/10 to preserve the particular counterfactual answer. The third pays 1/6 more
+than the cheapest restoration to preserve exact initial diagnosis, and 1/15 more
+than the exact-Q policy. Current-state certainty alone would have cost only one
+u operation (1/10), but that operation does not guarantee restoration; the cost
+table explicitly keeps these different tasks distinct.
+
+Assay-price thresholds are exact, not fitted numerically:
+
+  V_restore = min{23/30, kappa+13/30}, switch at kappa=1/3;
+  V_exact-Q = min{13/15, kappa+13/30}, switch at kappa=13/30;
+  V_exact-I = kappa+13/30.
+
+At kappa=1/4, assay-first costs 41/60, cheaper than u-first's 23/30 by 1/12.
+Thus preserving origin information can be instrumentally useful even without an
+attribution requirement. At kappa=1/2 the cheaper repair policy sacrifices it.
+
+
+6. SOFT-LOSS FRONTIER: CHARGING WRONG ORIGIN REPORTS
+
+Keep uniform origins and kappa=1/2. Require certain restoration, and add the two
+terminal reporting penalties
+
+  lambda_I * 1{Ihat != I} + lambda_Q * 1{Qhat != Q_v^0},
+  lambda_I,lambda_Q >= 0.
+
+Reports may be chosen independently. The exact scalarized value is
+
+  min{23/30+(lambda_I+lambda_Q)/3,
+      13/15+lambda_I/3,
+      14/15}.                                                   (6)
+
+The terms correspond respectively to u-first, v-first, and s-first. Universal
+r-first is dominated by u-first. The same all-horizon dominance proof applies.
+
+Optimal regions, including boundary ties:
+
+  u-first: lambda_Q <= 3/10 and lambda_I+lambda_Q <= 1/2;
+  v-first: lambda_Q >= 3/10 and lambda_I <= 1/5;
+  s-first: lambda_I >= 1/5 and lambda_I+lambda_Q >= 1/2.
+
+This is an exact lower envelope of three affine functions. A Pareto-constrained
+formulation can use mixtures, but they cannot improve the scalar minimum (6).
+No generic benefit is attributed to an explicit-self-model architecture: a
+compiled controller or external observer with identical evidence can execute
+these policies and make the same reports.
+
+
+7. EXACT CPU CHECKS, INDEPENDENT AI AUDIT, AND REPRODUCTION
+
+All new code uses the Python standard library and rational fractions. No GPU,
+paid API, simulation, credential access, publication, or Git operation was used.
+The tests corroborate the model and arithmetic; the proofs establish statements
+beyond their finite horizons. No PDF was generated or compiled.
+
+Parent checker: iteration_01/code/exact_checks.py
+Run with Python 3.10 or later from any working directory:
+
+  python -B <absolute-task-path>/iteration_01/code/exact_checks.py
+
+It writes iteration_01/checks/exact-results.json and passed:
+
+* 1,728 exact fiber/zero-error equivalences: every map of three origins into six
+  transcript/current cells and every binary origin labeling.
+* 110,592 data-processing inequalities, using every deterministic binary garbling
+  of those six cells. These test information loss, not automata policy discovery.
+* 120 hard-objective formula checks over positive rational priors, operation
+  prices, and assay prices, using joint origin/current evaluation to depth four.
+* 36 soft-loss envelope checks on a rational penalty grid.
+* Exact one-action error table, the single-read/reset stochastic error 1/5, and
+  the minimax mixture's statewise errors (1/3,1/3,1/3).
+
+The hard-objective evaluator reproduced 23/30, 13/15, and 14/15. Its observed
+runtime on this machine was approximately four seconds; this is not a benchmark
+claim. Exact-results.json stores the actual run's timing.
+
+An independent AI reviewer wrote a separate implementation to depth five and
+checked 138 additional rational assertions: 12 uniform hard-objective cases,
+90 general-prior/cost cases, and 36 soft-loss cases. All passed. Its substantive
+audit is in iteration_01/review/review.txt, with code and exact results alongside.
+The reviewer flagged the oracle-versus-actual distinction, time-indexed repair
+target, complete-state assumption, and initial-support qualification. All four
+are incorporated here. This is internal AI review, not independent human peer
+review or validation of physical assumptions.
+
+Source/inheritance hashes and access details are in sources/source-log.json.
+Inherited files were only read. No v0.1 paper, old result, or other research
+track's artifact was overwritten. This report and the entire new iteration are
+packaged separately for review.
+
+
+8. CLOSEST PRIOR ART, CONTRIBUTION LEDGER, AND LIMITATIONS
+
+P1. State identification and adaptive experiments.
+Lee and Yannakakis (1994), Testing Finite-State Machines: State Identification
+and Verification, IEEE Transactions on Computers 43(3), 306-320,
+DOI 10.1109/12.272431. The full original paper was not obtained in this session;
+the publication was verified through the coauthor's publication record. The
+coauthor's 2006 primary tutorial, slides 13-17, explicitly treats adaptive
+initial-state identification and states that a reduced machine need not admit
+a successful experiment [P1a]. That directly defeats a novelty claim for the
+generic 'pairwise separable but no common diagnostic strategy' phenomenon.
+Kushik and Yevtushenko's Adaptive Homing is in P (2015) [P1b] concerns final-state
+recognition and provides another close target distinction. Their general
+complexity results are not imported as complexity results for this cost model.
+
+P2. Repair and experiment in troubleshooting.
+Breese and Heckerman (1996) [P2], particularly Sections 2.1 and 3, model repair
+and configuration changes with before/after variables and persistent mechanism
+or mapping variables. This is the closest causal diagnostic precedent. It means
+'repair is also an experiment' and 'beliefs before and after action must be
+linked' are established ideas. Its planning approximations are not the analytic
+all-horizon solution of our particular erasure witness; our witness does not
+replace their general causal representation. Its technical report dates and
+1996 conference provenance were checked in the actual PDF; the later arXiv
+upload date must not be mistaken for the original publication date.
+
+P3. Initial-state estimation and origin/end-state relations.
+Xiang Yin (2017) [P3] explicitly distinguishes initial-state from current-state
+detectability. Definition 3 tracks possible starting/ending-state pairs. Its
+stochastic sensor-failure and uncontrolled-event model differs from this
+deterministic action/cost witness. The origin/current representation and generic
+initial/current distinction therefore have clear antecedents. We neither extend
+its complexity theorem here nor undertake the separate sensor-reliability track.
+
+P4. Counterfactual identification and missing response coupling.
+Tian and Pearl (2000) [P4] give sharp bounds and identification conditions for
+probabilities of causation using observational and experimental distributions.
+That is a different task from computing Q_v^0 in a fully supplied structural
+machine. The relevant boundary is that intervention marginals need not identify
+same-unit counterfactual associations. For a two-response illustration of our
+own, U is fair and response Y_0=U in both models. In model M+, Y_1=U; in M-,
+Y_1=1-U. A protocol observing only one response per fresh unit has the same
+Bernoulli(1/2) response law under either intervention in both models, yet
+P(Y_1=1|Y_0=0) is zero in M+ and one in M-. Thus a same-unit counterfactual
+requires a coupling assumption. This does not contradict the deterministic
+worked example, whose complete structural response table is specified.
+
+Contribution/status ledger:
+
+  Statement                                         Status
+  Oracle erasure formula and fiber iff               Proved here; elementary
+                                                     decision-theory specialization
+  Current knowledge can outlast origin knowledge     Established antecedent;
+                                                     not a new claim
+  Pairwise separability need not yield one strategy  Established automata phenomenon
+  Five-state actuator/world/repair witness            Fully specified new worked
+                                                     extension of v0.1; priority open
+  Positive-prior core error floor and minimax 1/3     Proved and exactly checked
+                                                     for this witness
+  All-horizon cost formulas (3)-(5) and frontier (6)  Proved for this witness;
+                                                     not a general planner
+  Counterfactual success inferred from interventions NOT established; structural
+                                                     response model is assumed
+  RF/topological physical interpretation              Not supplied or required here
+  Superiority of named self-model architecture        Not established
+  Connection to subjective experience                 Not established
+
+Further limits:
+
+* A physically persistent trace or fault-response type outside modeled X can
+  defeat an alleged merger. Erasure is relative to the stated complete causal
+  model and accessible future interface, not a thermodynamic assertion.
+* The diagnostic u/v transitions are compound and deliberately destructive. A
+  hardware application must justify them; modular actuator-only repairs could
+  preserve different information and have a different frontier.
+* The optional assay is trusted and nondestructive. That is an added port with a
+  declared cost. It is not reconstructed from ordinary observations by relabeling.
+* Known finite kernels, positive origin prior, and perfect record retention are
+  assumptions. Unknown kernels, memory loss, and model misspecification are open.
+* A static origin can remain uncertain even as the physical system reaches G.
+  Restoration success alone is therefore not a valid score for causal attribution.
+* This bounded primary-literature comparison is sufficient to reject broad
+  novelty claims, but not to establish priority for the exact witness or formulas.
+
+
+9. PROPOSED ITERATION 02 QUESTIONS — NO ITERATION 02 EXECUTED HERE
+
+Priority question: replace the full-state assay with a finite, state-changing
+diagnostic instrument, and impose genuinely modular actuator/world intervention
+ports. When is the erasure lower bound actually attainable while restoring the
+system, and what is the minimum cost of preserving the requested origin-time
+repair answer? Seek a small necessary-and-sufficient condition or a sharp
+counterexample; do not simply add another unrestricted belief-tree recursion.
+
+Second question: with two finite repair-response mechanisms that share available
+interventional marginals, which additional persistent response variable or
+physical intervention makes the origin-time repair counterfactual identifiable?
+Separate model uncertainty from irreversible information erasure, and distinguish
+counterfactual probability from an individual counterfactual outcome.
+
+Either question should continue in this causal chat for iteration 02 because it
+reuses the timing contract, erasure proof, reviewer qualifications, and exact
+witness. A separate general novelty or topology project should stay in its own
+chat. No broader manuscript rewrite, publication, deployment, or paid computation
+was performed. Iteration 02 awaits the coordinator's next substantive prompt.
+
+
+10. SOURCE URLS, ACCESS DATE, AND READING DEPTH
+
+All new online source access/attempts below occurred on 4 November 2026,
+Asia/Bangkok. Discovery snippets were not treated as theorem verification.
+Actual primary texts, or the specified inherited manuscript HTML, support the
+comparisons. Full access status and local hashes are recorded in source-log.json.
+
+[B1] B-Theory, When Does an Explicit Self-Model Help? Calibration and Control
+     under Internal Change in a Finite-State Pilot (R4), reading copy 1.
+     https://www.b-theory.com/manuscripts-html/reflective-self-models/
+     https://www.b-theory.com/manuscripts/r4-self-model-calibration-r1-2026-10-14.pdf
+     Read inherited cached HTML; original manifest SHA-256 verified. Live web
+     reader retrieval failed for both URLs. Sections 3, 4, 7 and limitations
+     received close reading; no new audit of historical R4 implementation.
+
+[B2] Brian Theory, From Observable States to Acquirable Predictive Models,
+     revised technical report, 7 October 2026, reading copy 1.
+     https://www.b-theory.com/manuscripts-html/acquirable-predictive-models/
+     Live HTML read; Sections 1 and 7 compared closely, including reset/current
+     versus origin target. Inherited cached HTML and manifest also inspected.
+
+[P1] David Lee and Mihalis Yannakakis, Testing Finite-State Machines: State
+     Identification and Verification (1994), DOI 10.1109/12.272431.
+     https://doi.org/10.1109/12.272431
+     Original full theorem text not retrieved. Coauthor's publication metadata:
+     https://www.cs.columbia.edu/~mihalis/cv.pdf
+
+[P1a] Mihalis Yannakakis, Testing, Optimization, and Games, 2006 tutorial.
+     https://www-verimag.imag.fr/EVENTS/2006/ATVA/ATVAtutorials/Yannakakis_ATVA2006_Tutorial.pdf
+     Actual primary PDF read, especially slides 8-17 and reset/identification
+     slides. Direct support for failed adaptive identification in reduced FSMs.
+
+[P1b] Natalia Kushik and Nina Yevtushenko, Adaptive Homing is in P (2015),
+     EPTCS 180, pp. 73-78, DOI 10.4204/EPTCS.180.5.
+     https://arxiv.org/pdf/1504.02444
+     Actual primary PDF read for homing target, deterministic antecedents, and
+     scope. No new homing complexity claim is derived in this report.
+
+[P2] John S. Breese and David Heckerman, Decision-Theoretic Troubleshooting:
+     A Framework for Repair and Experiment, MSR-TR-96-06, March/revised May 1996;
+     also UAI 1996. Actual PDF read, especially Sections 2.1 and 3.
+     https://www.microsoft.com/en-us/research/wp-content/uploads/1996/03/Decision-Theoretic-Troubleshooting-A-Framework-for-Repair-and-Experiment.pdf
+     Later archive record: https://arxiv.org/abs/1302.3563
+
+[P3] Xiang Yin, Initial-state detectability of stochastic discrete-event systems
+     with probabilistic sensor failures, Automatica 80 (2017), pp. 127-134,
+     DOI 10.1016/j.automatica.2017.02.032.
+     https://xiangyin.sjtu.edu.cn/Paper/17AutomaticaIni.pdf
+     Actual primary PDF read, introduction, Definition 3 and pair-state estimator;
+     no detailed reproof of its verification/complexity results.
+
+[P4] Jin Tian and Judea Pearl, Probabilities of Causation: Bounds and
+     Identification, UAI 2000, pp. 589-598, report R-271-UAI.
+     https://ftp.cs.ucla.edu/pub/stat_ser/R271-U.pdf
+     Actual primary PDF read for structural counterfactual semantics and the
+     distinction between specified response mechanisms and marginal data.
+
+Relevant additional primary paper discovered but not needed for the proofs:
+     Petra van den Bos and Frits Vaandrager, State Identification for Labeled
+     Transition Systems with Inputs and Outputs (2019), arXiv:1907.11034v2.
+     https://arxiv.org/abs/1907.11034
+     https://arxiv.org/pdf/1907.11034
+     Abstract and opening primary text inspected; no detailed theorem comparison
+     relied on this paper. A broader priority search should examine it further.
+
+END OF ITERATION 01. Substantive results are complete; await coordinator selection
+of the next prompt before beginning the second research turn.

@@ -1,0 +1,190 @@
+INDEPENDENT AI MATHEMATICAL REVIEW — ITERATION 2
+4 November 2026. This is an internal AI review, not external peer review.
+The review derives the results independently and enumerates common policies.
+It does not establish publication novelty or audit primary literature.
+
+1. Exact reduction: valid, with important timing assumptions
+
+Let theta0 have prior Pr(theta0=1)=1/4. At most two pure probes return
+Y=theta0 XOR N, with independent N~Bernoulli(epsilon). The mechanism remains
+unchanged during all probes. After the stopping decision, exactly one independent
+D~Bernoulli(s) sets theta1=theta0 XOR D. This shock law is the same for every
+stopping time; charging probes does not automatically make s a time-dependent
+hazard. Independent E~Bernoulli(lambda) reveals P if E=1. The action is
+A=theta1 XOR (E P), with P selected from the diagnostic transcript before E.
+
+For posterior b=Pr(theta0=1|h), put u=s+(1-2s)b. Given h and P, the point-hit
+probabilities are S(P=0)=1-u and S(P=1)=lambda+(1-2lambda)u. Their difference is
+(1-lambda)(2u-1). For lambda<1, the optimal sample forecast is therefore the
+MAP forecast of theta1; for lambda=1 every forecast has the same success.
+
+Write d=|1-2s|, a=min(s,1-s), and alpha=(1-lambda)d. Conditional optimal
+success is (1-lambda)[1-a-d min(b,1-b)] + lambda(1-u). Taking expectations,
+the last term has fixed mean lambda(3/4-s/2), regardless of the common
+diagnostic stopping policy. Hence net utility is
+
+  U0 + alpha[1/4 - E min(b_h,1-b_h)] - c E[number of probes],
+  U0=(1-lambda)(1/2+d/4)+lambda(3/4-s/2).
+
+This proves the reduction for all common randomized policies: conditional
+randomization cannot exceed the best terminal bit, and randomization over
+diagnostic trees convexifies their utilities without improving the maximum.
+The known-shock result is not an adversarial-shock guarantee.
+
+2. Primary fixture: epsilon=1/4, an exact nonmyopic threshold
+
+After the first probe:
+  Y1=1 has probability 3/8 and posterior b=1/2;
+  Y1=0 has probability 5/8 and posterior b=1/10.
+The expected classification error after one probe remains 1/4: the probe
+changes probabilities but cannot improve the best decision in expectation.
+
+At b=1/2 a second probe reduces classification error by 1/4. At b=1/10 a
+second epsilon=1/4 probe cannot reverse the MAP decision, so its value is zero.
+Thus the only useful adaptive tree probes once, stops after Y1=0, and probes
+again after Y1=1. Its expected number of probes is 11/8, final Bayes error
+is 5/32, and reduction from no probes is 3/32.
+
+Exact frontier for all common policies with depth at most two:
+
+  U*(s,lambda,c)=U0 + max(0, 3 alpha/32 - 11c/8).
+
+Probe iff c<3alpha/44; do not probe iff c>3alpha/44; both policies and their
+mixtures are optimal at equality. The second probe's local threshold alpha/4
+is larger than the root threshold, so every globally worthwhile root probe
+has a worthwhile positive-branch continuation. An unconditional second probe
+has the same error but wastes cost on Y1=0. A one-probe policy cannot help at
+positive cost. This is a substantive nonmyopic sensing example, although its
+mathematical ingredients are standard sequential decision theory.
+
+3. Second fixture: epsilon=1/16, three exact policy regimes
+
+The first positive answer has probability9/32 and posterior5/6; a negative
+answer gives posterior1/46. One probe reduces risk from1/4 to1/16. A second
+probe is useful only after a positive answer, where its conditional reduction
+is 1/6-1/16=5/48. Its weighted extra reduction is15/512. The adaptive tree
+therefore has risk17/512 and expected probe count41/32.
+
+The complete frontier is
+
+  U*=U0+max(0, 3alpha/16-c, 111alpha/512-41c/32).
+
+For alpha>0:
+  0<=c<5alpha/48: adaptive positive-branch second probe;
+  5alpha/48<c<3alpha/16: exactly one probe;
+  c>3alpha/16: no probe.
+At boundary costs adjacent policies tie. For alpha=0 and c>0, do not probe;
+at alpha=c=0 all diagnostic trees have the same utility. The coefficients and
+breakpoints proposed by the parent are correct.
+
+4. A useful comparison and its limitation
+
+At s=1/10, lambda=1/4, c=1/100 in the primary fixture:
+  no-probe sealed utility = 7/10;
+  no-probe partial-disclosure utility = 7/10;
+  adaptive partial-disclosure utility = 297/400;
+  adaptive sealed utility = 609/800.
+Thus useful diagnosis survives the stochastic mechanism change and beats
+merely sealing a forecast without diagnosis. Under equal diagnostic resources,
+optimally sealed prediction still weakly dominates partial disclosure. This
+model cannot demonstrate an advantage to disclosure without another objective
+or communication requirement. The frontier makes that limitation explicit.
+
+At s=1/2, theta1 is independent of theta0, so alpha=0. At lambda=1, correctness
+is the event theta1=0 independent of P, again alpha=0. Positive-cost diagnosis
+cannot help in either case. High probe cost gives the further sharp failure
+boundary above. At s>1/2, known shocks should be anticipated by complementing
+the theta0 MAP estimate; information regains value as s approaches1.
+
+5. Stale correction and action-law forecasting
+
+The stored code0 is stale on actual theta0=1 episodes. With full-support noisy
+probes no finite transcript certifies theta0 exactly. The posterior change is
+a probabilistic correction, not noiseless version-space rejection.
+
+Primary adaptive terminal posteriors:
+  h=0 -> b=1/10; h=10 -> b=1/4; h=11 -> b=3/4.
+Second-fixture adaptive terminal posteriors:
+  h=0 -> b=1/46; h=10 -> b=1/4; h=11 -> b=75/76.
+In both cases the compiled theta0 MAP estimate is1 iff h=11. Forecast it for
+s<1/2 and its complement for s>1/2. At s=1/2 either forecast ties.
+
+The hazard-propagated posterior u=s+(1-2s)b is the law of theta1. It is not
+automatically the action law. Before E is known, and conditional on the chosen
+P, the action law is
+
+  Pr(A=1|h,P)=lambda P + (1-2lambda P)u.
+
+After E is known, it is u on the sealed branch; on the revealed branch it is
+u for P=0 and1-u for P=1. These laws can be computed exactly while realized
+sample accuracy remains below1. If the law forecast is also emitted, it must
+use a port the response mechanism does not read, unless that extra dependence
+is included in a new evaluator contract.
+
+A finite compiled lookup table of the same histories can output exactly the
+same stop/probe choice, P, and probabilities as the explicit Bayesian updater.
+Couple all latent states and random draws: the two implementations then have
+identical actions, successes, probe counts, and utility path by path. There is
+no architecture advantage under this interface. Equal arithmetic/storage cost
+does not follow and has not been established.
+
+6. Critical correction: adversarial changes depend on two access times
+
+Suppose a stronger adversary can overwrite theta1 arbitrarily after diagnosis.
+The possible code is still just theta1=0 or1. Knowing the distribution of P
+is not the same as knowing its realization, and neither reveals E.
+
+If the adversary sees history and q but neither realized P nor E, with
+q0=Pr(P=0), the two possible success probabilities are
+
+  S0=lambda+(1-lambda)q0,
+  S1=(1-lambda)(1-q0).
+
+The sharp value is max_q0 min(S0,S1)=min(1/2,1-lambda). For lambda<=1/2 it
+is attained at q0=(1-2lambda)/(2(1-lambda)); for lambda>=1/2 it is attained by
+P=1. The initially proposed (1-lambda)/2 from uniform P is suboptimal.
+
+If the adversary sees E but not P, it chooses theta1=1 on revealed trials and
+a least-probable point value on sealed trials. Value=(1-lambda)/2.
+
+If the adversary sees P but not E, P=0 can always be defeated by theta1=1.
+For P=1 it must choose between success lambda (theta1=0) and1-lambda
+(theta1=1). The predictor chooses P=1, giving value min(lambda,1-lambda).
+The initially proposed zero value after observing P requires further access.
+
+If the adversary sees both P and E, it can defeat each branch and value=0.
+At lambda=1/4 the four values, respectively, are1/2,3/8,1/4,0.
+
+Diagnosis has zero value for all four free-overwrite contracts: at each reached
+history the same game and action set remain, so choosing a history cannot
+improve the continuation value. Positive diagnostic cost therefore hurts.
+
+The first relaxed value may require nondyadic sampling. With exactly B fair
+bits, for lambda<=1/2 the sharp implementable value is
+
+  1/2-(1-lambda)dist(q*,{n/2^B:0<=n<=2^B}),
+  q*=(1-2lambda)/(2(1-lambda)).
+
+For lambda>=1/2 deterministicP=1 still attains1-lambda. At lambda=1/4 this
+becomes1/2-1/(4*2^B), approaching but never attaining1/2 with finite B.
+The other three timing values above have deterministic or one-fair-bit
+constructions and do not need this qualification.
+
+7. Independent exact CPU verification
+
+review_checks.py enumerates all38 deterministic depth<=2 common policies,
+including all leaf forecasts. It directly sums the32 latent theta0, two probe
+noise, shock, and reveal atoms for each policy. No Bayesian recurrence is used
+to evaluate those policies. All688 frontier parameter/cost cases match the
+two analytic formulas, including zero-information cases and points immediately
+around thresholds. The output also verifies the adversarial timing values.
+
+Files: review_checks.py, review_checks.json. All assertions passed. The checks
+corroborate the explicit fixtures; the complete continuous-parameter guarantees
+rest on the arguments above rather than sampled parameter checks.
+
+Recommendation for the next iteration: introduce a justified elapsed-time
+hazard or an exogenous communication task, while retaining the compiled control.
+Otherwise the present binary fixtures are already completely solved and a
+larger Bellman table would mainly add size. A constrained hazard may create a
+real tradeoff between information gained and increased model staleness.

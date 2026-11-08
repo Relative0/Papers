@@ -1,0 +1,99 @@
+INDEPENDENT AI MATHEMATICAL REVIEW — typed finite self-prediction
+Date: 2026-11-04. This is an AI internal review, not peer review.
+No external literature priority claim is assessed in this review.
+
+1. Exact deterministic point prediction
+Let H_z be the nonempty set of mechanisms compatible with predictor information z.
+For public action labels p in finite A, mechanism h returns F_h(p) in A.
+One deterministic predictor shared across H_z is exactly correct iff
+intersection_{h in H_z} {p : F_h(p)=p} is nonempty. Necessity follows by
+substituting its actual announced p; sufficiency follows by choosing any element.
+The mechanism identity is fixed before prediction and held fixed until output.
+When the actual mechanism is fully known, the largest pointwise permissible
+catalogue is all response maps with at least one fixed point. If mechanism
+identity is hidden, separate nonempty fixed-point sets do not suffice: the two
+constant maps 0 and 1 are a counterexample. A claim of a unique largest hidden
+catalogue requires specifying the observation partition: incompatible compatible
+subcatalogues may have no compatible union.
+
+For sealed forecasts, exactness instead means the outputs agree over H_z (and,
+if response randomness is inaccessible, over its conditional support). Knowing
+a law of the action is different from knowing the realized action.
+
+2. Hidden randomized guess with leakage: verified sharp theorem
+Assume k>=2 labels. Public q is chosen first; P is then sampled privately from q;
+the only leak is L through a known channel W(l|P). The response A may depend
+on q and L, using independent randomness, but must be irrevocable before P is
+opened. For fixed q, its smallest possible point-hit probability is
+
+  B_W(q) = sum_l min_a q_a W(l|a).
+
+Proof: the joint mass P=a,L=l is q_a W(l|a). Each response distribution at l
+forms a convex combination of these k numbers; its minimum is attained by a
+deterministic least-mass label. Sum over l. Thus V(W)=max_q B_W(q), attained
+by compactness, and exactly equal to the finite LP in the parent's statement.
+No benefit is gained by a publicly observed random choice of q, since the
+opponent can optimize separately at its realized value.
+
+Consequences with short certificates:
+* V(W)<=1/k, since B_W(q)<=min_a sum_l q_a W(l|a)=min_a q_a.
+* A completely sealed P gives V=1/k; revealing P exactly gives V=0, because
+  a response can choose a different label (k>=2 is essential).
+* Erasure channel revealing P with probability lambda gives
+  B_W(q)=(1-lambda)min_a q_a and V=(1-lambda)/k.
+* Binary symmetric leakage eta<=1/2 gives V=eta. The upper bound follows from
+  min(q0(1-eta),q1 eta)<=q1 eta and
+  min(q0 eta,q1(1-eta))<=q0 eta. Uniform q attains it; every q0 in
+  [eta,1-eta] also does.
+* V(W)>0 iff at least one message is possible under EVERY label. A uniform q
+  proves sufficiency. If no such message exists, every minimum is zero. Pairwise
+  support overlap is insufficient for k>=3: the three rows
+  (0,1/2,1/2),(1/2,0,1/2),(1/2,1/2,0) give V=0.
+* Nonuniform q can be strictly optimal: rows (1,0),(1/2,1/2) yield
+  B(q)=min(q0,q1/2), with optimum q=(1/3,2/3), V=1/3; uniform gives 1/4.
+* If W2 is a garbling R of W1, then B_W2(q)>=B_W1(q) for each q because
+  min_a sum_l R(m|l)q_a W1(l|a)>=sum_l R(m|l)min_a q_a W1(l|a).
+  Summation and maximization prove the proposed information-order inequality.
+
+The result is a one-shot least-favorable-prior decision problem, not a general
+calibration theorem or a novelty claim. Arbitrary hidden correlations with P,
+leakage beyond W, access to P's random seed, or choosing A after opening P all
+invalidate the guarantee. For finite implementation, rational W has a rational
+optimal LP point, but rational sampling requires a rational stochastic primitive
+or possibly variable runtime with fair bits. Fixed finitely many fair bits only
+permit dyadic probabilities; approximate dyadic q needs its own error allowance.
+
+3. Law forecasts and grid counterexample
+A forecast q of Pr(A=1|q,z) must satisfy q=K(q), unlike a hidden random guess.
+For arbitrary grid G_N={0,1/N,...,1}, choose K(q)=1 below 1/2 and K(q)=0 at
+or above 1/2. Then min_{q in G_N}|K(q)-q| is 1/2 for N even and
+(N+1)/(2N) for N odd. These values are sharp over all arbitrary maps into
+[0,1]: at a grid point nearest 1/2 every possible K value is within that same
+distance. So no universal 1/(2N) accuracy theorem holds for ordinary finite
+response maps. A continuous extension and a Lipschitz assumption would be
+additional hypotheses, not consequences of finiteness. With an L-Lipschitz
+continuous extension, rounding a real fixed point gives (L+1)/(2N), not in
+general 1/(2N). Parent appropriately dropped the unsupported rounding claim.
+
+4. Stale-model correction and diagnosis
+For the four unary Boolean maps (constants, copy, complement), two noiseless
+non-mutating probes at x=0 and x=1 identify the stable mechanism. A single
+probe at an explicitly fixed target x already makes that target predictable.
+Thus full model identification is overkill for one target; it is justified for
+both possible future inputs. A test at the other input alone is insufficient
+over the unrestricted four-map catalogue. If x=target is unavailable as a test,
+the disagreement may be impossible to remove. Do not silently assume all
+evaluation inputs can be physically executed as non-mutating diagnostics.
+
+Use an explicit version space V of mechanisms compatible with the new evidence.
+A stale code is corrected only as far as the observations justify. The useful
+diagnostic certificate is agreement of Eval(c,x) across V, plus a test capable
+of splitting a task-relevant disagreement. If a fault omitted from V occurs,
+model rejection/reset is needed: Bayes conditioning cannot revive zero prior.
+If changes can recur between the diagnostic and output, exact prediction needs
+agreement over all reachable post-change mechanisms; stale correction alone
+does not restore a freeze assumption.
+
+The companion review_checks.py enumerates public maps for k=2,3,4 and uses
+exact Fractions for selected leakage channels and N=1..40 grid counterexamples.
+These checks support examples, not the general proofs or publication priority.

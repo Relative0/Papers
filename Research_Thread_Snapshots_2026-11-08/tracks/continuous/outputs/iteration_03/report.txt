@@ -1,0 +1,502 @@
+CONTINUOUS PREDICTIVE ROBUSTNESS — FINAL CONSOLIDATED REPORT
+Iteration 03 of 03; 4 November 2026, Asia/Bangkok
+
+MAIN FINDING
+
+For the original scalar plant, fixed input alphabet, universal mandatory
+forecast contract and threshold library, delayed sensing NEVER improves the
+optimal worst-case budget over initial batch acquisition, at any finite horizon.
+The optimum is either infinity or ceil(log2 K), with an explicit feasibility
+criterion and K the number of robust output words. This closes the principal
+open acquisition question from iteration 02 for the original model.
+
+After proving that obstruction, adding just ONE input value, 1/2, produces a
+strict timing advantage: a two-step instance has batch budget infinity and
+online budget exactly one. Inputs remain fixed and announced, all observations
+remain paid, and both forecasts precede their transitions. The improvement is
+feasibility, not a reduction between two finite optimal budgets. The latter is
+impossible under this ordered-target, equal-cost threshold contract whenever
+batch acquisition is feasible.
+
+All three iterations are now complete. These are proved specialized results
+with exact CPU corroboration and independent AI review, not external peer
+review or an established publication-priority claim. The strongest candidate
+research increment is the combination of the original-alphabet obstruction,
+minimal-cardinality alphabet extension, and explicit timing separation.
+
+1. COMPLETE CONTRACT AND THE INHERITED RESULTS USED
+
+Continuous dynamics: x'(t)=-x(t)+u(t)+d(t), x in [-2,2], |d(t)|<=1/10,
+with measurable arbitrary disturbance. Sampling is t_k=k log(2), inputs are
+held between samples, and q(x)=1{x>=0}. Exactly,
+  x_{k+1}=(x_k+u_k)/2+w_k, |w_k|<=1/20.                    (1)
+Every w in that interval is attained by constant d=2w. The domain is invariant.
+The ORIGINAL alphabet is {-1,0,1}. In Section 4 only, it is extended to include
+1/2. All guarantees in Sections 1-5 quantify over every allowed disturbance.
+
+Announce the entire input word before acquisition. It cannot depend on answers.
+A finite supplied library E of thresholds e_r(x)=1{x>=r} is available at every
+sample checkpoint. Each query costs c>0, is noiseless and instantaneous, and
+does not affect the state. Multiple queries at a checkpoint see the same state.
+No current or future output is observed for free. Query timing can depend only
+on paid answers, the known model and clock. There are no event-triggered free
+signals, hidden continuous measurements, or sensing between checkpoints.
+
+Online: at checkpoint k, optionally query, then report q(x_{k+1}) before the
+transition. All H reports must be correct for all initial states in specified
+nonempty B and all disturbances. No abstention is allowed. Minimize total
+queries in the worst case, not their expectation. Batch: ask only at t_0,
+report the full H-bit word, and subsequently use no sensing. The output word
+may depend on acquired answers; the input word is fixed. Infinity denotes
+infeasibility. Randomization cannot bypass the zero-error requirements below.
+
+For a fixed input word define
+  c_n=-sum_{i=0}^{n-1}2^i u_i, rho_n=(2^n-1)/10,
+  I_n=[c_n-rho_n,c_n+rho_n).                               (2)
+The exact point-reachable set at sample n is
+  2^(-n)(x_0-c_n)+[-(1-2^(-n))/10,(1-2^(-n))/10].          (3)
+Thus the n-th output is robustly zero for x_0<c_n-rho_n,
+robustly one for x_0>=c_n+rho_n, and variable otherwise.
+At the lower band endpoint, a reachable zero state has label 1, making the
+band endpoint ambiguous. The upper endpoint is safe-positive and is excluded.
+
+Iteration-02 lemma, proof recalled: if B intersects any I_n, even perfect-state
+online sensing cannot meet mandatory coverage. From that initial point the
+reachable pre-state interval at n-1 is connected. A next reachable interval
+having both labels implies that some pre-state lies in
+[-u_{n-1}-.1,-u_{n-1}+.1). From that same physical prefix and current state,
+two final disturbances give different next labels. No before-transition
+forecast covers both. Conversely, if B avoids every I_n, each x has a unique
+disturbance-independent word v(x). Each coordinate of v is nondecreasing in x;
+its K distinct values appear in order without repetitions, and K<=H+1.
+
+Iteration-02 acquisition lemma: batch acquisition is feasible exactly when
+v is constant on every initial E-signature class in B. If feasible, its
+minimum is ceil(log2 K). Necessity follows from identical query transcripts.
+For sufficiency, the ordered word groups have an available threshold between
+each adjacent pair; otherwise the two groups would share a signature atom.
+Balanced splitting of these groups attains ceil(log2 K). Any online or batch
+protocol using at most b binary queries has at most 2^b terminal answer
+transcripts and must distinguish K different words, proving the same lower
+bound online. Waiting and fixed transitions create no extra observed branches.
+For randomized zero-error protocols with a hard worst-case budget, select K
+representative states and disturbance paths. A common random tape can be fixed
+on which all K reports are correct; the same binary leaf lower bound follows.
+
+2. NEW THEOREM: COMPLETE ORIGINAL-ALPHABET ONLINE OPTIMUM
+
+THEOREM 1. Under the original alphabet {-1,0,1} and the contract above, for
+every finite H, B, and finite threshold library E,
+
+  b_online = b_batch =
+    infinity, if B intersects some I_n, or if an E-signature class in B
+              contains two different robust words;
+    ceil(log2 K), otherwise.                               (4)
+
+This is a theorem about the specified geometry and deadlines. It does not
+assert that delaying observations never helps in continuous systems generally.
+
+Proof. The physical bad-band case was proved above. Otherwise choose any
+x<y in B whose robust words differ, and let n be their first differing position.
+Since both bits are robust, necessarily
+  x<c_n-rho_n and y>=c_n+rho_n.                             (5)
+The centers c_n are integers. For n>=5, rho_n>=3.1, so (5) cannot hold for
+two points in [-2,2]. At n=4, rho_n=1.5; (5) implies
+-.5<c_4<=.5 and thus c_4=0. A signed binary sum with digits in {-1,0,1} can
+equal zero only if every digit is zero: its largest nonzero weight exceeds
+the sum of all smaller weights. Therefore all four inputs were zero, and
+different robust fourth bits would already have different first bits.
+This contradicts n=4 being the first difference.
+
+At n=2 or 3, (5) permits only centers -1,0,1. Center zero again forces all
+preceding inputs zero, implying an earlier first difference. For s=+1 or -1,
+the complete representations of center c_2=s are
+  (-s,0), (s,-s),
+and those of center c_3=s are
+  (-s,0,0), (s,-s,0), (s,s,-s).
+The first representation repeats center s from step 1; the middle three-step
+representation repeats it from step 2. A repeated center has a larger later
+bad band, so robust opposite later bits were already opposite at that earlier
+position. Hence a first difference is possible only in these forms:
+  n=1: no prior transition;
+  n=2: input prefix (s,-s);
+  n=3: input prefix (s,s,-s).                               (6)
+In the last two cases c_n=s and (5) implies x<s<y.
+
+Now suppose x and y have identical initial E signatures. No supplied threshold
+lies in (x,y]. Consider zero disturbance in both executions. Before the n-th
+forecast deadline, the inputs in (6) have all been s and their states are
+  x_k=s+2^(-k)(x-s), y_k=s+2^(-k)(y-s),  0<=k<n.            (7)
+Both stay in [x,y]. Thus every supplied threshold gives the same answer in
+both executions at every available pre-deadline checkpoint. Threshold r=x,
+if present, gives 1 on both paths; a threshold at y would already separate
+the initial states and is excluded. Query repetition, adaptive query selection
+and waiting cannot break this equality. For n=1 it holds at the initial
+checkpoint directly. The forecasts at deadline n must be identical, but the
+correct robust bits differ. Therefore every online policy fails on at least
+one of these two admissible executions. For randomized policies the coupled
+transcript laws are identical, so they cannot both be correct with probability
+one. This proves online infeasibility whenever batch signatures fail.
+
+If signatures do separate the words, the batch balanced tree achieves the
+universal online lower bound. All cases of (4) follow. No bound on horizon is
+assumed; the finite center classification reduces the first possible output
+distinction to the three cases in (6).
+
+3. WHY A FINITE-TO-FINITE WORST-CASE SAVING IS IMPOSSIBLE HERE
+
+THEOREM 2. Whenever the ordered robust-word property and the threshold-query
+contract above hold, a feasible batch problem cannot have a strictly smaller
+online minimum. Both equal ceil(log2 K). In particular this applies to the
+same scalar plant with any fixed real input word preserving the declared
+state domain, including the extension below.
+
+Proof. Batch attainability at ceil(log2 K) and the universal binary leaf bound
+already coincide. The argument needs no original-alphabet obstruction.
+
+Consequently a valid strict separation within this class must have batch
+infeasible and online feasible. One-path savings from skipping unnecessary
+periodic probes, such as iteration 01's three versus five, do not contradict
+this theorem. Neither do average-cost improvements under a prior, unequal
+query costs, or alternate deadlines; those are different objectives.
+
+4. MINIMAL-CARDINALITY ALPHABET EXTENSION AND A SHARP SEPARATION
+
+Theorem 1 rules out separation with no model change. Add exactly one input
+value 1/2, retaining X, D, all timings, and the same threshold-query semantics.
+This is minimal in the number of new alphabet elements. It is not claimed
+minimal in numerical distance, signal energy, or any metric on model changes.
+
+Choose H=2, fixed announced inputs (1/2,-1), supplied library E={1}, and
+  B_L=[21/20,23/20)=[1.05,1.15),
+  B_R=[37/20,39/20)=[1.85,1.95),  B=B_L union B_R.
+These are positive-width uncertainties; disturbances remain fully adversarial.
+The two bad bands in initial coordinates are [-.6,-.4) and [1.2,1.8).
+The components avoid them and have robust words 10 and 11 respectively.
+
+BATCH IMPOSSIBILITY. Every initial state is at least 1, so e_1 is constantly
+1 on B. All batch transcripts are identical no matter how often it is repeated.
+The required words differ, so b_batch=infinity. This is an all-policy
+indistinguishability proof, not failure of a chosen search algorithm.
+
+ONLINE POLICY. At t_0 report first bit 1 without a query. Under u_0=1/2 the
+exact checkpoint-1 intervals are
+  F_{1/2}(B_L)=[29/40,7/8)=[.725,.875),
+  F_{1/2}(B_R)=[9/8,51/40)=[1.125,1.275).                 (8)
+Both are positive. At t_1 buy e_1: answer 0 selects the first interval, answer
+1 the second. Before the already-announced transition u_1=-1, report that
+answer as the second forecast. For answer 0 the maximum next state is bounded
+above by (.875-1)/2+.05=-.0125<0. For answer 1 the minimum is
+(1.125-1)/2-.05=.0125>0. Both reports are therefore correct uniformly over
+all initial states and both intervals' future disturbances.
+
+OPTIMALITY. The policy uses exactly one total probe. Zero probes yield identical
+recorded histories for every state because controls and clock are fixed, but
+two different words must be reported. Thus b_online>=1, and (8) attains it:
+  b_online=1 < b_batch=infinity.                           (9)
+Random zero-probe reports cannot be correct with probability one under both
+words either. The physical advance makes an initially useless supplied test
+informative; the controller does not adapt the input or detect a crossing for
+free. The test is taken at a fixed checkpoint before the second deadline.
+Since first-step coverage is already guaranteed, waiting does not sacrifice it.
+
+5. EXACT ORACLE AND CHECKS FOR THE FINAL RESULT
+
+checks.py is self-contained standard-library Python, with fractions.Fraction
+for all mathematical decisions. It computes exact affine interval images,
+permitted query intersections, and a finite-horizon budget feasibility search
+for the two-step instance. It examines both advancing without sensing and
+informative sensing before advancing; advancing is allowed only if the next
+bit is already certified. Budget zero fails, budget one succeeds. The initial
+test is constant, establishing batch failure directly.
+
+The code also examines every original action word through horizon six (1,092
+words), using all in-domain band endpoints and adjacent midpoints as exact
+test states. Among 7,182 robust pairs with different words, the first difference
+counts are 5,930 at step 1, 982 at step 2, and 270 at step 3. Every pair has
+the form (6) and satisfies the containment used in (7). There are no violations.
+Endpoint checks include ambiguity at initial 1.2 and safe-positive equality
+at initial 1.8 for the extended example. These are finite corroborations; the
+integer-center argument and indistinguishability proof establish the all-H,
+all-state and all-policy assertions. The final exact run passed in about .64 s.
+
+Fresh independent AI adversarial review checked the integer representation
+classification, threshold endpoint conventions, deadlines, and the extension.
+It confirmed the proof and the distinction between feasibility improvement and
+finite-cost improvement. See ai_review.txt. This is not external peer review.
+
+6. CONSOLIDATED CLAIM LEDGER ACROSS ALL THREE TURNS
+
+INHERITED CONTEXT, NOT NEW RESULTS
+ - Original B-Theory review: seek continuous-to-discrete guarantees with explicit
+   acquisition, model error and timing; do not treat approximate closeness as
+   an equivalence relation. Original report and source inventory remain intact.
+ - B-Theory acquisition manuscript [B1]: predictive sufficiency and permitted
+   acquisition differ. Its deterministic/RF and alternating contracts are not
+   silently inherited here. No RF or topological sensing legality is assumed.
+ - Existing self-diagnosis manuscripts supply model-boundary context. No causal
+   diagnosis, consciousness, or cognitive theorem is established by this track.
+
+ESTABLISHED INGREDIENTS USED THROUGHOUT
+ - Variation of constants, interval reachable sets and contraction estimates.
+ - Set-valued symbolic abstraction and growth-bound soundness [L1,L2].
+ - Ordered binary decision trees, information/leaf-count lower bounds and
+   indistinguishable-transcript impossibility arguments.
+ - Strong lumpability, TV data processing and finite-horizon coupling [L3].
+ - Polynomial integration and truncated moments for a specified noise law.
+ These mechanisms are not claimed novel, including Gronwall-type error bounds.
+
+DERIVED AND PROVED IN ITERATION 01
+ - An 80-cell abstraction contains all actual sampled trajectories; every
+   singleton bit forecast is correct over any finite horizon.
+ - For no intervening sensing and a fixed future input word, initial covered
+   radius r0 gives actual tube 2^-k r0+D(1-2^-k); the abstract tube adds
+   2 eta(1-2^-k), eta=1/20.
+ - One-step exact-state robust regions: x<-u-D gives 0, x>=D-u gives 1;
+   the intervening half-open region cannot have a guaranteed next bit.
+ - Full-grid queries identify the robust trit in 0,1,2 probes according to
+   whether one, two, or three trit values occur. This is a specialized result.
+ - A specified five-forecast path costs three probes versus five for a specified
+   periodic comparator. This was pathwise evidence, NOT worst-case optimality.
+ Status: proofs plus exact checks; no publication novelty claim.
+
+DERIVED AND PROVED IN ITERATION 02
+ - Mandatory coverage obstruction (2)-(3), and the batch budget theorem used
+   above. Three-step instance (1,-1,0), E={-1,1}, and three separated prior
+   components has exact online/batch budget two. Fourth step with appended
+   zero is impossible: x0=1.7 and first three w=-.05 give x3=0, whose next bit
+   is not determined even by perfect sensing.
+ - Backward robust predecessors of positive/negative halflines have cuts
+   2r-u+D and 2r-u-D. Original-alphabet cuts from r=0 stay in .1Z. Hence grids
+   eta=1/(20m) have no conservatism for universal fixed-word certification and
+   grid-aligned batch acquisition. This is NOT full trace equivalence or
+   exact arbitrary online sensing-history reconstruction.
+ - A misaligned eta=1/8 grid falsely assigns infinite batch budget to an exact
+   two-probe problem. General set error e_n<=eta(2-2^-n) including initial
+   covering gives a sufficient positive-margin remedy. Zero-margin instances
+   can remain falsely infeasible along arbitrarily fine misaligned grids.
+ Status: proofs and exact oracle comparisons; property-specific results.
+
+NEWLY RESOLVED IN ITERATION 03
+ - Complete equality of online and batch worst-case optima for the original
+   alphabet, all finite horizons, all initial sets and threshold libraries.
+ - No strict finite-to-finite improvement whenever batch acquisition is feasible
+   in the ordered robust-word/equal-cost threshold setting.
+ - One new input value produces the explicit infinity-versus-one separation,
+   with positive-width initial uncertainty, nonzero bounded disturbance and
+   proof against every competing zero-probe or batch policy.
+ Status: proofs, exact checks, fresh independent AI review; external novelty
+ and publication suitability remain unresolved.
+
+7. STOCHASTIC BRANCH, KEPT SEPARATE
+
+Iteration 02 additionally specified d_k iid Uniform[-.1,.1], held constant per
+sample interval and independent of the past and selected input. Then w_k are
+iid Uniform[-.05,.05]. Bounded adversarial disturbance alone defines no kernel.
+The sampled kernel is interval-overlap probability on
+[x/2+u/2-W,x/2+u/2+W]. Strong lumpability under every action requires equality
+of P_u(x,C_l) for all fine states x in each source cell, every target cell and
+every input. This fails even on the 80-cell partition: x=0 and .025 share a
+cell but have next positive probabilities 1/2 and 5/8 for u=0.
+
+The midpoint quotient Q_u(j,l)=P_u(r_j,C_l) has uniform projected row-TV at most
+eta/(8W)=1/8, attained for this quotient. Under the SAME history-dependent
+policy with matched initial blocks and nonanticipatory inputs, maximal coupling
+gives trace-TV <=1-(1-epsilon)^H. Policies must use matched block-measurable
+information; other sensing laws need separate error bounds. This is established
+coupling mathematics [L3], applied with checked hypotheses rather than inferred
+from state-distance closeness. Uniform-density discontinuities also preclude
+silently importing a pointwise density-Lipschitz theorem [L4].
+
+For the specified policy starting x0=0, using u=0 until a paid sign observation
+first shows zero and then u=1 forever, iteration 02 computed COMPLETE five-step
+sign-word laws. Their exact TV is 1/8, below 15961/32768=.487091064453125 from
+the uniform bound. Independent piecewise-density and truncated-moment oracles
+agree. This is one policy's actual trace comparison, not a new acquisition
+optimum or a general all-horizon equality. No new stochastic conclusion for
+the alphabet extension is claimed in iteration 03.
+
+Adversarial endpoint events may have probability zero under the uniform law.
+For example at x=-.1,u=0 the reachable next set is [-.1,0]: robust bit-zero
+certification fails, while the next bit is zero almost surely under that law.
+The two quantifiers cannot be exchanged.
+
+8. BOUNDARIES THAT MUST SURVIVE INTO ANY PRESENTATION
+
+Exact deterministic descent needs q(x)=q(y) => q(T_u x)=q(T_u y) for every u.
+States .5 and 1.5 have current bit 1 but next states -.25 and .25 under u=-1,
+d=0, so the current bit alone does not descend. Stochastic strong lumpability
+is a different row-equality condition, not merely equality of current labels.
+
+Approximate prediction/transition closeness is nontransitive. In the uniform
+kernel model, states 0,.08,.16 have successive kernel TVs .4,.4 and endpoint
+TV .8. Chaining approximate pairs or taking their equivalence closure does
+not preserve the tolerance. Actual partitions with proved bounds are needed.
+
+A hysteresis latch with thresholds +/-.1 can suppress chattering but does not
+automatically provide predictive memory: x=.5 and 1.5 with the same current
+latch=1 yield opposite next latch bits under u=-1,d=0. Changing the observable
+to a latch also changes the task. Retaining a predictive belief is different.
+
+Every theorem here is sampled-time. No intersample safety or continuous-time
+temporal-logic claim, noisy/delayed sensor guarantee, RF legality result, general
+nonlinear extension, empirical hardware validation or consciousness claim follows.
+
+9. PRIMARY LITERATURE AND PRIORITY STATUS
+
+[B1] Brian Theory, From Observable States to Acquirable Predictive Models,
+revised 7 October 2026, site reading copy 1.
+https://www.b-theory.com/manuscripts-html/acquirable-predictive-models/
+Actual manuscript inspected across the turns; acquisition vs prediction and
+protocol distinctions are antecedents. The report itself identifies standard
+support planning. The present real-state interval geometry and fixed-word
+timing theorem are separately proved; no topological constraints are imported.
+
+[L1] Pola, Girard, Tabuada, Approximately bisimilar symbolic models for nonlinear
+control systems, Automatica 44(10), 2008, 2508-2516.
+https://arxiv.org/pdf/0706.0246
+Incremental-stability symbolic models are established. The scalar tube and
+finite cover here do not establish a new approximate-bisimulation method.
+
+[L2] Reissig, Weber, Rungger, Feedback Refinement Relations for the Synthesis
+of Symbolic Controllers, IEEE TAC 62(4), 2017, 1781-1796.
+https://arxiv.org/pdf/1503.03715
+https://doi.org/10.1109/TAC.2016.2593947
+Set-valued abstractions with quantized observations and disturbances are direct
+antecedents. Property-specific exactness in our model is narrower than a new
+general feedback-refinement theorem. Abstract infeasibility may be spurious.
+
+[L3] Bian, Abate, On the Relationship between Bisimulation and Trace Equivalence
+in an Approximate Probabilistic Context, FoSSaCS 2017, 321-337.
+https://www.cs.ox.ac.uk/people/alessandro.abate/publications/bcBA17.pdf
+https://arxiv.org/abs/1701.04547
+The finite-horizon expression 1-(1-epsilon)^H and its general sharpness are
+antecedents, checked in Theorems 4-5. Sharpness in that class is not a claim
+that our specific stochastic plant attains the generic trace bound.
+
+[L4] Soudjani, Abate, Quantitative Approximation of the Probability Distribution
+of a Markov Process by Formal Abstractions, LMCS 11(3:8), 2015.
+https://arxiv.org/pdf/1504.00039
+The distribution-approximation framework and its density assumptions were
+checked in iteration 02. Our direct uniform-shift TV argument avoids importing
+an inapplicable density-smoothness assumption.
+
+All sources accessed 4 November 2026, Asia/Bangkok. B1, L2 and L3 were revisited
+in iteration 03; other source reading-depth and failed-retrieval details remain
+in the preserved earlier source registries. Those records include stochastic
+symbolic-control, set-valued observer and temporal-logic leads. This is targeted
+primary comparison, not a systematic novelty review. In particular, a dedicated
+search against active diagnosis, automata testing, time-dependent experiment
+selection and ordered decision-tree literature remains necessary before any
+publication-priority claim about the final obstruction/separation theorem.
+
+10. SUITABLE VIDEO EXPLANATION (OUTLINE, NOT PRODUCED MEDIA)
+
+Suggested title: "When does waiting make a sensor useful?" Length: 7-9 minutes.
+Use a horizontal number line, shaded uncertainty intervals, a fixed threshold
+at 1, and a clock showing only the permitted checkpoints. Separate the physical
+state, its possible-state set, query answer, and announced forecast visually.
+
+0:00-1:00 — Pose the concrete question. Both initial intervals [1.05,1.15) and
+[1.85,1.95) are above the only sensor threshold, so it always answers 1. Yet
+the required future words differ. Repetition at this instant supplies no new
+information. State that every future disturbance within a band is allowed.
+
+1:00-2:00 — Declare the deadlines and fixed controls before animation:
+first input 1/2, then -1; forecast each next sign before moving. No free camera
+readings count as controller observations. The first bit is already guaranteed
+positive on both components, so waiting consumes no required coverage.
+
+2:00-3:30 — Animate interval propagation to [.725,.875) and [1.125,1.275).
+Only now illuminate the paid sensor at 1. Its two answers separate the branches.
+After the announced -1 input, show the strict second-step margins -.0125 and
++.0125. The report is issued before that transition; it does not observe the
+future. Display "one probe, all allowed disturbances".
+
+3:30-4:30 — Explain the lower bound with two output words and no observed
+information. Zero probes cannot distinguish them. At the initial instant every
+number of probes repeats the same bit, so the batch method is impossible.
+Label this "infinite vs one", not "one is cheaper than the finite optimum".
+
+4:30-5:30 — Reveal the negative control: with only original inputs {-1,0,1},
+the theorem says delaying cannot improve the optimum. Sketch contraction of
+an indistinguishable pair toward +1 or -1 before its first differing forecast;
+no supplied threshold between the original states means no distinguishing
+answer on those two admissible paths. State the dependence on this geometry.
+
+5:30-6:30 — Recall the unavoidable-future-noise failure at an exactly known
+state 0. Sensor quality cannot decide the sign of an unchosen future disturbance.
+Then contrast a worst-case guarantee with a specified probability law: our
+five-step stochastic trace comparison is a different calculation, not a claim
+that bounded uncertainty is random or uniform by default.
+
+6:30-7:30 — Close with honest limits: toy scalar plant, ideal instantaneous
+sensors, fixed inputs, sampled outputs, proofs and exact checks but no hardware
+study or established novelty. Show hysteresis and predictive belief as different
+objects. The K2,2 material belongs in a separate specialist mathematical
+companion; this track neither proves its topology results nor assigns them
+cognitive meaning. No claim about consciousness follows from either animation.
+
+Optional technical appendix: band formula, binary leaf bound, first-difference
+classification and source citations. Do not portray the earlier three-versus-five
+pathwise comparator as a proved optimal cost gap.
+
+11. ARTIFACTS, PRESERVATION AND REMAINING WORK
+
+All deliverable paths are rooted at:
+C:\Users\brian\Documents\Codex\2026-11-04\b-theory-continuous\outputs\
+
+Iteration 01:
+ C:\Users\brian\Documents\Codex\2026-11-04\b-theory-continuous\outputs\iteration_01\report.txt
+ C:\Users\brian\Documents\Codex\2026-11-04\b-theory-continuous\outputs\iteration_01\checks_final.json
+ C:\Users\brian\Documents\Codex\2026-11-04\b-theory-continuous\outputs\iteration_01\sources\source_registry.json
+Its exact checks covered 240 transitions, 9,720 connected sensing-tree cases,
+54,432 extreme-disturbance five-step paths and 29,120 envelope nodes.
+
+Iteration 02:
+ C:\Users\brian\Documents\Codex\2026-11-04\b-theory-continuous\outputs\iteration_02\report.txt
+ C:\Users\brian\Documents\Codex\2026-11-04\b-theory-continuous\outputs\iteration_02\checks_final.json
+ C:\Users\brian\Documents\Codex\2026-11-04\b-theory-continuous\outputs\iteration_02\source_registry.json
+Its exact checks covered 87,440 grid/oracle nodes, 21,844 ordered-tree cases,
+240 stochastic rows, and two agreeing continuous trace-law oracles.
+
+Iteration 03 (this consolidated deliverable):
+ C:\Users\brian\Documents\Codex\2026-11-04\b-theory-continuous\outputs\iteration_03\report.txt
+ C:\Users\brian\Documents\Codex\2026-11-04\b-theory-continuous\outputs\iteration_03\checks.py
+ C:\Users\brian\Documents\Codex\2026-11-04\b-theory-continuous\outputs\iteration_03\checks.json
+ C:\Users\brian\Documents\Codex\2026-11-04\b-theory-continuous\outputs\iteration_03\ai_review.txt
+ C:\Users\brian\Documents\Codex\2026-11-04\b-theory-continuous\outputs\iteration_03\evidence_manifest.json
+
+Reproduce final checks with Python >=3.10:
+ python checks.py --output a_new_filename.json
+The script refuses to overwrite a result and uses only bounded standard-library
+CPU computation. Earlier reports, sources, scripts and results were not edited.
+Their manifest hashes and inherited original-file hashes are checked again.
+No Git commands, publication, outside messages, paid APIs, credentials, GPU,
+or security changes were used.
+
+Open mathematical questions concern other contraction coefficients, input
+alphabets, domains or disturbance magnitudes; positive sensing latency and
+noisy tests; unequal or expected acquisition costs; and adaptive physical control.
+They require explicit new contracts. No blanket generalization is established.
+Priority and external specialist review remain the first requirements before
+turning the specialized final theorem into a publication claim. Video production
+can use the verified example once requested, without waiting for a novelty claim.
+
+All three authorized research iterations are complete. No fourth iteration has
+been started. A narrowly scoped independent priority/referee review would be a
+self-contained new task, while corrections to these proofs belong in this thread.
+
+If publication is contemplated, a compact starter for that optional new task:
+"Independently audit priority and proof scope of Theorems 1-2 and the timing
+separation in C:\Users\brian\Documents\Codex\2026-11-04\b-theory-continuous\outputs\iteration_03\report.txt.
+Read the preceding two iteration reports only where referenced. Search primary
+active-diagnosis, automata-testing, ordered decision-tree and symbolic-control
+literature. Distinguish established ingredients from the original-alphabet
+obstruction and one-added-input example. Preserve all artifacts; write a new
+review folder. Read-only research and bounded CPU checks are authorized; no
+publication, messages, paid resources or Git actions. Return exact antecedents,
+counterexamples or proof objections, and a candid priority assessment."
+A workhorse reasoning model such as gpt-6.1-sol/high is suitable for collecting
+and comparing evidence; an external specialist is needed for independent
+scholarly assessment. No additional model run is needed for the completed scope.

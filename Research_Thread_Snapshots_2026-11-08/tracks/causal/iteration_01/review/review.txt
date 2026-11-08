@@ -1,0 +1,86 @@
+INDEPENDENT AI MATHEMATICAL AUDIT — ITERATION 01
+Causal state-changing diagnosis and erasure
+Reviewer status: AI internal mathematical review, not external peer review.
+Date: 4 November 2026 (Asia/Bangkok).
+Scope: candidate theorem, five-state example, costs, and soft reporting losses supplied by parent. No literature-priority assessment was performed by this reviewer.
+
+VERDICT
+The proposed erasure bound and example are correct under the stated complete-current-state Markov assumption. The exact optimal-cost formulas below are correct. The critical qualifications are (i) the zero-error fiber criterion is for an oracle revealing current state, not generally for the actual controlled experiment library, (ii) origin-time and present-time counterfactuals are different questions, and (iii) the impossibility applies to the core library without the optional full-state assay.
+
+1. THE ERASURE STATEMENT
+Let H have finite positive prior pi. A fixed diagnostic prefix produces retained transcript T and current physical state X. Assume every future observation/state transition depends on the origin H only through (retained T, current X, future chosen actions); private policy randomness is independent of H. Define joint masses
+m(t,x,l) = sum_{h:ell(h)=l} pi(h) P(T=t,X=x | H=h).
+Any continuation using the stated physical interface has Bayes zero-one initial-label error at least
+E = 1 - sum_(t,x) max_l m(t,x,l).
+For deterministic prefix functions this reduces to the parent's fiber formula.
+
+Proof: give the decision maker the extra oracle X. Conditional on (T,X), all future trajectories can be generated without H, using only the current-state controlled kernels and private randomness. Therefore a future report is a randomized decision based on a garbling of the oracle information. At each oracle value (t,x), no reporting distribution places more correct mass than max_l m(t,x,l). Summing gives the bound. Reporting a maximizing label from the oracle attains it. In the finite positive-prior model E=0 iff all positive-mass origins in each (t,x) fiber have the same label. This is an exact necessary-and-sufficient recovery criterion WITH THE ORACLE.
+
+Important counterexample to an overstrong sufficiency claim: current states {0,1}, every actual action self-loops and always emits the same output, label ell(x)=x. The empty-prefix oracle fibers are singletons, giving E=0, but the actual library cannot identify the label. Hence say 'permanent information-erasure certificate' for E>0; do not say E=0 alone proves an executable diagnostic policy exists.
+
+The state X must contain every causally persistent repair-response variable. If two origins have the same modeled actuator value but respond differently to a future repair, that actuator value is not a sufficient physical state for this theorem. An immutable susceptibility or environmental variable must be retained in X, and the alleged merger can disappear. The theorem does not establish that physical repairs erase every microscopic trace.
+
+2. THE FIVE-STATE EXAMPLE
+X={A,B,C,G,D}, origin support={A,B,C}. Initial actuator fault label I(A)=I(B)=1, I(C)=0. C represents world-caused malfunction; the system-level failure indicator initially equals one at all origins. G is healthy with actuator fault label zero; D is a standardized failed state with actuator fault label one.
+
+u takes A to G/pass, B and C to D/fail.
+v takes B to G/pass, A and C to D/fail.
+r takes every state to G/pass.
+At G, u and v remain G/pass; at D they remain D/fail.
+
+A versus B and A versus C can be distinguished by u; B versus C by v. Nevertheless, no core-library policy identifies I exactly: a first u merges B and C, a first v merges A and C, and a first r merges all origins. In each case some differently labelled origins become physically identical with the same retained transcript. Subsequent operations cannot undo the merger. Randomization changes the mixture of failed alternatives but cannot make all errors zero.
+
+The full state machine without s is not reduced: C and D are behaviorally equivalent under {u,v,r}. All initially possible origins are pairwise distinguishable, which is the relevant claim. Do not silently replace that claim with pairwise distinguishability of every state in X.
+
+After any first u, v or r, the current actuator label is known exactly from the output/known transition. For the origin-time counterfactual Q(h)=1{F_v(h)=G}, Q=(0,1,0). v identifies Q exactly. After u/fail the origin is B or C and Q is not identified. This is the desired three-target separation.
+
+Timing matters: after u/fail, the PRESENT-TIME prospective success of v is zero because X=D is known; the ORIGIN-TIME counterfactual success of v is one at B and zero at C. Only the latter was erased. If the paper refers simply to 'counterfactual repair success' without a time index, the result is ambiguous.
+
+At uniform prior the exact current-oracle Bayes-error triples (initial actuator I, origin Q, full origin) are:
+u: (1/3,1/3,1/3)
+v: (1/3,0,1/3)
+r: (1/3,1/3,2/3)
+s: (0,0,0).
+Here optional s self-loops and outputs current x. Once a destructive action has sent an ambiguous pair to D, s reports only D and provides no origin information.
+
+An additional sharp negative result is available: randomized minimax initial-actuator error in the core library is exactly 1/3. Every deterministic policy errs on at least one of A,B,C, so the sum of the three statewise errors is at least one under any randomized policy. Attainment: choose u or v with equal probability; on pass report I=1; on fail report I=1 with probability 1/3 and I=0 with probability 2/3. Each origin then has error 1/3. Repetition cannot reduce this error floor.
+
+3. GENERAL OPTIMAL SURE-RESTORATION COSTS
+Take strictly positive pA,pB,pC summing to one, 0<a,b<r, and assay cost kappa>0. All policies must eventually attain G with probability one. Costs are incurred on every action. Let
+Cclair = pA*a + pB*b + pC*r.
+Then
+Vrestore = min{r, a+(1-pA)*r, b+(1-pB)*r, kappa+Cclair}.
+Vexact-I = kappa+Cclair.
+Vexact-Q = min{b+(1-pB)*r, kappa+Cclair}.
+
+Proof: after the first u or v, a successful branch is G and optimally stops. Its failed branch is D and only r can restore; additional u/v/s consume cost and cannot improve either restoration or information. First r restores directly. First s reveals the origin; the cheapest successful action at A is u, at B is v, and at C is r. Positive-cost repetitions of s before destructive intervention are useless. Thus these cases exhaust the nondominated deterministic policies. Randomization produces their convex combinations and cannot lower the scalar minimum.
+
+Exact I requires first s almost surely. Each other possible first action has a positive-probability irreversible fiber containing different I labels. Exact Q permits first v, because its failure fiber {A,C} has common Q=0; first u and first r destroy Q information. These arguments also establish the formulas for policies of unbounded stopping length; bounded CPU enumeration is corroboration only.
+
+For a=1/10,b=1/5,r=1 and uniform prior, Cclair=13/30. The restoration switch is at kappa=1/3; the exact-Q switch is at kappa=13/30. At kappa=1/2:
+restoration alone = 23/30,
+restoration plus exact origin Q = 13/15,
+restoration plus exact initial actuator I = 14/15.
+The costs of the three objectives are strictly ordered. At kappa=1/4 the assay-first policy costs 41/60, improving over u-first's 23/30 by 1/12 even without an accountability requirement.
+
+4. SOFT INITIAL-LABEL AND COUNTERFACTUAL LOSSES
+At uniform prior, kappa=1/2, add terminal losses lambdaI*1{Ihat!=I} + lambdaQ*1{Qhat!=Q}, where lambdaI,lambdaQ>=0 and reports may be chosen independently. Subject to sure restoration, the value is
+min{23/30+(lambdaI+lambdaQ)/3, 13/15+lambdaI/3, 14/15}.
+The first terms are u-first, v-first and s-first respectively; r-first is dominated by u-first.
+The u-first region is lambdaQ<=3/10 and lambdaI+lambdaQ<=1/2.
+The v-first region is lambdaQ>=3/10 and lambdaI<=1/5.
+The s-first region is lambdaI>=1/5 and lambdaI+lambdaQ>=1/2.
+Boundary equalities give ties. A mixture is useful for a constrained multiobjective presentation but does not beat this scalarized minimum.
+
+For nonuniform priors the corresponding u reporting penalty is (lambdaI+lambdaQ)*min(pB,pC); the v penalty is lambdaI*min(pA,pC). The r penalty is lambdaI*min(pA+pB,pC)+lambdaQ*min(pB,pA+pC). The assay-first penalty is zero.
+
+5. INDEPENDENT EXACT CPU CHECKS
+Files:
+independent_exact_check.py
+independent_exact_results.json
+All computations use Python standard-library fractions; no simulations or floating arithmetic. Exhaustive belief-state dynamic programming through depth five corroborated 12 uniform hard-constraint cases, 90 positive nonuniform-prior assertions, and 36 soft-loss grid assertions. All passed. The unbounded proofs above establish the claims beyond this finite enumeration.
+
+6. CONTRIBUTION AND LIMITATIONS
+This is a valid extension of a static diagnostic model: state-changing tests alter the causal system and can irreversibly merge initial hypotheses. The erased-label lower bound itself is a standard finite Bayes/data-processing argument; distinguishing, homing and synchronization are established finite-machine concepts. It should be presented as an explicit specialization and worked separation, not an unqualified novelty theorem. The deterministic structural model supplies the counterfactual outcomes; it does not establish their identification from population interventions, and it assumes trusted transitions and full-state assay. No claims about subjective self-awareness, robotics performance, or external peer review follow.
+
+Suggested next question: replace s by a bounded, state-changing diagnostic instrument and characterize the minimum action cost of preserving a specified origin-time repair label while attaining restoration. The current example shows why a preservation constraint must precede irreversible repair.

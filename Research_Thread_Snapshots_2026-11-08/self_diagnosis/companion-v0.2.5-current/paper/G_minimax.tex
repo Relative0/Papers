@@ -1,0 +1,232 @@
+\section{Statewise minimax with a hard read cap}
+\label{sec:minimax}
+The Bayes objective above averages origin errors under a stated prior.
+We now minimize their maximum. These are different guarantees: a
+Bayes-optimal policy need not be statewise-minimax, and improving maximum
+error can worsen average error. This section uses the same physical
+witness, with origins and labels ordered as
+\[
+ S=(011,100,110,111),\qquad L=(0,0,1,1),\qquad
+ P=(1-a)(1-b),\quad Q=1-bc.
+\]
+Each read returns its current true port bit XOR a fresh independent
+Bernoulli$(1/5)$ flip, conditional on the entire past, chosen port and
+origin. The known common channel is nondestructive and has no permission,
+clock or resource effect. Each silent perfect reset sets its own bit to
+zero and is always legal. Retain all records and private information.
+Require a forced binary report, certain restoration at all four origins,
+and at most $N$ individual port invocations. Private coins, computation and
+memory are unpriced; every actual port call counts toward the cap and unit
+read charge. No unknown sensor mode, repair failure or retry is introduced.
+
+\subsection{Three comparator classes and a root certificate}
+Write $\mathcal A$ for adaptive repair order. For a permutation $\sigma$,
+$\mathcal F_\sigma$ fixes that order globally before observations while
+allowing adaptive diagnostics and stopping. Write $\mathcal F_{\rm mix}$
+for a private root lottery over such fixed-order policies, selected
+independently of the origin and sensor innovations before any observation
+and retained by the controller. Selecting the permutation after observing
+is outside $\mathcal F_{\rm mix}$. Randomized terminal reports are allowed
+in every class. The distinction between a single $\sigma$ and a mixture
+matters for minimax. Mixing cannot lower linear Bayes support below the
+best preselected permutation:
+$B_{N,\mathcal F_{\rm mix}}(\lambda)=\min_\sigma
+B_{N,\mathcal F_\sigma}(\lambda)$; individual permutation values may differ.
+Define, for the selected class $\mathcal C$,
+\[
+ r_h(\varphi)=\Prb_h(\widehat L\ne L(h)),\qquad
+ V_N(\mathcal C)=\inf_{\varphi\in\mathcal C}\max_{h\in S}r_h(\varphi).
+\]
+Auxiliary statistical priors below never change the physical support.
+
+\begin{proposition}[Finite-tree reduction and exact weak-duality certificate]
+\label{prop:minimaxcertificate}
+At finite $N$, each class's risk vectors form the convex hull of finitely
+many feasible deterministic trees. For any simplex vector $\lambda$, put
+\[
+ B_{N,\mathcal C}(\lambda)
+   =\min_{\varphi\in\mathcal C}\sum_h\lambda_h r_h(\varphi).
+\]
+A feasible root mixture with risk vector $\bar r$ gives
+\begin{equation}\label{eq:minimaxsandwich}
+ B_{N,\mathcal C}(\lambda)\ \le\ V_N(\mathcal C)
+ \ \le\ \max_h\bar r_h.
+\end{equation}
+Exact equality of the displayed bounds certifies the global finite-cap
+value without enumerating the full risk hull.
+\end{proposition}
+\begin{proof}
+Positive full-support noise makes every finite answer word possible at
+every origin for a common action history and fixed private tape. Each
+coordinate is initially faulty somewhere. A terminating branch omitting
+its reset would therefore fail restoration at a compatible origin.
+All three distinct resets are compulsory, including at zero auxiliary
+prior mass. Repeated resets are identities; simulate their memory effects
+and delete them. Useful trees then have depth at most $N+3$ and finite
+action/output menus. A report can be retained before unconditional
+completion; fixed-order completion follows the unused $\sigma$ suffix.
+
+Presample private choices at the finitely many possible useful histories.
+Intersect the probability-one successful tape sets over the finite physical
+support and discard null tapes. Every remaining tape yields a feasible
+deterministic tree. This includes terminal-report coins, and proves the
+finite convex-hull statement. Every weighted average of four risks is at
+most their maximum, so each policy's maximum risk is at least the stated
+minimum weighted risk. A feasible mixture supplies the upper bound.
+\end{proof}
+
+The lower bound is computed by a \emph{scalar linear-support oracle}, not
+by maximizing over origins after each answer. Let $J$ be the executed-reset
+set, $n$ the remaining read cap and $\mu$ normalized origin weights. Write
+$b_e(J,h)$ for the true current bit of port $e$ when bits in $J$ are zeroed,
+and let $K(y\mid b)=4/5$ on agreement and $1/5$ otherwise. For a read,
+\[
+ q_y=\sum_h\mu_hK(y\mid b_e(J,h)),\qquad
+ \mu_h^y=\mu_h K(y\mid b_e(J,h))/q_y.
+\]
+Both $q_y$ are positive even on a boundary prior. The support recursion is
+\begin{align*}
+ W(J,n,\mu)=\min\bigg\{&
+ \min_{d\in\{0,1\}}\sum_{h:L(h)\ne d}\mu_h,\quad
+ \min_{j\in U(J)}W(J\cup\{j\},n,\mu),\\
+ &\min_{e\in\{P,Q\}}\sum_{y=0}^1q_yW(J,n-1,\mu^y)
+ \bigg\}.
+\end{align*}
+Omit the last term at $n=0$, and the reset term when none remains.
+$U(J)$ contains all unused coordinates for $\mathcal A$, or only the
+next unused $\sigma$ coordinate for $\mathcal F_\sigma$.
+Stopping still completes all unused physical resets in the permitted
+order. Induction on $n+3-|J|$ proves completeness of this recursion;
+constant-port reads are included. Start at $(\varnothing,N,\lambda)$.
+For $\mathcal F_{\rm mix}$ take $\min_\sigma B_{N,\mathcal F_\sigma}(\lambda)$.
+Taking $\min_\sigma V_N(\mathcal F_\sigma)$ instead would exclude mixtures.
+A local maximum inside the posterior recursion would change the game by
+letting the adversarial origin vary across histories.
+
+\subsection{Exact small-cap values and an explicit cap-four policy}
+\begin{proposition}[Certified small-cap minimax values]
+\label{prop:minimaxvalues}
+For the contract above, the following values are attained and have exact
+matching full-policy linear-support lower bounds:
+\[
+\begin{array}{c|cc}
+ N&V_N(\mathcal A)&V_N(\mathcal F_{\rm mix})\\\hline
+ 0&1/2&1/2\\
+ 1&5/13&5/13\\
+ 2&2/7&7/20\\
+ 3&13/50&31/95\\
+ 4&6353/30625&8011/26075
+\end{array}
+\]
+For each single globally fixed permutation,
+$V_N(\mathcal F_\sigma)=1/2$ at every cap.
+\end{proposition}
+\begin{proof}[Certificate and comparator argument]
+For the ten displayed games the delivered exact certificates specify
+nonnegative unit-sum root weights, complete policy DAGs, four physical
+risks and a simplex prior. Rational recursion above matches each feasible
+maximum risk exactly. Appendix~\ref{app:evidence} records the independent
+reconstructions and physical readback; the cap-four certificates are made
+explicit below. Thus optimality uses \eqref{eq:minimaxsandwich}, rather
+than floating-point convergence or a prior grid. For a single $\sigma$,
+the opposite-label lost pair in Theorem~\ref{thm:noisyfloor} has identical
+record laws under every allowed continuation. Its two errors sum to one,
+so maximum error is at least $1/2$; an origin-independent fair report
+with full restoration attains it.
+\end{proof}
+
+Define two adaptive acquisition/report policies; both complete all unused
+resets after retaining the report.
+\begin{enumerate}
+\item $A$: buy one initial $Q$ reading $q$; reset $B$ if $q=0$ and $A$
+if $q=1$. Read current $P$ until two agreeing answers or a third answer
+settles majority. Report one minus that majority.
+\item $B$: decode initial $Q$ by the same curtailed majority-of-three
+procedure, then take the same route. If $Q$ used three reads, buy one
+$P$ and report $1-P$. If $Q$ used two reads, buy one $P$; report zero
+immediately when $P=1$, and otherwise buy a second $P$ and report one
+exactly when that answer is zero.
+\end{enumerate}
+Here policy names $A,B$ are distinguished from the reset-coordinate names
+by context. Both use at most four reads. Direct physical enumeration gives
+\[
+ r(A)=\frac{(164,164,65,65)}{625},\qquad
+ r(B)=\frac{(96,96,193,193)}{625}.
+\]
+Select policy $A$ with probability $97/196$ and $B$ with $99/196$ at
+the root. Every origin's risk then equals $6353/30625\approx .207445$.
+At the least-favourable prior
+\[
+ \lambda_{\mathcal A}=(16/49,16/49,17/98,17/98)
+\]
+the complete rational oracle gives the same value. Averaging two policies
+alone would prove only feasibility, not optimality.
+
+Mean reads of $A$ are $83/25$ at every origin; those of $B$ are
+$(87/25,87/25,483/125,483/125)$. Their attaining mixture has means
+\[
+ (4166/1225,4166/1225,22018/6125,22018/6125)
+\]
+and uniform mean $21424/6125$. Unit total action cost adds three resets.
+These are properties of this certificate, not optimized costs or an
+equal-expected-cost comparison.
+
+For completeness, the fixed-order-mixture cap-four certificate uses
+\[
+ \lambda_{\rm mix}=(272,272,244,255)/1043
+\]
+and the following four exported deterministic trees (column identifiers
+in the supplied package):
+\begingroup
+\setlength{\arraycolsep}{3.5pt}
+\[
+\begin{array}{c|c|c|c}
+\text{column}&\sigma&r&\text{root weight}\\\hline
+6&ABC&(272,32,113,353)/625&1818/5215\\
+7&BAC&(60,240,385,97)/625&303/1043\\
+8&BAC&(17,512,113,113)/625&12169/57365\\
+9&ABC&(512,17,113,113)/625&1219/8195
+\end{array}
+\]
+\endgroup
+The mixture equalizes all four risks at $8011/26075\approx .307229$;
+the minimum of all six fixed-order support oracles matches it at the
+displayed prior. Full DAGs, including unused reset suffixes, accompany
+these risk summaries.
+
+\begin{corollary}[Private randomness and the unrestricted comparator]
+\label{cor:minimaxcoins}
+Some private randomization is necessary for the exact cap-four adaptive
+optimum. Every deterministic capped policy has maximum error at least
+$130/625=.208$, but attainment of that deterministic bound is not shown.
+The unrestricted-read $\mathcal F_{\rm mix}$ minimax infimum is $1/4$;
+no finite-cap attainment is asserted.
+\end{corollary}
+\begin{proof}
+A deterministic policy uses at most four independent rational-channel
+reads. Extend each shorter noise word to four potential flips and sum:
+every origin's error is an integer multiple of $1/625$. This includes
+using observed sensor noise as a random source. The certified optimum
+$6353/30625$ lies strictly between $129/625$ and $130/625$, proving a
+gap of at least $17/30625$ for deterministic policies.
+
+The uniform-prior Bayes floor in Theorem~\ref{thm:noisyfloor} is $1/4$
+for every fixed-order policy, hence for every private mixture and for
+its maximum risk. In the exact-port experiment equally mix the canonical
+$A$-before-$B$ and $B$-before-$A$ schedules. Their lost opposite-label
+pairs are disjoint and exhaust the four origins; report resolved origins
+correctly and fairly guess the lost pair. Each origin then has risk
+$1/4$. Replace the finitely many exact queries by growing odd-majority
+blocks under common fresh noise and complete every reset. A finite union
+bound makes each origin's excess error tend to zero, proving the infimum.
+\end{proof}
+
+The adaptive cap-four value is below even that unrestricted fixed-mixture
+infimum. No all-horizon adaptive cost optimum, charged-minimax frontier,
+unknown-noise result or general prior/port/reset classification follows.
+Finite games, convexification, Bayes support optimization and this
+arithmetic grid argument are established methods; no historical
+firstness is claimed. In particular, this corollary alone does not locate
+the necessary private randomness in acquisition rather than terminal
+reporting. Section~\ref{sec:acquisitioncoins} supplies the additional
+optimal-action cell argument for that stronger cap-four-specific conclusion.

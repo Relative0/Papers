@@ -1,0 +1,20 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert');
+const html=fs.readFileSync('outputs/iteration_03/explainer.html','utf8');
+const elements=Object.fromEntries([...html.matchAll(/id="([^"]+)"/g)].map(m=>[m[1],{}]));
+let frame;
+const context={document:{getElementById:id=>elements[id],addEventListener:()=>{}},performance:{now:()=>0},requestAnimationFrame:fn=>{frame=fn;}};
+vm.createContext(context);
+vm.runInContext(html.match(/<script>([\s\S]*?)<\/script>/)[1],context);
+assert.equal(elements.counter.textContent,'1 / 5');
+assert.equal(elements.prev.disabled,true);
+for(let i=2;i<=5;i++){elements.next.onclick();assert.equal(elements.counter.textContent,i+' / 5');}
+assert.equal(elements.next.disabled,true);
+elements.prev.onclick();assert.equal(elements.counter.textContent,'4 / 5');
+elements.restart.onclick();assert.equal(elements.progress.value,0);
+elements.play.onclick();assert.equal(elements.play.textContent,'Pause');
+for(let t=1000;t<=120000;t+=1000)frame(t);
+assert.equal(elements.counter.textContent,'5 / 5');
+assert.equal(elements.progress.value,120);
+assert.equal(elements.play.textContent,'Play');
+elements.play.onclick();assert.equal(elements.counter.textContent,'1 / 5');
+console.log('Animation script smoke check passed: five scenes, navigation, 120-second playback, pause/end/restart. Layout not browser-render audited.');

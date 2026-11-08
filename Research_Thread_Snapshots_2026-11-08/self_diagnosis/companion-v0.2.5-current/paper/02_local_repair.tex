@@ -1,0 +1,194 @@
+\section{Two local repairs: reportability, access, and cost}
+\label{sec:two}
+Let current fault bits be $(a,w)$, with perfect silent resets
+$A(a,w)=(0,w)$ and $W(a,w)=(a,0)$. The sole diagnostic returns a known
+Boolean $f(a,w)$. Work on a known initial-answer support
+$S\subseteq f^{-1}(y_0)$; that initial reading is already obtained and its
+cost is sunk. If several initial-answer blocks are observed, the following
+analysis is applied separately on each block.
+Define the alternative first-repair signatures
+\[
+ q_A(h)=f(Ah),\qquad q_W(h)=f(Wh).
+\]
+The interface does not grant both signatures on the same original specimen:
+after both repairs the answer is $f(00)$.
+
+\begin{theorem}[Repair-axis characterization]
+\label{thm:axis}
+A finite-valued origin label $\ell$ is exactly reportable with certain
+restoration if and only if it is constant on the fibers of at least
+one of $q_A|_S,q_W|_S$.
+\end{theorem}
+\begin{proof}
+Before the first repair all diagnostics repeat known $y_0$. A deterministic
+policy has a common first useful repair $j$ on $S$. Until the other repair,
+every diagnostic is $q_j(h)$ and repeated $j$ is an identity. Once both
+repairs occur, current state is $00$ for all origins and future answers are
+constant. Thus the complete informative record factors through $q_j$.
+An exact report requires constant label on its fibers. A randomized exact
+policy gives a deterministic successful tape by the finite-origin argument
+in Section~\ref{sec:scope}, so the same necessity holds.
+Conversely, execute a qualifying repair, read the port once, retain the
+answer, perform the other repair, and report its common fiber label.
+A constant label is included automatically.
+\end{proof}
+
+For a fixed first repair $j$, let
+$m_j(x,l)=\sum_{h:R_jh=x,\,\ell(h)=l}\pi(h)$. The complete-current-state
+oracle error and the optimal actual-port error after that repair are
+\begin{align}
+ G_j&=1-\sum_x\max_l m_j(x,l),\\
+ B_j&=1-\sum_z\max_l\sum_{x:f(x)=z}m_j(x,l).
+ \label{eq:actualoracle}
+\end{align}
+The second value is attained by reading the intermediate port and completing
+restoration. No later action exposes a further origin distinction.
+
+\begin{proposition}[When the port attains the oracle bound]
+\label{prop:attain}
+$B_j\ge G_j$, with equality precisely when every port fiber containing
+positive mass has a label that maximizes $m_j(x,l)$ simultaneously at
+all its positive-mass current states.
+\end{proposition}
+\begin{proof}
+For each $z$, the maximum of the sum of nonnegative label masses is at most
+the sum of their maxima. Equality holds exactly when a maximizing label
+has zero deficit at every summand. Sum over $z$. This retains ties;
+pairwise intersections of sets of maximizers need not have a common
+element in general.
+\end{proof}
+
+For example, take $f(a,w)=w$, origins $01,11$ equally likely, and target
+$I=a_0$. Initial system failure is known from $w=1$; $f$ is a world-only
+port, not a system-health port. After $W$, current states $00,10$ retain
+$I$, so the genie error is zero. The actual port reads zero at both;
+$A$ then erases the distinction. The attainable error is $1/2$ even
+with unlimited diagnostics. This is inaccessible surviving information,
+rather than loss already certified by the initial current-state oracle.
+
+\subsection{Two answerable targets that cannot be paired}
+Use series health $f(a,w)=(1-a)(1-w)$ and known failed origins
+$S=\{10,01,11\}$, with positive masses $p_{10},p_{01},p_{11}$.
+Let $I=a_0$ and $C_A=f(AH)=1-w_0$, the success of actuator repair at
+the \emph{original} time. The deterministic model supplies this
+counterfactual response table:
+\par\noindent\begin{minipage}{\linewidth}
+\tableheading{Two-bit series-health model with known initial failure.
+$I=a_0$ and $C_A=f(AH)$ are immutable origin targets; $q_A,q_W$ are
+alternative first-repair signatures, not jointly supplied observations.}
+{tab:two-targets}
+\[
+\begin{array}{c|cc|cc}
+ h&I&C_A&q_A&q_W\\ \hline
+ 10&1&1&1&0\\
+ 01&0&0&0&1\\
+ 11&1&0&0&0
+\end{array}
+\]
+\end{minipage}\par\medskip
+First $W$ preserves enough for exact $I$; first $A$ preserves enough
+for exact $C_A$. Their pair identifies all three origins and is not
+attainable. Its minimum Bayes error, with eventual restoration, is
+\[
+ \min\{\min(p_{01},p_{11}),\min(p_{10},p_{11})\}
+ =\min(p_{10},p_{01},p_{11}).
+\]
+This follows directly from the two intermediate partitions, and is attained
+by choosing the less costly error in the better partition, ignoring action
+prices for this error calculation.
+
+\begin{corollary}[No single finest reportable origin partition]
+\label{cor:nofinest}
+In this model the set of exactly reportable origin labels need not consist
+of the coarsenings of one attainable partition.
+\end{corollary}
+\begin{proof}
+Such a partition would refine both individually reportable $I$ and $C_A$,
+hence their discrete joint partition. It would make their pair reportable,
+contradicting Theorem~\ref{thm:axis}.
+\end{proof}
+This changes the hypotheses of the static finest-acquisition result
+\cite{acquisition}; it does not refute that result. Removing the simultaneous
+fault $11$ removes this particular obstruction.
+
+\subsection{A solved deterministic cost/error benchmark}
+Charge $c_A,c_W>0$ per invoked repair and $d>0$ per diagnostic, including
+repairs of already healthy components. With initial failure known, useful
+policies reduce to three forms:
+$D$ repairs both without further testing;
+$AT$ repairs $A$, tests, and repairs $W$ on failure;
+$WT$ is the symmetric policy.
+\par\noindent\begin{minipage}{\linewidth}
+\tableheading{Deterministic two-bit policies: positive priors
+$p_{10},p_{01},p_{11}$, sunk initial reading, perfect silent repairs,
+diagnostic price $d$. Report errors are Bayes errors and restoration is certain.}
+{tab:two-costs}
+\small
+\begin{center}
+\begin{tabular}{c c c c}
+\toprule
+Policy & Expected cost & $I$ error & $C_A$ error\\
+\midrule
+$D$ & $c_A+c_W$ &
+$\min(p_{01},1-p_{01})$ & $\min(p_{10},1-p_{10})$\\
+$AT$ & $c_A+d+(1-p_{10})c_W$ & $\min(p_{01},p_{11})$ & $0$\\
+$WT$ & $c_W+d+(1-p_{01})c_A$ & $0$ & $\min(p_{10},p_{11})$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}\par\medskip
+\normalsize
+To see completeness, delete pre-repair repeated constants, identity repairs,
+and post-restoration tests. Before the second distinct repair, at most one
+port answer can matter. On a successful test the other coordinate is known
+healthy, so paying to reset it is dominated. Without that test, restoration
+requires both repairs. This covers all horizons; randomization supplies
+convex mixtures of these forms.
+
+Consequently restoration minimizes the three displayed costs; exact $I$
+requires $WT$ and exact $C_A$ requires $AT$. Testing improves restoration cost
+over $D$ precisely when $d<\max(p_{10}c_W,p_{01}c_A)$.
+For uniform prior and $(c_A,c_W,d)=(1,2,1)$:
+\par\noindent\begin{minipage}{\linewidth}
+\tableheading{The preceding two-bit cost/error benchmark at uniform prior
+and unit diagnostic price. The two repairs cost one and two, respectively;
+both errors concern original labels, not final health.}{tab:two-uniform}
+\[
+\begin{array}{c|ccc}
+ &\text{cost}&e_I&e_{C_A}\\ \hline
+ D&3&1/3&1/3\\
+ AT&10/3&1/3&0\\
+ WT&11/3&0&1/3
+\end{array}
+\]
+\end{minipage}\par\medskip
+These are prior-averaged errors, not maximum statewise errors.
+
+\begin{proposition}[Exact constrained frontier for the stated prices]
+\label{prop:frontier2}
+For $0\le\epsilon_I,\epsilon_{C_A}\le1/3$, a certainly restoring policy with
+$e_I\le\epsilon_I$, $e_{C_A}\le\epsilon_{C_A}$ exists exactly when
+$\epsilon_I+\epsilon_{C_A}\ge1/3$. Its minimum expected cost is
+\[
+ 4-2\epsilon_I-\epsilon_{C_A}.
+\]
+For nonnegative soft penalties the scalarized optimum is
+\[
+ \min\{3+(\lambda_I+\lambda_{C_A})/3,\quad
+       10/3+\lambda_I/3,\quad 11/3+\lambda_{C_A}/3\}.
+\]
+\end{proposition}
+\begin{proof}
+Let mixture probabilities be $t_D,t_A,t_W$. Bayes-optimal terminal reports
+have $e_I=(1-t_W)/3$ and $e_{C_A}=(1-t_A)/3$; worse reporting improves neither
+constraint. Hence $t_W\ge1-3\epsilon_I$, $t_A\ge1-3\epsilon_{C_A}$,
+which are compatible precisely under the stated sum condition.
+Cost is $3+t_A/3+2t_W/3$. Setting each positive-cost coefficient at its lower
+bound gives the formula and a feasible mixture, with
+$t_D=3(\epsilon_I+\epsilon_{C_A})-1$. For soft penalties minimize the three
+affine costs over the mixture simplex.
+\end{proof}
+The bounded error ranges, sunk initial reading, deterministic port,
+and perfect resets are part of this benchmark. They will change in the
+noisy three-bit model.
+

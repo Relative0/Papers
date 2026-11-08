@@ -1,0 +1,108 @@
+\section{What changing only the terminal report can achieve}
+\label{sec:terminalreport}
+Freeze the physical acquisition and stopping rule of policy $A$ in
+Section~\ref{sec:minimax}; only its final report may change. This separates
+reallocating reads from recalibrating the answer on an existing experiment.
+The hard cap remains four; all origins, noise/reset assumptions, complete
+retained record, unpriced private coins and certain restoration remain.
+There is no abstention, extra assay, free origin information or early
+acquisition change conditioned on a terminal coin.
+
+The full diagnostic record is $(q,w)$, where $q\in\{0,1\}$ is the first
+$Q$ answer and
+\[
+ w\in\{00,11,010,011,100,101\}
+\]
+is the ordered stopped $P$ word. Actions and completion are deterministic
+functions of this record. In particular, the first-reset identity retains
+$q$ even if its written field is deleted. Every allowed randomized reporter
+is represented by $g(q,w)\in[0,1]$, the conditional probability of reporting
+one at each of the twelve full records.
+
+\begin{proposition}[Full-record terminal-report minimax]
+\label{prop:terminalminimax}
+On this fixed acquisition experiment the exact minimax maximum-origin
+error is $38/175$. An attaining reporter outputs one on $00$, zero on
+$11,011,101$, and one with probability $\theta=125/224$ on $010,100$,
+for either $q$. Its four origin risks all equal $38/175$.
+The full adaptive cap-four value is strictly smaller, by $297/30625$.
+\end{proposition}
+\begin{proof}
+Let $f_b(w)$ be the stopped-word law at a constant true $P$ bit $b$:
+\[
+\begin{array}{c|cc}
+w&f_0(w)&f_1(w)\\\hline
+00&16/25&1/25\\
+11&1/25&16/25\\
+010\text{ or }100\text{, each}&16/125&4/125\\
+011\text{ or }101\text{, each}&4/125&16/125
+\end{array}
+\]
+Multiplying the initial $Q$ law and the true post-reset $P$ law gives,
+for the proposed reporter,
+\[
+ r_{011}=r_{100}=4/25+(64/625)\theta,\qquad
+ r_{110}=r_{111}=9/25-(32/125)\theta.
+\]
+Equating them yields the stated $\theta$ and $38/175$.
+
+For a lower bound against \emph{all twelve-record reporters}, choose
+$\lambda=(5/14,5/14,1/7,1/7)$. At either observed $q$, the joint masses
+of that record and each origin label are
+\[
+ M_0(q,w)=\{4f_1(w)+f_0(w)\}/14,\qquad
+ M_1(q,w)=2f_0(w)/14.
+\]
+These retain $q$ and its route. Each record contributes at least
+$\min(M_0,M_1)$ to weighted error, for any randomized reporter.
+The Bayes action is strictly one on $00$, strictly zero on $11,011,101$,
+and tied on $010,100$ since $f_0=4f_1$ there. For each $q$, the six
+minimum-mass contributions are respectively
+\[
+ 2/35,\quad 1/175,\quad16/875,\quad4/875,\quad
+ 16/875,\quad4/875.
+\]
+Their sum over both $q$ values is $38/175$. Weighted error is bounded by
+maximum-origin error, so the feasible equalizer matches the full-record
+lower bound. Finally,
+$38/175-6353/30625=297/30625>0$.
+\end{proof}
+
+Thus some acquisition change beyond frozen experiment $A$ is needed to
+attain the full adaptive optimum. The supplied root mixture of $A$ and
+$B$ does so. This comparison alone establishes neither uniqueness nor
+necessity of randomized acquisition across all other acquisition trees.
+Section~\ref{sec:acquisitioncoins} addresses that latter question with
+a separate complete optimal-action audit; it does not prove uniqueness.
+
+\paragraph{Cost and error tradeoff.}
+The frozen experiment takes three reads with probability $17/25$ and
+four with $8/25$ at every origin. Its mean stays $83/25$; unit read-plus-reset
+cost stays $158/25$. Those are fixed-experiment costs, not a global optimum.
+The old majority reporter has risks $(164,164,65,65)/625$, maximum $.2624$
+and uniform-average $.1832$. The recalibrated reporter lowers the maximum
+to about $.217143$ while \emph{raising} uniform-average error to that value
+and raising label-one-origin errors. It is neither an error-vector Pareto
+improvement nor preservation of the same majority decisions. The full
+minimax policy changes acquisition and expected reads; the common constraint
+is the hard cap, not equal expected cost.
+
+\paragraph{Two finite checks and an information qualification.}
+Exact enumeration of all $2^{12}=4096$ deterministic full-record reporters
+gives best maximum error $29/125=.232$. Private terminal-report randomization
+therefore improves this restricted optimum by $13/875$. This is a result for
+the specified finite experiment, not a general theorem about all reporters.
+
+The canonical optimal kernel above happens to ignore $q$. This is justified
+by its \emph{full-record} lower bound and is not universal sufficiency of
+the $P$ word. At positive prior $(49,1,49,1)/100$, full $(q,w)$ Bayes loss is
+$4987/31250$, whereas deliberately coarsening to $w$ alone gives
+$229/1250$. This coarsening suppresses both $Q$ and the recoverable
+route/action information. Deleting only the written $Q$ field while keeping
+the route loses none of it. No physical erasure or actual forgetting is
+asserted. Other optimal tied-word kernels also exist; uniqueness of the
+displayed $q$-blind reporter is not claimed.
+
+The proof and accompanying physical transcript checks establish only this
+fixed-experiment result. They do not close literature gaps, external
+priority, hardware validity, human review or publication readiness.

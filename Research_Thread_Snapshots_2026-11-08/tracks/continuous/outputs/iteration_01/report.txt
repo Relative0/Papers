@@ -1,0 +1,470 @@
+CONTINUOUS PREDICTIVE ROBUSTNESS — ITERATION 01 OF 03
+Acquisition-aware sampled prediction for a disturbed scalar system
+Prepared 4 November 2026, Asia/Bangkok
+Status: substantive first research iteration; mathematical derivations and exact
+CPU corroboration, with one independent AI review. Not external peer review.
+
+RESULT
+
+A concrete 80-cell abstraction gives sound, finite-horizon sampled-output
+predictions for a controlled continuous system with initial uncertainty and
+arbitrary bounded disturbance. It never needs to assert a false bit: it reports
+a singleton reachable label when certified and otherwise reports unknown.
+A completely specified five-step path uses three paid threshold probes instead
+of five periodic probes while certifying every forecast. Conversely, an exact
+current-state measurement cannot remove uncertainty caused by the next interval's
+disturbance. This distinction sharply limits what acquisition alone can achieve.
+
+The main new work in this iteration is the integrated example, proofs, boundary
+cases, and reproducible benchmark. The underlying abstraction, contraction
+estimate, decision-tree recurrence, and trace-coupling argument are established
+techniques. No publication-priority or new general control-theory claim is made.
+
+1. SCOPE, INHERITED EVIDENCE, AND RELATION TO B-THEORY
+
+The original review and its source inventory/checks were read at:
+  C:\Users\brian\Documents\Codex\2026-11-04\task-4\source\
+Its continuous-dynamics section asks for an error-controlled abstraction beyond
+threshold illustrations and warns about exact descent, lumpability, and the
+nontransitivity of approximate prediction. The original HTML was inspected as
+well as its text version and supporting JSON. The existing self-diagnosis paper's
+foundations and cumulative-order sections were read for model boundaries only.
+Those inherited files were not edited or executed in place.
+
+The actual B-Theory acquisition manuscript [B1], especially Sections 4 and 7,
+separates predictive sufficiency from permitted acquisition and distinguishes
+fixed-state experiments from alternating moving-state protocols. Its exact
+finite deterministic predictive classes and RF sensing rule do not supply a
+continuous bounded-disturbance theorem. This iteration preserves the operational
+separation while changing the model explicitly: arbitrary disturbance, paid
+noiseless thresholds, and multiple instantaneous queries at one checkpoint.
+There is no RF/topological admissibility assumption here. In particular, the
+classification result below is not an extension theorem for RF.
+
+The separate discrete Evolutionary CM/LM switching-margin manuscript and its
+novelty review were neither modified nor repeated. No other research area's
+files were written. This is not a consciousness or self-awareness theorem.
+
+2. COMPLETE OPERATIONAL CONTRACT
+
+Plant: x'(t) = -x(t) + u(t) + d(t), with x in X=[-2,2].
+Inputs: U={-1,0,1}; each u_k is held constant on [t_k,t_{k+1}).
+Disturbance: d is measurable, |d(t)| <= D=1/10 almost everywhere. It may vary
+arbitrarily across and within intervals; there is no probability distribution.
+An additive model discrepancy uniformly bounded by D is also covered by this
+assumption. A persistent unknown parameter is not identified by this model.
+Clock: t_k=k*h, h=log(2). No jitter or delayed/missing responses is assumed.
+Task output: q(x)=1{x>=0}, evaluated at the sampled times only.
+
+At t_k the next input u_k is committed and known. The predictor has a retained
+cell belief, may purchase zero or more queries, then issues a forecast of
+q(x(t_{k+1})) before the plant evolves through that interval. Each query reads
+e_r(x)=1{x>=r}, r an internal grid boundary, instantaneously and without changing
+x; each costs c>0. No current q bit is free. Several queries at a checkpoint
+read the same x. This ideal timing is essential to the decision-tree result.
+After evolution the belief is propagated using the known input; output bits
+are observed only if an appropriate paid query is executed. Ground truth in the
+CPU example is for validation, not an additional input to the predictor.
+
+The plant stays inside X: the variation-of-constants formula gives
+|x(t_k+s)| <= exp(-s)*2 + (1-exp(-s))*1.1 <= 2 for 0<=s<=h.
+The sampled dynamics are exactly
+  x_{k+1} = a*x_k + a*u_k + w_k, a=1/2, |w_k|<=W=1/20.       (1)
+Indeed w_k is the integral of exp(-(h-s))*d(t_k+s), whose magnitude is
+D*(1-exp(-h))=1/20. Conversely every w in [-W,W] is attainable by constant
+d=2*w. Thus this is an exact sampled reachability model, not an Euler scheme.
+
+3. THE FINITE ABSTRACTION AND ITS ERROR CONTROL
+
+Let eta=1/20 and g_j=-2+j*eta, j=0,...,80. Cells are
+  C_j=[g_j,g_{j+1}) for j=0,...,78; C_79=[g_79,2].
+They form a disjoint partition, and q is constant on each cell. Endpoint 0
+belongs to the positive cell. A belief B is a nonempty set of cell indices,
+representing gamma(B)=union_{j in B} C_j. There are at most 2^80-1 beliefs;
+finiteness does not imply computational scalability. Disconnected beliefs are
+retained as unions rather than silently replaced by their interval hulls.
+
+For a set A contained in X, alpha(A) contains precisely the cells intersecting A.
+Set transitions and query updates are
+  Post_u(B) = alpha({x/2+u/2+w: x in gamma(B), |w|<=W}),       (2)
+  B_{r,b} = {j in B: e_r is identically b on C_j}.             (3)
+Only nonempty answer branches occur. Queries at grid boundaries are constant
+on every cell. A cell's exact successor is the interval
+  [g_j/2+u/2-W, g_{j+1}/2+u/2+W),
+except that its right endpoint is included for j=79. This convention is used
+by the implementation; closing every right endpoint would lose useful strict
+negative-label cases at 0.
+
+THEOREM 1 (sound acquired sampled forecasts).
+Suppose x_0 belongs to gamma(B_0). For any finite horizon N, any allowed query
+trees, any inputs selected from recorded information, and every admissible d,
+the actual state lies in the current represented belief after each acquisition
+and each transition. Therefore q(x_{k+1}) belongs to
+  L(Post_{u_k}(B_k)) = {q(x): x in gamma(Post_{u_k}(B_k))}.
+Every singleton forecast is correct, simultaneously over all k<N. An open-loop
+word can similarly be forecast by iterating (2) without future sensing.
+
+Proof. Membership holds initially. An actual query answer keeps the actual
+cell in (3). Equation (1) puts the actual successor in the set inside alpha
+in (2), and its containing cell is therefore retained. Induct on all successive
+operations. Output constancy within cells proves the label claim. All bounds
+hold for every disturbance, so no probability or union-bound qualification is
+required. The argument holds branchwise for a shared history-dependent policy.
+This proves containment, not equality of entire abstract and concrete trace
+sets: cell re-expansion may create spurious multi-step abstract traces.
+
+THEOREM 2 (usable a priori margin).
+For a fixed future action word with no intervening sensing, choose z_0,r_0
+such that gamma(B_0) is contained in [z_0-r_0,z_0+r_0], and let
+z_{k+1}=z_k/2+u_k/2. For all actual trajectories,
+  |x_k-z_k| <= E_k = 2^(-k)*r_0 + D*(1-2^(-k)).              (4)
+All represented states after k cell propagations satisfy
+  |x-z_k| <= R_k = 2^(-k)*r_0
+                    +(D+2*eta)*(1-2^(-k)).                 (5)
+Consequently |z_k|>R_k suffices for a certified label at sample k; the stronger
+one-sided test z_k-R_k>=0 also certifies label 1 at equality. These bounds may
+be applied over any chosen finite horizon. For nonconvex B they are sufficient
+envelopes; the direct cell test can be more informative.
+
+Proof. From (1), E_{k+1}=E_k/2+W. A cell cover adds at most eta to either
+extreme endpoint of an interval image; the same enclosing bound applies to a
+union of images. Hence R_{k+1}=R_k/2+W+eta, R_0=r_0. Summing the two geometric
+recurrences gives (4) and (5). Define r_0 after the initial cover, or add its
+error separately. The abstraction's extra envelope above the exact tube is
+2*eta*(1-2^(-k)) <= 2*eta, uniformly in k. It vanishes as eta tends to zero
+along grids that include the needed thresholds. This is a contraction-based
+interval estimate, not a new Gronwall theorem or an approximate bisimulation.
+
+4. WHAT EXACT CURRENT SENSING CAN AND CANNOT BUY
+
+For a committed input u, define the robust next-bit trit
+                  0, if x < -u-D,
+  T_u(x) =         ?, if -u-D <= x < D-u,
+                  1, if x >= D-u.                           (6)
+Here '?' means that both next bits are attainable from this exact x, not that
+the state estimator happens to lack enough information. Formula (6) follows
+by minimizing and maximizing x/2+u/2+w. At the lower cut the upper reachable
+endpoint is exactly 0 and is included, so 0 cannot be certified there. At the
+upper cut the lower endpoint is 0, so 1 can be certified there.
+
+The two cuts are grid boundaries for every u in U. T_u is therefore constant
+on each cell. Let M_u(B) be the set of trits represented in B.
+
+THEOREM 3 (sharp one-checkpoint acquisition cost for this library).
+With the full grid-threshold library, the minimal worst-case number of queries
+to identify T_u(x), uniformly for all x in gamma(B), is
+  depth(B,u) = 0 if |M|=1, 1 if |M|=2, 2 if |M|=3.            (7)
+Its cost is c*depth. At a homogeneous '?' leaf the correct report is unavoidable
+next-bit ambiguity. At a 0 or 1 leaf that bit is a sound forecast.
+
+Proof. The trit regions are ordered along the line. If two trits occur, one
+available cut separates their occupied regions, including when the middle
+region is absent from a disconnected belief. If three occur, first query one
+cut and query the other only on its mixed branch. Zero queries cannot identify
+two different trits, and a binary tree of depth one cannot have three required
+reports. This proves both bounds. Equivalently, the exact recurrence is
+  depth(B,u)=0 for homogeneous M; otherwise
+  depth(B,u)=1+min_r max_b depth(B_{r,b},u),                   (8)
+where r ranges over informative supplied queries and b over nonempty branches.
+The recurrence terminates because informative branches have fewer cells.
+It is ordinary minimax decision-tree optimization, not a new general algorithm.
+
+For a restricted finite threshold library E, zero-error trit acquisition is
+possible exactly when T_u is constant on each E-signature class intersecting B.
+Necessity follows from identical full answer signatures giving identical
+adaptive transcripts; sufficiency follows by asking all supplied queries.
+With only q=e_0 and u=0, points .05 and .20 share the same answer but have
+trits '?' and 1. Repeating a noiseless current sign query cannot resolve them.
+Adding e_.1 resolves that particular acquisition obstruction; it does not
+remove future disturbance at a state whose trit really is '?'. This elementary
+signature criterion is separate from B1's RF-constrained acquisition theorem.
+
+5. FIVE FORECASTS WITH THREE PROBES
+
+Take u_k=0 and initial belief
+  gamma(B_0)=[-1.8,-1.2) union [1.2,1.8).
+For the validation path only, set x_0=1.6 and d(t)=0. All assertions of forecast
+correctness still use the full bounded-disturbance model, not knowledge that
+this path has zero disturbance. Use an optimal trit tree at each checkpoint,
+breaking ties toward a threshold closest to 0.
+
+ k  actual x_k   belief before sensing       queries         next forecast
+ 0    1.6       two intervals above           e_0=1                 1
+ 1     .8       [.55,.95)                     none                  1
+ 2     .4       [.20,.55)                     none                  1
+ 3     .2       [.05,.35)                     e_.1=1                1
+ 4     .1       [0,.25)                       e_.1=1                1
+
+The acquired beliefs at k=3 and k=4 are [.1,.35) and [.1,.25), respectively.
+Their successors [0,.25) and [0,.20) are wholly nonnegative, including 0.
+The five forecasts concern t_1,...,t_5. Total acquisition cost is 3c.
+A specified periodic comparator asks e_0 at k=0 and e_.1 at every k=1,...,4.
+It certifies the same five bits on this path, costs 5c, and purchases two
+uninformative queries at k=1,2. The exact script checks both policies.
+This is a pathwise saving of 2c, not a claimed expected or worst-case saving.
+Other paths can require different probes or encounter unavoidable ambiguity.
+
+At k=5 the actual x is .05 and the inherited belief is [0,.20). One additional
+e_.1 query returns 0, leaving [0,.1), whose trit is uniformly '?'. The controller
+has paid to establish the impossibility of exact next-bit prediction. It could
+have abstained immediately, but would then not have identified the trit.
+An early draft check incorrectly expected this diagnosis to need no query;
+the exact run exposed that mistake and the final assertion was corrected.
+
+For comparison, after the initial positive answer, exact no-resensing reachability
+from [1.2,1.8) under u=0 has lower endpoint
+  2^(-n)*1.2 - D*(1-2^(-n)).
+It remains nonnegative through n=3 and becomes negative at n=4. The sharp
+all-disturbance positive horizon is floor(log_2(1+1.2/D))=3. The selective
+path extends certification at samples 4 and 5 through fresh information.
+
+6. INFORMATIVE FAILURE CASES AND OBJECTIVE DEPENDENCE
+
+(a) Irreducible future disturbance. At exact x=.05,u=0, constant d=-.1 or +.1
+produces next states -.025 or .075. The current state and every current sensing
+transcript can be identical. No deterministic next-bit report is correct for
+both futures; a randomized forced guess has worst-case error at least 1/2 for
+this pair. The optimal zero-false-certification action is to abstain. The label
+in a real deployment might happen to stay positive; lack of a guarantee is
+not a prediction that a failure must occur.
+
+(b) Current signs, even their history, can be insufficient. Under u=0, initial
+x=1.2 and d=-.1 gives sampled states 1.2,.55,.225,.0625,-.01875. Initial x=1.6
+and d=0 gives 1.6,.8,.4,.2,.1. Both have sign history 1111 through k=3 but
+different signs at k=4. Thus repeated sign queries at these sample times do
+not implement the extra e_.1 observation.
+
+(c) A worst-case acquisition objective can make every paid probe worthless.
+Consider the one-checkpoint problem of zero-false-certification or abstention,
+with nonnegative probe cost and abstention loss lambda>0. If B contains an exact
+state in the dead zone of (6), every valid policy must abstain on that state's
+transcript. Its worst-case loss is at least lambda, and immediate abstention
+attains lambda. Hence the optimal value is lambda: paid sensing cannot improve
+that worst-case objective. This applies, for example, to a connected belief
+spanning the negative and positive robust regions. It does not contradict (7),
+whose task is to identify the trit even on an impossible-prediction branch.
+
+The qualifier zero false certification matters. If wrong guesses merely incur
+a finite loss L and randomized guesses are allowed, a fair bit has worst-case
+loss L/2, so value=lambda need not hold. No general minimax sensing conclusion
+is asserted for that different objective. Similarly, a prior or an expected
+cost criterion can give probes value on favorable branches; no prior is assumed
+in this report. Control chosen after sensing can also change the problem by
+moving the system away from a threshold. Inputs are committed in (6)-(8).
+
+7. EXACT DESCENT, LUMPABILITY, AND NONTRANSITIVITY BOUNDARIES
+
+Deterministic descent. A deterministic sampled system T_u descends through a
+partition q exactly when
+  q(x)=q(y) implies q(T_u(x))=q(T_u(y)) for every u.           (9)
+Necessity follows from well-defined coarse updates; sufficiency defines them.
+With d=0,u=-1, x=.5 and 1.5 both have current bit 1 but next states -.25 and .25.
+Thus the current threshold bit has no exact deterministic update for this
+plant/action set. This does not prove that every finer finite partition fails.
+With arbitrary disturbance (1) has set-valued successors, not a deterministic
+coarse map. Equation (2) is a sound nondeterministic abstraction; identifying it
+with an exact deterministic quotient would change its meaning.
+
+Stochastic lumpability. If one supplies an actual Markov kernel P_u on a state
+space and a finite partition q, an exact controlled block kernel independent
+of the hidden representative exists for every initial state precisely when
+  P_u(x,q^{-1}(b'))=P_u(y,q^{-1}(b')) whenever q(x)=q(y),      (10)
+for every action u and target block b'. This is strong lumpability. Necessity
+uses a one-step experiment from each deterministic initial state; sufficiency
+conditions on the present state and uses the common row of block probabilities.
+The policy may depend on observed block history. A lucky initial distribution
+can yield weaker lumpability; it does not establish (10). No stochastic kernel
+has been assumed for the plant in this report.
+
+An ancillary trace lemma, not used as a probability guarantee for (1), makes
+the literature boundary explicit. Suppose for a supplied stochastic model and
+coarse kernel Q_u, the total variation distance between P_u(x,q^{-1}(.)) and
+Q_u(q(x),.) is at most epsilon, uniformly in x,u. Couple equal initial blocks
+and run the same policy based on block history and shared private randomness.
+Until a mismatch, controls agree; a maximal coupling matches the next blocks
+with conditional probability at least 1-epsilon. Induction gives
+  TV(length N+1 block traces) <= 1-(1-epsilon)^N <= N*epsilon.
+No independence of the mismatch events is needed. Different sensing-response
+laws require their own coupled-error bound; the lemma cannot be applied to
+unmatched observation protocols or a policy using hidden fine-state data.
+The finite-horizon trace bound is antecedent mathematics, including [L4].
+
+Approximate closeness is not an equivalence relation. Bernoulli parameters
+0,.4,.8 have adjacent total-variation distances .4 but endpoint distance .8;
+epsilon=.5 does not give transitivity. This is a separate probabilistic example,
+not a disturbance distribution for (1). Even ordinary state closeness |x-y|<=eps
+is nontransitive. Worse, on [-2,2] its equivalence closure is universal for
+every eps>0: subdivide the segment between any pair into finitely many steps
+of length <=eps. Thus taking equivalence closure can erase every threshold
+distinction. The construction here uses actual disjoint cells with a bounded
+diameter and proved reachability error, not a quotient of an approximate relation.
+
+8. PRIMARY-LITERATURE COMPARISON AND NOVELTY AUDIT
+
+[B1] Brian Theory, From Observable States to Acquirable Predictive Models,
+revised technical report, 7 October 2026, site reading copy 1.
+https://www.b-theory.com/manuscripts-html/acquirable-predictive-models/
+Direct HTML reading: Sections 2-4 and 7, with timing examples in Section 5.
+Its reportability and deterministic predictive-class results are antecedents.
+Here the acquired object is a robust sampled forecast/trit; disturbances and
+the paid threshold interface are new assumptions for this example. Its RF
+conditions, strict alternating syntax, and exact predictive quotient theorem
+are not silently transferred to the present construction.
+
+[L1] G. Pola, A. Girard, P. Tabuada, Approximately bisimilar symbolic models for
+nonlinear control systems, Automatica 44 (2008), 2508-2516; arXiv:0706.0246v3.
+https://arxiv.org/abs/0706.0246
+https://arxiv.org/pdf/0706.0246
+Full primary paper available; inspected stability/symbolic-model discussion
+and Theorem 5.1. Incremental stability already yields symbolic models with
+chosen approximation precision. Their precision condition contains contraction,
+input quantization, and state quantization terms. Our scalar contraction and
+cell cover are an elementary specialization in spirit. We prove only sound
+reachability containment, not their two-sided approximate bisimulation result.
+
+[L2] G. Reissig, A. Weber, M. Rungger, Feedback Refinement Relations for the
+Synthesis of Symbolic Controllers, IEEE TAC 62(4) (2017), 1781-1796.
+https://www.reiszig.de/gunther/pubs/ReissigWeberRungger17.html
+https://arxiv.org/pdf/1503.03715
+https://doi.org/10.1109/TAC.2016.2593947
+Inspected Proposition VII.1 and Definitions/Theorems VIII.1-5. Their set-valued
+abstractions explicitly accommodate disturbances, cell covers, and growth
+bounds. The cell-intersection transition rule and disturbance integral have
+particularly direct antecedents here. Our half-open disjoint partition uses
+an elementary direct containment proof; we do not assert all hypotheses of
+their closed-hyperinterval construction without adapting the boundary setup.
+The acquisition cost here is additional runtime bookkeeping, not a new
+abstraction-refinement principle.
+
+[L3] M. Zamani, P. Mohajerin Esfahani, R. Majumdar, A. Abate, J. Lygeros,
+Symbolic control of stochastic systems via approximately bisimilar finite
+abstractions, IEEE TAC 59(12) (2014), 3135-3150; arXiv:1302.3868.
+https://arxiv.org/abs/1302.3868
+https://arxiv.org/pdf/1302.3868
+Abstract and primary full-text opening inspected. Their controlled stochastic
+differential-equation setting assumes a probabilistic incremental stability
+condition and uses moment-based approximate bisimilarity. Our adversarial
+bounded disturbance and zero-false-certification promise are different
+contracts. Neither a moment bound nor small Euclidean error automatically
+preserves a discontinuous threshold label without a margin.
+
+[L4] G. Bian, A. Abate, On the Relationship between Bisimulation and Trace
+Equivalence in an Approximate Probabilistic Context, FoSSaCS 2017, 321-337.
+https://arxiv.org/abs/1701.04547
+https://www.cs.ox.ac.uk/people/alessandro.abate/publications/bcBA17.pdf
+Inspected primary introduction and stated finite-horizon trace relation.
+Their epsilon-bisimulation gives the tight trace-TV bound
+1-(1-epsilon)^N for N transitions in labelled Markov chains. The ancillary
+coupling lemma above is a simpler directly-assumed block-kernel version of
+this established theme. We do not call it new or apply it to (1) without
+probabilities. Their branching/linear-time distinction also cautions against
+calling mere trace containment a bisimulation.
+
+[L5] D. Silvestre, P. Rosa, J. P. Hespanha, C. Silvestre, Self-Triggered and
+Event-Triggered Set-Valued Observers, Information Sciences 426 (2018), 61-86.
+https://www.sciencedirect.com/science/article/pii/S0020025517310253
+https://web.ece.ucsb.edu/~hespanha/published/self_jrnl.pdf
+Primary publisher/author search excerpts identify set-valued observers and
+selective updates that trade estimation accuracy against communication or
+computation. Full-text retrieval timed out/was denied in this session, so no
+theorem-level comparison or priority exclusion is claimed. This is nevertheless
+an explicit antecedent lead: selective resensing with set bounds is not safely
+claimable as a new general idea.
+
+[L6] G. E. Fainekos, G. J. Pappas, Robustness of temporal logic specifications
+for continuous-time signals, Theoretical Computer Science 410 (2009), 4262-4291.
+https://doi.org/10.1016/j.tcs.2009.06.021
+Primary author-hosted paper was located in search, but its direct PDF URL
+returned 404. Search-visible primary abstract concerns robust temporal-logic
+semantics for continuous signals. No theorem from it is invoked here. A proper
+intersample temporal-logic extension needs this comparison; sampled label
+agreement in Theorem 1 is deliberately a narrower claim.
+
+All online sources were accessed or attempted on 4 November 2026
+(Asia/Bangkok). Reading depth and unsuccessful retrievals are also recorded in
+sources/source_registry.json. BB08 and the Correspondence Matrices reader could
+not be retrieved by the browsing tool this iteration. Their content is not
+claimed as newly audited; the inherited report's summaries remain inherited
+evidence. The directly read B1 manuscript and local self-diagnosis paper are
+the actual manuscript checks supporting the model comparison.
+
+ESTABLISHED ANTECEDENTS: interval reachability, incremental stability,
+quantization error propagation, set-valued abstraction, threshold margins,
+decision-tree identification, signature indistinguishability, strong lumpability,
+and finite-horizon trace coupling.
+
+CANDIDATE CONTRIBUTION, UNPROVEN AS NOVEL: a sharp acquisition-versus-disturbance
+separation for a specified B-Theory-facing runtime contract, or a budgeted
+multi-step sensing theorem under a restricted/legality-constrained threshold
+library. The present 0/1/2 cost formula is useful and proved, but too elementary
+to support a strong independent novelty claim. This iteration supplies a
+reproducible baseline and a substantive negative result, not a finished paper.
+
+9. EXACT CPU EVIDENCE AND REVIEW STATUS
+
+Final script: checks.py, Python standard library, fractions.Fraction arithmetic.
+Final output: checks_final.json. Runtime on this run: about 1.5 seconds.
+
+  80 cells, 3 inputs, 240 cell/input transitions, 723 abstract edges.
+  19,200 independent interval-intersection checks match the index construction.
+  Maximum one-step outward excess: exactly 1/20.
+  All 240 robust cell trits match the analytic strict/weak cut conditions.
+  9,720 connected beliefs across all inputs checked by bottom-up optimal trees.
+  170,696 candidate splits evaluated; optimal depths 0/1/2 occur respectively
+  5,276 / 912 / 3,532 times, agreeing with (7).
+  Seven exact initial states, all input/extreme-disturbance words through depth5:
+  65,317 checked nodes and 54,432 leaves, with no missed actual labels.
+  All 80 initial cells and all control words to depth5: 29,120 envelope nodes
+  satisfy (5), using rational endpoints throughout.
+  Selective and periodic paths, sign-history failure, and exact-state failure
+  all pass exact assertions, including the corrected sixth-checkpoint probe.
+
+These finite checks corroborate the written real-state proofs; they are not a
+replacement for induction over the continuum. Only extreme-disturbance paths
+are enumerated; the proof handles all measurable bounded d. The cost formula's
+all-subset statement is proved analytically; the exhaustive cost enumeration
+covers connected beliefs, with the disconnected initial example also checked.
+
+One independent AI reviewer checked the construction, selective path, and
+objective boundaries. Its consequential corrections were incorporated:
+zero-error abstention must be distinguished from finite-penalty random guessing;
+r_0 is measured after initial covering; half-open endpoints and sampled-only
+semantics must be explicit. Reviewer comments are saved in ai_review.txt.
+This is AI verification assistance, not external peer review or a novelty audit.
+
+The first run failed an incorrect check that expected no sixth-checkpoint query.
+The corrected run passed. A later run added the explicit periodic comparator
+and also passed; its result is checks_final.json. checks.json is the retained
+earlier passing run. No inherited files were overwritten. No Git command, GPU,
+paid API, credentials, deployment, publication, or external message was used.
+
+10. LIMITATIONS AND PROPOSED ITERATION 02 QUESTION
+
+The scalar monotone model is intentionally simple. Sensors are noiseless,
+instantaneous, and freely executable except for per-query cost. There is no
+finite sensing latency, sensor error, uncertain clock, RF legality, or resource
+consumption beyond paid queries. A scalar additive disturbance can include
+uniformly bounded additive model error, but unbounded noise cannot be covered
+by this deterministic promise. Guarantees concern sampled bits; they do not
+establish continuous-time temporal-logic satisfaction or intersample safety.
+Finite beliefs can still have exponential size. Multi-step cost optimality and
+average savings are not proved. No experimental hardware validation was done.
+
+Recommended next question:
+For this same plant and a genuinely restricted threshold library, can one
+compute the minimum sensing budget needed to certify a specified H-step output
+word against all bounded disturbances, with a fixed required coverage contract
+that prevents trivial abstention? Compare the finite abstraction's answer to
+an exact interval/set oracle and prove a bound on any conservatism.
+
+Second option if the priority is physical timing:
+What minimum acquisition latency makes a previously reportable robust trit
+unreportable, when the state continues moving during a threshold decision
+tree? Specify query/answer timing first and derive a matching obstruction and
+positive margin condition. This is a different protocol, so current theorems
+must not simply be reused unchanged.
+
+Continue this research in the same area thread for iteration 02: its timing,
+exact code, counterexamples, and source boundaries are directly reusable. No
+additional phase is executed in iteration 01. The coordinator should choose
+the next substantive question before the next research turn.

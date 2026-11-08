@@ -1,0 +1,37 @@
+\section{An auxiliary destructive-intervention model}
+\label{sec:five}
+This auxiliary model separates physical erasure from restoration value using compound interventions, rather than coordinate resets. Consider states
+$A,B,C,\mathrm{g},\mathrm{d}$, origin support $\{A,B,C\}$, healthy $\mathrm{g}$ and failed $\mathrm{d}$.
+Operation $u$ sends $A$ to $\mathrm{g}$/pass and $B,C$ to $\mathrm{d}$/fail;
+$v$ sends $B$ to $\mathrm{g}$/pass and $A,C$ to $\mathrm{d}$/fail. At $\mathrm{g},\mathrm{d}$ both operations
+leave state unchanged and report its health. Trusted replacement $r$
+sends all states to $\mathrm{g}$/pass. An optional paid assay $s$ reports the
+complete current state without changing it.
+
+Let original actuator label be $I=(1,1,0)$ on $(A,B,C)$ and original
+$v$-success label be $C_v^0=(0,1,0)$. Every origin pair has some separating
+experiment, yet no policy using only $u,v,r$ learns $I$ exactly:
+a first $u$ merges $B,C$, a first $v$ merges $A,C$, and first $r$ merges
+all origins. Each merge includes opposite $I$ labels. First $v$ does
+learn $C_v^0$. After $u$/fail, the present-time success of $v$ is zero at
+known state $\mathrm{d}$; the \emph{origin-time} alternative remains uncertain.
+
+With positive priors and costs $0<c_u,c_v<c_r$, assay cost $k>0$, define
+$C_{\rm clair}=\pi_Ac_u+\pi_Bc_v+\pi_Cc_r$. The exact certainly restoring
+values are
+\begin{align*}
+ V_{\rm restore}&=\min\{c_r,\ c_u+(1-\pi_A)c_r,\
+ c_v+(1-\pi_B)c_r,\ k+C_{\rm clair}\},\\
+ V_{\rm exact\ I}&=k+C_{\rm clair},\\
+ V_{\rm exact\ C_v^0}&=\min\{c_v+(1-\pi_B)c_r,\ k+C_{\rm clair}\}.
+\end{align*}
+Indeed a failed first $u$ or $v$ reaches $\mathrm{d}$, where only $r$ restores and
+further assays reveal no origin. A first assay identifies the origin
+and selects its cheapest restoring action. Positive-cost repetitions
+add nothing; these first-action cases exhaust useful protocols.
+Exact $I$ forces first $s$, while exact $C_v^0$ also permits first $v$.
+At uniform prior and $(c_u,c_v,c_r,k)=(.1,.2,1,.5)$ the three values are
+$23/30$, $14/15$, and $13/15$, respectively.
+This synthetic compound-intervention model is distinct from the local-reset
+models in the main text and is not a physical device.
+

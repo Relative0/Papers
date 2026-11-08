@@ -1,0 +1,77 @@
+FRESH INDEPENDENT AI MATHEMATICAL REVIEW — ITERATION 3
+4 November 2026. Internal AI review, not external peer review.
+
+Contract audited
+COPY/NOT polarity theta starts with Pr(theta=1)=1/4. A probe first observes
+Y=theta XOR noise with error1/4, then its elapsed time independently flips the
+physical polarity with probability h. These flips are fresh for each executed
+probe. The next probe reads the changed polarity. There is no final delay.
+At most two probes are allowed. A common history policy chooses stopping and
+terminal point forecast P; an independent Bernoulli(lambda) flag E reveals P.
+Action A=theta_final XOR E*P. Cost c is charged for each executed probe.
+
+Verified theorem
+For 0<=h<=1/2, 0<=lambda<=1, c>=0, the exact optimal total error-plus-cost is
+
+ R*=1/4-max(0,3(1-lambda)(1-2h)/32-h/2-11c/8).
+
+The useful region is
+ c < [3(1-lambda)-(22-6lambda)h]/44.
+It is nonempty exactly when h<3(1-lambda)/(22-6lambda), apart from zero-value
+boundary ties. Thus positive-value diagnosis survives time-induced changes.
+
+Proof certificate
+After the first reading and flip, Y1=0 has probability5/8 and current posterior
+b0=1/10+4h/5; Y1=1 has probability3/8 and current posterior b1=1/2. Both are at
+most1/2. The optimum after exactly one probe has risk1/4+h/2, independentlambda.
+It is strictly worse than no probe for h>0, even before charging a test cost.
+
+For a current belief b<=1/2, one further noisy reading and flip has sealed
+Bayes risk h+(1-2h)min(b,1/4). At b=b0 this is never smaller than b0:
+ * if h<=3/16, b0<=1/4 and the increment is h(1-2b0)>=0;
+ * if h>=3/16, the increment is3/20-3h/10>=0.
+The post-probe mean polarity is h+(1-2h)b0>=b0, so the revealed branch also
+cannot improve. Therefore continuation after Y1=0 is dominated for everylambda.
+
+At b1=1/2, further probing has sealed error1/4+h/2 and mean polarity1/2.
+Its conditional point-risk reduction is (1-lambda)(1/4-h/2). The only useful
+nontrivial tree is therefore probe once and repeat only after Y1=1. It costs
+11c/8 in expectation and has improvement
+ (3/8)(1-lambda)(1/4-h/2)-h/2-11c/8
+relative to no probing. Comparing that tree with no probing proves the theorem.
+Any random policy is a mixture of deterministic contingent plans and cannot
+beat the minimum. Five stopping shapes and optimal leaf labels exhaust all
+deterministic policies.
+
+Worked fixtures independently checked
+At h=1/16, lambda=1/4, c=1/128, adaptive gross error225/1024, expected tests11/8,
+total risk59/256; no-probe risk1/4. Its net gain5/256 is positive although the
+first probe alone has gross error9/32>1/4. Thus a greedy immediate-value policy
+declines a useful two-stage diagnosis.
+At h=1/4, lambda=0, even the optimal mandatory two-probe policy has gross
+error3/8>1/4. Its positive cost makes it worse still. This is forced continuation;
+optional probes cannot worsen the optimized value because they can be declined.
+
+Checks
+checks.py independently enumerates all38 deterministic common policies and
+64 elementary atoms (initial polarity, two noises, two flips, reveal flag).
+All160 parameter/cost cases passed exactly with Fraction arithmetic, including
+analytic boundaries and nearby values. This finite corroboration is not the
+proof of the continuum region; the preceding dominance argument supplies it.
+
+Corrections and cautions
+The previous single-shock attenuation factor cannot be reused. Stopping now
+affects the physical mechanism distribution; the mean current polarity is not
+a martingale in the diagnostic transcript. A hazard-free model update is stale
+immediately after each probe. Update evidence first, then apply T_h(b).
+The diagnostic read itself is pure, but the whole probe interval is not a
+state-preserving experiment. Reversing read/transition order changes the model.
+At h=1/2, use a declared common tie convention in any compiled equality claim.
+For h<1/2 the adaptive terminal point policy is1 exactly on transcript11.
+Its probability outputs require the current posterior after the last flip.
+Before reveal E, action-law Pr(A=1|H,P)=b_H+lambda P(1-2b_H). This is not simply
+b_H in general. An extra probability-report port must be nonreactive.
+The compiled comparator can implement the identical finite map of histories,
+including posterior values. No explicit-model architecture advantage follows.
+The result is an elementary finite Bayesian stopping frontier; historical
+novelty was not assessed by this reviewer.

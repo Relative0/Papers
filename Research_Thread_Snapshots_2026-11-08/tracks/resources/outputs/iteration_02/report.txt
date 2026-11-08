@@ -1,0 +1,513 @@
+RESOURCE-LIMITED SELF-MODELS — ITERATION 2 OF 3
+Learning local actuator responses and transferring to unseen combinations
+4 November 2026, Asia/Bangkok
+
+RESULT
+
+There is a finite learning-and-transfer theorem with exact sample and memory
+costs. Three actuators each have two unknown local response bits. Training sees
+only configurations 000 and 111; testing uses the other six configurations.
+With three fresh noisy measurements per response bit, each wrong with known
+probability 1/5, the exact minimax held-out per-actuator error is 13/125=.104.
+The response bits are learned from data; their decomposition and invariance
+across configurations are supplied assumptions.
+
+Both a modular learner and an equally factorized compiled learner attain this
+risk. In the declared blocked, clocked training contract, they require exactly
+96 distinguishable data states at peak and 64 terminal model states. Their
+matched literal controller programs are byte-identical: 3,334 bytes each.
+No superiority of a modular self-model over its compiled comparator is found.
+
+The positive result has a sharp boundary. One extra unknown interaction bit,
+invisible on both training configurations, can reverse every held-out response.
+The same factorized learner then has error .896. Over unrestricted response
+tables, no algorithm can guarantee held-out normalized Hamming risk below 1/2.
+These are proved finite-model results, with exact CPU checks and fresh AI review.
+Historical novelty, engineering speed, and external peer review are unestablished.
+
+1. WHAT IS UNKNOWN, WHAT IS SUPPLIED, AND WHAT IS HELD OUT
+
+Let d=3 and x=(x_1,x_2,x_3) in {0,1}^3 denote controllable actuator settings.
+For every j in {1,2,3} and b in {0,1}, theta_{j,b} is an UNKNOWN fixed response
+bit. There are m=2d=6 unknown bits and 2^6=64 possible local mechanisms:
+
+  F_theta,j(x) = theta_{j,x_j}.
+
+For an actuator-command interpretation, output_j = command_j XOR F_theta,j(x).
+Calibration uses command zero. At deployment, choosing command_j equal to a
+desired output XOR the learned F_theta,j(x) makes action error exactly equal to
+response-prediction error. No additional execution noise is included.
+
+A concrete learned example: take the unknown local table (in block order)
+theta=(0,1,1,0,0,1). The noisy training blocks 010,111,101,000,100,011 yield
+majorities 0,1,1,0,0,1. This particular observation word has conditional
+probability 4^14/5^18. The learned predictions on 001,010,011,100,101,110 are
+respectively 011,000,001,110,111,100. Each is correct and each global setting
+was absent from training. This checked example illustrates a successful path;
+the risk theorem averages over every possible path, including learning errors.
+
+The structural hypothesis class H_loc is supplied: component j depends on x_j
+alone, component labels and local settings are known, and theta is unchanged
+between training and testing. The learner is NOT given the response values.
+Learning the decomposition itself, discovering unknown parents, or learning a
+sensor mode would be different problems.
+
+A training intervention sets x to either 000 or 111 and selects one scalar
+measurement port j. The port returns
+
+  Y = theta_{j,b} XOR E,   with x=b b b,   E~Bernoulli(eta), eta=1/5.
+
+Errors are independent across observations and ports, conditional on theta.
+Interventions and port labels are reliable and public. Each scalar observation
+costs one unit; a three-output vector is three observations, not one. Setting
+and routing commands are counted separately in the controller's schedule ROM.
+
+Train in the fixed block order
+  (1,0),(1,1),(2,0),(2,1),(3,0),(3,1),
+with n=2k+1 observations per block. For n=3 there are 18 scalar observations,
+all taken in 000 or 111. There are no validation samples, optimizer restarts,
+or observations at mixed configurations. After training, x is drawn uniformly
+from Q={001,010,011,100,101,110}, and the learner predicts all three responses.
+The test configuration is not revealed during training, and no test sensing
+or adaptation is allowed. Thus every evaluated global configuration is genuinely
+held out, though both local values of every component have been trained.
+
+The primary loss is normalized Hamming error:
+  L_H = (1/3) sum_j 1[estimated F_j(x) != F_theta,j(x)].
+We also report whole-vector failure, and failure to identify all six local
+response bits. These are different losses. Test context randomness is independent
+of training noise. Worst-case risks below range over the 64 fixed theta tables.
+The uniform product prior over theta is a proof device for a Bayes lower bound;
+the attaining learner has the same risk for every fixed theta.
+
+2. THEOREM: EXACT FINITE-SAMPLE COMPOSITIONAL TRANSFER
+
+Define the single-bit majority error for odd n:
+
+  e_n(eta) = sum_{r=(n+1)/2}^n binom(n,r) eta^r (1-eta)^(n-r).
+
+Theorem 1. Under the contract above, with n observations supplied for each
+local response bit, the following are exact minimax risks over all estimators
+of the corresponding output, even before imposing finite-memory restrictions:
+
+  Held-out normalized Hamming:       e_n.
+  Whole held-out response vector:    1-(1-e_n)^3.
+  Identification of all six bits:    1-(1-e_n)^6.
+
+All three are attained by learning each theta_{j,b} by majority and composing
+the selected learned bits at test time. The finite-state construction in Section 4
+attains the same values. These are optima for the stated balanced fixed sampling
+schedule, not claims of optimal total samples over adaptive allocation policies.
+
+Proof. Under the uniform product prior, training likelihoods factor by response
+bit. A block with c ones has posterior odds ((1-eta)/eta)^(2c-n). Because n is
+odd and eta<1/2, the unique posterior MAP value is its strict majority.
+For any held-out x, normalized Hamming risk is minimized by these three selected
+marginal MAP decisions. The posterior on those bits is a product, so the vector
+MAP decision also consists of the same three decisions. Similarly, the six-bit
+joint MAP is the full majority vector. These are Bayes-optimal output rules.
+
+For every fixed true response table, complementing observations of a true-one
+bit turns its training experiment into the corresponding true-zero experiment.
+Thus each majority estimate is wrong with probability e_n, regardless of its
+true bit. Independent block noises make these errors independent across all
+six bits. Every test vector selects three distinct blocks, giving the displayed
+three risks. Each is constant in theta. Its worst-case risk equals its uniform-
+prior Bayes risk, so the Bayes lower bound and minimax upper bound coincide. QED.
+
+At eta=1/5:
+
+ n   Scalar training samples   Per-actuator error   Vector failure   Model failure
+---  -----------------------  ------------------  ---------------  -------------
+ 1             6                    .200000          .488000000       .737856000
+ 3            18                    .104000          .280676864       .482574226
+ 5            30                    .057920          .163890127       .300920280
+ 7            42                    .033344          .096733606       .184109821
+ 9            54                    .01958144        .057601530       .111885123
+
+For n=3 the exact vector-failure fraction is 548197/1953125 and the exact
+model-failure fraction is 1840874580441/3814697265625. These are expectations
+under the declared noise, not empirical performance estimates with error bars.
+
+Exact sample threshold within balanced odd-n designs: to identify the entire
+model with failure probability at most delta, the necessary and sufficient
+condition is
+  1-(1-e_n)^6 <= delta.
+For delta=.05 and eta=.2, the minimum odd n is 13: 78 scalar observations,
+with failure .041292453442. At n=11 it is .067919307254. An elementary sufficient
+bound is n >= log(6/delta)/[2(1/2-eta)^2], rounded up to odd, from the single-bit
+Hoeffding bound and a union bound. The exact binomial expression is sharper.
+This threshold does not establish optimality among unequal or adaptive allocations.
+
+3. IDENTIFIABILITY AND THE ASSUMED INDUCTIVE BIAS
+
+For a set of permitted training context/port pairs, define C as the local
+response entries (j,b) actually exposed, and A as those needed by the test tasks.
+
+Proposition 2. Under H_loc, every test-relevant response is reliably learnable
+from repeated permitted measurements iff A is a subset of C.
+
+Proof. If (j,b) in A is never exposed, two response tables differing only in that
+entry induce identical training laws but different task responses. No estimator
+can distinguish them. If every relevant entry is exposed, repeat its port and
+apply majority: its error tends to zero, and a finite union bound gives reliable
+joint identification. At zero noise, one measurement per required entry suffices.
+At positive noise every finite response word has positive probability under
+every theta; finite observations cannot provide zero-error identification. QED.
+
+In the running example, every local entry occurs in training despite only two
+of eight global contexts being visited. The gain comes from the supplied equality
+F_j(x)=F_j(x') whenever x_j=x'_j. These equality constraints tie unobserved global
+responses to observed local mechanisms. They are an inductive bias about the
+world, not extra information created by naming a representation a self-model.
+
+One uncovered entry contributes at least half its query weight to uniform-prior
+Bayes risk. Each of the six entries has weight 1/6 in the present normalized
+loss, so one missing entry contributes 1/12. It does not by itself force global
+risk 1/2. The unrestricted-class result below has a different hypothesis class.
+
+This is learning local response values with a known decomposition. It supplies
+neither a method for discovering the true module boundaries nor evidence that
+an unconstrained neural learner would infer these boundaries from the same data.
+No representation-learning or optimization experiment is being substituted for
+the exact finite hypothesis-learning problem.
+
+4. THEOREM: SHARP MEMORY FOR LEARNING AND LATE TRANSFER
+
+Memory means all persistent information retained from training, including learned
+parameters, writable program bits, buffers, and any rereadable outputs. The
+program is immutable and fixed before theta is selected. Previous observations
+cannot be reread. The learner may use the public time/phase index; a standalone
+implementation must charge its clock separately. Test output is a terminal
+function of the retained state and x. The finite-state machine can perform the
+last block update and compaction in the same transition.
+
+Theorem 3. For the fixed blocked schedule with m=6 response bits, achieving
+Theorem 1's Bayes/minimax normalized Hamming risk requires at least
+
+  2^m terminal states, and peak data capacity 2^(m-1)(k+2), n=2k+1.
+
+Both bounds are attainable. At n=3 these are 64 terminal and 96 peak states,
+requiring six and seven binary data bits, respectively. A fixed seven-bit
+hardware register remains seven bits unless the final model is compacted into
+separate six-bit storage; the terminal bound is an information-capacity claim.
+
+Proof of terminal lower bound. Every pattern of six block-majority decisions
+occurs with positive probability. For each local entry there is a permitted
+held-out configuration selecting it. Therefore any two different majority
+vectors disagree on at least one allowed prediction. Odd n makes the Bayes
+decision unique on every positive-probability transcript. If two such transcripts
+share terminal state, the same query cannot receive both required predictions.
+Thus 2^m distinguishable states are necessary.
+
+Proof of peak lower bound. Immediately after k+1 observations in the last
+block, the first m-1 majority values have 2^(m-1) possible combinations.
+The last block's prefix count c=0,...,k+1 yields k+2 distinct functions of the
+remaining k observations: constant zero, each nonconstant majority threshold,
+and constant one. Two prefixes with different earlier majority vectors can be
+distinguished by a held-out query selecting a differing earlier entry. If the
+earlier vectors agree but current counts differ, some common suffix makes
+their last majority values differ, and a held-out query selects that entry.
+Thus all 2^(m-1)(k+2) residual prediction functions must occupy different states.
+This is the iteration-1 suffix-function lower bound multiplied by the previous
+learned decisions, not a raw-history table argument.
+
+Construction. Keep the completed majority bits and an active count capped at
+k+1. On the last sample of a block, fold its decision into the completed-bit
+vector and reset the count for the next block. At phase r there are at most
+2^(r-1)(k+2) active states. After the last sample there are 2^m states. Since
+k+2>=2, the maximum is the claimed bound. A mixed-radix encoding places these
+configurations in one shared register. Both the modular and compiled learners
+use this same register-allocation convention. Reserving six separate model bits
+plus a two-bit counter would instead reserve eight bits at n=3. QED.
+
+For n=3, exact reachable state counts after each scalar observation are:
+  1,2,3,2,4,6,4,8,12,8,16,24,16,32,48,32,64,96,64.
+
+This result is for the clocked blocked contract. It is not a minimal total-memory
+theorem for a learner that must generate its own schedule, nor a complete
+risk-versus-memory curve below 96 states. Independent fresh randomization cannot
+attain a lower full-information risk; fixing all time-indexed coin choices gives
+a deterministic learner of the same state cap. A retained random seed is memory.
+
+5. MATCHED COMPILED COMPARATOR AND COMPLETE RESOURCE LEDGER
+
+The modular description retains learned entries associated with component-local
+ports and an active capped counter. The compiled description uses a single
+integer s, with the completed bit vector and counter encoded in mixed radix.
+The included implementations compute transitions separately; encoding the
+modular state gives the compiled state. The correspondence holds at every
+reachable transition. Both learn from the same observations and use the same
+selected entries at test time. Compilation preserves the factorization; it
+does not enumerate or store raw observation histories.
+
+For the n=3 experiment, the matched abstract-machine ledger is:
+
+Resource                  Both learners
+------------------------  ------------------------------------------------------
+Training measurements     18 scalar noisy observations; two allowed global contexts.
+Persistent learned data   Peak 96 states / 7 bits; terminal model 64 states / 6 bits.
+Clock                     Public time 0,...,18. Standalone simple counter: 5 bits.
+Total data+simple clock   12 bits at peak; not claimed minimal with fused scheduling.
+Mutable model/code        All learned values in the counted data register; ROM fixed.
+Update precision          Exact finite labels and capped integer count; no real state.
+Input/output              One noisy input bit; test setting 3 bits; prediction 3 bits.
+Readout                   Binary decisions only; no free posterior/probability channel.
+Training work             18 transition lookups; 18 fixed port-schedule lookups.
+Test work                 One readout lookup; no new samples or parameter fitting.
+Training optimization     No optimizer, restarts, held-out tuning, or offline data tape.
+Code                      26,669 logical ROM bits, padded to 3,334 bytes, each learner.
+Scratch convention        Combinational ROM lookup from current state/time/input;
+                          address wires are not retained between observations.
+
+The ROM format makes code accounting concrete. It contains seven 16-bit header
+constants (d,n,m,S,total samples,noise numerator,noise denominator), a seven-bit
+initial state, 18*96*2 seven-bit update entries, 96*8 three-bit readout entries,
+and eighteen three-bit port addresses. Unreachable entries have fixed defaults;
+the end is padded with zero bits. Both ROMs have the same SHA-256:
+  6727dcc6d29f5cc205fca0b072c1a8f767ea771e940fac6526d60e3e52550532
+
+These ROMs encode the LEARNING ALGORITHM, not the unknown theta table. Each
+starts from the same initial state for all 64 possible mechanisms. The shared
+table interpreter and clock increment circuitry are common machine resources.
+Arithmetic implementations can use shorter code; minimum code length and gate
+count are not claimed. Python is the verification carrier, not an implementation
+whose RAM footprint is seven bits. Actual physical latency, energy, wiring, and
+compiler overhead have not been benchmarked.
+
+Theorem 1 is a lower bound over all estimators under this experiment; the matched
+finite-state construction attains it. Hence imposing the displayed finite
+resource allowances still permits the exact optimum. The byte identity is a
+controlled equality, not evidence for modular architectural superiority.
+
+6. THE UNRESTRICTED-CLASS BOUNDARY AND FAILURE WITNESSES
+
+Let H_all contain arbitrary vector-valued functions F:{0,1}^3 -> {0,1}^3.
+Only the six scalar responses at 000 and 111 are measured during training.
+The other eighteen response bits are unrestricted.
+
+Theorem 4. Under a uniform prior on H_all, the Bayes held-out normalized Hamming
+risk of EVERY learner is exactly 1/2, for any amount of training restricted to
+000 and 111. The randomized minimax risk over H_all is exactly 1/2.
+
+Proof. Each unobserved response bit is independent and fair conditional on the
+entire training transcript, including arbitrarily many noisy repetitions.
+Every prediction therefore incurs conditional error 1/2 on each held-out bit.
+The prior-average risk lower-bounds worst-case risk. Independent fair guesses
+at test time attain risk 1/2 for every function, giving randomized minimax
+equality. Alternatively, choose any two functions identical on training and
+complementary on all held-out responses. Their expected normalized losses sum
+to one under any common prediction rule, so one is at least 1/2. QED.
+
+This comparison changes the allowed WORLD CLASS, not the permitted controller
+class. A general learner can implement the local-majority rule and attain .104
+on H_loc. The no-free-lunch result says it cannot guarantee that performance
+uniformly on H_all. It does not prove that a more expressive controller is worse
+when the true mechanism is local.
+
+Counterexample A: just one unobserved coupling bit is enough.
+For gamma in {0,1}, define
+  b(x)=1[x not in {000,111}],
+  F_theta,gamma,j(x)=theta_{j,x_j} XOR (gamma AND b(x)).
+The gamma=0 and gamma=1 worlds have identical training laws for every theta,
+even with unlimited repetition. At test time gamma=1 complements every local
+response. The local learner's per-actuator error becomes 1-e_n=.896 at n=3.
+If gamma is fair and unknown, each held-out target bit is fair conditional on
+training even after theta becomes known; the Bayes error is 1/2. The port labels
+and complete coverage of local values do not test the absence of interactions.
+
+Counterexample B: repeated observations need not be fresh information.
+Keep the same local world, but draw one Bernoulli(.2) flip per response entry
+and reuse it on all n repetitions of that entry. Then majority always returns
+the same potentially flipped bit, so its error is .2 for every n. At n=3 the
+whole-vector error is .488 rather than .280676864. This is a fixed correlated-
+noise negative control, not a sensor-mode tracking study. The temporal-noise
+assumption, not merely the marginal error rate, licenses the repetition theorem.
+
+7. TASK-RELEVANT RESOLUTION, HIERARCHY, AND BOOLEAN FACTORIZATION
+
+For a task family using only local entries A, the target-relevant parameter
+projection is theta -> theta_A. Two mechanisms in the same projection class
+have identical required responses for that task family. Refining A splits
+these classes; this is a precise task-dependent resolution, without claiming
+that a chosen hierarchy supplies new evidence.
+
+Example: if the only future configuration is known in advance to be 001, three
+local entries suffice. Three samples each give the same per-actuator error .104
+using nine scalar measurements. The analogous peak is 2^2*3=12 data states,
+and the terminal model has eight states. If the query is revealed after training
+and can be any of the six held-out configurations, all six entries matter, and
+the bounds rise to 18 samples, 96 peak states, and 64 terminal states.
+
+More generally, under a uniform independent response prior and a fixed budget
+to measure r entries n times each, let w_i be each entry's normalized query
+weight. Measuring A gives Bayes risk
+  sum_{i in A} w_i e_n + sum_{i not in A} w_i/2.
+Thus the r largest weights are optimal within this allocation contract. Fresh
+fair guessing on unmeasured entries also gives the corresponding randomized
+minimax value. This is elementary task-weighted experimental allocation. It
+does not assert a general optimal adaptive sensing policy.
+
+B-Theory's hierarchical manuscript distinguishes an observation quotient from
+metric similarity and does not identify symmetry index with information gain.
+A chosen order of response entries can organize the projections into a prefix
+tree, making a finite resolution hierarchy explicit. No ultrametric theorem is
+needed for the statistical risk calculation. With positive noise, every finite
+training history still leaves all theta values possible; a learned MAP vector
+is not a zero-error certificate of its true projection class.
+Source: https://www.b-theory.com/manuscripts-html/hierarchical-concepts/
+
+The complete noiseless response relation in H_loc has an actual Boolean
+factorization:
+  R_theta(x,z)=AND_j [z_j=theta_{j,x_j}],
+with disjoint variable blocks (x_j,z_j). The compiler exploits these known
+local interfaces, and the likelihood additionally factors because fresh errors
+are independently assumed. Boolean conjunction alone does not imply independent
+random variables or exclude the coupled gamma extension. Partial training truth
+tables cannot certify that the unobserved entries have the same factorization.
+B-Theory's factorization page is relevant to representation alignment and
+interaction defects, but its full theorem note was not obtained or audited.
+Source: https://www.b-theory.com/structured-boolean-factorization/
+
+Discarding earlier confidence is valid here because blocks are finished and
+deployment requires only binary decisions. If later tasks allow more samples
+of an old mechanism or request calibrated probabilities, the retained majority
+bit may be insufficient. The iteration-1 posterior/reporting frontier applies
+to that changed contract; no general reusable-belief claim follows from six
+retained decision bits.
+
+8. EXACT CPU CHECKS AND FRESH SKEPTICAL REVIEW
+
+learning_checks.py uses only integers and fractions for probability comparisons.
+It completed in approximately 5.4 seconds in the final recorded run. It checked:
+
+* All 262,144 literal 18-bit noise words, aggregating the six learned decisions.
+* All 64 true theta tables against all 4^6=4,096 count outcomes: 262,144 model/
+  count cases. Every true table has the same three exact risks in Theorem 1.
+* All 756 reachable state/input transitions for both implementations. A separate
+  literal ROM decoder then checked all 262,144 observation words, all 512 valid
+  terminal state/context readouts, and all eighteen schedule addresses.
+* Exactly 96 distinct residual functions at the critical last-block prefix,
+  agreeing with the proof lower bound and the attained state width.
+* All 64 local-coverage patterns, and 512 theta/context coupling witnesses.
+* All 2^18 possible unrestricted held-out tables under the uniform prior,
+  confirming mean normalized error 1/2 (translation handles any fixed prediction).
+* Exact binomial risk values and the balanced-sampling threshold n=13 for 95%
+  full-model success.
+
+A fresh independent AI reviewer rederived the minimax and memory proofs and
+independently ran all 262,144 literal noise words through the packed learner.
+The fractions and state widths agree. The reviewer emphasized the distinction
+between local coverage and testing independence, charging all learned state,
+the 1/12 contribution of one uncovered bit, and shared-register allocation.
+These qualifications are incorporated. AI review is not external peer review.
+
+No Monte Carlo, optimizer selection, GPU, paid API, or unknown-model simulator
+was used. The finite model is the object of study; the CPU calculations verify
+its consequences and executable controller representation, not its physical truth.
+
+9. PRIMARY ANTECEDENTS AND NOVELTY STATUS
+
+All sources accessed 4 November 2026. The acquisition ledger records requested
+and final URLs, dates, status, sizes, hashes, and reading depth. Whole papers
+were retrieved where available, but only the listed sections were closely read;
+no claim of a complete independent audit of every theorem is made.
+
+[1] Wiedemer, Mayilvahanan, Bethge, Brendel (2023), Compositional Generalization
+from First Principles. Primary HTML preprint, Sections 3.2–3.3, Theorem 1 and
+its A1–A4 hypotheses, and discussion of known composition/initial point:
+https://arxiv.org/html/2307.05596v1
+https://papers.neurips.cc/paper_files/paper/2023/hash/15f6a10899f557ce53fe39939af6f930-Abstract-Conference.html
+Their theorem uses compositional and sufficient support, a shared composition
+function, differentiability/regularity, and an initial-point condition. Our
+finite labelled ports bypass latent-component reconstruction and require no
+derivatives. The idea that support plus structural assumptions enables new
+combinations is established; our scalar noisy-channel specialization is not
+a replacement or strengthening of their theorem.
+
+[2] Schug et al. (2024), Discovering Modular Solutions that Generalize
+Compositionally. ICLR primary PDF, Sections 2–3, pp. 3–6, and discussion:
+https://proceedings.iclr.cc/paper_files/paper/2024/file/6b40b312ce4933f4f2d1ac0b0b6b07f7-Paper-Conference.pdf
+They connect module identification to compositional generalization in a linear
+hypernetwork teacher/student setting. Their main theory uses population task
+losses and includes a finite-number-of-tasks statement under its other hypotheses;
+their finite-data meta-learning experiments are separate. Compositional support,
+connected support, matching dimensions, and additional nondegeneracy/regularity
+conditions matter. Here ports and identities are already labelled, so disconnected
+training contexts 000 and 111 need no cross-task alignment. This is a stronger
+access assumption, not a counterexample to their connected-support requirement.
+
+[3] Rojas-Carulla, Scholkopf, Turner, Peters (2018), Invariant Models for Causal
+Transfer Learning. JMLR 19(36), Sections 2 and 2.1, assumptions A1/A1'/A2 and
+Theorem 1, pp. 5–7:
+https://www.jmlr.org/papers/volume19/16-432/16-432.pdf
+https://jmlr.org/papers/v19/16-432.html
+Their adversarial generalization result assumes invariant conditionals extending
+to the test domain. They explicitly distinguish training-test invariance from
+what can be tested on source domains. Our invisible coupling bit is a finite
+witness to that same logical boundary. Our binary port model and Hamming loss
+are not their regression setting, so their minimax theorem is not imported.
+
+[4] Parascandolo, Kilbertus, Rojas-Carulla, Scholkopf (2018), Learning Independent
+Causal Mechanisms, ICML/PMLR 80. Primary proceedings abstract read:
+https://proceedings.mlr.press/v80/parascandolo18a.html
+They learn inverse mechanisms through competing experts and study transfer to
+new domains. Unlike that unsupervised discovery setting, our learner receives
+component identities and local routes. The modular-learning/transfer motivation
+is therefore prior art, while the known-interface restriction is explicit here.
+
+[5] Berg, Shayevitz, Ordentlich (2020), Binary Hypothesis Testing with
+Deterministic Finite-Memory Decision Rules. Primary full HTML, model and related
+work, deterministic/invariant versus randomized and time-dependent distinctions:
+https://arxiv.org/html/2005.07445v1
+Finite-memory inference and the importance of clock accounting are established.
+Their focus is long-run testing/error exponents for time-invariant machines.
+Our fixed finite blocked experiment adds retained learned decisions and late
+task queries to the elementary majority width argument from iteration 1.
+
+[6–7] Actual B-Theory hierarchical manuscript and factorization project summary:
+https://www.b-theory.com/manuscripts-html/hierarchical-concepts/
+https://www.b-theory.com/structured-boolean-factorization/
+Fresh retrieval hashes match those from iteration 1. The hierarchy's finite
+observation quotient is a legitimate organizing device. The factorization page
+does not itself prove a probability or sample-complexity theorem. Its unavailable
+complete note remains outside this review's mathematical novelty assessment.
+
+Established ingredients: binary hypothesis learning, Bayesian/minimax symmetry,
+product likelihoods, compositional support, invariance assumptions, residual-
+function automaton bounds, and no-free-lunch indistinguishability arguments.
+Derived and checked in this iteration: the specified six-bit learning experiment,
+its exact finite-sample loss distinctions, sharp 96-state learning/transfer
+capacity, explicit equal-code compiled comparator, and the one-bit coupling
+failure witness. These form a candidate benchmark contribution, not a claimed
+new general theory of compositional learning or an architectural speedup.
+
+10. LIMITS AND THE FOCUSED FINAL-ITERATION QUESTION
+
+The supplied decomposition, immutable local mechanism values, known trustworthy
+ports, and fresh known noise are substantive assumptions. We did not learn
+unknown module identities, test parent-set discovery, optimize adaptive sample
+allocation, compute the entire frontier below 96 states, establish minimum code
+length, or track changing/unknown sensor modes. Held-out combinations are new
+settings of fixed learned mechanisms, not unannounced changes to their response
+values. No large-model or robot generalization claim follows.
+
+The most useful final question is:
+  What is the smallest cross-context audit that identifies or bounds a declared
+  family of interactions such as gamma, while jointly charging local learning,
+  audit samples, persistent memory, and code—and still leaving final evaluation
+  contexts genuinely unobserved?
+
+This addresses the exact assumption that enabled transfer and the failure case
+that defeated it. Freeze the interaction family, allowed audit ports, and revised
+train/audit/test split before deriving the frontier. Keep the factorized compiled
+comparator and a negative case with an interaction supported only outside the
+audit set. This is a better final turn than expanding into sensor-mode tracking,
+which belongs to the separate sensor research area.
+
+Iteration 2 is complete. Iteration 1 and inherited inputs were preserved and
+hash-checked. No Git command, publication, outside message, paid API, GPU,
+credential access, or security change was performed. Continue in this research
+chat for iteration 3 because the finite model, resource ledger, witnesses, and
+authorization remain directly relevant. The coordinator should select the final
+prompt; that experiment has not been started.

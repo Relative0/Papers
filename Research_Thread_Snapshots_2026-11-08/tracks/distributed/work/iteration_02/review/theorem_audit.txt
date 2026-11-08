@@ -1,0 +1,102 @@
+INDEPENDENT AI THEOREM / EXAMPLE AUDIT - ITERATION 02
+Date: 4 November 2026, Asia/Bangkok
+Scope: precise claims supplied by parent agent; not yet final report/code QA.
+This is AI review, not peer review.
+
+VERDICT
+The proposed offset domains, path decomposition, exact elimination criterion,
+single-module full-state criterion, and two principal examples are correct under
+the stated finite retrospective model. One minor asymptotic edge correction:
+write O((1+H+m) times bag-bound) predicate evaluations, to cover H=m=0. Bit-level
+cost should additionally charge tuple/bitset indexing and predicate evaluation.
+
+OFFSET DOMAIN
+With tau=h-d, horizon 0<=tau<=H implies h-H<=d<=h. Receipt delay
+0<=r-tau<=D implies h-r<=d<=h-r+D. Thus the module-wide domain is precisely
+the intersection of these integer intervals for ALL records and [-kappa,kappa].
+Empty domain is immediate timing infeasibility. No record may be independently
+assigned a different d under this contract.
+
+PATH DECOMPOSITION
+Let ell=max(1,2*kappa). Each report's candidate acquisition set has min l,
+max u and width u-l<=2*kappa. Evaluate its selector factor at u. At layer t,
+bag B_t contains X_max(0,t-ell),...,X_t and all d_j whose first and last report
+evaluation layers a_j,b_j satisfy a_j<=t<=b_j.
+
+Every selector's body candidates lie in its evaluation bag: l>=u-2*kappa>=u-ell.
+Its offset is also in that bag by definition. Every transition is in B_t for
+t>=1 because ell>=1. The initial-set constraint is in B_0. Body variable X_s
+occurs in contiguous bags s,...,min(H,s+ell); clock d_j occurs in contiguous
+bags a_j,...,b_j. Hence running intersection holds.
+
+If a is the maximum number of active clocks INCLUDING bag endpoints, a bag has
+at most ell+1 full n-bit body states and a clocks. With each clock domain at most
+2*kappa+1, the number of bag assignments is at most
+  2^(n*(ell+1)) * (2*kappa+1)^a.
+Two adjacent bags share at most ell body states and at most a clocks, giving
+separator cardinality at most
+  2^(n*ell) * (2*kappa+1)^a.
+Horizon clipping or narrower clock domains reduces these products. The estimate
+may be loose; it is still valid. Empty clock domains should be rejected before
+forming minima/maxima or bags.
+
+Join local factors with the incoming separator table and existentially project
+onto the outgoing separator. An induction over bags proves that the outgoing
+table contains exactly the assignments extendible into the processed prefix.
+The connected-occurrence property ensures all constraints involving an eliminated
+variable have been handled. Therefore a nonempty final relation is equivalent
+to one globally consistent offset assignment and trajectory. Retain witness
+choices for variables forgotten at each projection; a forgotten offset is
+reconstructed once and is shared by all its records.
+
+For a verifiable UNSAT trace, equality of each claimed output table with the
+computed projection must be checked. Merely checking inclusion or soundness of
+listed allowed tuples would not exclude an omitted valid tuple and would allow
+a false final empty table. A complete dense trace is a bounded-width certificate,
+not automatically polynomial-sized in an unrestricted instance.
+
+SINGLE-MODULE FULL-STATE CRITERION
+Assume a free initial state, no further body restrictions, Hamming distance at
+most one per step, and full-state reports sorted by local stamp h. For any
+common d, true-time gaps equal local-stamp gaps. Necessity follows because each
+step changes at most one bit, so successive report states must satisfy
+  Hamming(y_i,y_(i+1)) <= h_(i+1)-h_i.
+For sufficiency, choose any allowed d; connect successive states by flipping
+each differing bit once and insert no-change steps to fill the gap. Extend
+constantly before the first and after the last report. Duplicate stamps force
+equal reported states. This constructs a full trajectory and proves that, if
+the distance tests pass, EVERY allowed offset has a witness. An empty report
+set is separately trivial. Added initial restrictions/other-module reports can
+break this special criterion and must remain explicitly excluded.
+
+INDEPENDENT EXACT CPU CHECKS
+A separate brute-force script, executed only in the review workspace, checked
+all body trajectories and permitted offsets for the supplied examples.
+
+Counterexample: n=2,H=3,kappa=1,D=2, one module with records
+  (h=1,state=00,r=2), (h=2,state=11,r=3).
+Shared-offset solution count is 0. All three d values preserve a one-step gap,
+while Hamming(00,11)=2. Splitting the two records into independent-clock modules
+admits 18 offset/trajectory pairs. Witness d=(+1,-1) gives acquisition times
+0,3 and trajectory 00,01,11,11. Both receipt delays satisfy D=2.
+
+Ambiguity example: n=2,H=4,kappa=1,D=2. Modules P and Q each have h=2,r=3,
+with states 00 and 11 respectively. Exact zero offsets are inconsistent.
+Only offset pairs (+1,-1) and (-1,+1) are feasible. Each has 18 trajectories,
+for 36 offset/trajectory pairs total. Analytically, there are 3 choices for the
+unconstrained preceding neighboring state, 2 orders for the two required flips,
+and 3 choices for the final neighboring state: 3*2*3=18 for each offset pair.
+
+Exact machine-readable results: example_audit.json in this directory.
+No inherited or iteration-01 files were written; no Git commands were used.
+
+COMMUNICATION SCOPE
+The proposed sum of g plus separator-domain-product is a correct dense-bitset
+wire cost if neighboring bags occupy neighboring physical processors and each
+table entry is one Boolean bit. Record relocation and factor-distribution costs
+must be included. If the output is a root decision, downward witness traffic is
+not required; if a witness is requested, reconstruction routing must be charged.
+Centralized orchestration with identical local aggregation rights can execute
+exactly the same table protocol, so a generic architecture advantage does not
+follow. A report's acquisition uncertainty bound is distinct from a solver's
+message-delivery or completion deadline.

@@ -1,0 +1,225 @@
+ITERATION 03: FRESH ADVERSARIAL REVIEW
+Reviewer: separate AI subagent /root/adversarial_03. Internal AI review only;
+not external peer review and not a claim of publication priority.
+Date: 2026-11-04.
+
+Disposition: no mathematical blocker found in the stated finite deterministic
+contracts. The strongest result is a class-specific equivalence followed by a
+minimal-origin, minimal-component separation after changing one subsystem from
+series health to parallel health. Do not generalize either result to noisy ports,
+hidden persistent response types, time-varying state, arbitrary repairs, or
+general architecture/consciousness claims.
+
+1. CONTRACT AUDIT
+
+The complete physical state is three fault bits (a,b,c). R_A, R_B, R_C silently
+set their own bit to zero and never alter the other bits. Every action is legal;
+there are no unknown repair-response types or unrecorded action outputs. Ports
+are deterministic nondestructive functions of current bits; the observer has
+perfect transcript memory. The finite origin support is known, but its member
+is not. Every supported origin has positive probability. The target is a known
+function of the origin, and terminal physical state must be 000 for every
+origin. No specimen is restored to its original fault state.
+
+A fixed order is chosen before any observation and is one total permutation of
+component repairs. It may adapt diagnostics and their times, skip repairs that
+are certainly unnecessary, and stop early when restoration and reporting are
+guaranteed. An adaptive order may change repair order after observations. These
+definitions compare the actual order restriction, rather than an artificially
+nonadaptive diagnostic baseline.
+
+Safe-skipping normalization is sound: after passing a component's position in
+a fixed order without resetting it, that component cannot be repaired later.
+Other repairs cannot change its bit. Therefore certain restoration requires its
+bit already be zero for every origin compatible with that history. Inserting
+the omitted reset is then an identity operation and creates no information
+loss. Repeated resets are also silent identities. This normalization concerns
+feasibility, not cost: do not charge these inserted identity calls in a cost
+comparison. The independent cost calculation allows safe skipping explicitly.
+
+Reading every available port between repairs gives a maximal-information
+upper-bound transcript for feasibility. It does not make those readings free
+in the actual protocol or cost calculation. All useful action histories reduce
+to finitely many first resets and informative diagnostic splits. A randomized
+exact policy cannot escape the exclusions: with finitely many supported
+origins, there is a probability-one set of random tapes on which success and
+termination hold for them all, so fixing one such tape gives a deterministic
+winning policy.
+
+2. TWO OVERLAPPING SERIES-HEALTH PORTS: NO EXACTNESS SEPARATION
+
+P=(1-a)(1-b), Q=(1-b)(1-c). The initial joint output has singleton fibers
+11:{000}, 10:{001}, 01:{100}, and one possibly ambiguous fiber
+D=00:{010,011,101,110,111}. Restrict all fibers to the stated origin support.
+
+Within D all pre-repair diagnostic histories coincide. Therefore a
+deterministic policy's first reset j is common to D. Once it occurs, all future
+physical behavior and observations factor through the two surviving origin
+coordinates: equal projections have merged. Exact recovery of an origin label
+therefore requires that label be constant on the fibers of that projection.
+This is a structural all-horizon necessity, not a search-depth observation.
+
+Each surviving projection is attainable by a fixed order with finite paid
+probes. After A, P reads 1-b; then B and Q read 1-c. After B, P and Q read
+1-a and 1-c. After C, Q reads 1-b; then B and P read 1-a. Finish the remaining
+repairs. Hence the condition is sufficient too. The other initial joint-output
+fibers already identify the origin; they impose no competing ordering demand.
+The same canonical fixed order chosen for D therefore works globally.
+
+The result holds for every support subset and every finite origin label.
+It is equivalence of exact report-and-restoration feasibility, not equality of
+minimum costs. The proof does not require the initial probes to be free: the
+implementing fixed-order policy actually performs and can pay for them.
+
+Independent computation enumerated all 21,146 nonempty support/label-partition
+cases on the eight origins. For each case it separately computed adaptive
+feasibility, all six fixed maximal-transcript feasibility tests, and the
+deletion-of-one-coordinate criterion. Both asserted equivalences passed in
+every case (42,292 assertions). This corroborates the proof; it is not its
+logical basis.
+
+3. GENUINELY OVERLAPPING MONOTONE RELAXATION
+
+Keep P=(1-a)(1-b) and change Q to 1-b*c. P is series health of A,B; Q is
+parallel health of B,C. Both ports depend essentially on both of their named
+components; both decrease monotonically as faults are added. No full-state
+sensor is introduced: 100 and 110, for example, have identical initial outputs.
+
+Support S={011,100,110,111}; target label L=a_origin*b_origin. In that order,
+the labels are 0,0,1,1. Initial P is always zero. Initial Q partitions S into
+Q=0:{011,111} and Q=1:{100,110}. Each branch still contains both labels.
+
+Winning adaptive protocol:
+  Read Q, paying for it.
+  If Q=0: reset B, read P. P distinguishes A=0 from A=1. Reset C in either
+          case and reset A iff P=0. Report L=1-P.
+  If Q=1: reset A, read P. P distinguishes B=0 from B=1. Reset B iff P=0.
+          Report L=1-P. C is known initially zero on this branch.
+Every supported origin reaches 000. Exactly the originally faulty components
+are repaired, and each path uses exactly one Q probe and one P probe.
+
+All fixed orders fail, including adaptive diagnostic timing and port choice:
+  A before B: origins 011 and 111 have the same P,Q readings until the first
+  A or B repair, even if C has already been reset. Reset A physically merges
+  these opposite-label origins. Their A bit cannot be safely skipped because
+  the 111 possibility still requires its repair.
+  B before A: origins 100 and 110 have the same P,Q readings until the first
+  A or B repair; C is zero for both. Reset B physically merges these
+  opposite-label origins. Their B bit cannot be safely skipped because 110
+  still requires its repair.
+These two cases exhaust all six orders. More diagnostic queries cannot
+separate an identical observation history and cannot undo a physical merge.
+
+Under the uniform prior every fixed order has optimal Bayes label error 1/4
+when restoration is certain and diagnostic cost is unrestricted. Its maximal
+transcript has exactly one equal-mass opposite-label merged pair and two
+singleton fibers. Thus the lower bound is attained, not merely positive.
+Each of the six orders was checked separately by the independent script.
+
+4. MINIMALITY: FOUR ORIGINS AND THREE BINARY COMPONENTS
+
+Four-origin lower bound (broader than this example). In the class of silent
+trusted component resets and deterministic nondestructive diagnostics, suppose
+there are at most three origins. At any informative diagnostic split there can
+be at most one child with a nonconstant target label: two such children would
+require at least four origins. Follow the unique unresolved child in a winning
+adaptive tree, retaining the common prefix at each split. This gives a single
+spine of repairs. Remove repeated resets, and extend that spine to one total
+permutation of all component repairs. A fixed-order policy follows the spine
+and its diagnostics until its own branch's label becomes known; after that it
+finishes the remaining permutation. All repairs are legal and reset only their
+own components, so restoration remains certain. This proves that no adaptive
+versus every-fixed-order exactness separation can use fewer than four origins.
+The argument concerns label-mixed children, not merely multiple non-singleton
+children, so it also covers arbitrary many-valued labels.
+
+Three-component lower bound. For two fault bits let O(a,b) be the vector of all
+available nondestructive deterministic port outputs. After the first reset
+there is only one surviving axis to observe. Call the A-first axis observable
+if O(0,0) differs from O(0,1), and the B-first axis observable if O(0,0) differs
+from O(1,0). If an axis is blind, its first-reset choice cannot resolve any
+label-mixed initial O-fiber, so all solvable mixed fibers use the other order.
+If both axes are observable, a mixed initial fiber that needs B before A must
+contain an opposite-label pair differing only in a (equal b); a fiber that
+needs A before B must contain an opposite-label pair differing only in b
+(equal a). Such conflicting initial fibers would be distinct and disjoint.
+However, a vertical edge and a horizontal edge of the two-bit square always
+intersect. Hence two disjoint fibers cannot impose the conflicting orders.
+With only one mixed fiber, its successful first reset gives a common order;
+with at most three supported origins, the preceding spine argument also
+applies. Thus two binary components cannot yield the separation even with
+arbitrary deterministic nondestructive port bundles. Three components and four
+origins in the stated witness meet both lower bounds. No claim is made that
+two ports are necessary in every broader sensing class.
+
+The port relaxation changes one subsystem's series-health gate to a
+parallel-health gate. For a monotone Boolean health port that depends
+essentially on both binary components, these are the two nonconstant choices.
+This is a precise one-gate change within that class, not a universal statement
+about the weakest possible relaxation of every assumption.
+
+5. FAIR COSTS
+
+Let all three repair costs c_A,c_B,c_C and both diagnostic costs d_P,d_Q be
+strictly positive, paid per invocation, and let the prior be positive on S.
+No initial diagnostic is sunk or free. The optimal adaptive exact cost is
+
+ d_P+d_Q + Pr(a_origin=1)c_A + Pr(b_origin=1)c_B
+           + Pr(c_origin=1)c_C.
+
+Repair lower bound: every originally faulty bit must be reset at least once.
+Diagnostic lower bound: Q must be read before the first effective reset.
+A first merges 011/111; B first merges 100/110. C first, without a preceding Q
+read, leaves current candidates 010(label0),100(label0),110(label1), with
+identical current outputs P=0,Q=1. Then either A or B destroys an opposite-label
+distinction and no remaining operation can recover it. Initial P alone is
+constant. After the necessary Q read, each branch has both labels. Q can never
+separate the remaining pair: on Q=0 their b,c coordinates agree; on Q=1 their
+c coordinate is zero, so Q stays one under every reset. Consequently every
+exact path also requires P. The winning protocol meets all lower bounds.
+
+For the uniform prior and all unit costs, the optimal exact adaptive expected
+cost is 4: two probes and two repairs on average. Fixed-order exact policies
+are infeasible, so their optimization feasible set is empty. Calling its
+infimum +infinity is legitimate, but should be described as an exactness
+feasibility separation, not as a measured finite efficiency ratio.
+
+Under the same uniform unit-cost contract, restore-only optimum is 3, attained
+by resetting all three components. A deterministic policy with no probes must
+reset all three because each component is faulty for some supported origin.
+Any policy using a probe has a common history until its first probe, so all
+origins pay for at least one; mean necessary repair count is already 2. Thus
+any such policy costs at least 3. Randomization cannot beat this bound.
+Comparing restore-only cost 3 to report-and-restore cost 4 measures the extra
+reporting obligation, not an order-adaptivity advantage between equal tasks.
+
+Independent Bellman recursion enumerates every informative diagnostic and
+not-yet-effective reset, permits safe skips in fixed orders, and removes only
+silent or deterministic-information-free loops. It visited 112 subproblems,
+returned adaptive optimum 4, and found no exact fixed-order policy in all six
+orders. Fraction arithmetic is exact. This corroborates the analytic bounds.
+
+6. ARTIFACTS AND LIMITATIONS
+
+independent_checks.py / independent_results.json:
+  21,146 complete support/partition checks for series ports;
+  additionally searched arbitrary Boolean local-port relaxations, finding a
+  weaker four-origin example in 140,122 binary-label cases. That auxiliary
+  search is bounded corroboration and is superseded by the genuine-overlap
+  monotone example proved above; it is not evidence of an exhaustive
+  classification of all port pairs or a publication novelty claim.
+
+relaxation_check.py / relaxation_results.json:
+  independent exact cost recursion and all-six-orders error calculation for
+  the stronger final witness, with uniform prior and unit action costs.
+
+This reviewer imported no parent implementation. Prior reports and source
+files were not edited. No Git commands, paid APIs, credentials, outside
+messages, publication, or security changes were used. The reviewer did not
+perform a separate literature priority search; publication priority remains
+qualified and belongs to the parent report's source audit.
+
+Recommended disposition: include the equivalence theorem, one-gate relaxation,
+minimality and exact cost contract in the final third-iteration report. Mark
+proofs as proofs, enumerations as corroboration, and this as internal AI review.
+No fourth iteration is required to complete the assigned finite-model result.

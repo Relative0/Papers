@@ -1,0 +1,242 @@
+FRESH INDEPENDENT AI MATHEMATICAL AUDIT — ITERATION 02
+4 November 2026 (Asia/Bangkok)
+Scope: modular repair/diagnostic assumptions, exact criteria, erasure attainability,
+cost frontiers, and persistent-response counterfactual witness supplied by parent.
+This is internal AI review, not external peer review or a literature-priority audit.
+
+VERDICT
+
+The candidate results are correct under the stated model. The intervention table
+is genuinely component-local: actuator repair resets only the actuator fault bit;
+world repair resets only the world fault bit. The main model has no hidden response
+type. The separate coupling witness retains all persistent response variables in
+the complete state. The new conclusions should be distinguished from the more
+general data-processing bound inherited from iteration 01.
+
+1. THE NONTRIVIAL NORMAL FORM AND REPAIR-AXIS CRITERION
+
+Let current state be (a,w) in {0,1}^2, with healthy state 00. Silent repairs are
+A(a,w)=(0,w), W(a,w)=(a,0), and a nondestructive diagnostic reads known f(a,w).
+The initial port output is already known. Work on one corresponding initial
+support S on which f is constant. For origin label ell and j in {A,W}, define
+q_j(h)=f(R_j(h)).
+
+An exact ell report together with certain restoration exists if and only if ell
+is constant on every q_j fiber in S for at least one choice j. A constant ell is
+automatically covered by this criterion. With several initially observed f-blocks,
+the repair choice may differ by block; one global first repair is not required.
+
+Proof: before the first repair, every diagnostic repeats the already known f
+value. Repeating a repair is idempotent. After the first repair, one diagnostic
+reveals q_j; repeating it supplies no further information. Applying the other
+repair resets every state to 00, making all later diagnostics constant. Thus all
+origin information in any finite protocol is contained in one chosen q_j. If ell
+factors through q_j, repair j, read q_j, repair the other component, and report
+ell. Conversely, if it does not factor through either q_j, no first repair choice
+can succeed. The same obstruction holds for a randomized protocol: a first
+repair with positive probability must be correct at every origin for exact
+identification, and repeated uninformative operations cannot fix a failure.
+
+The proof uses more than generic belief-tree recursion: it removes all possible
+information acquisition after the second distinct repair and characterizes the
+whole all-horizon experiment family by two explicit axis signatures. This is a
+specialized result for two idempotent reset operations and one fixed port. Adding
+reversible actions, history-dependent ports, or non-idempotent repairs can break
+the normal form.
+
+2. ORACLE ATTAINABILITY AND STRICT ADDITIONAL OBSERVATIONAL GAP
+
+Fix first repair j and an origin prior p. Let m(x,l) be the prior mass of origins
+with post-repair current state x and ell label l. The current-state oracle error
+is 1-sum_x max_l m(x,l). The actually attainable label error, ignoring observation
+cost but requiring eventual restoration, is
+
+  1 - sum_z max_l sum_{x:f(x)=z} m(x,l).
+
+The latter is attained by a diagnostic immediately after the first repair,
+followed by the other repair. Equality holds exactly when, for each z, the sets
+argmax_l m(x,l) have a common element over all positive-mass current states x
+with f(x)=z. Row normalization does not change argmax. Ties must be allowed;
+pairwise intersections alone are not sufficient when there are more than two
+current states. Here a repair axis contains at most two current states.
+
+Proof: max of a sum is at most the sum of maxima. Equality requires one label
+that attains each individual maximum, since every individual deficit is
+nonnegative. This proves necessity and sufficiency. Injectivity of f on the
+reachable repair axis guarantees equality for every target and prior, but is
+not necessary for a particular target/prior.
+
+The strict-gap control can retain known initial system failure. Set f(a,w)=w
+(a world-only diagnostic), S={01,11}, with equal masses, and target I=a0.
+First W produces current states 00 and10. The full current-state oracle
+identifies I, so its error is zero. Actual diagnostics return zero in both
+states. A subsequently erases a, while another W does nothing. Consequently
+actual minimum I-error is exactly 1/2, even with arbitrarily many tests, and
+restoration is possible by applying A and W. Thus the actual-minus-oracle gap
+is sharply 1/2. The diagnostic f is not system-health status in this control;
+initial system failure follows separately from the known w=1 condition.
+
+3. SERIES-SYSTEM TARGETS AND FAILURE OF A SINGLE FINEST PARTITION
+
+In the main model f(a,w)=(1-a)(1-w), the known initial failure support is
+S={10,01,11}, with strictly positive masses p10,p01,p11. Define
+I=a0 and Q=Q_A^0=1-w0. Then q_A distinguishes 10 from {01,11}, and q_W
+distinguishes 01 from {10,11}. Both repair-axis restrictions of f are injective,
+so the current-state oracle bound after either first repair is actually attained.
+
+I is exactly obtainable by W then a diagnostic; Q is exactly obtainable by A
+then a diagnostic. Their pair (I,Q) distinguishes all three origins and is not
+obtainable by any common protocol. Its minimum Bayes error is
+min{min(p01,p11),min(p10,p11)}=min(p10,p01,p11)>0. Different initial pairs are
+separated by suitable interventions, but the common-protocol quantifier fails.
+
+More generally, on each fixed initial f-block the reportable origin partitions
+are exactly the union of the coarsenings of ker(q_A) and ker(q_W). There need not
+be a single finest reportable origin partition whose coarsenings generate all
+reportable labels. In this series example, such a partition would have to refine
+both I and Q, hence be discrete, yet discrete origin identification is impossible.
+This is a valid contrast with a static nondestructive acquisition setting that
+admits a finest attainable partition. It is not a counterexample to a theorem
+whose hypotheses require fixed-state, nondestructive experiments.
+
+4. EXACT RESTORATION AND REPORTING COSTS
+
+Let actuator repair cost c_A>0, world repair cost c_W>0, and diagnostic cost d>0.
+There is no free post-repair output. Restoration must be certain at every origin.
+The initial failure reading is conditioned upon and is not charged again.
+
+The only nondominated policies for the main series support are:
+D: perform both repairs, no new diagnostic;
+AT: perform A, test, and perform W only on failure;
+WT: perform W, test, and perform A only on failure.
+
+Their expected costs are respectively
+D = c_A+c_W,
+AT = c_A+d+(1-p10)c_W,
+WT = c_W+d+(1-p01)c_A.
+
+The minimum restoration cost is min{D,AT,WT}. Exact I plus restoration requires
+WT and costs WT. Exact Q plus restoration requires AT and costs AT. Exact joint
+(I,Q) remains impossible without an additional port or operation. These are
+all-horizon results: initial tests repeat a known answer, repeated repairs or
+tests add no information, and any additional operation after the state is known
+healthy has positive cost and no origin information value.
+
+For restoration alone, testing is useful precisely when
+d < max(p10*c_W,p01*c_A), with equality giving a tie. Conditional on choosing to
+test, AT is no more expensive than WT exactly when p10*c_W >= p01*c_A. The
+preferred tested repair order is independent of d. This is consistent with
+established troubleshooting cost comparisons, so it should not carry an
+unqualified general novelty claim.
+
+For nonnegative terminal report weights lambda_I,lambda_Q, the value is the
+minimum of:
+
+D + lambda_I min(p01,1-p01) + lambda_Q min(p10,1-p10),
+AT + lambda_I min(p01,p11),
+WT + lambda_Q min(p10,p11).
+
+No additional adaptive reporting branch was omitted: after AT the Q label is
+known and the unresolved {01,11} branch has only I uncertainty; after WT the I
+label is known and only {10,11}'s Q remains uncertain. Delaying the diagnostic
+until after the second distinct repair loses the available distinction.
+
+5. SHARP CONSTRAINED FRONTIER
+
+At uniform origins, c_A=1,c_W=2,d=1, the three policies have triples
+(expected cost, prior-averaged I-error, prior-averaged Q-error):
+
+D=(3,1/3,1/3), AT=(10/3,1/3,0), WT=(11/3,0,1/3).
+
+Thus restoration alone costs3, restoration plus exact Q costs10/3, and
+restoration plus exact I costs11/3. No policy attains both errors zero.
+
+For tolerances eps_I,eps_Q in [0,1/3], a randomized policy exists iff
+eps_I+eps_Q>=1/3. Its minimum expected cost is
+V=4-2eps_I-eps_Q.
+Attaining mixture weights are WT=1-3eps_I, AT=1-3eps_Q,
+D=3(eps_I+eps_Q)-1. Their nonnegativity is exactly the feasibility condition.
+
+Proof: write mixture weights alpha for AT and omega for WT. Its I-error is
+(1-omega)/3 and Q-error is (1-alpha)/3. The cost is3+alpha/3+2omega/3.
+Both coefficients are positive, so choose the smallest allowed alpha and omega.
+They fit in the unit simplex exactly under the stated feasibility condition.
+All other policies are dominated in nonnegative cost/error objectives by such a
+mixture of D,AT,WT, by the first-repair normal form. Errors here are Bayes
+averages under the stated uniform prior, not maximum errors over origins.
+
+With only an I tolerance eps_I in [0,1/3], the cost is11/3-2eps_I; with only a
+Q tolerance eps_Q in that interval, it is10/3-eps_Q.
+
+The scalar loss envelope is
+min{3+(lambda_I+lambda_Q)/3,10/3+lambda_I/3,11/3+lambda_Q/3}.
+Its policy regions are D: lambda_I<=2 and lambda_Q<=1;
+AT: lambda_Q>=1 and lambda_I-lambda_Q<=1;
+WT: lambda_I>=2 and lambda_I-lambda_Q>=1. Boundaries admit ties.
+
+6. PERSISTENT-RESPONSE PAIRED-MODEL WITNESS
+
+The proposed separate witness is sound. The complete state must explicitly be
+(a,m,U0,U1,w), with m=ready/spent and immutable response bits U0,U1. Initial
+a=1,m=ready,w=0. The first chosen local experimental repair r_j, while ready,
+sets a=1-Uj and m=spent; it leaves the response bits and world unchanged.
+Subsequent experimental repairs self-loop. Trusted replacement sets a=0 and
+m=spent, also retaining U0,U1. World repair resets only w. The ordinary test
+reads (1-a)(1-w).
+
+M+ assigns equal probability to response types00 and11; M- assigns equal
+probability to01 and10. Under any permitted adaptive policy, either replacement
+occurs before an experiment and hides all responses, or the first ready-state
+experiment can reveal just one fair Uj. Every later output is determined by that
+one response and the subsequent chosen actions. Hence every permitted adaptive
+transcript has the same law in M+ and M-.
+
+After the fixed actual prefix r0 followed by a failing test, U0=0. The same-unit
+origin-time success of r1 equals U1, which is zero under M+ and one under M-.
+The posterior counterfactual is therefore unidentified across the two models.
+If the class contains only those endpoints its identified set is {0,1}, with
+sharp interval bounds [0,1]. To obtain every intermediate value as an actual
+compatible counterfactual probability, admit the specified mixture family:
+p00=p11=t/2, p01=p10=(1-t)/2, t in [0,1]. Both intervention marginals remain
+fair, while P(U1=1|U0=0)=1-t covers the entire interval.
+
+The complete-current-state oracle reveals U1 and has zero label risk; the bits
+were never physically erased. The result concerns interface restrictions and
+uncertain response coupling. Under a known endpoint model, observing U0 already
+determines U1 through that model's coupling. Choosing r1 as the first experiment
+could directly measure its own origin response; that does not identify the
+counterfactual after the stipulated actual r0/failure prefix or distinguish the
+coupling models. Keep the conditioning event explicit.
+
+7. INDEPENDENT EXACT CHECKS AND LIMITS
+
+Run: python -B iteration_02/review/independent_checks.py
+The script uses only Python standard-library fractions and writes its own
+independent_results.json. It enumerates all actions without assuming the claimed
+normal form in its finite-horizon evaluator. Passed checks:
+
+* 270 axis-criterion assertions over all 16 Boolean ports, all nonempty supports
+  with constant known initial port output, and every partition of each support.
+* 728 finite common-maximizer/data-processing equality assertions, including ties.
+* 96 hard-objective cost-formula assertions across positive priors and prices.
+* 32 joint-origin Bayes floor assertions.
+* 36 scalar soft-loss envelope assertions.
+* 121 constrained-frontier cases using independent exact LP vertex enumeration.
+* Strict additional observational gap checked through six operations.
+* 22 fair response-marginal checks and11 conditional counterfactual checks for
+  the coupling mixture family.
+
+Finite checks corroborate the claims; the normal-form and indistinguishability
+proofs establish the unbounded statements. No literature theorem, physical
+hardware assumption, or external priority was independently validated by this
+mathematical reviewer. The review did not modify any inherited or iteration01
+artifact and used no network, credentials, Git commands, or outside messages.
+
+RECOMMENDED FINAL-ITERATION QUESTION
+
+Extend the repair-axis family from two components to three, with one series-health
+port and local resets. Determine the family of jointly reportable origin labels
+and the minimum repair cost under explicit attribution-error constraints. Seek
+a combinatorial characterization that explains why separately obtainable labels
+need not be jointly obtainable; retain known response types and the model/interface
+distinction rather than adding a generic unrestricted belief-tree formulation.

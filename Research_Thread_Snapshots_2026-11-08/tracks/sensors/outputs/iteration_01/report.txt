@@ -1,0 +1,625 @@
+B-THEORY SENSOR RELIABILITY AND METACOGNITION
+Iteration 01 of 03: charged anchors, identifiability, and selective control
+Prepared for Brian | Access date: 4 November 2026, Asia/Bangkok
+Status: AI-assisted research derivations and exact CPU checks; not peer review.
+
+FINDING
+
+A six-state actuator/sensor model supports a genuinely nonmyopic sensing example.
+Every policy with at most two tests should abstain, at cost 1/4. With at most
+three tests, the exact optimum is 5453/25000 = 0.21812, including all sensing
+and abstention costs. Its policy reads the routine sensor twice, pays for a
+trusted calibration input only when those readings agree, and otherwise abstains.
+
+This gain does not establish an architectural benefit for a self-model. The
+same finite policy can be compiled without named actuator or sensor variables.
+It also does not establish a guarantee for each hidden sensor mode: among its
+accepted decisions in the uninformative mode, the error remains exactly 1/2.
+
+The other principal result separates two meanings of identification. A single
+reference/routine pair distinguishes all six fixed states in distribution, but
+cannot identify six arbitrary population mixture weights. A replicated fixed
+block with one reference and two routine readings can identify those weights.
+However, pooling different designs needs at most two readings per episode.
+Thus an unrestricted claim that three readings are necessary would be false.
+
+1. WHAT IS NEW RELATIVE TO THE INHERITED MATERIAL?
+
+Read-only inputs included the original review HTML, its source inventory and
+exact-check files, and the existing Causal Self-Diagnosis manuscript's foundations,
+causal chapter, and extracted draft. Their paths and SHA-256 hashes are in
+sources/inherited_inputs.json. No inherited source was overwritten.
+
+Actual current B-Theory manuscripts were also retrieved: R4, the acquisition
+report, the P2 reader, and the full 15-page MIND manuscript, including M5.
+Their snapshots, extracted text, access metadata, and hashes are in sources/.
+The public web reader failed for R4/P2, but direct public HTTP retrieval succeeded.
+
+R4 already makes its explicit, compiled, and external trackers equivalent and
+fixes sensor noise. M5 already analyzes noisy actuator calibration, memory,
+execution dependence, and a compiled counterexample to architectural necessity.
+The inherited self-diagnosis draft already proves general full-support and
+separation results and gives Bayesian experimental-design recursions. The
+original review already proposes a latent sensor mode and distinguishes Brier
+score from calibration. None of those general ideas is claimed as new here.
+
+This iteration adds a complete three-mode contract; fixed-state versus mixture
+identification calculations; a pooled-design correction to a tempting minimum-
+sample claim; an exact nonmyopic control example; full risk/score accounting;
+and a hidden-mode selective-risk impossibility. These are derived finite
+specializations and candidate examples, not established publication-priority
+claims. The specialized formulas and example require further priority review.
+
+2. FINITE PHYSICAL AND STATISTICAL CONTRACT
+
+An episode has a fixed latent state h=(theta,lambda), where theta is an actuator
+polarity in {0,1} and lambda is healthy H, reversed R, or uninformative U.
+The six states are ordered (0,H),(0,R),(0,U),(1,H),(1,R),(1,U).
+
+Command a has noiseless physical output x=a XOR theta. For a desired terminal
+target g, command a=g XOR d succeeds exactly when d=theta. The terminal decision
+can therefore be written d=0 or d=1, with loss 1{d != theta}. Abstention costs
+rho=1/4 and produces no terminal control outcome. There is no additional final
+execution noise in this iteration; this is not R4's numerical experiment.
+
+The routine sensor observes physical x. In H it returns x XOR E, in R it returns
+1 XOR x XOR E, with E~Bernoulli(epsilon). In U each reading is an independent
+fair bit. A routine diagnostic command records the residual P=o XOR a.
+
+Three repeatable experiments are available. The symbol R in the experiment
+column denotes a reference measurement, not the sensor's reversed-mode label.
+
+Experiment   Physical meaning                     Pr(answer=1 | theta,lambda)
+P            Routine actuator/sensor residual      epsilon if theta=0,H or 1,R;
+                                                  1-epsilon if theta=1,H or 0,R;
+                                                  1/2 in U.
+C            Inject known physical input x=0       epsilon in H; 1-epsilon in R;
+             into the same sensor, bypassing      1/2 in U, independent of theta.
+             the actuator; no repair or reset.
+R            Observe actuator output under a=0    delta if theta=0;
+             with an independent reference.       1-delta if theta=1.
+
+Numbers: epsilon=1/10; delta=1/5; costs cP=1/100, cC=1/50, cR=2/25.
+All costs are in the same loss units as terminal failure. Neither anchor is free.
+C requires a trusted physical input port. R requires a known orientation and
+known error rate. Independence alone does not certify a reference's orientation.
+
+Prior: theta is fair and independent of lambda; Pr(H)=Pr(R)=2/5, Pr(U)=1/5.
+All tests preserve theta and lambda. The next observation conditional on the
+entire past, the chosen experiment, and h has exactly the stated kernel.
+Thus noise is fresh and conditionally independent, while the mode persists.
+
+The optimization allows at most three tests, followed by one terminal decision,
+and can stop early. All three tests are legal at every history. There is no
+topological admissibility or physical hazard predicate in this example. Adding
+one changes the problem. Sensing costs include all stipulated probing costs;
+unmodeled wear, time, and safety costs are not silently assumed to be zero in
+real equipment. This contract simply does not model them.
+
+For statistical identification statements, an arbitrary number of tests is
+allowed under the same fixed-state contract. For mixture identification, many
+independent episodes sample h once from an unknown weight vector w, and h stays
+fixed within each episode. Epsilon and delta remain known. These are different
+experiments and different unknowns.
+
+3. STATE IDENTIFIABILITY AND IMPOSSIBILITY BOUNDARIES
+
+Proposition 1 (routine symmetry; proved).
+With only P, the fixed-state observational classes are
+  {(0,H),(1,R)}, {(1,H),(0,R)}, {(0,U),(1,U)}.
+No adaptive command sequence separates a pair within a class.
+
+Proof. After cancellation of the known command, the three answer probabilities
+are epsilon, 1-epsilon, and 1/2. States within a class have identical kernels.
+The same policy chooses the same next experiment or command distribution after
+the same history. Induction therefore preserves equal transcript laws, including
+under private randomization and adaptive stopping. The three probabilities are
+different when epsilon != 1/2. This is an observation-law result, not a causal
+discovery theorem.
+
+Under the specified symmetric prior, every P-only history leaves theta fair:
+the involution (theta,H)<->(1-theta,R) and (0,U)<->(1,U) preserves the prior
+and likelihood while reversing theta. Routine sensing can nevertheless learn
+something about reliability. After two equal P answers, Pr(U | agree)=25/189;
+after unequal answers it is 25/61. Learning reliability need not improve an
+actuator decision without a way to orient the sensor.
+
+Proposition 2 (what the anchors identify; proved).
+P and C separate five fixed-state classes: the four H/R states are singletons,
+while (0,U) and (1,U) remain equivalent. P and R separate all six states in
+distribution when epsilon != 1/2 and delta != 1/2.
+
+Proof. C's marginal distinguishes H,R,U; P then distinguishes theta for H/R,
+but not U. Conversely, R's marginal distinguishes theta and, conditional on
+that label, P's marginal distinguishes H,R,U. Equality of joint laws implies
+equality of these marginals, establishing separation. Repetition with fresh
+noise makes these different laws consistently distinguishable; separation
+does not mean one realization gives the state without error.
+
+For example, classify the R sample mean at 1/2 and classify the P sample mean
+to its nearest element of {0.1,0.5,0.9}. A union bound gives error at most
+  exp(-0.18 nR) + 2 exp(-0.08 nP).
+At confidence error alpha, nR >= ceil(log(2/alpha)/0.18) and
+nP >= ceil(log(4/alpha)/0.08) suffice. At alpha=0.05 this gives 21 reference
+and 55 routine readings, costing 2.23. This conservative construction proves
+possibility, not cost optimality; it would be an unattractive control policy
+for a single loss bounded by one.
+
+Proposition 3 (finite certainty and residual Bayes floors; proved).
+Because 0<epsilon,delta<1/2 and U has fair answers, every allowed observation
+has positive probability in every state. Every finite reachable history leaves
+all six states with positive posterior mass. No common finite policy can certify
+the state with zero error. Nor can a nonempty finite accepted history establish
+zero control error. Always abstaining makes no control error, but pays rho.
+
+Proof. Posterior weights are prior times products of strictly positive kernels.
+Policy-choice factors are common at an identical history. If a policy reports
+a particular state or action with positive probability after a finite history,
+that history/report also has positive probability in an incompatible state.
+The same argument rules out zero-error certification with an almost surely
+finite stopping time: some finite stopping/report event must have positive
+probability. It does not rule out arbitrarily small error with growing budgets.
+
+In the P,C library, theta is still fair conditional on U and every transcript.
+The infimum limiting terminal Bayes loss, excluding all sensing costs, is
+Pr(U)*min(rho,1/2)=1/20. The lower bound follows from the irreducible U cases.
+It is approached by repeatedly estimating C's probability to identify the mode,
+estimating P's probability to identify theta in H/R, and abstaining in U.
+P-only terminal loss stays rho=1/4 under the symmetric prior at every budget.
+Neither limit implies that paying for infinitely many readings is optimal.
+
+Reference caveat. Remove C and allow the reference itself an unknown persistent
+orientation sigma. Simultaneously complement theta, swap primary H/R, and
+complement sigma. P and reference laws are unchanged; U maps to U. Two independent
+but unoriented modalities therefore need not fix the global polarity. This is
+a model-specific symmetry, not a theorem that every diagnosis problem needs a
+gold standard. Hui and Walter's primary abstract supplies a contrasting design
+with two populations and conditional independence [8].
+
+4. POPULATION MIXTURE IDENTIFICATION IS A STRONGER QUESTION
+
+Let w be six arbitrary episode-state probabilities, with known kernels. For a
+fixed experiment block, the population observation law is K w. Distinct columns
+of K suffice for fixed-state separation by repeated observations on one state;
+injectivity on mixture weights requires affine independence of those columns.
+For these probability columns, full column rank is equivalent to injectivity.
+
+Proposition 4 (a reference pair is insufficient for mixture weights; proved).
+The joint block RP has six different columns but rank four. At each theta,
+  K(theta,U) = [K(theta,H)+K(theta,R)]/2.
+Consequently mixtures assigning mass to U can be observationally identical to
+ones moving half that mass to H and half to R at the same theta.
+
+Proof. With one primary reading, averaging Bernoulli(epsilon) and
+Bernoulli(1-epsilon) gives a fair reading. The reference factor is unchanged.
+The four H/R columns are independent products of two invertible binary channels;
+the two U columns add no rank. Exact Fraction elimination confirms rank four.
+The RP columns are nevertheless pairwise distinct, illustrating the distinction.
+
+Proposition 5 (one fixed three-reading design; proved).
+For RPP, compress the two P answers to their count k in {0,1,2}. The resulting
+6-by-6 matrix is invertible, with
+  |det K_RPP| = |1-2 delta|^3 |1-2 epsilon|^6 / 4.
+At the stated parameters this is 27648/1953125 = 0.014155776.
+
+Proof. Reorder the hidden columns by theta and the primary answer probability
+p in {epsilon,1/2,1-epsilon}. Conditional independence yields K_R tensor M,
+where K_R is the 2-by-2 reference matrix and column p of M is
+  ((1-p)^2, 2p(1-p), p^2)^T.
+The Bernstein-polynomial/Vandermonde determinant has magnitude
+|det M|=|1-2 epsilon|^3/2. The tensor determinant is
+det(K_R)^3 det(M)^2. Column permutations affect only the sign. The exact script
+also checks the uncompressed 8-by-6 rank and singular boundary cases.
+
+This identifies population weights from the block law across replicated
+episodes. It does not infer an individual's hidden state from three outcomes,
+estimate epsilon/delta jointly, or give a useful sample bound near singularity.
+As either channel approaches uninformative, the determinant deteriorates.
+
+Three binary observations are necessary for ONE DETERMINISTIC protocol that
+identifies six unrestricted mixture weights: at most two observations yield
+at most four transcript leaves. This includes deterministic adaptive choices
+of test type. The following correction prevents overgeneralizing that bound.
+
+Proposition 6 (pooled designs need at most two readings per episode; proved).
+Assign known, state-independent positive proportions of independent episodes
+to the designs PP, PC, and R. Their pooled laws identify all six weights.
+Pooling single-reading designs P,C,R cannot do so.
+
+Proof and explicit inversion. Write Z=(-1)^theta, and S=+1,-1,0 in H,R,U.
+Let kappa=1-2 epsilon and r=1-2 delta. If X is the sign (-1)^answer, then
+  E[X_P | Z,S]=kappa Z S;
+  E[X_C | Z,S]=kappa S;
+  E[X_R | Z,S]=r Z.
+Conditional independence gives
+  E[X_P1 X_P2]=kappa^2 E[S^2],
+  E[X_P X_C]=kappa^2 E[Z S^2].
+Thus the pooled data supply E[Z], E[S], E[ZS], E[S^2], E[ZS^2], and 1.
+For each z=+1,-1, set
+  m0(z)=(1+z E[Z])/2;
+  m1(z)=(E[S]+z E[ZS])/2;
+  m2(z)=(E[S^2]+z E[ZS^2])/2.
+Recover
+  w(z,H)=(m2+m1)/2,
+  w(z,R)=(m2-m1)/2,
+  w(z,U)=m0-m2.
+The exact implementation verifies the inverse on all six basis distributions,
+which verifies the linear identity for every mixture. The stacked observation
+matrix has rank six. With only single-reading designs the available functions
+span {1,Z,S,ZS}, giving rank four. Known arm probabilities do not add information
+about h; the observation correlations within the two-reading arms do.
+
+This is a known-kernel linear identification problem, not the more general
+unknown-channel latent-class theorem of Allman, Matias and Rhodes [7]. Finite
+sample moment inversion may produce negative weights; no finite-sample estimator
+or optimal allocation is proposed here. The pooled-design correction was raised
+by an independent AI reviewer and checked algebraically and computationally.
+
+5. A COMPLETE SMALL DECISION PROBLEM
+
+For posterior b, the terminal loss is
+  T(b)=min{b(theta=1), b(theta=0), rho}.
+With n remaining tests, use the standard recursion
+  V0(b)=T(b),
+  Vn(b)=min{T(b), min_e [ce + sum_y Pr(y|b,e) V(n-1)(b_e,y)]}.
+All likelihoods and losses are rational. Randomization cannot improve this
+unconstrained Bayes objective, since it averages deterministic policy losses.
+This is standard finite Bayesian experimental design, not a new algorithm.
+
+Exact optimal values at the prior:
+  at most 0 tests: 1/4;
+  at most 1 test:  1/4;
+  at most 2 tests: 1/4;
+  at most 3 tests: 5453/25000 = 0.21812;
+  at most 4 tests: 9561/50000 = 0.19122 (bounded sensitivity check only).
+
+At horizon two the forced first-step alternatives are P:0.26, C:0.27, R:0.28;
+stopping costs 0.25. At horizon three, optimizing all subsequent choices gives
+  stop with d=0 or d=1: 0.5;
+  abstain immediately:  0.25;
+  first P:             0.21812;
+  first C:             0.223;
+  first R:             0.2454.
+
+Optimal three-test policy:
+  1. Buy P1 and P2.
+  2. If P1 != P2, abstain; no third cost is paid.
+  3. If P1=P2=p, buy C=c and choose d=p XOR c.
+
+For P1=P2=0, before calibration the posterior in the declared state order is
+  (3/7, 1/189, 25/378, 1/189, 3/7, 25/378).
+Theta is still fair. C=0 makes Pr(theta=1)=61/378; C=1 makes it 317/378.
+The opposite equal-primary branch is symmetric. This is joint inference:
+the first two observations change which sensor modes merit calibration even
+though they do not change the actuator marginal.
+
+Let u=Pr(U) and let e=epsilon. For this policy under the symmetric H/R prior,
+  s=Pr(P1=P2)=(1-u)[(1-e)^2+e^2]+u/2,
+  m=Pr(executed and wrong)=(1-u)e(1-e)+u/4.
+Therefore its cost is
+  2cP + s cC + m + (1-s)rho.
+Here s=189/250, m=61/500, and the components are:
+  expected sensing cost:           439/12500 = 0.03512;
+  unconditional executed error:    61/500    = 0.122;
+  charged abstention:              61/1000   = 0.061;
+  terminal error+abstention loss:   183/1000  = 0.183;
+  total:                          5453/25000= 0.21812.
+Net improvement over immediate abstention is 797/25000=0.03188 loss units.
+
+A one-step or two-step planner that stops whenever its lookahead finds no
+benefit will never start this experiment. Thus the example is more substantive
+than a positive one-probe value calculation. The strict two-test gaps and the
+strict positive three-test gain also persist in some open neighborhood of these
+parameters, since the finitely many policy losses are continuous. This is not
+an assertion that the policy is globally optimal at all nearby budgets or priors.
+
+The best nonadaptive fixed three-test design (e.g. CPP) costs 0.223. Its terminal
+decision can depend on outcomes, but it always pays all three costs. Adaptively
+skipping C on primary disagreement saves exactly (61/250)(1/50)=0.00488.
+Deleting C or P from the library gives value 0.25 at horizon three. Deleting the
+reference leaves the optimum unchanged at the stated high reference cost.
+Statistical identifiability of every state can therefore be available and yet
+not be purchased by an optimal short-horizon control policy.
+
+Charged-reference sensitivity: cR=0.04 gives value 0.1968 with first test R.
+At cR=0.05, value is 1077/5000=0.2154: take P,C,R and act only when R agrees
+with the actuator estimate P XOR C. Coverage is 817/1250=0.6536 and selective
+error is 61/817, with sensing cost 0.08. At cR=0.06,0.08,0.10 the original
+adaptive primary/calibration policy has value 0.21812. The reference can matter
+for decisions; its price and the terminal task determine whether it is used.
+
+These values are not numerically comparable with R4's three-action failure rate:
+the horizons, terminal event, execution noise, and cost definitions differ.
+
+6. CALIBRATION, RESOLUTION, PROPER SCORE, AND CONTROL RISK
+
+Freeze the scored event to Y=1{theta=1} for EVERY episode, including abstentions.
+This avoids defining success on only the actions a policy elects to execute.
+The forecast is the terminal posterior q=Pr(theta=1 | recorded history).
+
+For any forecast Q, let r(Q)=E[Y|Q] and pbar=E[Y]. The population Brier
+decomposition is
+  E[(Q-Y)^2] = E[(Q-r(Q))^2] - Var(r(Q)) + pbar(1-pbar).
+The terms are reliability error, resolution, and uncertainty. This follows by
+conditioning on Q and applying total variance; it is the classical Murphy
+decomposition [5], not an extension being claimed here. Exact forecast groups
+are used; no finite-bin approximation is substituted for the identity.
+
+At the optimal policy's stopping times the forecast groups are:
+  q=61/378,  mass 189/500, true event rate 61/378;
+  q=1/2,     mass 61/250,  true event rate 1/2;
+  q=317/378, mass 189/500, true event rate 317/378.
+Hence
+  reliability error = 0;
+  resolution        = 2048/23625 = 0.0866878307;
+  uncertainty       = 1/4;
+  Brier loss        = 15433/94500 = 0.1633121693;
+  log loss          = (189/250) h2(61/378) + 61/250
+                    = approximately 0.7260183724 bits.
+Only the logarithms use floating-point display; all probability calculations
+are exact. Correct posterior reporting is calibrated under this supplied model
+by the tower property, including at these adaptive bounded stopping times.
+This is not an empirical demonstration of robustness to misspecification.
+
+The constant report q=1/2 is also calibrated but has zero resolution, Brier
+loss 1/4, and log loss one bit. Both can use the same control policy, so the
+score difference need not correspond to any action improvement. Reporting
+q=0 or 1 on accepted branches and 1/2 otherwise leaves actions unchanged but
+raises Brier loss to 0.183, with reliability error 3721/189000. Its log loss
+is infinite because the extreme forecasts can be wrong. Proper scoring rules
+reward probability reports; they do not by themselves prescribe the controller
+or certify a metacognitive architecture [6].
+
+Coverage and error must also remain distinct:
+  coverage                       = 189/250 = 0.756;
+  Pr(wrong AND executed)          = 61/500  = 0.122;
+  Pr(wrong | executed)            = 61/378  = 0.1613756614;
+  total cost including abstention = 0.21812.
+Always abstaining has coverage zero and selective risk undefined, not zero.
+
+For a post-hoc confidence threshold tau on the SAME sensing procedure, using
+the MAP action when accepted gives this exact selective-risk curve:
+  tau <= 1/2:                 coverage 1,     selective risk 61/250=0.244;
+  1/2 < tau <= 317/378:        coverage .756,  selective risk 61/378;
+  tau > 317/378:              coverage 0,     selective risk undefined.
+This curve holds the information-gathering policy fixed. Redesigning sensing
+for each threshold is a different optimization. The abstention-loss rule is
+the familiar posterior reject-option decision [9].
+
+Calibrated-score ranking need not rank costed control, even on a fixed event.
+Consider two hypothetical calibrated experiments on a balanced theta target:
+  A: forecasts .24 and .76, each with mass 1/2;
+  B: forecasts 0,.5,1 with masses .1,.8,.1.
+Specify Y|Q~Bernoulli(Q), so both are exactly calibrated and E[Y]=1/2.
+A has Brier .1824 and log loss about .79504 bits, both better than B's .2 and
+.8 bits. But with rho=.25, optimal terminal risk is .24 for A and .2 for B.
+In B the ambiguous .8 fraction is rejected; the other .2 is perfectly known.
+These are different experiments, not a garbling comparison. If one experiment
+can simulate another through a state-independent garbling, it can reproduce
+the other's policy and cannot have worse optimal risk. Ordering by a single
+proper-score average is weaker. These numbers are checked exactly for Brier
+and control; the inequality makes no architectural claim.
+
+7. A HIDDEN-MODE SELECTIVE-RISK IMPOSSIBILITY
+
+At the optimal three-test policy, conditional coverage/error by true mode is:
+  H: coverage 41/50=.82, selective error 9/82=.1097561;
+  R: coverage 41/50=.82, selective error 9/82=.1097561;
+  U: coverage 1/2,      selective error 1/2.
+Thus exact aggregate calibration and aggregate accepted error below rho coexist
+with an uninformative subgroup whose accepted actions are only chance-level.
+Lambda is hidden at decision time, so this does not contradict posterior
+calibration conditional on the information actually available.
+
+Proposition 7 (no nontrivial finite P,C-only uniform mode guarantee; proved).
+Under the stated fair conditional theta prior and full-support noise, every
+finite P,C-only policy with positive coverage in any mode has positive U
+coverage and U-conditional selective error exactly 1/2. Therefore no such policy
+can have positive coverage and selective error at most alpha<1/2 in EVERY mode.
+
+Proof. Under U, all P/C histories and private randomness are independent of
+theta. Conditioning further on acceptance leaves theta fair, so any reported
+decision errs with probability 1/2. If there is a positive-probability finite
+acceptance event in H or R, full support gives positive probability to the same
+event under U. This also covers an unbounded but finite-on-acceptance stopping
+rule, by taking a positive-probability finite stopping prefix. A randomized
+policy cannot evade either statement.
+
+The guarantee concerns risk conditional on a physical mode, averaged over the
+specified fair theta prior, not maximum risk at every six-state point. It also
+does not say every accepted branch must buy a reference once references are
+allowed: mixtures of reference and nonreference branches require separate
+analysis. A simple informative-reference policy, one R then d=R, has coverage
+one and error delta=.2 in every mode, but costs .28 including cR=.08, worse
+in Bayes loss than immediate abstention. There is a genuine specification
+choice between average cost and subgroup assurances.
+
+8. A COUNTEREXAMPLE TO AN INSUFFICIENT NOISE ASSUMPTION
+
+The U assumption must specify temporal law, not just single-reading marginals.
+Replace U by a hidden fair orientation F sampled once per episode, and let the
+sensor return physical input XOR F XOR fresh Bernoulli(epsilon) noise. Use the
+same F for routine and calibration readings. Each individual uncalibrated
+reading is marginally uninformative about input, but the persistent device can
+be oriented by C and its behavior is a mixture of H and R.
+
+For every complete transcript, including adaptive experiment choices, the U
+column is exactly half the H column plus half the R column at the same theta.
+Condition on F first; each conditional system is H or R, and common policy
+factors preserve this identity. Even R cannot identify a population weight
+assigned to this sticky U separately from the corresponding H/R weights.
+The fresh-U rank and limiting-risk conclusions therefore do not carry over.
+The exact script constructs the mixture laws for all 121 fixed test designs
+through length four; the adaptive statement follows from the conditioning
+argument, not from that bounded check.
+
+9. PRIMARY LITERATURE AND THE LIMIT OF A CONTRIBUTION CLAIM
+
+[1] B-Theory R4, When Does an Explicit Self-Model Help? Calibration and Control
+under Internal Change in a Finite-State Pilot. Working manuscript, not a journal
+article. Relevant abstract, timing, scoring, and scope sections were inspected.
+It already separates a common Bayesian mapping from its architectural
+description. Its residual directly exposes noisy actuator polarity and it fixes
+sensor noise. The present model adds hidden sensor modes, paid experiment
+selection, and abstention. Full HTML retrieved; equations in extracted text can
+appear twice because of accessible MathML rendering.
+https://www.b-theory.com/manuscripts-html/reflective-self-models/
+
+[2] B-Theory, The MIND: Five Finite Constructions, Section 6 (M5), and From
+Observable States to Acquirable Predictive Models. M5 already treats calibration
+accuracy, memory, common episode dependence, and an equally capable compiled
+controller. The acquisition report separates predictive representations from
+legally obtainable distinctions. Its order-complex restriction is not imported
+into this unrestricted test library. Full PDF/text and acquisition HTML were
+obtained; M5 Section 6 and acquisition scope/definitions were inspected.
+https://www.b-theory.com/manuscripts/mind-five-finite-constructions-r1-2026-10-05.pdf
+https://www.b-theory.com/manuscripts-html/acquirable-predictive-models/
+
+[3] Fleming, S. M. and Daw, N. D. (2017). Self-evaluation of decision-making:
+A general Bayesian framework for metacognitive computation. Psychological
+Review 124(1), 91-114. DOI 10.1037/rev0000045. Full author-hosted paper obtained;
+abstract, relevant model passages, and discussion were inspected.
+Their second-order account evaluates a coupled but distinct decision system
+and relates self-evaluation to evaluating another actor. The present joint
+posterior is compatible with that computation but supplies neither a human
+confidence-report model nor evidence for a distinct second-order architecture.
+Crucial comparisons must control access to evidence and computation.
+https://www.princeton.edu/~ndaw/fd17.pdf
+
+[4] de Kleer, J. and Williams, B. C. (1989). Diagnosis with Behavioral Modes.
+IJCAI, 1324-1329. Primary proceedings text obtained; behavioral-mode and
+measurement-selection passages inspected. Their explicit behavior modes,
+probabilistic candidate ranking, and selection of discriminating measurements
+are direct antecedents. Their unknown mode that makes no prediction is not
+automatically the specific iid fair U likelihood used here. The contribution
+cannot be the general idea of inferring healthy and faulty mechanisms jointly.
+https://ijcai.org/proceedings/1989/212
+
+[5] Murphy, A. H. (1973). A New Vector Partition of the Probability Score.
+Journal of Applied Meteorology 12(4), 595-600. DOI below. Publisher search
+metadata/abstract were accessible; direct full-page retrieval returned 403.
+No detailed full-text theorem comparison is claimed. The decomposition in
+Section 6 is supplied with its own conditioning argument and is established
+forecast-evaluation mathematics.
+https://doi.org/10.1175/1520-0450(1973)012%3C0595:ANVPOT%3E2.0.CO;2
+
+[6] Gneiting, T. and Raftery, A. E. (2007). Strictly Proper Scoring Rules,
+Prediction, and Estimation. JASA 102(477), 359-378. DOI 10.1198/016214506000001437.
+Full author-hosted paper obtained; definitions and relevant scoring passages
+inspected. Proper-score incentives and their relationship
+to probability forecasts are antecedents. Probability-report correctness,
+resolution, and the value for a declared control loss remain distinct objects.
+https://sites.stat.washington.edu/people/raftery/Research/PDF/Gneiting2007jasa.pdf
+
+[7] Allman, E. S., Matias, C. and Rhodes, J. A. (2009). Identifiability of
+parameters in latent structure models with many observed variables. Annals of
+Statistics 37(6A), 3099-3132. DOI 10.1214/09-AOS689. Primary abstract and metadata
+read; no full theorem-by-theorem priority audit. Their conditional-independence
+and algebraic-identifiability program is much broader than this known-kernel
+rank calculation. The present injectivity statements include all mixture
+weights for the fixed nonsingular kernels, not unknown channels or only generic
+parameter identifiability.
+https://arxiv.org/abs/0809.5032
+
+[8] Hui, S. L. and Walter, S. D. (1980). Estimating the error rates of diagnostic
+tests. Biometrics 36(1), 167-171. Primary PubMed abstract read via web search.
+It describes two tests in two populations of different prevalences with
+conditionally independent errors, without a perfect standard. This prevents
+turning the present symmetry into a universal necessity claim about references.
+The attempted hosted PDF returned 404; direct PubMed snapshot was a cookie
+challenge. These failed captures are retained and marked, not treated as papers.
+https://pubmed.ncbi.nlm.nih.gov/7370371/
+
+[9] Chow, C. K. (1970). On Optimum Recognition Error and Reject Tradeoff.
+IEEE Transactions on Information Theory 16(1), 41-46.
+DOI 10.1109/TIT.1970.1054406. IBM primary publication abstract read; no full paper
+audit. Rejection as an optimized error-cost tradeoff is established prior art;
+the min{posterior errors,rho} rule is not a new metacognition principle.
+https://research.ibm.com/publications/on-optimum-recognition-error-and-reject-tradeoff
+
+[10] Nitinawarat, S., Atia, G. K. and Veeravalli, V. V. (2013). Controlled Sensing
+for Multihypothesis Testing. IEEE Transactions on Automatic Control 58(10),
+2451-2464. DOI 10.1109/TAC.2013.2261188. Full author-hosted paper obtained;
+abstract, model description and main scope were inspected. It already treats causal versus
+open-loop sensing and sequential risk, including benefits of adaptive sensing.
+Our finite charged-abstention example is an explicit specialization, not a new
+general claim that adaptive sensing or nonmyopic planning can help.
+https://vvv.ece.illinois.edu/papers/journal/niti-atia-veer-tac-2013.pdf
+https://arxiv.org/abs/1205.0858
+
+[11] Maniscalco, B. and Lau, H. (2012). A signal detection theoretic approach
+for estimating metacognitive sensitivity from confidence ratings. Consciousness
+and Cognition 21, 422-430. DOI 10.1016/j.concog.2011.09.021. Full author-hosted
+paper obtained; abstract and model motivation read closely. Their meta-d-prime
+targets the discrimination of correct from incorrect judgments while addressing
+type-1 sensitivity and response bias. This report computes neither that human
+measure nor metacognitive efficiency; a controller's Brier score is not a
+substitute for them.
+https://brianmaniscalco.org/wp-content/uploads/2018/10/Maniscalco-Lau-2012-Consc-Cog-corrected.pdf
+
+All source access dates are 2026-11-04. The search was targeted, not exhaustive.
+No journal novelty, external peer review, biological generality, or consciousness
+claim is supported. A new name for an estimator would add no result.
+
+10. VERIFICATION AND STATUS LEDGER
+
+Proved in this report: transcript symmetries; state separation; finite-certainty
+failure; U terminal-loss floor; mixture rank/determinant; pooled inversion;
+subgroup selective-risk impossibility; sticky-noise counterexample.
+
+Computed exactly: finite Bayes values, full root alternatives, optimal policy
+leaves, coverage, mode risks, Brier decomposition, reference-cost sensitivity,
+and matrix ranks. The standard-library script uses fractions.Fraction. A second
+implementation explicitly constructs all 2,703 depth-two six-state cost vectors
+and uses separability of the two root branches to exhaust the 21,918,630 depth-
+three deterministic policy trees without materializing that Cartesian square.
+Its root values exactly match the posterior-based optimizer. This is an exact
+finite optimization check; no simulation or GPU was used.
+
+An independent AI reviewer separately reproduced V0=V1=V2=1/4 and
+V3=5453/25000 and the risk/cost decomposition, and corrected the initial overly
+broad minimum-observation idea by supplying the pooled-design counterexample.
+That correction is incorporated. AI review is not external mathematical peer
+review, proof-assistant verification, or an independent laboratory replication.
+
+Candidate contribution: a compact benchmark linking latent sensing reliability,
+charged anchors, nonmyopic abstention, population identification, and a clear
+average-versus-hidden-mode risk gap. General principles are established. Exact
+example priority and novelty beyond adjacent diagnosis literature remain open.
+
+Practical limitations: known finite fault catalog and kernels; fixed mode;
+independent fresh errors; trusted input injection/reference; no learned dynamics,
+continuous sensors, environmental latent confounding, adversarial drift, physical
+hazards, memory/operation comparison, or empirical calibration data. Unknown
+epsilon/delta and sensor correlation are different identification problems.
+
+Commands/checks: exact_checks.py passed every assertion in about 2.3 seconds
+of wall time on the available host; it performs no network access. Source collection
+was bounded to three concurrent public requests and 4 MB per response. Full
+Murphy and Hui-Walter PDF retrievals failed as recorded. Git status/diff reads
+were attempted but unavailable because this generated task directory is not a
+Git repository; no Git mutations occurred. Deliverables are verified by file
+inventory and inherited-input hashes instead.
+
+11. NEXT QUESTION FOR ITERATION 02; DO NOT TREAT THIS AS ALREADY SOLVED
+
+Priority question: What is the exact cost/coverage frontier if accepted error
+must be <=1/4 separately in H,R,U, rather than only on average, and paid R
+measurements are available? Proposition 7 proves the P,C-only impossibility.
+The next step is a finite constrained-policy calculation (potentially allowing
+randomized policies), followed by a proof of which reference expenditures are
+necessary. This is closely related work that should continue in this chat:
+the physical contract, policy tree, proofs, and exact code can be reused.
+
+Second question, subordinate to the first: how does that frontier change when
+epsilon/delta are intervals and mode persistence or conditional independence is
+partly wrong? A minimax guarantee must declare the uncertainty set and distinguish
+sampling error from structural nonidentifiability; the sticky-U example supplies
+a concrete failure case. No broad robustness claim is made in iteration 01.
+
+Iteration 01 is complete. Stop here so the coordinator can choose iteration 02
+from substantive results. The current shared state is useful; a fresh chat would
+repeat setup. For the constrained finite calculation, GPT-6.1 Sol at high
+reasoning effort is an available workhorse recommendation; no measured pricing
+or cache saving is asserted. No publication, external write, paid computation,
+or production action is needed or authorized by this report.

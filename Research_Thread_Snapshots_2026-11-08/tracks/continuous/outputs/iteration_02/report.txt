@@ -1,0 +1,517 @@
+CONTINUOUS PREDICTIVE ROBUSTNESS — ITERATION 02 OF 03
+Exact sensing budgets, property-specific grid exactness, and stochastic traces
+4 November 2026 — Asia/Bangkok
+
+RESULTS
+
+The restricted-library three-step problem below has an exact worst-case minimum
+of two probes, even allowing resensing at later checkpoints. Every initial state
+and every admissible disturbance is covered; no abstention or failed forecast is
+permitted. Appending a fourth step makes the contract impossible with perfect
+sensing. More generally, a closed-form batch acquisition theorem replaces a
+bare Bellman recurrence: after excluding an explicitly calculable disturbance
+obstruction, the minimum budget is ceil(log2 K), subject to a precise library
+separation condition, where K is the number of robust output words.
+
+For this contract the original eta=1/20 grid has ZERO certification and batch
+budget conservatism, by backward-threshold closure. This is stronger than the
+generic geometric error estimate. A misaligned eta=1/8 grid gives infinite
+abstract budget where the exact answer is two, demonstrating that numerical
+resolution and decision conservatism are different quantities.
+
+For a separately specified stochastic extension, the midpoint quotient has sharp
+uniform one-step row error epsilon=1/8. Under a common history-dependent policy,
+the five-step trace-TV bound is 15961/32768, approximately .487091. Exact
+continuous and abstract SIGN-WORD laws under one specified policy instead have
+TV=1/8. Two independent exact continuous calculations agree. Neither bounded
+adversarial disturbance nor a Euclidean trajectory bound was treated as a
+stochastic kernel.
+
+These results are derived and proved here as a concrete research increment.
+Their novelty relative to all literature is not established. This iteration
+uses established reachability, decision trees, predicate refinement and coupling
+ideas, with a sharper worked contract and explicit limitations. An independent
+AI review was completed; it is not external peer review.
+
+1. MODEL, TIMING, AND A CONTRACT THAT CANNOT ABSTAIN
+
+Retain x'(t)=-x(t)+u(t)+d(t), X=[-2,2], U={-1,0,1}, |d|<=D=1/10,
+t_k=k log(2), and q(x)=1{x>=0}. Inputs are held between samples. Thus exactly
+  x_{k+1}=x_k/2+u_k/2+w_k,  |w_k|<=W=1/20.                 (1)
+Every allowed w is attainable by constant d=2w within its interval. The state
+space is invariant. There is no probability distribution in Sections 1-5.
+
+Fix and announce a word u_0,...,u_{H-1} BEFORE acquisition. Sensing cannot change
+these inputs. A supplied finite library E contains threshold queries e_r(x)=
+1{x>=r}; each costs one probe, or monetary/resource units c>0. Queries are
+noiseless, instantaneous, and do not change x. Repeated queries at one checkpoint
+read the same x. No output observation is free. Decisions about when/what to
+query can use only recorded answers and the sample clock, not unrecorded state
+or event detections. Only the sample checkpoints allow queries.
+
+ONLINE CONTRACT: before each transition k, after any queries at t_k, report the
+bit q(x_{k+1}). All H reports must be correct for every x_0 in declared B and
+every bounded-disturbance path. There is no abstention. Minimize the maximum
+TOTAL number of queries over every admissible execution. Write infinity when
+no finite budget suffices. The word itself may depend on acquired information;
+the input word does not.
+
+BATCH CONTRACT: at t_0, buy queries and report the complete H-bit output word,
+with the same universal guarantee, then make no further observations. This is
+a stricter timing contract, useful because it admits a full closed form. The
+concrete minimum below is proved for both contracts. Statements about batch
+library infeasibility are not automatically statements about all online policies.
+
+2. EXACT CONTINUOUS ORACLE AND A PERFECT-SENSOR OBSTRUCTION
+
+Define
+  c_n=-sum_{i=0}^{n-1} 2^i u_i,
+  r_n=D(2^n-1),
+  I_n=[c_n-r_n,c_n+r_n),  n=1,...,H.                        (2)
+Starting from an exact x, the reachable set at sample n is the CLOSED interval
+  2^(-n)(x-c_n) + [-D(1-2^(-n)),D(1-2^(-n))].             (3)
+For an initial interval or union, apply the affine map and Minkowski interval
+sum to each component, preserving endpoint inclusion. This is our exact set
+oracle, with no grid or numerical integration.
+
+The n-th bit is uniformly 0 iff x<c_n-r_n; uniformly 1 iff x>=c_n+r_n;
+and both labels are attainable iff x belongs to I_n. The lower endpoint is
+ambiguous because the upper reachable state equals 0, whose label is 1. The
+upper endpoint is unambiguously 1. These endpoint conventions are substantive.
+
+THEOREM A (sharp physical obstruction, including online sensing).
+If B intersects union_{n=1}^H I_n, the online mandatory contract is impossible
+even with unlimited exact current-state sensing. If B avoids this union, each
+initial x has one disturbance-independent H-bit word v(x). With perfect initial
+state information the contract is then possible without resensing.
+
+Proof. Formula (3) follows by summing (1); independent choices of bounded w
+fill the entire interval. For necessity choose x in B and n for which both
+n-th labels are attainable. The reachable pre-state at n-1 is a connected
+closed interval [l,h] (a singleton at n=1). Its next reachable interval has
+both signs precisely when l<D-u_{n-1} and h>=-D-u_{n-1}. These conditions say
+that [l,h] intersects the one-step dead zone [-u_{n-1}-D,D-u_{n-1}). Reach such
+a pre-state using an admissible prefix. Two possible final disturbances now
+give different next labels while the entire previous physical path, all sensing
+answers, and the exactly known current state agree. No report can cover both.
+If B avoids all I_n, (3) gives a unique bit for every n; knowing x identifies
+the whole word. This proves the perfect-sensor boundary, not acquisition through
+an arbitrary restricted library.
+
+This also shows why later resensing cannot cure every universal-coverage
+failure. The obstruction concerns genuinely unchosen future disturbance, not
+merely an oversized interval estimate. It depends on fixed inputs, connected
+point-reachable intervals, and the before-transition deadline. It is not a
+general impossibility theorem for controlled adaptive sensing.
+
+3. CLOSED-FORM RESTRICTED-LIBRARY BUDGET
+
+Assume B avoids the bands. Each coordinate of v(x) is nondecreasing in x.
+Consequently the distinct words on B appear in an order without repetitions,
+and their number K is at most H+1. Gaps in B are allowed. For finite E, define
+the signature sigma_E(x)=(e_r(x))_{r in E}.
+
+THEOREM B (exact batch budget).
+The batch contract is feasible iff v is constant on every E-signature fiber
+intersecting B. When feasible its minimum worst-case probe budget is
+  b_batch = ceil(log2 K),                                  (4)
+with b_batch=0 for K=1. If the signature condition fails, b_batch=infinity.
+For ANY feasible online protocol, b_online>=ceil(log2 K). Thus whenever a batch
+protocol attains that bound, it is also optimal among all online protocols.
+
+Proof. Identical signatures yield identical transcripts under every adaptive
+batch query tree, proving necessity. For sufficiency, order the nonempty
+signature atoms and group adjacent atoms having the same word. Since v is
+coordinatewise monotone, these groups correspond to the K distinct words.
+Between every adjacent pair of groups there is a supplied threshold separating
+them; otherwise the words would coexist in a signature atom. Choose such a
+threshold at the midpoint of the ordered list of word groups, and recurse.
+A balanced binary comparison tree gives depth ceil(log2 K). Any binary answer
+tree of maximum depth b has at most 2^b leaves and must distinguish K words,
+so b cannot be smaller. For online policies, waiting and fixed inputs supply
+no new observations; every executed query still branches into at most two
+answers. The complete transcript tree therefore has the same leaf bound.
+For this lower bound it suffices to select one initial representative per word
+and, for each, one admissible disturbance path. Free timing/event observations
+or adaptive physical inputs would invalidate this reduction and are excluded.
+
+This is an ordered-target theorem, not the false claim that unrestricted
+decision-tree depth always equals ceil(log2(number of labels)). Threshold
+ordering and separability of each adjacent word group supply the balanced cuts.
+It is also not a new general decision-tree algorithm. Exact enumeration below
+checks all ordered atom labelings and threshold sublibraries through eight atoms.
+
+CONCRETE THREE-STEP INSTANCE.
+Take H=3, inputs (1,-1,0), library E={-1,1}, and
+  B=[-1.8,-1.2) union [-.8,.2) union [1.7,1.8).
+The three bands are [-1.1,-.9), [.7,1.3), and [.3,1.7). All of B avoids them.
+The corresponding words are respectively 000, 100, and 111. Ask e_-1; answer
+0 reports 000, while answer 1 is followed by e_1 and reports 100 or 111.
+This covers all states and all disturbances with at most two probes. Three
+required words force at least three leaves, so both batch and online minima
+are EXACTLY 2, cost 2c. This is a worst-case optimality result, not a saving
+observed on one favorable path. There is no assumed prior or average cost.
+
+With only E={-1}, middle and upper components have the same initial signature
+and different words, so the BATCH task is impossible. We do not use that initial
+signature argument to claim a general online obstruction with changed states.
+
+Append u_3=0. The fourth band is [-.5,2.5), which hits B. More explicitly start
+at x_0=1.7 and use w_0=w_1=w_2=-.05: the states are 1.3,.1,0. At the final
+checkpoint even perfect sensing reveals only x_3=0; w_3=+/- .05 gives opposite
+fourth bits. The four-step online and batch budgets are therefore both infinite.
+
+4. ABSTRACTION VS ORACLE: EXACTNESS, FAILURE, AND AN ERROR BOUND
+
+Use the iteration-01 partition into half-open cells of width eta=1/20 over X,
+with the final cell including 2. alpha takes all cells intersecting a set;
+gamma takes their union. Propagate by alpha(F_u(gamma(B))), where F_u is (1)'s
+set-valued image. Threshold queries at grid boundaries keep the relevant cells.
+
+THEOREM C (no conservatism for fixed-word certification).
+For any finite fixed input word, the eta=1/20 abstraction certifies a specified
+output word from an initial covered set iff the exact set oracle certifies
+it from the original set. For grid-aligned E, the same holds at every leaf of
+a batch query tree, so batch feasibility and the minimum batch budget agree.
+The statement also holds for eta=1/(20m), integer m>=1.
+
+Proof. For a target halfline, the universal one-step predecessors are
+  Pre_u([r,infinity)) = [2r-u+D,infinity) intersect X,
+  Pre_u((-infinity,r)) = (-infinity,2r-u-D) intersect X.       (5)
+Start with r=0 for a future bit. All backward cuts obtained from (5) are in
+(1/10)Z, hence are grid boundaries for the declared grids. Every relevant
+backward safe set is a union of complete cells, with correct open/closed
+orientation. Covering a set cannot change whether it is contained in such a
+cell-union. Induct backward through the action word for each required bit,
+then intersect the resulting safe sets for the whole word. The same induction
+on the abstract graph is identical because each predecessor is cell-saturated.
+Initial covering cannot change these containment decisions either. Finally,
+grid-aligned query conditioning commutes with covering: every cell has one
+query answer. Each nonempty abstract branch corresponds to a possible exact
+signature branch, and the same safe-word test applies at its leaf. Thus exactly
+the same batch trees succeed and have the same budgets.
+
+This proof does NOT show equality of all trace sets, exact stochastic lumpability,
+or exact beliefs after arbitrary online sensing histories. It establishes
+universal fixed-word certification and its batch acquisition task. Those narrower
+claims are enough to certify b=2 in the example without a grid-error penalty.
+
+MISALIGNED-GRID COUNTEREXAMPLE.
+Use eta=1/8 with the SAME B, inputs, and E={-1,1}; both queries still align.
+The upper component is initially covered by [1.625,1.875), introducing states
+inside the physical third-step bad band. Both available queries are constant
+on this upper branch, so the abstract batch problem cannot eliminate the
+phantoms and has infinite budget. Its third forecast is {0,1}, although the
+exact answer is 1. The covered middle branch also becomes ambiguous at step 3.
+The exact set oracle still gives 2. This is false abstract infeasibility, not
+a real physical impossibility. A certificate found by the sound abstraction
+would remain valid; failure to find one need not transfer to the plant.
+
+GENERAL GEOMETRIC BOUND AND ITS LIMIT.
+For any uniform covering grid and a batch leaf, the outward discrepancy of the
+represented reachable set from the exact reachable set satisfies
+  e_0<=eta,  e_{n+1}<=e_n/2+eta,
+  e_n<=eta(2-2^(-n)).                                      (6)
+To prove it, match a covered initial point to an exact point within eta,
+use the same w for contraction by 1/2, and add at most eta for the next cover.
+The argument uses distance to sets and works for unions. If every exact leaf
+has a uniform signed distance m>max_{n<=H}e_n from 0 in its requested direction,
+then the same batch tree also certifies on the grid, provided its queries align.
+Together with soundness this preserves its optimal budget when that tree is
+optimal. Equation (6) is a sufficient margin criterion, not a bound on the
+integer difference of budgets.
+
+Without positive margins that budget difference need not be finite even as eta
+tends to zero. With exactly known x_0=.1,u_0=0, no sensing is needed to certify
+the next bit 1: its reachable interval is [0,.1]. Any grid whose cell containing
+.1 extends below .1 introduces a negative possible successor. With library
+{e_0}, that positive cell cannot be further split by sensing, so the abstract
+batch budget is infinite. There are arbitrarily fine grids with this misalignment.
+The compatible-grid theorem handles zero margins precisely because it uses
+backward-predicate alignment, not only a shrinking numerical error.
+
+5. THE STOCHASTIC EXTENSION: ACTUAL KERNEL AND EXACT LUMPABILITY
+
+Now CHANGE the disturbance assumption explicitly: at each sample independently
+draw d_k uniformly from [-.1,.1] and hold it constant until the next sample.
+Each draw is independent of the past, initial state, and controller randomness,
+and occurs after u_k is selected. Then w_k=d_k/2 are iid Uniform[-W,W], and
+  P_u(x,A)=length(A intersect [x/2+u/2-W,x/2+u/2+W])/(2W).   (7)
+This is a well-defined sampled Markov kernel. It is not Brownian white noise,
+and merely imposing |d|<=D without this law would not define P. A persistent
+unknown d or correlated noise would generally require additional hidden state.
+
+For a partition pi:X->J, a controlled exact block kernel valid for every initial
+state and every policy based on block history exists iff
+  P_u(x,C_l)=P_u(y,C_l) for every x,y in C_j, j,l,u.           (8)
+This is strong lumpability under EVERY action. Necessity follows from the
+one-step experiment started at each x. For sufficiency, condition on the fine
+state within the current block; all its rows to blocks agree, so their mixture
+is the same row even after arbitrary observed block history. This argument
+does not assume the posterior within a block is uniform. Special initial-law
+coincidences or a particular controller do not establish (8).
+
+The sign partition already fails (8): with u=-1, x=.5 and x=1.5 have the same
+current sign but next-sign probabilities 0 and 1. Even the fine eta=.05 grid
+fails: x=0 and x=.025 lie in C40=[0,.05), but under u=0 their next nonnegative
+probabilities are 1/2 and 5/8. Since this target is a union of cells, at least
+one individual cell probability differs. There is no exact Markov quotient
+on these cells despite Theorem C's exact universal-word certifications.
+
+6. QUANTIFIED APPROXIMATE QUOTIENT UNDER ONE COMMON POLICY
+
+Let r_j be a cell midpoint and define
+  Q_u(j,l)=P_u(r_j,C_l).                                   (9)
+Rows are computed by interval overlap lengths, with no fitted distribution or
+Monte Carlo. For shifted uniform distributions with identical width 2W,
+  TV(P_u(x,.),P_u(r_j,.))
+     =min(1, |x-r_j|/(4W)) <= min(1,eta/(8W)).               (10)
+Projection onto cells cannot increase TV. Hence epsilon=eta/(8W)=1/8 for
+eta=1/20 is a valid uniform bound for all x and all actions. It is SHARP for
+this midpoint quotient: at x=0 in C40 the next-sign probability differs from
+that at its midpoint by exactly 1/8. This is not a claim that every conceivable
+quotient has the same optimal error, nor that the H-step trace bound is attained.
+
+THEOREM D (controlled history-dependent trace-law bound).
+Suppose an actual Markov kernel P, a finite partition pi, and stochastic Q have
+  sup_{x,u} TV(P_u(x,pi^{-1}(.)),Q_u(pi(x),.)) <= epsilon.
+Start X_0 and Z_0 with Z_0=pi(X_0) in a coupling. Run the SAME causal control
+policy, depending only on observed block history or deterministic functions of
+it, with common independent private randomness. Then the laws of length H+1
+block traces obey
+  TV(Law(pi(X_0),...,pi(X_H)), Law(Z_0,...,Z_H))
+       <= 1-(1-epsilon)^H.                                 (11)
+The same bound holds for sign-word laws by data processing. In particular,
+probabilities of any event defined by the sampled sign word differ by at most
+this quantity. The concrete block process need not itself be Markov.
+
+Proof. Until the first mismatch, observation histories and selected controls
+agree. Conditional on any such matched history, the concrete next-block law
+is a mixture of fine-state rows, each within epsilon of the same Q row, hence
+is still within epsilon by convexity. A maximal coupling matches the next block
+with conditional probability at least 1-epsilon. One may then sample the fine
+state conditionally on that block; regular conditional laws exist on this
+interval state space. Induction bounds the probability of ANY mismatch by
+1-(1-epsilon)^H. The coupling inequality bounds TV of complete traces, and
+projection to signs cannot increase it. No independence of mismatch events
+is assumed. This is the established coupling principle, specialized here to a
+proved uniform kernel error and an explicit causal policy interface.
+
+If the controller uses paid grid-aligned threshold queries, equal blocks yield
+equal answers and query choices under a shared policy. Thus the same argument
+can cover those records as well, with explicit timing. Off-grid sensors, noisy
+responses, hidden-state access, different policies, anticipatory controls, or
+unmatched initial block laws need additional bounds; they are not covered for
+free. The worked stochastic policy below pays for its sign observations and
+is not claimed to solve the earlier restricted-library budget problem.
+
+At H=5, (11) is 1-(7/8)^5=15961/32768=.487091064453125.
+As an analytic design bound, eta=1/250 gives 1000 cells and epsilon=1/100,
+so the five-step bound becomes 490099501/10000000000=.0490099501. The latter
+is a formula-based refinement guarantee, not a reported 1000-cell experiment.
+
+7. EXACT FIVE-STEP CONTINUOUS AND ABSTRACT TRACE LAWS
+
+Start at the KNOWN point x_0=0, so q_0=1 and abstract cell j_0=40. At checkpoint
+k>=1 acquire q_k, then choose u_k=1 forever if any observed q has been 0;
+otherwise choose u_k=0. At k=0 choose 0. These inputs are now history dependent,
+unlike the fixed-word budget problem. Each required current-sign observation
+costs c; for H=5 this policy uses four observations at t_1,...,t_4. The final
+q_5 is part of the trace being evaluated, not information used in earlier
+control. Both concrete and abstract systems use this identical policy. There
+is no claim of sensing optimality for it.
+
+After the first zero, x is in [-W,0), and u=1 makes the next state at least
+1/2-3W/2=.425>0. It remains positive with u=1. The abstract system has the
+same property. Thus each full sign word is indexed by the first zero time or
+by no zero. Define S_n=Pr(q_1=...=q_n=1), S_0=1.
+
+  n      Exact continuous S_n         Midpoint abstraction S_n
+  0       1                            1
+  1       1/2                          5/8
+  2       5/16                         27/64
+  3       79/384                       149/512
+  4       3377/24576                   827/4096
+  5       362431/3932160               4597/32768
+
+Full five-transition laws, INCLUDING the initial 1:
+  word     exact continuous            abstract
+  101111   1/2                         3/8
+  110111   3/16                        13/64
+  111011   41/384                      67/512
+  111101   1679/24576                   365/4096
+  111110   177889/3932160              2019/32768
+  111111   362431/3932160              4597/32768
+
+Half the sum of absolute differences is EXACTLY 1/8. The final-state/sign
+marginal alone was not substituted for the trace law. The generic .487091
+bound is valid but conservative for this policy. Exact TV is 1/8 at each tested
+horizon 1,...,5; no all-horizon equality is claimed.
+
+Continuous oracle 1 propagates unnormalized, piecewise polynomial densities
+conditioned on having seen no zero, integrating each piece with rational
+coefficients. Independent oracle 2, supplied by the reviewer, uses moments
+  mu_{n,m}=E[x_n^m 1{q_1=...=q_n=1}],
+  mu_{0,0}=1, mu_{0,m>0}=0,
+  mu_{n+1,m}=sum_{r=0}^{m+1} binom(m+1,r) W^(m+1-r) a^r mu_{n,r}
+                 /[2W(m+1)],   a=1/2.                     (12)
+On a surviving branch 0<=x_n<2W, so the integral for the next positive moment
+runs from 0 to a*x_n+W, yielding (12). Compute triangular moments only through
+total horizon 5. Both oracles give the displayed S_n exactly. The abstraction
+can be checked with its positive substochastic matrix
+  M=[[1/2,1/8],[1/2,3/8]],  S_n^Q=[1,0] M^n [1,1]^T.
+The script additionally propagates joint sign-history/cell masses using all
+needed Q rows, independently retaining complete histories.
+
+8. NONTRANSITIVITY, HYSTERESIS, AND PROBABILITY-ZERO BOUNDARIES
+
+Nontransitivity occurs inside this very stochastic model. For u=0 and fine
+states 0,.08,.16, their continuous transition-kernel TVs are .4,.4,.8 for
+successive pairs and endpoints. Hence closeness <=.5 is not an equivalence
+relation. Taking equivalence closure is not a safe accuracy repair: ordinary
+epsilon-closeness on a connected interval links every pair by finite chains,
+and therefore collapses the whole interval. Explicit partitions and proved
+errors remain necessary.
+
+Hysteresis is memory in an observation rule, not a sufficient predictive state.
+For a latch that becomes 1 at x>=.1, becomes 0 at x<=-.1, and otherwise retains
+its last value, consider x=.5 and 1.5 both with latch value 1. Under u=-1,d=0
+their next states are -.25 and .25, giving different next latch values. This
+counterexample respects equal current hysteresis memory. Hysteresis may reduce
+chattering, but changing q to that latch changes the output contract and does
+not establish descent or strong lumpability. Retained predictive belief and
+observation hysteresis must not be conflated.
+
+All-disturbance and almost-sure statements also differ at boundaries. At
+x=-D,u=0 the next reachable set is [-.1,0], so adversarial certification of bit
+0 fails. Under the continuous uniform noise law, the event of landing exactly
+at 0 has probability zero, so that next bit is 0 almost surely. Theorem A's
+half-open bad bands are for universal disturbance quantifiers; they are not
+automatically the bad sets for a probabilistic or almost-sure task.
+
+9. PRIMARY ANTECEDENTS AND LIMITS OF THE CONTRIBUTION
+
+[B1] Brian Theory, From Observable States to Acquirable Predictive Models,
+revised 7 October 2026, site reading copy 1.
+https://www.b-theory.com/manuscripts-html/acquirable-predictive-models/
+Revisited its acquisition/prediction distinction and its explicitly standard
+support-planning characterization. This iteration does not import RF legality,
+claim a new Bellman method, or alter its strict alternating protocol. Our fixed
+action word, continuous reachability and free-within-checkpoint query timing
+are separately declared. Library signature separation is elementary antecedent
+reasoning; the contribution sought is the concrete budget/robustness boundary.
+
+[L1] Reissig, Weber, Rungger, Feedback Refinement Relations for the Synthesis
+of Symbolic Controllers, IEEE TAC 62(4), 2017, 1781-1796.
+https://arxiv.org/pdf/1503.03715
+https://doi.org/10.1109/TAC.2016.2593947
+Rechecked Proposition VII.1 and the sampled disturbed abstraction framework
+in Section VIII. Covers, set-valued transitions, and growth-bound abstraction
+are established. Our exactness result is narrower: the backward predicate
+family for this scalar contract happens to close on the grid. It is not a new
+general refinement relation or proof that arbitrary symbolic traces are exact.
+The misaligned-grid obstruction is consistent with one-sided abstraction:
+abstract success is sound, abstract failure may be spurious.
+
+[L2] Bian, Abate, On the Relationship between Bisimulation and Trace Equivalence
+in an Approximate Probabilistic Context, FoSSaCS 2017, 321-337.
+https://www.cs.ox.ac.uk/people/alessandro.abate/publications/bcBA17.pdf
+https://arxiv.org/abs/1701.04547
+Read Theorems 4 and 5: epsilon-bisimulation yields the finite trace bound
+1-(1-epsilon)^H, and that general bound is tight on some labelled Markov chains.
+Theorem D is a direct controlled-kernel coupling formulation, not a novelty
+claim for the exponent. Its value here is that the scalar kernel, initial law,
+observation interface and shared policy are specified, epsilon is proved and
+sharp for the chosen midpoint rows, and full trace laws are independently
+computed. General tightness does not assert tightness for this particular plant.
+
+[L3] S. Esmaeil Zadeh Soudjani and A. Abate, Quantitative Approximation of the
+Probability Distribution of a Markov Process by Formal Abstractions,
+Logical Methods in Computer Science 11(3:8), 2015, 1-29.
+https://arxiv.org/pdf/1504.00039
+https://arxiv.org/abs/1504.00039
+Read the abstract, Assumption 2.3 and the discussion around Theorem 4.2.
+Finite Markov approximations with explicit distribution error are established.
+Their density-Lipschitz assumptions should not be silently applied to our
+discontinuous uniform density. We instead prove a TV shift bound directly.
+Its dependence on the initial state is Lipschitz in TV, despite jumps of the
+density in the next-state variable. Our deterministic initial point is also
+explicit; it is not substituted for an initial density without justification.
+
+[L4] Soudjani, Gevaerts, Abate, FAUST^2: Formal Abstractions of Uncountable-STate
+STochastic processes, arXiv:1403.3286 (2014).
+https://arxiv.org/abs/1403.3286
+Primary abstract inspected as a scope-level software antecedent: finite
+Markov-chain/decision-process abstraction and quantified verification errors
+already have tool support. No FAUST implementation or theorem was invoked here.
+
+All URLs were accessed on 4 November 2026 (Asia/Bangkok); source_registry.json
+records reading depth. This is a targeted primary comparison, not a systematic
+priority search. The continuous symbolic-control sources from iteration 01
+remain antecedents and were not re-described as novel work.
+
+Established ingredients: exact affine reachable intervals; backward predicate
+refinement; ordered comparison trees; worst-case indistinguishability; strong
+lumpability; TV contraction under measurable maps; maximal coupling and
+finite-horizon accumulation; exact polynomial/moment integration.
+
+Derived here and worth retaining: the oracle obstruction for the mandatory
+online contract; the restricted-library closed form and matching online example;
+the exact compatible-grid result plus infinite misaligned budget gap; and the
+fully specified stochastic example with a sharp row constant and actual trace
+comparison. These are modest specialized results. No evidence yet establishes
+an independently publishable general theorem or priority for their combination.
+
+10. VERIFICATION, PRESERVATION, AND THE NEXT QUESTION
+
+checks.py uses only Python 3 standard-library rational arithmetic. Final run
+checks_final.json passed in about 4.6 seconds:
+ - 87,440 exact-oracle/grid nodes: all 80 initial cells and every input word
+   through horizon 6, with zero certification mismatches on eta=1/20.
+ - 21,844 ordered-label/threshold-library cases through eight atoms, agreeing
+   with the feasibility criterion and ceil(log2 K) budget.
+ - All 240 stochastic cell/action rows: 480 piecewise-affine endpoint vertices
+   prove the numerical supremum 1/8; interval-overlap rows sum exactly to one.
+ - Full sign-word laws through five transitions sum to one and obey (11).
+ - Independent piecewise-density and truncated-moment oracles agree exactly.
+ - The three-step budget, fourth-step obstruction, misaligned-grid failure,
+   stochastic nontransitivity, and hysteresis witness pass exact assertions.
+
+The row-TV vertex check is exact because row probabilities are affine between
+support-end/grid crossings; TV is convex on each such piece, hence has its
+maximum at an endpoint. The written proofs address all real states and all
+bounded disturbances. The finite checks alone would not establish those
+quantifiers. checks.json preserves the first passing run; checks_final.json
+adds the independent moment and caution checks. There were no failed runs.
+
+Fresh skeptical review confirmed the proof structure and narrowed several
+claims: batch signature failure is not general online failure; word-specific
+grid exactness is not trace equivalence; sharp row error is not an optimal
+quotient assertion; almost-sure and all-disturbance endpoints differ. The
+reviewer independently derived and checked the five-step moment calculation.
+See ai_review.txt. This remains AI review, not external peer review.
+
+Only new iteration_02 files were written. Iteration_01 and inherited files were
+preserved. No Git commands, publication, outside messages, credentials, GPU,
+paid APIs, or security changes were used.
+
+Remaining limitations: exact worst-case ONLINE budgets are not classified for
+all libraries; there is no adaptive-input synthesis, noisy/delayed sensing,
+continuous-time safety claim, broad scalability result, or empirical hardware
+validation. The stochastic row guarantee concerns the specified iid uniform
+law; it does not certify unknown or correlated noise. The actual trace-TV value
+1/8 was computed only for the stated policy and tested horizons.
+
+Recommended final-iteration question:
+Can one characterize when delayed, restricted-library sensing beats batch
+acquisition for a mandatory output word, and give a complete optimal-budget
+result on a small scalar instance? Start with the current plant; if its input
+alphabet/threshold geometry prevents a strict gap, prove that obstruction before
+making the smallest explicit change to the alphabet or sensing schedule. This
+would resolve the main remaining acquisition issue and test whether the current
+closed form is merely a batch phenomenon.
+
+Continue in this area thread for iteration 03 because its exact oracle, grid
+proof, timing restrictions and checked counterexamples remain directly useful.
+The coordinator chooses the final question. No iteration-03 work is performed
+as part of this turn.
