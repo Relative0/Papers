@@ -1,5 +1,7 @@
 # Papers for Publication
 
+**December 2026:** [Digital Evolution and Emergent Cognition](<Digital Evolution and Emergent Cognition (Research Collection)/README.md>) collects eight reviewed mathematical notes and protocols for scoped technical critique.
+
 **8 November research checkpoint:** local commits preserve the latest research, [missing thread snapshots](<Research_Thread_Snapshots_2026-11-08/README.md>), and the [scope, integrity checks, and website recovery bundle](<00_Collection_Index/COMMIT_PRESERVATION_2026-11-08.md>). Original workspaces remain unchanged; no push or deployment was performed.
 
 **Revision recovery without ZIPs:** the current Git tree retains manuscript
