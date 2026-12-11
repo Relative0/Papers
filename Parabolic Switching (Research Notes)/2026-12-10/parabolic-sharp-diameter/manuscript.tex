@@ -1,0 +1,178 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newcommand{\fr}[1]{\left\{#1\right\}}
+\title{Sharp cluster diameter for a phase observable of parabolic switching}
+\author{}
+\date{10 December 2026 · Companion research note}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a fixed continuous phase observable under multiplication by four, we compute the attained minimum of the cluster diameter over irrational starts. Equality holds exactly when the base-four digits eventually lie in \(\{0,1\}\) and the infinitely many zeros have successive gaps tending to infinity. The minimum lies in \([0.005378025123,0.005378025124]\). We connect the observable to a specified pair of switching schedules through a signed overshoot calculation. For the designated initial phase \(T=(\log 2+\pi/\sqrt3)/3\), the minimum is a lower bound. An arithmetic comparison gives two outcomes compatible with the available approximation bound and leaves attainment for \(T\) open.
+\end{abstract}
+
+\section{Observable and sharp bound}
+
+Set
+\[
+ T=\frac{\log 2+\pi/\sqrt3}{3},\qquad D=2T-1,\qquad
+ c=\frac{3}{10}-\frac{3\log 2}{10}+\frac{8T}{5}.
+\]
+On \([0,1]\) put \(F(t)=t(t-1/2)(t-1)/2\) and extend it periodically. It is Lipschitz with constant \(1/4\) on the circle. For \(x\) on the circle set
+\[
+ w=\{-c-x\},\qquad Y(x)=\frac{F(w-D)-F(w)}{2}.
+\]
+Throughout the minimization, \(D,c\) stay fixed. Let \(H(x)\) be the diameter of the set of accumulation values of \(Y(\fr{4^n x})\), \(n\ge0\). The set is nonempty and compact. Define
+\[
+ a=\frac1{12},\quad b=\frac{13}{48},\quad e=\frac13,\quad
+ s=2-c-D/2,\quad A=\frac34(1-D).
+\]
+
+\begin{theorem}\label{th:sharp}
+The minimum of \(H(x)\) over irrational \(x\) is
+\[
+ W=Y(a)-Y(b)=A(b-a)(2s-a-b)
+ \quad\text{with}\quad
+ 0.005378025123\le W\le0.005378025124.
+\]
+An irrational \(x\) attains this minimum exactly when its base-four expansion eventually uses only 0 and 1, has infinitely many zeros, and the successive zero gaps tend to infinity.
+\end{theorem}
+
+\paragraph{Finite certificate.}
+We use 1024 closed word cells, the closures of the cylinders of length five. Compute outward image intervals for each cell and express them in integer millionths. At each integer band start that is a multiple of 200, use a closed band of width 5700. The start range extends from the global lower endpoint rounded down to a multiple of 200 through the global upper endpoint. Retain cells whose image enclosures intersect the band. The successors of cell index \(i\) are \((4i+d)\bmod 1024\) for \(d=0,1,2,3\), restricted to retained cells.
+
+For an independently reproducible enclosure, write
+\[
+ T=\int_0^1\frac{du}{1+u^3}
+   =\sum_{j\ge0}\frac{I_j}{2^{j+1}},
+ \qquad
+ I_0=1,\quad I_j=\frac{3j}{3j+1}I_{j-1}.
+\]
+Here \(I_j=\int_0^1(1-u^3)^jdu\), by integration by parts. Ninety terms give a lower bound with error at most \(2^{-90}\). Use the partial sum of \(\sum_{j\ge1}1/(j2^j)\) with the same error for \(\log 2\). These intervals place \(D,c\) within \(10^{-9}\) of \(0.671297697,1.429094003\), respectively. Subdivide each cell into 16 subcells. Evaluate the rational approximation of \(Y\) at each midpoint and enclose the whole cell by the smallest and largest values padded on both sides by \(1/(8\cdot1024\cdot16)+10^{-9}\). The first term follows from the Lipschitz bound and the second from the parameter errors in the two arguments of \(F\). Round both endpoints outward in millionths.
+
+Across 208 bands, only the bands starting at \(-18200\) and \(-18000\) have a strongly connected component in which any vertex has two or more internal successors. Each has exactly one such component, with words
+\[
+ \mathtt{01110},\ \mathtt{01111},\ \mathtt{10111},\ \mathtt{11011},\
+ \mathtt{11101},\ \mathtt{11110},\ \mathtt{11111}.
+\]
+The attached exact check removes vertices with no predecessor or successor and checks which outgoing edges have a return path. An independent cell enclosure, using the quadratic extrema and wrap points, gives the same two bands and seven words. A single loop and the branching seven-word graph provide contrasting graph controls.
+
+\begin{proof}[Proof of Theorem~\ref{th:sharp}]
+Suppose \(H(x)\le0.0055\). Round the minimum cluster value down to a band start. The cluster set fits in the corresponding band because the rounding changes the lower endpoint by at most \(0.0002\). Every cell visited infinitely often has a subsequence converging in the closed cell. Its enclosure therefore meets the band. After a finite prefix the word path stays in the retained graph. Since its component graph is finite and acyclic, the path eventually stays within one strongly connected component. A cyclic component with a single internal successor at every vertex is a directed cycle and forces eventual periodicity of the digits. Irrationality rules this out. Thus the tail uses only the seven words above. In particular it eventually uses only 0 and 1 and every late zero has a preceding one. It has infinitely many zeros, since an eventually constant tail is rational.
+
+On \([0,e]\) one has \(0<2-c-x<D\). Expanding the two cubic expressions on their corresponding branches gives \(Y(x)=Y(s)+A(x-s)^2\). The rational parameter enclosures give \(a<s<1/4\), \((a+e)/2<s\), and \(A>0\). For a convergent subsequence of tails beginning at zeros, the limit \(z\) lies in \([0,a]\). Its predecessor tails converge to \(y=(1+z)/4\) in \([1/4,b]\). Monotonicity of the quadratic on those intervals gives
+\[
+ H(x)\ge Y(z)-Y(y)\ge Y(a)-Y(b),
+\]
+with a strict second inequality if \(z<a\). For \(H(x)>0.0055\) the desired bound follows from the enclosure for \(W\). To certify the enclosure, use the rational lower and upper bounds for \(A\) and \(s\) in the positive product \(A(b-a)(2s-a-b)\), and round the endpoints outward in trillionths.
+
+If zero gaps fail to diverge, some bounded gap at most \(M\) occurs infinitely often. Along those first-zero tails any limit satisfies \(z\le a-4^{-M-1}\), forcing strictness. Conversely, if the stipulated digit condition holds, each fixed-length prefix of each sufficiently late tail has at most one zero. Aligning late zeros in any fixed place gives each one-zero limiting phase, and arbitrarily long strings of ones give the all-one phase. The uniformly convergent base-four series gives precisely the accumulation set \(\{e\}\cup\{e-4^{-j}:j\ge1\}\). Its farthest point from \(s\) is \(a\), and its nearest point is \(b\), by \(s>(a+e)/2\) and \(s<1/4<b\). This yields equality. As an explicit attaining irrational, put zeros at positions \(2^j\), \(j\ge1\), and ones elsewhere.
+\end{proof}
+
+\section{The two prescribed switching schedules}
+
+Specialize the model of the 7 November focused note \cite{base} to the threshold \(1/2\) and exact start \((r,s)=(d^3,1/2-d)\), \(0<d\le 1/16\). In this section \(s\) denotes the second state coordinate. Both modes update it to \(\min(1,s+r)\). Mode \(A\) preserves \(r\), and mode \(B\) multiplies \(r\) by \((1-\max(1/2-s,0)^2)^3\). Updates use the old coordinates. The full-trajectory observation margin of a schedule is $\tfrac12\inf_{t\ge0}\min\{r_t,s_t\}$. Let \(m(d)\) be the terminal observation margin of \((BA)^\infty\), read chronologically. The control \(B(BA)^\infty\) starts its alternating tail at deficit \(x=d(1-d^2)\), since the extra initial \(B\) follows the exact all-B branch. That control permits the initial pair \(BB\), while the earlier bounded-run result concerns a common admissible schedule class.
+
+The all-B deficit decreases to zero. After the first \(A\) the alternating path takes a strict lead in \(r\) over the baseline, and one update later has a strict lead in \(s\) unless a crossing has already occurred. The maps preserve coordinate order on the visited region and \(A\) dominates \(B\). The lead in \(s\) cannot decrease before crossing because both paths then use \(s'=s+r\). This proves finite crossing. Since \(r\) is nonincreasing and stays smaller than \(s\), the observation margin is half the frozen \(r\). Let \(G(d)=m(d)-m(x)\) and
+\[
+ Q_9(d)=\frac{G(d)-3d^5/4+15d^7/4}{d^9}.
+\]
+
+\begin{proposition}\label{prop:bridge}
+For the two schedules and exact starts just specified,
+\[
+ Q_9(2^{-n})=\frac{215}{32}+Y(\fr{4^nT})+O(4^{-n}) .
+\]
+\end{proposition}
+
+\begin{proof}
+For the alternating tail at its own starting deficit \(d\), put \(h=d^2\), \(u=(1/2-s)/d\), and \(v=r/d^3\). The exact chronological pair sends \((u,v)\) to
+\[
+ U=u-hv(1+K),\quad V=vK,\quad K=(1-hu^2)^3.
+\]
+Advance only from \(u>0\) and include the complete last pair. If the first hit occurs on B, A keeps the frozen \(r\). If the hit occurs on A, the same complete pair gives the frozen \(r\). The upper cap on \(s\) is inactive on that pair since its advance is at most \(2d^3\) from below \(1/2\). Every pair prestate has \(0<u,v\le1\). The sum of the drops in \(u\) gives \(\sum hv\le1+2h\), and the last signed \(U\) has \(|U|\le 2h\).
+
+Let \(J_i=\sum_{j=0}^i h^jP_j\), where
+\begin{align*}
+ P_0&=v-u^3/2, & P_1&=3u^5/10-3u^2v/2,\\
+ P_2&=u^7/112+9u^4v/8-uv^2, &
+ P_3&=-7u^9/48+9u^6v/16+u^3v^2 .
+\end{align*}
+Substitution into the exact pair map shows that the defects of \(J_2,J_3\) factor as \(h^4 v R_2\) and \(h^5 v R_3\), with \(|R_2|<21\), \(|R_3|<24\) on the prestate box and \(0\le h\le1/256\). These bounds are obtained by summing absolute coefficients after weighting each remaining power of \(h\) by its maximum, and are reproduced by independent integer polynomial convolution. Telescoping gives errors \(O(h^3)\) and \(O(h^4)\), respectively.
+
+At the signed exit set \(w=-U/h\). Direct substitution into \(J_3\) gives
+\[
+ J_3(U,V)=V+\frac{h^3}{2}w(w-V)(w-2V)+O(h^6).
+\]
+The \(J_2\) bound gives \(V=1/2+O(h)\). Evaluating \(J_3\) at \((1,1)\) and multiplying by \(d^3/2\) yields
+\[
+ m(d)=p(d)+d^9[17/24-F(w)/2]+O(d^{11}),\qquad
+ p(d)=d^3/4-3d^5/5+15d^7/224 .
+\]
+Here the polynomial expression for \(F\) applies at the signed endpoint. We will pass to its periodic extension with error \(O(h)\) in the phase term.
+
+At every prestate \(J_2\) gives \(v=v_0(u)+h v_1(u)+O(h^2)\), where
+\[
+ v_0=(1+u^3)/2,\qquad v_1=-6/5-P_1(u,v_0).
+\]
+In particular the number of pairs is \(O(h^{-1})\) since eventually \(v\ge1/4\) uniformly in the prestate and \(\sum hv\le1+2h\). Write \(a_0=2v_0\), \(b_0=3u^2v_0-2v_1\), so that \(U-u=-ha_0+h^2b_0+O(h^3)\). Choose smooth primitives vanishing at zero with derivatives
+\[
+ L'=1/a_0,\qquad M'=b_0/a_0^2-a_0'/(2a_0)
+     =\frac{-9u^5-15u^2+24}{10(1+u^3)^2}.
+\]
+They extend smoothly across the signed exit region. Taylor expansion gives a uniform \(-h+O(h^3)\) increment of \(L+hM\). The \(h^2\) coefficient cancels by the formula for \(M'\). Thus, with the integer pair count \(N\), the signed exit obeys
+\[
+ w=N-(T/h+c)+O(h),\qquad T=L(1),\quad c=M(1),
+\]
+using \((L+hM)(U)=U+O(h^2)\). Partial fractions give the displayed T. An antiderivative for \(M'\) is
+\[
+ \frac{4u+1}{5(1+u^3)}-\frac{3}{10}\log(1+u^3)+\frac85L(u),
+\]
+giving the displayed c. Just before the last pair \(u\le2h\) and \(v=1/2+O(h)\), so \(0\le w\le1+O(h)\). The periodic F agrees with its polynomial to \(O(h)\) in that entire range. Hence circular errors of order \(h\) stay of order \(h\) in the phase term, including at wraps.
+
+For the control \(x=d(1-h)\), its clock uses \(T/x^2=T/h+2T+O(h)\). Subtracting the two margins cancels their ninth-order constant to leading order. Expanding \(p(d)-p(x)\) yields \(3d^5/4-15d^7/4+(215/32)d^9+O(d^{11})\). The difference in their remaining phase terms is \(Y(\fr{T/h})+O(h)\), since \(D\equiv2T\pmod1\). Substitute \(d=2^{-n}\).
+\end{proof}
+
+\begin{corollary}\label{cor:dyadic}
+The dyadic sequence \(Q_9(2^{-n})\) has cluster diameter at least \(W\). It has diameter \(W\) exactly if the designated phase \(T\) meets the digit criterion of Theorem~\ref{th:sharp}.
+\end{corollary}
+
+\begin{proof}
+Here \(T>0\) is a linear form with algebraic coefficients in the logarithms \(\log 2\) and \(i\pi=\log(-1)\), so Baker's theorem makes it transcendental \cite{baker}. Proposition~\ref{prop:bridge} transfers the cluster set up to the constant shift \(215/32\). Apply Theorem~\ref{th:sharp}.
+\end{proof}
+
+\section{What the arithmetic bound determines}
+
+For an irrational phase \(x\), equality in Theorem~\ref{th:sharp} is equivalent to
+\[
+ \liminf_n\{4^n x\}\ge 1/12,
+ \qquad
+ \limsup_n\{4^n x\}\le1/3.
+\]
+The forward implication follows from the computed cluster set. In the other direction, recurrence of a digit 2 or 3 would force a subsequence at least \(1/2\), so the tail is eventually binary. Irrationality gives infinitely many zeros. A persistent gap at most \(M\) would force first-zero tails at most \(1/12-4^{-M-1}\).
+
+For comparison, Bugeaud and Dubickas characterize the irrational starts whose entire raw phase orbit \(\{\fr{b^nx}:n\ge0\}\) fits in a closed interval of length \(1/b\), using Sturmian words \cite[Theorem~2.1]{bd}. Their lower bound applies to each shifted tail. Consequently, for \(b=4\) every irrational raw phase orbit has \(\limsup-\liminf\ge1/4\). Our two thresholds above differ by precisely \(1/4\). For the sparse-zero equality starts, the raw tails beginning at sufficiently late zeros are strictly below \(1/12\) and tend to \(1/12\) along these zeros. Thus containment of the accumulation set in \([1/12,1/3]\) allows excursions outside that interval in every suffix. Theorem~\ref{th:sharp} computes the cluster diameter after applying the fixed nonlinear observable \(Y\).
+
+For this \(T\), the specialization of Waldschmidt's bound with the author's height erratum gives \(|T-p/q|>\exp(-6\mu)q^{-\mu}\) with \(\mu=2^{80}\) \cite{wald,erratum}. In brief, use the field \(\mathbb Q(\sqrt{-3})\), \(D_0=2\), \(V_1=1\), \(V_2=2\), \(E=2\), and height parameter \(1+\log(3q)\). For \(0\le p\le q\), this bounds all three coefficients of \(-3p+q\log 2+(q/(i\sqrt3))\log(-1)\), including the rational constant. The theorem gives \(|3(qT-p)|>\exp[-K_0(1+\log(24q))]\), \(K_0=64 C(2)/(\log 2)^2<2^{79}\), using \(C(2)\le2^{71}\). The displayed weaker approximation bound follows by division by \(3q\), and \(p/q\) outside \([0,1]\) is farther from \(T\).
+
+That bound is consistent with both equality and strictness for other irrationals. Put \(S=\sum_{j\ge1}4^{-2^j}\). For integer \(q\ge1\), truncate \(S\) at the first denominator \(Q=4^{2^j}>4q\). Then \(Q\le(4q)^2\), the numerator is 1 modulo 4, and the tail is less than \(2/Q^2\). Thus \(|S-p/q|>1/(2qQ)\ge1/(32q^3)\) for every integer \(p\). Both starts \(1/3-S\) and \(2/3-S\) consequently obey \(|x-p/q|>1/(864q^3)\) by applying the estimate at denominator \(3q\). The first has sparse zero digits among ones and attains \(W\). The second has infinitely many digits 2 and gives strictness. These examples show the need for information about the particular orbit of \(T\) to decide equality. The designated-phase attainment and exact cluster set remain open.
+
+\section*{Verification and scope}
+
+The companion evidence includes the recovered seventh-order and phase-reduction reports, with exact historical fingerprints where available. Independent polynomial and interval checks cover the signed crossing calculation. A separate verifier recomputes the finite word-cell certificate with rational arithmetic and checks an attaining sparse-zero example against a fixed-gap paired-zero control. \texttt{REPRODUCE.md} identifies the scripts, hashes, and entry points. The sharpness statement ranges over starts of one fixed phase observable, while the prescribed dynamics choose \(T\). This specific terminal comparison builds on the public switching note. Its local parabolic geometry and invariant-curve methods have the antecedents cited there \cite{jm,cf}. Historical priority for the exact value or classification has not been established.
+
+\begin{thebibliography}{9}
+\bibitem{base} \emph{Terminal response and worst-case bounded-run switching near a parabolic critical branch}. Focused research note, 7 November 2026, site reading copy 1, Theorem 2 and §6. \url{https://www.b-theory.com/manuscripts-html/parabolic-switching/}
+\bibitem{jm} W.~T.~Jamieson and O.~Merino. Local dynamics of planar maps with a non-isolated fixed point exhibiting 1--1 resonance. \emph{Advances in Difference Equations} (2018), Article 142. \href{https://doi.org/10.1186/s13662-018-1595-x}{doi:10.1186/s13662-018-1595-x}.
+\bibitem{cf} C.~Cufí-Cabré and E.~Fontich. Differentiable invariant manifolds of nilpotent parabolic points. \emph{Discrete and Continuous Dynamical Systems} \textbf{41} (2021), 4667--4704. \href{https://doi.org/10.3934/dcds.2021053}{doi:10.3934/dcds.2021053}.
+\bibitem{bd} Y.~Bugeaud and A.~Dubickas. Fractional parts of powers and Sturmian words. \emph{C. R. Acad. Sci. Paris, Ser. I} \textbf{341} (2005), 69--74. \href{https://doi.org/10.1016/j.crma.2005.06.007}{doi:10.1016/j.crma.2005.06.007}.
+\bibitem{baker} A.~Baker. Linear forms in the logarithms of algebraic numbers (III). \emph{Mathematika} \textbf{14} (1967), 220--228. \href{https://doi.org/10.1112/S0025579300003843}{doi:10.1112/S0025579300003843}.
+\bibitem{wald} M.~Waldschmidt. A lower bound for linear forms in logarithms. \emph{Acta Arithmetica} \textbf{37} (1980), 257--283. \href{https://doi.org/10.4064/aa-37-1-257-283}{doi:10.4064/aa-37-1-257-283}.
+\bibitem{erratum} M.~Waldschmidt. Author's erratum to \cite{wald}, p.~258, line 4 of the theorem. \url{https://webusers.imj-prg.fr/~michel.waldschmidt/texts.html}
+\end{thebibliography}
+\end{document}

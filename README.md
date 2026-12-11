@@ -18,6 +18,13 @@ The [folder naming guide](<00_Collection_Index/PAPER_FOLDER_NAMING_2026-10-01.md
 
 **Rename status:** the short-named folders and grouped Paper U review workspaces are the current, hash-checked locations. The 18 old-name source folders were retired after a fresh source/destination hash check. Use the [retirement record](<00_Collection_Index/PAPER_FOLDER_PENDING_RETIREMENT_2026-10-01.md>) and [relocation map](<00_Collection_Index/PAPER_FOLDER_RELOCATION_MAP_2026-10-01.jsonl>) to resolve historical paths; dated scripts and external bookmarks may still require adjustment.
 
+## Reviewed editions, 10 December 2026
+
+- [Integral secondary maps in an observation four-cycle](<ProLT Observation Refinement (Research Direction)/2026-12-10/observation-four-cycle/README.md>) (research note)
+- [Signed incidence and a nine-state torsion witness in simultaneous two-bit order thinning](<Binary Order Thinning (Research Manuscript)/2026-12-10/signed-incidence-two-bit/README.md>) (research note)
+- [Recoverable Memory Under Finite-State Endomorphic Replacement: Universal Permutation Quotients and Trusted Replacement Records](<Recoverable Memory (Technical Report)/2026-12-10/recoverable-memory/README.md>) (technical report)
+- [Sharp cluster diameter for a phase observable of parabolic switching](<Parabolic Switching (Research Notes)/2026-12-10/parabolic-sharp-diameter/README.md>) (research note)
+
 ## Manuscripts and notes
 
 | Work | Recommended start | Status |

@@ -1,0 +1,1244 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,enumitem,microtype}
+\microtypesetup{expansion=false}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit}
+\usepackage[hidelinks]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\hypersetup{
+  pdftitle={Recoverable Memory Under Finite-State Endomorphic Replacement},
+  pdfauthor={Brian Theory},
+  pdfsubject={Finite-state memory recovery under system endomorphisms},
+  pdfkeywords={transformation monoid, Moore machine, memory recovery, zero-error coding}
+}
+\emergencystretch=1em
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\cG}{\mathcal G}
+\title{Recoverable Memory Under Finite-State Endomorphic Replacement:\\
+Universal Permutation Quotients and Trusted Replacement Records}
+\author{Brian Theory\\B-Theory Research Programme\\\texttt{Brian@B-Theory.com}}
+\date{8 November 2026 edition. Revised edition, 10 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study exact recovery of finite-state information after a deterministic
+system undergoes an endomorphic state replacement that preserves its named
+task dynamics and observable output. Three notions are separated at the outset: audited
+continuation of a token, recoverability of an earlier register, and
+equivalence of all future task behavior. For a finite Moore machine, let
+$S$ be its endomorphism monoid. A register is robust when, for every
+$F\in S$, its old value can be recovered from its value after $F$ by a
+decoder that may depend on $F$. We prove that robust registers are exactly
+the $S$-invariant quotients on which every element of $S$ acts as a
+permutation. A canonical finest quotient is realized explicitly from any
+minimum-rank idempotent $e\in S$: it is the component quotient of the graph
+with edges $F(x)--F(e(x))$. This quotient is independent of $e$, is
+contained in predictive equivalence, and is a congruence for the task
+dynamics.
+
+We then remove direct knowledge of the replacement. Given the induced
+permutation group $G$ on the robust quotient, a publicly known nonempty
+origin promise $H$, a trusted record depending only on the replacement, and
+the final quotient state, the minimum record alphabet is the chromatic
+number of an explicit functional characteristic graph on $G$. For the
+regular cyclic action on $\ZZ_n$ and $H=\{0,\ldots,h-1\}$, this number is
+\[
+  \left\lceil\frac{n}{\lfloor n/h\rfloor}\right\rceil .
+\]
+The universal group-action quotient, characteristic-graph reduction, and
+cycle-power formula are established mathematics. The contribution is a
+self-contained operational synthesis for replacement and origin recovery,
+including an explicit minimum-idempotent component realization, boundary and
+end-to-end examples, and reproducible finite checks. For three promised origins under the full
+symmetric action on seven points, the minimum alphabet lies between twenty
+and twenty-one. A finite exclusion shows that any twenty total ternary
+decoder words covering the 210 ordered image triples must supply at least
+221 incidences counted with multiplicity. The existence of such a cover
+with twenty words remains open. No criterion for
+personal identity or consciousness is asserted.
+\end{abstract}
+
+\noindent\textbf{Keywords.}
+finite transformation monoid; Moore machine; endomorphism; memory recovery;
+permutation quotient; zero-error coding; characteristic graph.
+
+\medskip
+\noindent\textbf{MSC 2020.}
+20M20, 68Q45, 94A15, 05C15.
+
+\section{Introduction}
+
+Replacing part or all of a finite system can preserve some descriptions and
+destroy others. A device may continue to produce the same task behavior
+while losing an earlier internal bit; conversely, an old register value may
+remain recoverable although the device's future outputs change. A third
+question---whether the resulting token is counted as the same audited
+continuant---is not determined by either information recovery or behavior
+unless an additional lineage rule is supplied.
+
+This paper isolates the finite deterministic mathematics behind those
+distinctions. The intended word \emph{memory} has a deliberately narrow
+meaning: a declared finite register evaluated before and after a state map.
+Recovery is counterfactual over a common family of possible old states. It
+is not the vacuous assertion that a constant decoder can be fitted to one
+already known realized history. Similarly, a \emph{replacement record} is
+a trusted side channel in a stated coding problem; it is not an
+unverified narrative generated by the system.
+
+Here \emph{replacement} means a state transformation within one fixed
+behavioral architecture: the state set, named transitions, and output
+interface remain those of $A$. Replacing a machine by a different machine
+$A'$ would require homomorphisms, simulations, or a declared common
+comparison object and is outside the present model.
+
+The first part concerns a finite Moore machine
+\[
+  A=(X,U,\{T_u\}_{u\in U},b).
+\]
+Its allowed replacements are the endomorphisms that commute with every
+named task transition and preserve the current output:
+\[
+  S=\End(A)=
+  \{F:X\to X:FT_u=T_uF\text{ for all }u,\quad bF=b\}.
+\]
+The monoid $S$ is generally different from the transition monoid generated
+by the $T_u$. A register $r:X\to K$ is robust if, for every $F\in S$, a
+decoder $d_F$ satisfies $r=d_F rF$ on all of $X$. We show that this
+apparently asymmetric decoding condition forces $F$ to permute the memory
+classes. We then give a canonical finest robust quotient.
+
+The construction is the action-level universal group reflection familiar
+from finite transformation-monoid theory. Congruences of finite $M$-sets,
+idempotent images, minimal ideals, maximal subgroups, and maximal group images
+are standard; see Steinberg~\cite{Steinberg2010} and Egri-Nagy and
+Nehaniv~\cite{EgriNagyNehaniv2015}. We give a self-contained proof and an
+explicit component graph from one minimum-rank idempotent because the recovery
+contract and its interaction with task prediction are the point. We claim an
+operational specialization and realization, not a new universal construction.
+A targeted search did not locate this exact single-idempotent graph formula;
+its publication priority remains to be checked by a human specialist.
+
+The second part asks how much replacement information a decoder needs.
+After passing to the finest robust quotient $Q$, the monoid image is a
+permutation group $G\leq\Sym(Q)$. The old value $q$ is promised to lie in a
+public set $H\subseteq Q$. The encoder knows the replacement $g\in G$ but
+not $q$ and sends one trusted symbol $z(g)$. From $z(g)$ and the final state
+$y=gq$, the decoder must recover $q$ exactly. The optimum is a
+characteristic-graph chromatic number. This is an instance of classical
+zero-error coding with decoder side information
+\cite{Witsenhausen1976,KoulgiEtAl2003,CharpenayEtAl2024}, not a new coloring
+principle. The cyclic interval family reduces to a power of a cycle; its
+closed formula is the Prowse--Woodall formula
+\cite{ProwseWoodall2003,JimenezValencia}.
+
+\subsection*{Contributions and status}
+
+The paper makes five claims at different levels.
+\begin{enumerate}[label=(C\arabic*)]
+\item \textbf{Operational separation.} Audited lineage, decoder
+  recoverability, and predictive behavior are independent predicates in a
+  four-state machine. This is a modeling clarification, not a claimed new
+  automata theorem.
+\item \textbf{Robust-memory quotient.} Robust registers are characterized
+  as permutation quotients. The standard universal group-action quotient is
+  realized as the component quotient generated by any minimum-rank
+  idempotent, and is shown compatible with predictive equivalence and named
+  task dynamics. The operational formulation and explicit graph are the
+  contribution claimed here; priority for the graph formula is not certified.
+\item \textbf{Replacement-record optimum.} The exact one-shot record alphabet is
+  the chromatic number of a functional characteristic graph. This is a
+  specialization of established characteristic-graph coding, included to
+  make the replacement contract exact.
+\item \textbf{Cyclic family and limits.} The cyclic interval formula,
+  examples, self-report counterexample, and finite enumerations make the
+  boundaries explicit. The cycle formula itself is established.
+\item \textbf{Seven-point incidence bound.} The supplement applies the
+  one-shot contract to three promised origins under the full symmetric
+  action. It bounds the cover parameter $f_{3,3}(7)$ between twenty and
+  twenty-one, and proves an incidence floor of 221 conditional on a
+  twenty-word cover. The cover parameter is due to O'Neill and
+  Verstra\"ete~\cite{ONeillVerstraete}.
+\end{enumerate}
+
+Section~\ref{sec:contracts} separates the three continuity predicates.
+Section~\ref{sec:quotient} gives the robust quotient and its task
+compatibility. Section~\ref{sec:record} solves the trusted-record problem,
+and Section~\ref{sec:cyclic} treats the cyclic family and an end-to-end Moore
+machine realization. Interpretation,
+verification, literature boundaries, and open questions follow.
+
+\section{Three continuity contracts}\label{sec:contracts}
+
+\subsection{Machine, prediction, and registers}
+
+Let $X$ be a finite nonempty state set, $U$ a finite input alphabet,
+$T_u:X\to X$ the transition for input $u$, and $b:X\to Y$ an output map.
+For a word $w=u_1\cdots u_\ell$, write
+$T_w=T_{u_\ell}\cdots T_{u_1}$ and let $T_\varepsilon=\id_X$.
+
+\begin{definition}[Predictive equivalence]
+States $x,x'\in X$ are predictively equivalent, written $x\,E\,x'$, when
+\[
+ b(T_wx)=b(T_wx')\qquad\text{for every }w\in U^*.
+\]
+\end{definition}
+
+Thus $E$ is the usual Moore behavioral equivalence for all future input
+words, including the empty word. A finite register is a surjection
+$r:X\to K$ onto its attained alphabet. Its kernel relation is denoted
+$R=\ker r$.
+
+Given a state map $F:X\to X$, consider:
+\begin{description}[style=nextline,leftmargin=2.7em]
+\item[$L(F)$] An external audit stipulates that the output token continues
+  the old lineage.
+\item[$M_r(F)$] There exists $d_F:K\to K$ such that
+  $r=d_FrF$ on all $X$.
+\item[$P(F)$] $F(x)\,E\,x$ for all $x\in X$.
+\end{description}
+The label $L$ is intentionally not inferred from the state map. It
+represents whatever extra physical or institutional rule audits a
+continuant. The other two predicates are mathematical.
+
+\begin{example}[All eight truth patterns]\label{ex:eight}
+Let
+\[
+ X=\{(v,m):v,m\in\{0,1\}\},\qquad b(v,m)=v,\qquad
+ T(v,m)=(1-v,m),
+\]
+and take $r(v,m)=m$. Identity has $M_r$ and $P$; the erasure
+$F(v,m)=(v,0)$ has $P$ but not $M_r$; the visible flip
+$F(v,m)=(1-v,m)$ has $M_r$ but not $P$; and the reset
+$F(v,m)=(0,0)$ has neither. Pair each map with either a stipulated
+surviving token or a fresh token having the same resulting state. All
+eight triples $(L,M_r,P)$ occur.
+\end{example}
+
+The example is a logical independence construction. It does not assert
+that biological lineage is freely adjustable. Its role is to prevent
+behavioral, informational, and lineage claims from being substituted for
+one another without an additional premise.
+
+\subsection{The unrestricted-map boundary}
+
+When every state map is admitted, the relationships among memory and
+prediction become extreme. The following proposition is useful as a
+negative control for the restricted endomorphism problem.
+
+\begin{proposition}[Unrestricted coupling]\label{prop:unrestricted}
+Let $X$ be finite and let $R=\ker r$.
+\begin{enumerate}[label=(\roman*)]
+\item Every $P$-map satisfies $M_r$ if and only if $E\subseteq R$.
+\item Every map satisfying $rF=r$ satisfies $P$ if and only if
+      $R\subseteq E$.
+\item Every map satisfying $M_r$ satisfies $P$ if and only if $E=X^2$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For (i), if $E\subseteq R$ and $F(x)\,E\,x$, then $rF=r$, so identity
+decodes. Conversely, if $x\,E\,y$ but $r(x)\ne r(y)$, the map that sends
+$x$ to $y$ and fixes all other states is a $P$-map but collapses two
+different old register values at the post-map register.
+
+For (ii), if $R\subseteq E$, literal register retention implies
+$F(x)\,R\,x$, hence $F(x)\,E\,x$. Conversely, if $x\,R\,y$ but
+$x\not E y$, send $x$ to $y$ and fix all other states. The register is
+retained but prediction is not.
+
+For (iii), universality of $E$ is sufficient. If $E$ is not universal,
+choose $x\not E y$. Choose a permutation $\sigma$ of the set of $R$-classes
+that sends $[x]_R$ to $[y]_R$ (if these classes coincide, take $\sigma$ to
+fix that class). Define $F(x)=y$ and, for every other state $v$, choose
+$F(v)$ in the class $\sigma([v]_R)$. Then $rF$ is obtained from $r$ by a
+permutation of its attained labels, so a decoder exists, whereas $P$ fails
+at $x$.
+\end{proof}
+
+These necessity arguments use arbitrary maps. They cannot be imported into
+a mechanism-respecting replacement monoid without checking that the
+witnesses are endomorphisms.
+
+\subsection{Observational non-identifiability}
+
+Suppose two histories give exactly the same entire interface permitted to
+an observer but different lineage labels. Any decision rule on that
+interface gives the same answer on both histories and must fail on one.
+This elementary observation is the finite analogue of a recurring
+distinction in experimental identification: pairwise behavioral
+distinguishability and identification under a declared experiment family
+are different notions; compare Moore~\cite{Moore1956}.
+
+Branching adds a separate logical obstruction. An equivalence relation for
+numerical identity, identity of two distinct contemporaneous copies with
+one parent, and uniqueness of a contemporaneous bearer cannot all hold.
+Transitivity identifies the copies. This is a consistency boundary, not a
+resolution of philosophical debates about persons; compare the branching
+discussion in Parfit~\cite{Parfit1971}.
+
+\section{Robust memory as a permutation quotient}\label{sec:quotient}
+
+\subsection{Allowed replacements}
+
+We now restrict replacements to
+\[
+ S=\End(A)=
+ \{F:X\to X:FT_u=T_uF\text{ for every }u\in U,\ bF=b\}.
+\]
+Composition is written on the left: $FG=F\circ G$. Identity belongs to
+$S$, and $S$ is closed under composition. We do not require a designated
+initial state to be fixed. If every state is reachable from such a state,
+commuting with all transitions and fixing that state would force every
+endomorphism to be identity.
+
+An equivalence relation $R$ on $X$ is \emph{$S$-invariant} when
+$x\,R\,y$ implies $F(x)\,R\,F(y)$ for every $F\in S$. Relations are ordered
+by inclusion: a smaller kernel gives a finer, larger quotient.
+
+\begin{definition}[Robust register]
+A register $r:X\to K$ is \emph{robust for $S$} if
+\[
+  \forall F\in S\ \exists d_F:K\to K\quad r=d_FrF.
+  \tag{1}\label{eq:robust}
+\]
+The decoder may depend on the replacement, but not on the old state.
+\end{definition}
+
+The same finite register is evaluated on both sides of the replacement.
+Allowing an expanding post-replacement memory, or requiring one decoder for
+unknown $F$, gives different problems.
+
+\subsection{Kernel characterization}
+
+\begin{lemma}[One replacement]\label{lem:one}
+For a fixed $F:X\to X$, a decoder in \eqref{eq:robust} exists if and only if
+\[
+  \ker(rF)\subseteq \ker r.
+\]
+If $X$ is finite and $K=r(X)$, this inclusion holds if and only if
+$\ker(rF)=\ker r$.
+\end{lemma}
+
+\begin{proof}
+A decoder exists exactly when $r(x)$ is constant on every fiber of $rF$,
+which is the stated inclusion. The partition $\ker(rF)$ has at most
+$|K|$ blocks. If it refines $\ker r$, which has exactly $|K|$ blocks, it
+has at least $|K|$ blocks. Equality of the block counts forces equality of
+the relations.
+\end{proof}
+
+\begin{theorem}[Robust-register characterization]\label{thm:character}
+For $R=\ker r$, the following are equivalent.
+\begin{enumerate}[label=(\alph*)]
+\item $r$ is robust.
+\item $R$ is $S$-invariant and every $F\in S$ induces a permutation
+      $\bar F$ of $X/R$.
+\item $R$ is $S$-invariant and $x\,R\,e(x)$ for every $x\in X$ and every
+      idempotent $e\in S$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:one}, robustness is equivalent to
+$\ker(rF)=R$ for all $F$. Equality means that $F$ sends each $R$-class
+into one class, sends different classes into different classes, and uses
+all classes. This is exactly (b).
+
+If (b) holds, an idempotent $e$ induces an idempotent permutation and hence
+identity, proving (c). Conversely, assume (c). Every transformation of a
+finite set has an idempotent positive power: take an exponent beyond the
+transient part and divisible by all cycle lengths. Thus for each $F\in S$,
+some $F^n$ is idempotent and $\bar F^n=\id$. Hence $\bar F$ is invertible,
+proving (b).
+\end{proof}
+
+\begin{remark}[Unknown replacement]
+If one decoder $d$ must work for every $F\in S$, then applying it to
+$F=\id$ makes $d$ identity on $K$. The condition becomes $rF=r$ for all
+$F$. Individual invertibility on the quotient does not reveal which
+inverse to apply.
+\end{remark}
+
+\subsection{The finest quotient}
+
+Choose a minimum-rank element of $S$ and replace it by an idempotent positive
+power. This gives an idempotent $e\in S$ of minimum rank, lying in the
+minimal ideal of the concrete transformation monoid, with
+$k=|e(X)|$~\cite{Steinberg2010}. Define an undirected graph $\cG_e$ on $X$ by adding the edges
+\[
+  F(x)\;---\;F(e(x))
+  \qquad(F\in S,\ x\in X).
+  \tag{2}\label{eq:graph}
+\]
+Loops and repeated edges are ignored. Let $\rho_e$ be the
+connected-component relation of this graph.
+Equivalently, $\rho_e$ is the least $S$-invariant equivalence containing
+$x\sim e(x)$ for every $x$.
+
+\begin{theorem}[Explicit canonical group-action quotient]\label{thm:finest}
+Let $S$ be a finite transformation monoid on a finite nonempty set $X$, and
+let $e\in S$ be any minimum-rank idempotent. Then:
+\begin{enumerate}[label=(\roman*)]
+\item every element of $S$ induces a permutation of $Q=X/\rho_e$;
+\item an equivalence relation $R$ is the kernel of a robust register if and
+      only if it is $S$-invariant and $\rho_e\subseteq R$;
+\item $\rho_e$ is independent of the selected minimum-rank idempotent and
+      is the least $S$-invariant equivalence containing
+      $x\sim f(x)$ for every idempotent $f\in S$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Every $\rho_e$-class has a representative in $e(X)$ because
+$x\,\rho_e\,e(x)$. Fix $F\in S$. The map $eFe$ has image in $e(X)$.
+Since $eFe\in S$, its rank is at least the minimum rank $k$, while its image
+has size at most $k$. Moreover $eFe(X)=eFe(e(X))$, because the rightmost
+$e$ is applied first. Thus $eFe$ maps $e(X)$ onto all $k$ image points, so
+its restriction to $e(X)$ is a bijection.
+
+On $Q$, the map induced by $e$ is identity. Explicitly,
+$[F(x)]=[F(e(x))]=[eF(e(x))]$, so $F$ and $eFe$ induce the same map.
+Given a class $[y]$, choose $y_0\in e(X)$ in that class and choose
+$x_0\in e(X)$ with $eFe(x_0)=y_0$. Then the class of $x_0$ maps to
+$[y]$. The induced $F$ is therefore surjective on finite $Q$, hence a
+permutation. This proves (i).
+
+If $R$ is robust, Theorem~\ref{thm:character} says it is $S$-invariant and
+$e$ acts identically on $X/R$. Therefore $R$ contains all pairs
+$F(x)\sim F(e(x))$ and hence $\rho_e$. Conversely, any $S$-invariant
+coarsening $R$ of $\rho_e$ is a quotient of the permutation action on $Q$.
+For every target $R$-class, choose one of its $\rho_e$-classes and a
+preimage under the permutation of $Q$; hence the induced map on $X/R$ is
+surjective, and on a finite quotient it is bijective.
+Theorem~\ref{thm:character} proves robustness. This establishes (ii).
+
+Part (ii) characterizes $\rho_e$ as the unique finest robust kernel, so it
+cannot depend on the chosen minimum-rank idempotent. The equivalence
+generated using all idempotents has the same universal property by
+Theorem~\ref{thm:character}, proving (iii).
+\end{proof}
+
+\begin{proposition}[Universal group-action property]\label{prop:reflection}
+Let $\eta:S\to G_{\max}(S)$ denote the maximal group image of the finite monoid $S$.
+The action homomorphism $S\to\Sym(Q)$ factors uniquely through $\eta$.
+Moreover, $X\to Q$ is universal among $S$-equivariant quotient maps from
+$X$ to finite sets on which $S$ acts by permutations.
+\end{proposition}
+
+\begin{proof}
+Every idempotent of $S$ acts trivially on $Q$, so the action homomorphism
+factors through the quotient of $S$ obtained by identifying all idempotents
+with the identity, which is $G_{\max}(S)$ for finite $S$
+\cite[Section~7.1]{Steinberg2010}. If $X\to Y$ is another such quotient,
+its kernel is robust by Theorem~\ref{thm:character}; therefore it contains
+$\rho_e$ by Theorem~\ref{thm:finest}, and the map factors uniquely through
+$X\to Q$.
+\end{proof}
+
+Thereafter write $\rho$ for this canonical relation, set $Q=X/\rho$, and let
+\[
+  G=\im\bigl(S\longrightarrow\Sym(Q)\bigr).
+\]
+All robust registers, up to relabeling, are precisely pullbacks of
+$G$-invariant equivalence relations on $Q$. For a transitive action these
+are the familiar block systems. The group $G$ is an image attached to this
+particular action and, by Proposition~\ref{prop:reflection}, a quotient of
+$G_{\max}(S)$. It need not equal $G_{\max}(S)$, nor the full automorphism group of $Q$.
+
+\begin{corollary}[Rank bound]\label{cor:rank}
+\[
+ |Q|\leq \min_{F\in S}\rank(F).
+\]
+\end{corollary}
+
+\begin{proof}
+Every $\rho$-class has a representative in $e(X)$.
+\end{proof}
+
+The bound can be strict; see Example~\ref{ex:gap}. If $S$ is explicitly
+listed, \eqref{eq:graph} uses $|S||X|$ edges and connected components
+compute $\rho$. This does not make endomorphism enumeration polynomial for
+a succinctly specified machine: in the worst case there are
+$|X|^{|X|}$ candidate maps.
+
+\subsection{Compatibility with task behavior}
+
+\begin{theorem}[Task compatibility]\label{thm:task}
+For $S=\End(A)$, the canonical relation $\rho$ satisfies:
+\begin{enumerate}[label=(\roman*)]
+\item $\rho\subseteq E$;
+\item $\rho$ is a congruence for every named task transition $T_u$;
+\item $b$ is constant on $\rho$-classes.
+\end{enumerate}
+Consequently $Q$ inherits a Moore-machine structure.
+\end{theorem}
+
+\begin{proof}
+For every $F\in S$ and every word $w$,
+\[
+ b(T_wF(x))=b(FT_w(x))=b(T_w(x)),
+\]
+so $F(x)\,E\,x$. The relation $E$ is $S$-invariant and every $F$ induces
+identity on $X/E$; hence $E$ is a robust kernel.
+Theorem~\ref{thm:finest} gives $\rho\subseteq E$.
+
+Alternatively, task congruence can be seen directly on the generators of
+$\rho$. Applying $T_u$ to the edge
+$F(x)--F(e(x))$ gives
+\[
+ F(T_ux)--F(e(T_ux)),
+\]
+using commutation of $F$ and $e$ with $T_u$. This is another edge of
+$\cG_e$. Task maps preserve paths and components. Finally,
+$\rho\subseteq E\subseteq\ker b$.
+\end{proof}
+
+An arbitrary robust coarsening of $\rho$ need not be a task congruence. A
+coarser memory register can therefore remain recoverable without being a
+sufficient state for autonomous task updates.
+
+\subsection{Boundary examples}
+
+\begin{example}[Irreversible state map, reversible memory]\label{ex:irreversible}
+Let $X=\{0,1,2\}$, let output be constant, and let
+$T=(1,0,0)$. Direct calculation gives
+\[
+  S=\{\id,\ e=(0,1,1),\ T=(1,0,0)\}.
+\]
+The canonical classes are $\{0\}$ and $\{1,2\}$. The nonbijective physical
+map $T$ swaps these two memory values. Every physical automorphism is
+trivial, yet the robust quotient has a nontrivial permutation action.
+\end{example}
+
+\begin{example}[Strict rank gap]\label{ex:gap}
+Let $X=\{0,1,2\}$, take constant output, and include the two task maps that
+are constantly $0$ and constantly $1$. Every endomorphism fixes $0$ and
+$1$ and may send $2$ anywhere. The minimum rank is $2$. The collapses of
+$2$ to $0$ and to $1$ together force $0\sim1\sim2$, so $Q$ is a singleton.
+Thus the rank bound in Corollary~\ref{cor:rank} can be strict.
+\end{example}
+
+\begin{example}[A robust coarsening need not update]\label{ex:not-task}
+Let $T=(1,2,2)$ and $b=(0,0,1)$ on three states. Its endomorphism monoid is
+trivial, so every partition is robust. The partition
+$\{0,1\}\mid\{2\}$ is not $T$-invariant because $T(0)=1$ and $T(1)=2$.
+\end{example}
+
+\begin{figure}[t]
+\centering
+\resizebox{0.98\textwidth}{!}{%
+\begin{tikzpicture}[
+  node distance=12mm and 16mm,
+  box/.style={draw,rounded corners,align=center,minimum width=30mm,minimum height=9mm},
+  arr/.style={-{Latex[length=2.2mm]},thick},
+  note/.style={align=center,font=\small}
+]
+\node[box] (x) {physical state\\$x\in X$};
+\node[box,right=of x] (q) {robust value\\$q=[x]_\rho\in Q$};
+\node[box,right=27mm of q] (y) {final value\\$y=gq$};
+\node[box,below=of q] (f) {replacement\\$F\in\End(A)$};
+\node[box,below=of y] (rec) {trusted record\\$z(g)$};
+\node[box,right=20mm of y] (dec) {decoder\\returns old $q$};
+\draw[arr] (x)--node[above,font=\small]{$\pi_\rho$}(q);
+\draw[arr] (q)--node[above,font=\small]{$g=\bar F$}(y);
+\draw[arr] (f)--node[left,font=\small]{induces}(q);
+\draw[arr] (f)--node[below,font=\small]{$F\mapsto g\mapsto z(g)$}(rec);
+\draw[arr] (y)--(dec);
+\draw[arr] (rec)--(dec);
+\node[note,above=7mm of dec] {origin promise\\$q\in H\subseteq Q$};
+\end{tikzpicture}%
+}
+\caption{The two stages of the theory. The physical system first passes to
+the canonical quotient on which every allowed replacement is a permutation.
+When the decoder is not told which permutation occurred, a trusted record
+and the final quotient value jointly recover the old value.}
+\label{fig:pipeline}
+\end{figure}
+
+\section{Trusted replacement records}\label{sec:record}
+
+\subsection{One-shot exact-recovery contract}
+
+Fix a finite set $Q$, a permutation group
+$G\leq\Sym(Q)$, and a nonempty public promise $H\subseteq Q$. Every pair
+$(g,q)\in G\times H$ is possible. The encoder knows $g$ but not $q$ and
+sends $z(g)$ from a finite alphabet $Z$. The decoder observes
+\[
+ (z(g),y),\qquad y=gq,
+\]
+and must output $q$ for every possible pair. No distribution is assumed,
+and the objective is $|Z|$, not expected code length. Encoder and decoder
+are deterministic and have no shared randomness. Fixed-length binary storage
+is $\lceil\log_2|Z|\rceil$ bits.
+
+The use of the image permutation group is important. If actual
+replacements $F$ are the encoder inputs, replacements inducing the same
+$g$ cannot help lower the optimum. Restricting any valid code to one chosen
+representative in each fiber over $g$ gives the same lower-bound graph on
+$G$. Conversely, a valid code on $G$ lifts by assigning every replacement
+in the fiber over $g$ the symbol assigned to $g$.
+
+\begin{definition}[Functional characteristic graph]
+Let $\Gamma_H$ be the simple graph with vertex set $G$. Distinct $g,k$ are
+adjacent exactly when
+\[
+ \exists q,r\in H,\quad q\ne r,\quad gq=kr.
+ \tag{3}\label{eq:edge}
+\]
+\end{definition}
+
+This is the functional characteristic graph for the demanded function below
+in the sense of Charpenay et al.~\cite[Definition~4]{CharpenayEtAl2024};
+we also call adjacent encoder inputs functionally confusable.
+
+The requirement $q\ne r$ distinguishes recovery of the old state from
+recovery of the replacement. Two transformations may produce the same
+final value from the same old state without creating a decoding conflict.
+
+\begin{theorem}[Minimum trusted-record alphabet]\label{thm:color}
+The minimum number of trusted record symbols for exact old-state recovery is
+\[
+  \chi(\Gamma_H).
+\]
+\end{theorem}
+
+\begin{proof}
+Suppose adjacent $g,k$ receive the same record. Choose $q\ne r$ in $H$
+with $gq=kr=y$. The decoder receives the same pair $(z,y)$ in both
+histories but is required to return two different origins. Thus every
+valid record map is a proper coloring and $|Z|\geq\chi(\Gamma_H)$.
+
+Conversely, let $z$ be a proper coloring. For a color $c$ and output $y$,
+consider
+\[
+ D(c,y)=\{q\in H:\exists g\in G,\ z(g)=c,\ gq=y\}.
+\]
+If this set contained distinct $q,r$, corresponding $g,k$ of color $c$
+would be adjacent. Hence $|D(c,y)|\leq1$. On every feasible decoder input
+the set is nonempty, so return its unique element. Define the decoder
+arbitrarily on infeasible inputs.
+\end{proof}
+
+\begin{corollary}[Extremes and monotonicity]\label{cor:extremes}
+\begin{enumerate}[label=(\roman*)]
+\item If $H$ is a singleton, one record symbol suffices.
+\item If $H=Q$, then $\Gamma_H$ is complete and $|G|$ symbols are necessary
+      and sufficient.
+\item If $H\subseteq H'$, then
+      $\chi(\Gamma_H)\leq\chi(\Gamma_{H'})$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Only (ii) needs comment. If $g\ne k$, their inverse permutations differ at
+some $y\in Q$. Let $q=g^{-1}y$ and $r=k^{-1}y$. Then $q\ne r$ and
+$gq=kr=y$, so every pair of vertices is adjacent. Part (iii) follows
+because enlarging $H$ only adds possible witnesses to \eqref{eq:edge}.
+\end{proof}
+
+\begin{example}[Overlap is not enough]\label{ex:overlap}
+Let $G=S_3$ act naturally on $Q=\{0,1,2\}$ and let $H=\{0,1\}$. Identity
+and the transposition $(1\,2)$ have overlapping images of $H$ at $0$, but
+that output has origin $0$ under both transformations. They need not be
+separated. For a regular action, distinct group elements cannot agree on
+the image of the same origin, so image overlap and functional conflict
+coincide.
+\end{example}
+
+\subsection{Relation to zero-error coding}
+
+In standard coding notation, the encoder variable is $g$, the decoder
+side information is $y$, the feasible support consists of pairs with
+$y\in gH$, and the demanded function is
+\[
+ f(g,y)=g^{-1}y.
+\]
+Two encoder inputs are adjacent when a common feasible side-information
+value requires different function outputs. This is exactly the
+characteristic-graph principle used in zero-error function computation
+\cite{CharpenayEtAl2024}. Witsenhausen's chromatic formulation and later
+work on decoder side information provide the broader antecedent
+\cite{Witsenhausen1976,KoulgiEtAl2003}.
+
+The present objective is deliberately one-shot and worst-case. Chromatic
+entropy, graph entropy, prefix-code length, and asymptotic graph products
+answer different questions. No probabilistic or asymptotic theorem is
+being inferred from Theorem~\ref{thm:color}.
+
+\section{An exact cyclic family}\label{sec:cyclic}
+
+Let $Q=G=\ZZ_n$, acting regularly by addition, and let
+\[
+ H_h=\{0,1,\ldots,h-1\},\qquad 1\leq h\leq n.
+\]
+Two shifts $a,b$ conflict exactly when their nonzero difference modulo $n$
+lies in
+\[
+ \{\pm1,\ldots,\pm(h-1)\}.
+\]
+Thus
+\[
+ \Gamma_{H_h}=\operatorname{Cay}
+   \bigl(\ZZ_n,\{\pm1,\ldots,\pm(h-1)\}\bigr),
+\]
+For $n\geq3$ this is the usual power $C_n^{h-1}$. It is complete exactly when
+$h-1\geq\lfloor n/2\rfloor$; the Cayley description also covers all boundary
+cases, including $n=1,2$, without ambiguity.
+
+\begin{theorem}[Cyclic interval optimum]\label{thm:cyclic}
+For the cyclic action and interval promise $H_h$, the minimum record
+alphabet is
+\[
+ m(n,h)=
+ \left\lceil\frac{n}{\lfloor n/h\rfloor}\right\rceil .
+ \tag{4}\label{eq:cyclic}
+\]
+\end{theorem}
+
+\begin{proof}
+Put $k=\lfloor n/h\rfloor$. In an independent set of shifts, successive
+clockwise gaps are at least $h$; otherwise two shifts differ by one of the
+forbidden residues in one direction. This applies for $s\geq2$; the case
+$s=1$ is immediate (equivalently, its sole circular gap is $n$). Thus an
+independent set of size $s$
+satisfies $sh\leq n$, so its size is at most $k$. The set
+\[
+ \{0,h,2h,\ldots,(k-1)h\}
+\]
+attains this bound, including the wraparound gap
+$n-(k-1)h\geq h$. Therefore every coloring needs at least
+\[
+ c=\left\lceil\frac{n}{k}\right\rceil
+\]
+colors.
+
+For a matching coloring, let $d=kc-n$, so $0\leq d<k$. Arrange the
+positions $0,\ldots,n-1$ in $k$ consecutive rows: $d$ rows of length
+$c-1$ followed by $k-d$ rows of length $c$. Color each position by its
+zero-based column. Every row has length at least $h$. Indeed $c\geq h$;
+if $c=h$, then $n=kh$ and $d=0$, while otherwise $c-1\geq h$.
+
+For any fixed column, consecutive occurrences around the circle are
+separated by the sum of one or more intervening row lengths, hence by at
+least $h$. A column absent from a short row merely skips that row and
+increases the gap. Thus every color class is independent, including across
+the cyclic boundary. At least one row has length $c$, so exactly $c$
+colors are used.
+\end{proof}
+
+Writing $n=kh+r$ with $0\leq r<h$, formula \eqref{eq:cyclic} is
+$h+\lceil r/k\rceil$. In the cycle-power range this is the
+Prowse--Woodall chromatic-number formula
+\cite{ProwseWoodall2003,JimenezValencia}. The proof is included to make the
+record construction explicit; no originality is claimed for the graph
+formula or coloring.
+
+\begin{example}[Strict compression]
+For $n=12$ and $h=3$, three symbols suffice:
+\[
+ (0,1,2,0,1,2,0,1,2,0,1,2).
+\]
+The record is the shift modulo $3$, and $q=(y-z)\bmod3$, interpreted in
+$\{0,1,2\}$. Twelve replacements therefore need only three record symbols
+under this promise, versus twelve under full support.
+\end{example}
+
+\begin{example}[The nondivisible case]
+For $n=10$ and $h=3$, the optimum is four:
+\[
+ (0,1,2,0,1,2,0,1,2,3).
+\]
+The tempting coloring $a\bmod4$ fails because shifts $0$ and $8$ would
+share a color across a cyclic gap of only $2$.
+\end{example}
+
+\begin{example}[Promise geometry matters]
+For $\ZZ_6$, the promise $\{0,1,2\}$ needs three symbols, whereas
+$\{0,1,3\}$ needs six. The latter set has every nonzero residue in its
+difference set, so the graph is complete. Promise cardinality alone does
+not determine record cost. Also, $n=5,h=2$ gives a five-cycle: three
+symbols are needed although the largest clique has size two.
+\end{example}
+
+\subsection{End-to-end Moore-machine realization}
+
+The cyclic coding family arises from the earlier endomorphism construction,
+rather than being an unrelated group action. Fix $n\geq2$ and let
+\[
+ X=\ZZ_n\times\{0,1\},\qquad b(a,i)=i.
+\]
+Give the Moore machine two named transitions
+\[
+ T(a,i)=(a+1,i),\qquad R(a,i)=(a,1-i).
+\]
+If $F\in\End(A)$, output preservation gives
+$F(a,i)=(f_i(a),i)$. Commutation with $T$ forces
+$f_i(a)=a+c_i$, and commutation with $R$ forces $c_0=c_1$. Hence
+\[
+ \End(A)=\{F_c:F_c(a,i)=(a+c,i),\ c\in\ZZ_n\}\cong\ZZ_n.
+\]
+Every endomorphism is already a permutation, so the canonical relation
+$\rho$ is equality and $Q=X$. The subset
+$O=\ZZ_n\times\{0\}$ is an invariant orbit, equivariantly isomorphic to the
+regular action of $\ZZ_n$ on itself. Restrict the public old-state promise to
+\[
+ H=\{(q,0):0\leq q<h\}.
+\]
+The unknown replacement $F_c$ produces the final state $(c+q,0)$, and the
+functional characteristic graph on the replacements is the Cayley graph
+displayed above (and, for $n\geq3$, $C_n^{h-1}$). Theorem~\ref{thm:cyclic}
+therefore gives the minimum trusted
+record alphabet for this concrete Moore machine. This example runs the full
+pipeline
+\[
+ A\longmapsto S\longmapsto(Q,G,H)\longmapsto\Gamma_H
+ \longmapsto\chi(\Gamma_H)
+\]
+and shows the additional conclusion supplied by combining the two halves:
+the optimal trusted replacement side channel can be computed from the admitted
+mechanism-preserving state replacements.
+
+\section{Reports, narratives, and the scope of identity}\label{sec:meaning}
+
+The formal results concern exact relations among declared finite states,
+maps, and interfaces. They support several negative interpretive claims
+but no positive criterion for personal identity or consciousness.
+
+\subsection{A self-report is another output}
+
+Return to Example~\ref{ex:eight} and add a report
+\[
+ n(v,m)=\text{active }v\text{; I retain my origin}.
+\]
+The report depends on $v$ but not on $m$. The replacement
+$F(v,m)=(v,0)$ commutes with the task, preserves visible output and every
+future report, yet destroys the old memory bit. Both possible old values
+lead to the same final state. The sentence persists while its retention
+claim can be false.
+
+Including the report in the output map $b$ restricts $\End(A)$ to maps that
+preserve the report by definition. It does not establish the semantic
+truth of the report. Likewise, copying a complete report stream cannot
+authenticate distinct external lineages if the permitted interface is
+identical. A trusted record in Section~\ref{sec:record} is a separately
+assumed channel; treating an unverified narrative as trusted would assume
+the desired conclusion.
+
+\subsection{Relation to B-Theory and The MIND}
+
+B-Theory's acquisition work distinguishes an attainable observation
+partition from predictive equivalence and, when actions change state,
+distinguishes certainty about the current state from recovery of its
+origin~\cite{BTheoryAcquisition}. The present paper starts after that
+distinction: it asks which old information remains recoverable under a
+declared family of mechanism-respecting replacements.
+
+This gives a bounded mathematical connection to the programme's
+Being-and-Becoming question. The quotient $Q$ is not a criterion of
+identity. It is the finest declared register whose old value can be recovered
+after every allowed replacement when the replacement is known. The group
+$G$ records how that information changes reversibly even when the physical
+state map is irreversible. The record theorem then quantifies what an
+observer must learn about the replacement when it is not directly known.
+
+The same distinction complements finite-state reflective self-models that
+track changing internal machinery~\cite{BTheoryReflective}. Estimation and
+control ask how evidence should update an internal model. The present
+quotient asks a logically prior structural question: which distinctions are
+recoverable under the admitted transformations at all? Neither answer
+establishes subjective awareness, introspection, moral status, or numerical
+personal identity.
+
+\section{Computational verification}\label{sec:verification}
+
+The proofs above are analytic. Bounded enumeration was used to catch
+quantifier, orientation, and boundary errors.
+\begin{enumerate}[leftmargin=2em]
+\item The continuity checks covered $57{,}600$ coupling-event cases.
+\item The robust-memory implementation examined $10{,}228$ labeled
+  machines, $91{,}844$ machine--partition cases, and $546$ distinct
+  endomorphism monoids. A separate implementation checked $206$ small
+  transformation monoids ($1{,}030$ cases) and $234$ unary machines
+  ($1{,}114$ partition cases).
+\item The record implementation checked all $120$ nonempty cyclic promises
+  through $n=6$, compared $4{,}042$ explicit encoders with the graph
+  criterion through $n=4$, verified $820$ interval constructions through
+  $n=40$, and computed the exact chromatic number for all $78$ interval
+  cases through $n=12$.
+\item A separately written checker verified all $247$ nonempty promises
+  through $n=7$, $8{,}967$ encoder comparisons through $n=5$, and the same
+  $78$ exact interval cases.
+\end{enumerate}
+
+The overlapping counts are cross-checks, not additive coverage. Enumeration
+does not prove the infinite family, certify a literature claim, or replace
+external peer review. Source code, recorded outputs, and SHA-256 manifests
+are provided with the research package.
+
+\section{Related work and contribution boundaries}\label{sec:related}
+
+\paragraph{Transformation monoids.}
+The language of finite $M$-sets, congruences, idempotent images, minimal
+ideals, maximal subgroups, and universal group images is standard.
+Steinberg's treatment includes
+the congruence restriction/right-adjoint construction for an idempotent
+image and the universal maximal group image of a finite monoid
+\cite[Propositions 2.15--2.16 and Section 7.1]{Steinberg2010}.
+Egri-Nagy and Nehaniv study automaton endomorphisms under a fixed input
+alphabet and their units~\cite{EgriNagyNehaniv2015}. Proposition
+\ref{prop:reflection} identifies the robust quotient with the standard
+group-action reflection. The inspected passages do not state the recovery
+condition \eqref{eq:robust} or the single-minimum-idempotent component graph
+\eqref{eq:graph}; that graph may nevertheless be an elementary corollary or
+known construction under other terminology. We claim an explicit operational
+specialization and proof, not priority for a new universal construction.
+
+\paragraph{Automata and identification.}
+Moore's classic paper separates distinguishability from identification by
+experiments~\cite{Moore1956}. Homing and distinguishing sequences address
+related questions about initial or final states under input/output
+experiments. Here the replacement itself is an endomorphism, the register
+is declared independently of output behavior, and the first problem gives
+the decoder the replacement. Those choices should not be conflated with
+standard homing-sequence objectives.
+
+\paragraph{Zero-error side information.}
+Witsenhausen connected zero-error side information with chromatic numbers
+\cite{Witsenhausen1976}; Koulgi et al.\ study zero-error source coding with
+decoder side information~\cite{KoulgiEtAl2003}. Charpenay et al.\ formulate
+functional characteristic graphs in which common side information creates
+an edge only when demanded function values differ
+\cite[Definition 4 and Theorem 1]{CharpenayEtAl2024}. That is precisely the
+distinction illustrated in Example~\ref{ex:overlap}. Our one-shot alphabet
+objective is simpler than their asymptotic rate problem.
+
+\paragraph{Cycle powers.}
+Prowse and Woodall proved the chromatic-choosability result for powers of
+circuits, including the chromatic formula used here
+\cite{ProwseWoodall2003}. Jimenez and Valencia-Pabon state the formula and
+give a linear coloring algorithm~\cite{JimenezValencia}. Equation
+\eqref{eq:cyclic} is an application of that result to replacement records.
+
+\paragraph{Philosophical scope.}
+Branching cases have a long philosophical history; Parfit is a direct
+antecedent~\cite{Parfit1971}. This paper supplies no metaphysical criterion
+for persons. It distinguishes properties that an applied theory would
+have to connect by substantive premises. Terms such as same memory or same
+behavior should not silently carry a conclusion about lineage.
+
+\section{Open questions}
+
+Several extensions require new contracts rather than more interpretation
+of the present theorem.
+\begin{enumerate}[label=(O\arabic*)]
+\item When does the one-minimum-idempotent component graph in
+  Theorem~\ref{thm:finest} give an algorithmic or structural advantage over
+  the standard all-idempotents description of the group reflection?
+\item What is the complexity of computing the finest quotient when the
+  machine is given succinctly and the endomorphism monoid is not enumerated?
+\item For which permutation actions and promise families can
+  $\chi(\Gamma_H)$ be expressed without constructing the full graph?
+  The seven-point supplement gives a finite incidence obstruction for one
+  full symmetric action with three promised origins.
+\item How do noisy, forged, probabilistic, or sequential replacement records
+  alter the objective? These require authentication or stochastic coding
+  assumptions absent here.
+\item How should a resource-bounded controller acquire the final quotient
+  state $y$? The present record theorem assumes that observation.
+\item Which physical replacement families are justified for a particular
+  engineered or biological system? Commutation and output preservation are
+  mathematical admissibility conditions, not empirical laws.
+\end{enumerate}
+
+\section{Conclusion}
+
+Finite-state transformations support several inequivalent continuity claims.
+An audited token may continue while old information is lost; old information
+may remain recoverable while future task behavior changes; and identical
+behavior or narrative cannot authenticate an external lineage label.
+
+Under mechanism-respecting endomorphisms, exact recovery has a rigid
+structure. Every robust register is a permutation quotient, and there is a
+unique finest one obtained from any minimum-rank idempotent. For Moore
+machine endomorphisms this quotient remains compatible with task dynamics
+and lies inside predictive equivalence. This quotient is the standard
+universal group-action reflection, here given an explicit component
+realization. When the replacement is hidden, the minimum trusted record is a
+functional characteristic-graph chromatic number.
+The cyclic interval case admits the exact formula
+$\lceil n/\lfloor n/h\rfloor\rceil$.
+
+These statements turn broad continuity language into finite, checkable
+contracts. They do not turn a quotient into a person, a record into an
+authenticated history, or a report into evidence of consciousness.
+
+\section*{Supplement. A seven-point incidence obstruction}\label{sec:sevenpoint}
+Specialize the contract of Section~\ref{sec:record} to the full symmetric group
+on seven points and a fixed promise of three named origins. Here the group
+action is an input to the record problem. The seven points count possible
+outputs in that action. A deterministic
+record symbol specifies a total ternary word on the seven possible output
+points. Its three fibers $A,B,C$ cover the ordered triples in
+$A\times B\times C$. Every ordered triple of distinct points occurs as the
+images of the three origins under some permutation. Thus a collection of
+words is feasible exactly when its boxes cover all $7\cdot6\cdot5=210$
+triples. The encoder may choose any covering box using the permutation
+alone. Write $I=\sum |A||B||C|$ for incidence counted with multiplicity.
+
+The minimum alphabet for this case is the hypergraph cover parameter
+$f_{3,3}(7)$ of O'Neill and Verstra\"ete~\cite[\S1.2, eq.~(6)]{ONeillVerstraete}.
+A nonempty complete tripartite subgraph of the corresponding tripartite
+hypergraph has disjoint index sets in its three parts, since equal indices
+would give an inadmissible edge. Completing its unused indices to a total
+word preserves coverage but may increase $I$. All incidence bounds below
+are for total decoder words.
+
+\paragraph{Computational proposition.}
+Twenty total words cannot cover all ordered triples with $I=220$.
+This allows repetitions and empty fibers. Combining the earlier finite
+exclusions with the multiset argument below gives
+$I\ge221$ for a twenty-word cover. The largest word area is twelve, attained
+at fiber sizes $2,2,3$, so the remaining range is $221\le I\le240$.
+The separate programme bounds on the alphabet are $20\le f_{3,3}(7)\le21$.
+The separate nineteen-word replay authenticates all seven reconstructed
+mathematical outputs against their original digests. Its vector-lineage
+check and eleven integer separation certificates exclude the last
+candidates. The lower bound also excludes smaller alphabets, since a
+smaller cover can be extended to nineteen useful words by adding words
+or replacing zero-area words. In the replay, projection inequalities
+leave 888 oriented row-type profiles, and point--role slice inequalities
+leave 87. The subsequent restrictions leave successively 84, 78, 75, 66
+and 39 profiles. For the last stage each separating linear functional has
+positive minimum on every admissible local allocation in its assigned
+profile. Summing the seven pointwise evaluations gives zero by the global
+type and role totals, a contradiction. The supplied positive control checks
+a twenty-one-word cover.
+
+\paragraph{Reduction and check.}
+At $I=220$ there are ten surplus incidences beyond the once-covered targets.
+On each unordered triangle let $f$ be its even surplus minus its odd
+surplus, in increasing vertex order. These coefficients satisfy the
+alternating tetrahedron relation: each word contributes an alternating
+determinant of the three color-indicator vectors, and on four vertices
+the four vectors lie in the affine plane where the coordinates sum to one.
+The baseline also has signed sum zero. Thus the coefficients on triangles
+through a fixed vertex determine all the others. Their $\ell^1$ norm is
+even and at most ten. For each triangle its four adjoining tetrahedra
+require at least its coefficient magnitude on each of four disjoint sets
+of other faces. Hence coefficients have magnitude at most two. The signed-sector
+certificates cover the $5^{15}$ assignments on the fifteen triangles through a fixed vertex by
+enumeration with necessary norm pruning. Only norms zero, eight and ten
+occur for this even budget. The nonzero sectors exclude respectively
+16,437 and 1,768 orientation classes.
+
+For norm zero the extras consist of five even and five odd occurrences,
+matched in multiplicity on each triangle. To see why their support uses
+every point, suppose $x$ is untouched. At $x$, the six-by-six demand matrix
+for each decoder role is $J-I_6$. Its six-dimensional rank requires at
+least six rows per role. As the role counts sum to twenty, some role has
+exactly six. In a factorization $M=UV^\top$ by six rectangles,
+$V^\top M^{-1}U=I_6$. Each rectangle has disjoint index sets, so the
+diagonal equation for $M^{-1}=J/5-I_6$ forces rectangle area five. Its
+side sizes are one and five and exhaust the other six points, making its
+full word area five. All twenty words then contribute at most
+$6\cdot5+14\cdot12=198$, a contradiction.
+
+Point and role permutations give the following full-support census.
+An independent Burnside calculation agrees geometry by geometry with
+explicit orbit representatives.
+\begin{center}
+\begin{tabular}{rrr}
+\toprule Distinct triangles & Triangle geometries & Decorated classes\\
+\midrule 3 & 10 & 3,265\\ 4 & 46 & 96,057\\ 5 & 94 & 468,132\\
+\midrule Total & 150 & 567,454\\\bottomrule
+\end{tabular}
+\end{center}
+
+At a selected point whose three role matrices are nonsingular, at least
+one role must have six rows. Enumerate its possible six-rectangle slices
+by exact multicover, or equivalently by the diagonal and mutual
+biorthogonality conditions above. A legal decoder must contain compatible
+slices at the selected points. The union of their word identities uses at
+most twenty words, never exceeds target multiplicities, and has total
+deficit at most $20\cdot12-220=20$, where each deficit is twelve minus
+word area. These are necessary conditions even if the twenty global words
+may repeat. Within one forced slice a duplicate rectangle contradicts
+rank six. Across slices taking each forced identity once can only decrease
+counts and nonnegative deficits relative to the full multiset. A word with
+empty fiber has zero coverage and cannot fill an unmet target. Thus the
+distinctness of an optimal alphabet, and in particular the separate
+historical exclusion of nineteen symbols, is unnecessary for this
+exact-incidence test.
+
+The first balanced-sector test excludes 567,243 classes. Among the 211
+remaining classes, a star-center check excludes five, and two historical
+all-point checks exclude 21 and 74. The six other geometries account for
+$7+6+82+9+4+3=111$ classes. In all 111 cases the all-point test exhausted
+its forced-slice search before reaching a complete join, with no search
+cap reached. This exhausts the balanced sector. The bounded proof at 220
+combines this census with the earlier signed certificates. It provides no
+decoder at any higher incidence.
+
+\paragraph{Scope of the earlier incidence exclusions.}
+The lower-incidence certificates apply to multisets of twenty words.
+For any fixed point and role, subtract one singleton per surplus cell
+from its slice to obtain $J-I_6$. The number of row terms plus the
+number of subtractions is at least seven: equality to six would be a
+rank-six factorization in which each factor has inverse pairing one.
+Since $(J-I_6)^{-1}=J/5-I_6$, a subtracted off-diagonal singleton
+gives $-1/5$, and a contributing rectangle gives its area divided by five.
+All six factors would thus come from words of shape $(5,1,1)$.
+At most four such words fit in twenty slots with total incidence at least
+210. Summing over the three roles forces each point into a surplus
+target; thus at least three extras are required. A nonzero signed
+cocycle requires at least five faces. At three extras a balanced
+table is impossible by parity, and at four extras at most two balanced
+triangles cannot touch all seven points.
+
+At 215 and 216 the earlier certificates end at incompatible forced
+slices. At 217 they end there or at an unfillable target. The signed
+sector at 218 ends at incompatible forced slices. In its balanced
+sector at most four triangles carry excess. A repeated useful word
+would put excess on at least five distinct triangles, since the
+ordering on each triangle is unique within a word. Each of the 22
+residual records requires 100 further incidences in nine slots.
+Eight useful words supply at most 96, so the nine distinct useful
+fillers required by the exact-cardinality certificates are necessary.
+At 219 the norm-nine proof ends at failed forced joins, and every
+surviving norm-five join has an unfillable target. This establishes the
+scope of the incidence floor independently of the nineteen-word
+alphabet lower-bound proof.
+
+\paragraph{Certificate history.}
+An intermediate count of 473,168 remaining classes reproduces. A later
+remainder of 394,954 counted a 222-class geometry twice. Deduplicating the
+pilot and catalogue by canonical triangle multiset gives 395,176 remaining
+at that stage. Both figures are intermediate; the completed census above
+has zero remaining classes. The exact-220 companion replays both the balanced and the signed
+sectors. Earlier certificates supply the lower-incidence exclusions. The separate nineteen-word companion records the
+10 December 2026 replay of the alphabet lower bound. Some historical
+explanatory text remains unavailable. The alphabet optimum is still open.
+
+\section*{Data and reproducibility}
+
+The manuscript source and mathematical replay materials are linked from the public project page. The original finite checks are also distributed in the
+\href{https://www.b-theory.com/manuscripts-html/recoverable-memory/verification.zip}{8 November verification archive}.
+From its \texttt{checks/} directory, run \texttt{python run\_all.py}
+to execute five implementations and verify their recorded stable counts.
+They use Python 3.10+ and the standard library. The seven-point
+companions have separate instructions. The nineteen-word replay uses Python
+and NumPy. The exact-220 replay uses Python, Node.js and a C++17 compiler.
+Review of the combined incidence floor also requires the earlier area
+certificates through 219, identified by incidence and digest in the
+accompanying evidence register.
+
+\section*{AI-assistance disclosure}
+
+AI systems assisted with literature discovery, drafting, proof criticism,
+independent finite-check implementations, a specialist-style algebraic and
+zero-error review, and a hostile-referee simulation. The internal reviews informed this revision. All such reviews are
+internal computational assistance, not external peer review. Claims of
+priority remain qualified. The named author is responsible for verifying
+the manuscript, citations, code, and any journal-specific disclosure before
+submission.
+
+\begin{thebibliography}{99}
+\bibitem{ONeillVerstraete}
+Jason O'Neill and Jacques Verstra\"ete.
+\newblock A generalization of the Bollob\'as set pairs inequality.
+\newblock \emph{Electronic Journal of Combinatorics} 28(3), P3.8 (2021).
+\newblock \url{https://doi.org/10.37236/9627}.
+
+
+\bibitem{BTheoryAcquisition}
+Brian Theory.
+\newblock From observable states to acquirable predictive models.
+\newblock B-Theory technical report, revised 7 October 2026.
+\newblock \url{https://www.b-theory.com/manuscripts-html/acquirable-predictive-models/}.
+
+\bibitem{BTheoryReflective}
+Brian Theory.
+\newblock When does an explicit self-model help? Calibration and control
+under internal change in a finite-state pilot.
+\newblock B-Theory research manuscript, 14 October 2026.
+\newblock \url{https://www.b-theory.com/reflective-self-models/}.
+
+\bibitem{CharpenayEtAl2024}
+Nicolas Charpenay, Ma{\"e}l Le~Treust, and Aline Roumy.
+\newblock Side information design in zero-error coding for computing.
+\newblock \emph{Entropy}, 26(4):338, 2024.
+\newblock \url{https://doi.org/10.3390/e26040338}.
+
+\bibitem{EgriNagyNehaniv2015}
+Attila Egri-Nagy and Chrystopher~L. Nehaniv.
+\newblock Symmetries of automata.
+\newblock \emph{Algebra and Discrete Mathematics}, 19(1):48--57, 2015.
+\newblock \url{https://admjournal.luguniv.edu.ua/index.php/adm/article/download/1175/664}.
+
+\bibitem{JimenezValencia}
+Mart{\'i}n~F. Jimenez and Mario Valencia-Pabon.
+\newblock A note on coloring powers of cycles.
+\newblock Author-hosted manuscript.
+\newblock \url{https://www-lipn.univ-paris13.fr/~valenciapabon/papers/colpow2.pdf}.
+
+\bibitem{KoulgiEtAl2003}
+Pavan Koulgi, Ertem Tuncel, Shankar~L. Regunathan, and Kenneth Rose.
+\newblock On zero-error source coding with decoder side information.
+\newblock \emph{IEEE Transactions on Information Theory},
+49(1):99--111, 2003.
+\newblock \url{https://doi.org/10.1109/TIT.2002.806157}.
+
+\bibitem{Moore1956}
+Edward~F. Moore.
+\newblock Gedanken-experiments on sequential machines.
+\newblock In C.~E. Shannon and J.~McCarthy, editors,
+\emph{Automata Studies}, pages 129--153. Princeton University Press, 1956.
+
+\bibitem{Parfit1971}
+Derek Parfit.
+\newblock Personal identity.
+\newblock \emph{The Philosophical Review}, 80(1):3--27, 1971.
+\newblock \url{https://doi.org/10.2307/2184309}.
+
+\bibitem{ProwseWoodall2003}
+Anton Prowse and Douglas~R. Woodall.
+\newblock Choosability of powers of circuits.
+\newblock \emph{Graphs and Combinatorics}, 19(1):137--144, 2003.
+\newblock \url{https://doi.org/10.1007/s00373-002-0480-8}.
+
+\bibitem{Steinberg2010}
+Benjamin Steinberg.
+\newblock A theory of transformation monoids: combinatorics and
+representation theory.
+\newblock \emph{The Electronic Journal of Combinatorics}, 17:R164, 2010.
+\newblock \url{https://doi.org/10.37236/436}.
+
+\bibitem{Witsenhausen1976}
+Hans~S. Witsenhausen.
+\newblock The zero-error side information problem and chromatic numbers.
+\newblock \emph{IEEE Transactions on Information Theory}, 22(5):592--593,
+1976.
+\newblock \url{https://doi.org/10.1109/TIT.1976.1055607}.
+
+\end{thebibliography}
+
+
+\end{document}

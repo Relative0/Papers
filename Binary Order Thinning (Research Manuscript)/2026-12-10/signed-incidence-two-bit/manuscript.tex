@@ -1,0 +1,241 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}\newcommand{\F}{\mathbb F}
+\title{Signed incidence and a nine-state torsion witness\newline in simultaneous two-bit order thinning}
+\author{Brian Theory}
+\date{Technical addendum to \emph{Binary Order Thinning}\newline Revised edition --- 10 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a finite poset of height at most two, simultaneous two-bit order thinning has a reduced signed-incidence relative boundary whenever no triangle loses all three edges. Standard signed-graph elimination gives an explicit integral relative homology formula. In this class, integral acyclicity, acyclicity over characteristic two, a rooted-forest condition, and simplicial collapse are equivalent. Acyclicity over a field of characteristic different from two is weaker. We realize the difference with a nine-state poset and an explicit Boolean labeling: the full relative Smith form is $\operatorname{diag}(1^8,2)$. Both endpoint complexes have circle homotopy type, but their inclusion has degree two on first homology. The example realizes the familiar M\"obius-strip boundary obstruction within the specified thinning rule. Finite proof certificates give minimum carrier sizes of nine for torsion, ten for torsion with positive free rank, and thirteen for two torsion factors with connected endpoints. A common retained tree gives connected examples on $4k+5$ vertices for $k$ factors. Separate interpretation notes explain why structural neutrality does not determine predictive success or sensing cost.
+\end{abstract}
+
+\section{Scope and relation to the parent manuscript}
+The one-bit recognition theorem of \cite[Theorem 4.2]{parent} is unchanged. Its coefficient independence rests on ordinary oriented incidence. The seven-state integrally neutral noncollapse in \cite[Section 7]{parent} is also unchanged: it concerns a different obstruction and does not satisfy the local restriction imposed below. Our torsion example is not integrally neutral and does not alter that example's stated minimality result.
+
+The purpose of this addendum is narrow: identify a useful restricted two-bit regime, compute its obstruction groups, and exhibit an actual Boolean realization of the exceptional odd-field case. The signed-graph algebra is classical \cite{zas82,zas13}; rooted-forest and collapse methods have substantial antecedents \cite{bk,ct}. Dey, Hirani and Krishnamoorthy \cite[Section 4.2]{dhk} give a M\"obius-strip relative boundary with determinant $-2$ and one nonunit Smith factor. Their Theorems 5.2 and 5.13 relate total unimodularity to torsion over subpairs and, in low dimension, to the absence of M\"obius subcomplexes. These results concern simplicial complexes without the Boolean-label constraint. Likewise, \cite[Example 4.9]{ct} exhibits relative $\Z/2$ homology for a triangulated M\"obius strip and its boundary. We do not claim that mechanism, Smith-form theory, or the general matching-to-collapse principle as new. The contribution under consideration is the constrained realization and its consequence for thinning recognition, together with the finite minimum-size certificates in Section~\ref{sec:minima}. A focused source comparison does not establish external priority.
+
+\section{Relative chains and the local restriction}
+Let $P$ be finite, with height counted by strict inequalities, and let $\alpha=(b_1,b_2):P\to\{0,1\}^2$. Define a suborder $Q$ on the same carrier by
+\[
+ x\le_Q y \quad\Longleftrightarrow\quad x\le_P y\ \text{and}\ \alpha(x)\le\alpha(y)\text{ coordinatewise}.
+\]
+Set $K=\Delta(P)$ and $L=\Delta(Q)$. Orient chains in their poset order. In particular,
+\begin{equation}\label{eq:boundary}
+ \partial[xyz]=[yz]-[xz]+[xy].
+\end{equation}
+Assume $\operatorname{ht}(P)\le2$. Write $E$ for deleted edges and $T$ for deleted triangles, and set $r=|E|$, $m=|T|$. All vertices survive, so the entire relative chain complex over $\Z$ is
+\begin{equation}\label{eq:complex}
+ 0\longrightarrow\Z^T\xrightarrow{B}\Z^E\longrightarrow0.
+\end{equation}
+We impose condition \textbf{(C)}: no triangle of $K$ has all three edges deleted.
+
+Every deleted triangle has at least one deleted edge. The support $\{xz\}$ is impossible: if $xy$ and $yz$ survive then coordinatewise transitivity retains $xz$. Thus under (C) the possible nonempty relative boundaries are $+xy$, $+yz$, $+xy-xz$, $-xz+yz$, and $+xy+yz$. The last case requires exactly the label words $(10,01,10)$ or $(01,10,01)$: both short comparisons fail while the long comparison survives. To check this assertion, if the first label is $00$ the first short comparison cannot fail, and if the last is $11$ the second cannot fail. The remaining comparable endpoints must be equal to $01$ or $10$, and the middle must be the other incomparable label. These cases exhaust the Boolean square.
+
+Make one graph vertex for every row $e\in E$. A two-entry column $t$ on rows $e,f$ is an edge with sign
+\begin{equation}\label{eq:sign}
+ \sigma(t)=-B_{e,t}B_{f,t}\in\{1,-1\}.
+\end{equation}
+Call this the internal signed graph. In each internal component having singleton columns, adjoin one formal root and join it to the row of each singleton column. Multiple root attachments are allowed. Such a component is \emph{rooted}; otherwise it is \emph{rootless}. A component is \emph{balanced} if every internal cycle has positive sign product. An isolated row is rootless balanced unless it has a singleton attachment. Empty graphs are allowed. The formal roots are algebraic bookkeeping and are not states of $P$.
+
+\section{Integral groups and exact recognition}
+\begin{lemma}[Signed-incidence computation]\label{lem:groups}
+Under the hypotheses above, let $b$ and $u$ count rootless balanced and rootless unbalanced components. Then
+\begin{align}
+ H_1(K,L;\Z)&\cong\Z^b\oplus(\Z/2)^u,\label{eq:h1}\\
+ H_2(K,L;\Z)&\cong\Z^{m-r+b}.\label{eq:h2}
+\end{align}
+All other relative integral groups vanish. Over a field $k$ of characteristic two, the dimensions of $H_1,H_2$ are $b+u,m-r+b+u$; over any other field they are $b,m-r+b$.
+\end{lemma}
+\begin{proof}
+In a connected internal component choose a spanning tree. Each tree column identifies its two row generators up to sign, leaving one generator $g$. The remaining columns impose no relation on $g$ for positive cycles and impose $2g=0$ for negative cycles. A singleton column sets $g=0$ up to sign and kills the component's cokernel. In an unbalanced rootless component the quotient is exactly $\Z/2$, not a further quotient: sending every row generator to $1\in\Z/2$ satisfies every two-entry relation and is nonzero. This proves \eqref{eq:h1}. The kernel of an integer matrix is free; its rank is $m-\operatorname{rank}_{\mathbb Q}B=m-r+b$, proving \eqref{eq:h2}. The same tree elimination over a field gives the stated dimensions, according as two is zero or invertible. Equation \eqref{eq:complex} proves the remaining vanishings.
+\end{proof}
+
+\begin{theorem}[Restricted two-bit recognition]\label{thm:recognition}
+Suppose $\operatorname{ht}(P)\le2$ and (C) holds. The following are equivalent:
+\begin{enumerate}
+\item $H_*(K,L;\Z)=0$;
+\item $H_*(K,L;\F_2)=0$;
+\item $H_*(K,L;k)=0$ for every field $k$;
+\item each augmented component is a tree containing its formal root;
+\item $K$ simplicially collapses onto $L$;
+\item the inclusion $L\hookrightarrow K$ is a homotopy equivalence.
+\end{enumerate}
+The empty relative pair satisfies these statements vacuously.
+\end{theorem}
+\begin{proof}
+Lemma \ref{lem:groups} shows that either integral or characteristic-two acyclicity excludes all rootless components. In a rooted component with $v$ row vertices there are at least $v-1$ internal edges and at least one singleton attachment, hence at least $v$ columns. Vanishing $H_2$ forces equality in each component: its internal graph is a tree and there is exactly one root attachment. This is precisely (4). Conversely those components have $b=u=0$ and $m=r$, giving acyclicity over $\Z$ and every field.
+
+In a nonempty rooted tree choose a nonroot leaf. Its row corresponds to a deleted edge occurring in exactly one remaining deleted triangle. No retained simplex can contain that edge, because $L$ is a subcomplex. Height at most two excludes higher cofaces. The edge is therefore a free face, and deleting it with its triangle removes the corresponding leaf and graph edge. Iterate to collapse $K$ onto $L$. A collapse is a homotopy equivalence, and such an inclusion has zero relative integral homology. These implications close the cycle.
+\end{proof}
+
+\begin{proposition}[Signs and coefficient choice]\label{prop:signs}
+Under the standing hypotheses $\operatorname{ht}(P)\le2$ and (C), $B$ becomes ordinary reduced oriented incidence by row and column sign changes if and only if every internal cycle is balanced. This is also equivalent to total unimodularity. For a fixed field of characteristic different from two, relative acyclicity holds if and only if each augmented component is either a rooted tree or a rootless unbalanced unicyclic graph.
+\end{proposition}
+\begin{proof}
+Row signs $\epsilon_e$ make a two-entry column opposite precisely when $\epsilon_f=\sigma(t)\epsilon_e$. Propagate signs on a spanning tree; extension is consistent exactly when all cycle products are positive. Missing root incidences can be chosen freely, so singleton columns add no switching constraint. Ordinary reduced oriented incidence is totally unimodular. Conversely, an unbalanced simple cycle gives a square submatrix of determinant $\pm2$: switch its spanning path positive and eliminate its unit entries, leaving a final entry $\pm2$. This forbids total unimodularity.
+
+For odd characteristic or characteristic zero, Lemma \ref{lem:groups} excludes rootless balanced components but not unbalanced ones. Every remaining component has at least as many columns as row vertices. The kernel vanishes exactly at equality, yielding a rooted tree or a rootless connected unbalanced graph with one cycle.
+\end{proof}
+Thus the torsion in this class is always elementary two-torsion; order four and odd torsion do not occur. None of these signed-incidence calculations by itself proves that a rootless unbalanced component is realizable by Boolean order thinning. The next section supplies that missing realization.
+
+\section{A nine-state realization}
+Take levels $\{0,1\}$, $\{2,3,4,5\}$, $\{6,7,8\}$ and let $P$ be the transitive closure of the covers
+\begin{equation}\label{eq:covers}
+02,03,05,\quad13,14,15,\quad26,27,37,47,48,56,58.
+\end{equation}
+Here $ij$ denotes $i<j$, not a decimal number. Assign
+\[
+\begin{array}{c|rrrrrrrrr}
+\text{vertex}&0&1&2&3&4&5&6&7&8\\\hline
+\alpha&01&10&00&11&00&01&10&00&01
+\end{array}
+\]
+All triangles and their relative boundaries are
+\[
+\begin{array}{c|r@{\qquad}c|r}
+026&02-06&027&02-07\\
+037&-07+37&056&-06+56\\
+058&\text{retained}&137&-17+37\\
+147&14-17&148&14-18\\
+156&15+56&158&15-18
+\end{array}
+\]
+Thus (C) holds on every triangle, and there are no singleton columns. The retained edges are $03,05,08,13,16,26,27,47,48,58$. Consequently
+\[
+ f(K)=(9,19,10),\qquad f(L)=(9,10,1).
+\]
+Use row order $(02,06,07,14,15,17,18,37,56)$ and column order
+\[
+(026,027,037,056,137,147,148,156,158).
+\]
+The \emph{full} relative matrix is
+\begin{equation}\label{eq:matrix}
+B=\begin{pmatrix}
+1&1&0&0&0&0&0&0&0\\
+-1&0&0&-1&0&0&0&0&0\\
+0&-1&-1&0&0&0&0&0&0\\
+0&0&0&0&0&1&1&0&0\\
+0&0&0&0&0&0&0&1&1\\
+0&0&0&0&-1&-1&0&0&0\\
+0&0&0&0&0&0&-1&0&-1\\
+0&0&1&0&1&0&0&0&0\\
+0&0&0&1&0&0&0&1&0
+\end{pmatrix}.
+\end{equation}
+\begin{theorem}[Realized torsion and odd-field failure]\label{thm:witness}
+For \eqref{eq:covers} with the stated labeling, the full Smith form is $\operatorname{diag}(1^8,2)$ and $\det B=2$. Hence $H_1(K,L;\Z)=\Z/2$ and all other relative integral groups vanish. Over characteristic two, relative $H_1$ and $H_2$ each have dimension one; over every other field all relative homology vanishes. The inclusion is not a homotopy equivalence and no relative elementary collapse can start.
+\end{theorem}
+\begin{proof}
+In cyclic order the graph's row vertices are
+\[
+06,02,07,37,17,14,18,15,56,
+\]
+with successive columns $026,027,037,137,147,148,158,156,056$. All signs are positive except that of $156$, whose two coefficients are $+1$. Removing $156$ leaves an ordinary oriented spanning tree; its eight unit relations identify all row generators with a single $g$. Restoring $156$ imposes exactly $2g=0$. Mapping every row generator to $1\in\Z/2$ proves $g\ne0$. Tree elimination gives eight Smith entries equal to one, and the remaining relation gives two. Exact rational elimination in the recorded ordering gives determinant $+2$; the sign is immaterial to the group. The field statements follow from this full Smith form, not from testing finitely many primes. Integral relative homology forbids homotopy equivalence. Every deleted edge belongs to exactly two deleted triangles, excluding a first free pair.
+\end{proof}
+The distinction between a full matrix and a minor matters: a determinant-two minor proves failure of total unimodularity but not torsion of the full cokernel. Extra singleton relations can kill that torsion. There are no such extra columns in \eqref{eq:matrix}.
+
+\section{Absolute topology and the map}
+The following edge/triangle collapses of $K$ are valid in order:
+\[
+\begin{gathered}
+03/037,\ 07/027,\ 02/026,\ 06/056,\ 05/058,\\
+13/137,\ 16/156,\ 15/158,\ 17/147,\ 14/148.
+\end{gathered}
+\]
+The resulting graph has nine vertices and nine edges, is connected, and has cycle $2-6-5-8-4-7-2$ and three pendant edges. In $L$, collapse $05/058$ and then the vertex/edge pair $5/58$. What remains is the cycle
+\begin{equation}\label{eq:z}
+ z=0-3-1-6-2-7-4-8-0.
+\end{equation}
+Thus $K\simeq S^1\simeq L$, and for either endpoint the integral groups are $H_0=\Z$, $H_1=\Z$, and $H_i=0$ for $i\ge2$. The long exact sequence gives
+\[
+0\longrightarrow\Z\xrightarrow{i_*}\Z\longrightarrow\Z/2\longrightarrow0.
+\]
+Consequently $i_*$ is multiplication by $\pm2$. Choosing generator signs makes it $+2$. The certificates independently compute $-2$ with their fixed orientations: take the primitive cocycle dual to the sole chord of a spanning tree of the collapsed $K$ graph, extend it back across the elementary collapses, and evaluate it on \eqref{eq:z}.
+
+The geometric interpretation is also checkable. All vertex links of $K$ are paths except the link of vertex 5, which is a circle. Its boundary edges form exactly \eqref{eq:z}. It is a connected compact surface with one boundary component and Euler characteristic zero, hence a M\"obius strip by the classification of compact surfaces. The subcomplex $L$ consists of the boundary plus the filled triangle 058. This interpretation is explanatory; the algebraic and collapse proofs do not depend on recognizing the surface from a picture.
+
+\section{Limits and operational interpretation}
+\paragraph{Height.} At greater height, $\ker B$ need not be $H_2$: deleted tetrahedra supply $d_3$. For the four-chain $0<1<2<3$ with one active bit $0100$, the relative matrices are
+\[
+d_2=\begin{pmatrix}1&0&1\\0&1&-1\end{pmatrix},\qquad d_3=\begin{pmatrix}-1\\1\\1\end{pmatrix}.
+\]
+The graph for $d_2$ has a cycle, yet the pair collapses by $123/0123$, $12/012$, $13/013$. Theorem \ref{thm:recognition} must not be used by ignoring higher differentials.
+
+\paragraph{Prediction and execution.} Homotopy neutrality is not an information-gain score. For noiseless observations with fibers $B_s$, prior $\mu$, and target $c$ under zero--one loss, elementary fiberwise optimization gives
+\[
+\text{optimal success}=\sum_s\max_y\mu(B_s\cap c^{-1}(y)).
+\]
+Under a uniform identity task on $n$ states this equals the number of nonempty fibers divided by $n$. For the singleton indicators of states $1,\ldots,n-1$ with anchor 0, all signature posets are stars and all forgetting maps are homotopy equivalences, while success increases from $1/n$ to one. On the background order $0<\{1,\ldots,n-1\}$ all those tests are isotone and hence legal on every support. This is consistent with, and sharpens, the distinction already made in \cite[Sections 11.1 and 15]{refinement}.
+
+The actual observation fibers and their probabilities matter; their homology does not determine them. Costed acquisition additionally requires the supplied sensor presentation. For identity recovery on four equiprobable states with an antichain background, the two coordinate tests and their complements, and the four singleton indicators, each generate the discrete positive topology. Their optimal expected exact costs under unit test costs are respectively $2$ and $9/4$, and worst-case costs $2$ and $3$: singleton tests necessarily have leaf depths $1,2,3,3$, whereas two coordinate readings suffice. Any binary decision tree identifying four equiprobable states has expected depth at least two, so the coordinate cost is optimal. These are finite operational examples, not a new general decision-theoretic theorem.
+
+Execution order is a separate issue. For $P=\{a\}<\{b\}<\{c,d\}$ with labels $(10,01,10,11)$, the simultaneous relative matrix, in rows $(ab,bc)$ and columns $(abc,abd)$, is $\bigl(\begin{smallmatrix}1&1\\1&0\end{smallmatrix}\bigr)$. The block collapses by $bc/abc$, then $ab/abd$. But the first bit alone deletes $ab$ and both triangles, giving matrix $(1\ 1)$ and relative $H_2=\Z$; that first step is illegal. The second bit first deletes only $bc/abc$, after which the first bit deletes $ab/abd$, both legal. Under support-conditioned noiseless execution, the second bit instead leaves $\{a,c\}$ or $\{b,d\}$, on which the first is respectively constant or ascending. These are distinct protocol calculations. No claim that every simultaneous legal block has a legal sequential ordering is made.
+
+The nine-state witness itself is an obstruction, not a legal sensing protocol. Each physical bit alone has relative $H_1=0$ and $H_2=\Z$, as verified by a full-row unit minor of its $5\times6$ boundary. The simultaneous block is also illegal under a homotopy-equivalence gate. Neither formal admissibility nor the word ``safe'' establishes physical safety \cite{acquisition}. No consciousness, empirical validation, or architecture-superiority claim follows.
+
+\paragraph{Distinct observation problem.} The exclusive $K_{2,2}$ secondary-map Question 19.1 in \cite{refinement} has different geometric constraints.
+
+\section{Minimum sizes in the signed-incidence class}\label{sec:minima}
+Count vertices in $P$. Throughout this section $P$ has at most two strict steps per chain, $Q$ is obtained by coordinatewise thinning with two Boolean labels, and condition \textbf{(C)} holds. All groups below are relative integral homology groups of the order complexes. Connectivity means connectivity of both endpoint comparability graphs.
+
+\begin{theorem}[Three minimum sizes]\label{thm:minima}
+The minimum number of vertices for a torsion factor in $H_1(K,L)$ is nine. The minimum for torsion together with positive free rank is ten. The minimum for a connected pair with at least two torsion factors is thirteen. These minima are attained with torsion subgroups $\Z/2$, $\Z/2$, and $(\Z/2)^2$ respectively. The ten-vertex mixed witness is connected.
+\end{theorem}
+
+\begin{proof}
+We give the mathematical reduction and identify the finite certificate for each exclusion. The rows of the relative boundary are the deleted comparisons. A one-entry column kills its row generator. A two-entry column equates two generators up to sign. Call a component anchored when it contains a generator killed by a one-entry column. In an unanchored component, transporting a generator around an inconsistent cycle identifies it with its negative, yielding a $\Z/2$ summand. An unanchored consistent component yields a free summand, including an isolated row with no incident column. An anchored component contributes zero. This is the signed elimination of Section~3.
+
+For fixed carrier size $n$ use a numbered linear extension and Boolean variables for all forward comparisons and both label coordinates. For each triple impose transitivity and the triangle restriction. Assign one of three layers to each vertex, strictly increasing on comparisons. Every admissible $P$ permits numbering by longest predecessor-chain length, then by label within a layer. Thus layer and within-layer label sorting cost no cases. A comparison is deleted precisely when it is present and at least one coordinate decreases.
+
+To encode a torsion component choose deleted rows, requiring membership to agree across every two-entry column and forbidding membership on a killed row. Inside the chosen set mark two-entry columns with selected degree zero or two at each row and odd total number of sign-reversing edges. A sign reversal occurs for the pair of short edges of a triangle. The marked subgraph is a union of cycles, and odd total parity forces an inconsistent cycle. Conversely, an inconsistent closed walk contains a simple inconsistent cycle: at a repeated vertex split the walk into two shorter closed walks, at least one of which still reverses sign. For a free component, choose a nonempty closed set of unkilled rows admitting consistent vertex signs. An inconsistent component cannot meet it. Two torsion factors are represented by two disjoint closed sets each containing a marked odd cycle. In the connected query, Boolean reachability through retained comparisons is required from vertex zero to all vertices within $n-1$ steps. This also connects $P$.
+
+\begin{center}
+\begin{tabular}{lrrr}
+Property required & $n$ & variables & clauses\\\hline
+At least one torsion factor & 8 & 655 & 4,432\\
+Torsion and positive free rank & 9 & 920 & 6,886\\
+Connected, at least two factors & 12 & 5,154 & 43,481
+\end{tabular}
+\end{center}
+For the last row the formula uses three further reductions. First, restrict to the endpoints of all deleted comparisons in one unanchored inconsistent component. The two distinct deleted edges in any two-entry relation together contain all three vertices of its triangle. Both rows belong to the component, so induced restriction preserves that entire triangle and its signs. In particular the odd cycle survives. Induced restriction creates no triangle and preserves deletion patterns; it cannot introduce an anchor. Consequently each of the two selected components uses at least nine points by the first exclusion. Their vertex supports may overlap. Second, two distinct colors cannot occur on any two deleted comparisons of the same three-vertex chain. Condition \textbf{(C)} makes these the only two deleted comparisons in the triangle. Its relation identifies their component memberships, giving the three local separation constraints for each ordering of the colors. Finally exchange bit coordinates, if necessary, and sort the labels within each layer to make the first unequal-bit label $01$. Then exchange the names of the two components to make the earliest colored row have the first color. The two operations in this order preserve admissibility and connectivity.
+
+The three distributed DRAT refutations verify the stated CNFs. The first two allow disconnected pairs, so isolated padding propagates their exclusions downward. For the third, duplicate any vertex with its label, all predecessor and successor comparisons, and no comparison between twins. No strict chain contains both twins. Their identification retracts the enlarged pair onto the old one, split by inclusion; hence the old relative homology is a direct summand. Both endpoint graphs remain connected because the old vertex has a retained neighbor in a connected pair of size at least two. Repeating this operation propagates the twelve-point exclusion to smaller connected counterexamples.
+
+Theorem~\ref{thm:witness} supplies nine points. For ten, add vertex $9$ with label $01$ and only $9<6$, $9<8$ to that example. The first new comparison is deleted, the second retained, and neither belongs to a triangle. This adds one free relative generator and retains connectivity. The thirteen-point example is the two-copy construction below.
+\end{proof}
+
+\subsection{A connected construction on \texorpdfstring{$4k+5$}{4k+5} vertices}\label{sec:common-tree}
+Take $k\ge1$ copies of the witness. Identify the five vertices in $A=\{2,4,6,7,8\}$ across all copies. The set $A$ is upward closed. Its four comparisons are retained. They form the tree $6$--$2$--$7$--$4$--$8$. A comparison path entering this subset cannot leave it. Thus no new comparison joins private vertices of different copies, and every simplex belongs to a copy. The height and triangle hypotheses persist. The endpoint complexes are connected because all copies meet in the common tree. Shared chains vanish in the relative quotient. Every remaining relative simplex and its nonzero boundary faces belong to a unique copy, so the relative chain complex is a direct sum of $k$ copies. This proves $H_1(K,L)=(\Z/2)^k$ and vanishing in every other degree, on $5+4k$ vertices.
+
+\paragraph{What the rank-three search rules out.}
+Starting from the seventeen-vertex three-copy witness, 544 single-pair identifications with merged-label choice and 24,480 variants with one further relabel failed to retain three torsion factors on sixteen vertices. A separate test deleted one vertex, kept all remaining labels, and allowed at most one comparison edit (cover deletion or addition of an ordered incomparable pair followed by transitive closure). Of 3,098 candidate edits counted separately for each omitted vertex, 1,046 were admissible. None retained three factors. These are exclusions within those operation families. The connected rank-three minimum is between thirteen and seventeen, inclusive.
+
+\paragraph{Computational evidence and scope.}
+The companion Binary replay archive contains the three formulae, proof traces, encoders, and an independent checker source. Recompute the integral witnesses and replay all three proofs using its \texttt{BINARY-REPLAY.md}. The general common-tree argument establishes the upper bound for all $k$; unimodular matrix certificates also check $k=1,\ldots,6$. Signed-graph elimination and the M\"obius-strip mechanism have the antecedents cited in Section~1. These computations concern the constrained finite labeled orders; historical priority for their numerical minima is unassessed.
+
+
+\section{Verification and release status}
+The accompanying standard-library scripts reconstruct comparabilities, order complexes and every relative column directly from the covers and labels. Two implementations provide full integer matrices $U,V$ satisfying $UBV=\operatorname{diag}(1^8,2)$, with $\det U,\det V\in\{1,-1\}$. They verify the absolute collapse sequences, vertex links, boundary cycle and primitive-cocycle pairing, as well as the individual-bit unit minors. Modular ranks at selected primes are corroboration only; the Smith certificate proves the statement over all fields.
+
+The original nine-state witness was checked during preparation of the public addendum. The private referee rounds examined the minimum-size reductions and their encoders. The latest round replayed all three DRAT refutations and the nine-, ten- and thirteen-vertex positive controls. It also checked all $4^9$ labelings of the fixed nine-state order as a separate test of the signed-component computation. The public certificate archive includes the mathematical replay instructions. External human peer review is pending.
+
+\begin{thebibliography}{9}
+\bibitem{parent} B. Theory. \emph{Binary Order Thinning of Finite Posets: Homology, Collapses, and Sharp Limits}. 27 September 2026. \url{https://www.b-theory.com/manuscripts-html/binary-order-thinning/}.
+\bibitem{zas82} T. Zaslavsky. Signed graphs. \emph{Discrete Applied Mathematics} 4 (1982), 47--74. \href{https://doi.org/10.1016/0166-218X(82)90033-6}{doi:10.1016/0166-218X(82)90033-6}.
+\bibitem{zas13} T. Zaslavsky. \emph{Matrices in the Theory of Signed Simple Graphs}. arXiv:1303.3083v1, Sections IV.B--IV.C. \url{https://arxiv.org/abs/1303.3083}.
+\bibitem{bk} O. Bernardi and C. J. Klivans. \emph{Directed rooted forests in higher dimension}. arXiv:1512.07757v4. \url{https://arxiv.org/abs/1512.07757}.
+\bibitem{dhk} T. K. Dey, A. N. Hirani and B. Krishnamoorthy. Optimal homologous cycles, total unimodularity, and linear programming. \emph{SIAM Journal on Computing} 40 (2011), 1026--1044. \href{https://doi.org/10.1137/100800245}{doi:10.1137/100800245}. \url{https://arxiv.org/abs/1001.0338v3}.
+\bibitem{ct} I. Contreras and A. R. Tawfeek. \emph{On discrete gradient vector fields and Laplacians of simplicial complexes}. arXiv:2105.05388v2, Theorem 4.2 and Example 4.9. \url{https://arxiv.org/html/2105.05388v2}.
+\bibitem{refinement} B. Theory. \emph{Successive Concept Differentiation as Observation Refinement: Carrier Splitting, Interaction-Core Homology, and Descent}. Preserved v0.5, 29 September 2026. \url{https://www.b-theory.com/manuscripts-html/observation-refinement/}.
+\bibitem{acquisition} B. Theory. \emph{From Observable States to Acquirable Predictive Models}. Revised 7 October 2026. \url{https://www.b-theory.com/manuscripts-html/acquirable-predictive-models/}.
+\end{thebibliography}
+\end{document}
